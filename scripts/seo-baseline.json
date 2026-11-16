@@ -16,7 +16,7 @@
   "description": "Ritual Service - Professional funeral home in Tbilisi. Embalming, hearse services, stone engraving, transportation, dressing and preparation. 24/7 funeral services."
  },
  "/en/about": {
-  "title": "დამკრძალავი ბიურო თბილისში - Ritual Service | damkrdzalavi biuro tbilisshi | hermesi ritualebi",
+  "title": "About Us - Ritual Service, Funeral Home in Tbilisi",
   "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
  },
  "/en/locations": {
@@ -25,7 +25,7 @@
  },
  "/en/products": {
   "title": "სარიტუალო პროდუქტები - სასახლეები, სუდარები, სასახლე მაცივრები, სასაფლაოს აქსესუარები | Ritual Service",
-  "description": "სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrеbi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7."
+  "description": "სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrebi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7."
  },
  "/en/products/cemetery-accessories": {
   "title": "Cemetery Accessories - Ritual Service",
@@ -97,7 +97,7 @@
  },
  "/products": {
   "title": "სარიტუალო პროდუქტები - სასახლეები, სუდარები, სასახლე მაცივრები, სასაფლაოს აქსესუარები | Ritual Service",
-  "description": "სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrеbi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7."
+  "description": "სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrebi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7."
  },
  "/products/cemetery-accessories": {
   "title": "სასაფლაოს აქსესუარები - რიტუალ სერვისი",
@@ -120,7 +120,7 @@
   "description": "Ритуал Сервис - профессиональный похоронный дом в Тбилиси. Бальзамирование, катафалк, роспись на камне, перевозка, одевание усопшего. Ритуальные услуги 24/7."
  },
  "/ru/about": {
-  "title": "დამკრძალავი ბიურო თბილისში - Ritual Service | damkrdzalavi biuro tbilisshi | hermesi ritualebi",
+  "title": "О нас - Ритуал Сервис, похоронное бюро в Тбилиси",
   "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
  },
  "/ru/locations": {
@@ -129,7 +129,7 @@
  },
  "/ru/products": {
   "title": "სარიტუალო პროდუქტები - სასახლეები, სუდარები, სასახლე მაცივრები, სასაფლაოს აქსესუარები | Ritual Service",
-  "description": "სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrеbi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7."
+  "description": "სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrebi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7."
  },
  "/ru/products/cemetery-accessories": {
   "title": "Кладбищенские аксессуары - Ритуал Сервис",
@@ -242,5 +242,13 @@
  "/services/transportation": {
   "title": "გადასვენება - რიტუალ სერვისი",
   "description": "მიცვალებულის გადაასვენება - ნებისმიერი ლოკაციიდან, ნებისმიერი ლოკაციაზე"
+ },
+ "/en/404": {
+  "title": "Page not found - Ritual Service",
+  "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
+ },
+ "/ru/404": {
+  "title": "Страница не найдена - Ритуал Сервис",
+  "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
  }
 }

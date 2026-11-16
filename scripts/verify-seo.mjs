@@ -16,8 +16,16 @@
  *    (the pre-change site) - titles/descriptions must not change
  * and that the sitemap lists exactly the indexable pages.
  */
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+// Phase 1b: years-of-experience rule, Georgian text detection
+const FOUNDING_YEAR = Number((readFileSync(new URL('../src/app/shared/site.ts', import.meta.url), 'utf8')
+  .match(/export const FOUNDING_YEAR = (\d{4});/) || [])[1]);
+const EXPECTED_YEARS = new Date().getFullYear() - FOUNDING_YEAR;
+const GEORGIAN_RE = /[Ⴀ-ჿᲐ-Ჿ]/;
+// Files that must never be published (backups, server configs, logs, dotfiles except .htaccess)
+const FORBIDDEN_FILE_RE = /(^|[\\/])(backup[^\\/]*|[^\\/]+\.(config|bak|old|orig|log|tmp|env|ini|sql)|\.(?!htaccess$)[^\\/]+)$/i;
 import { ROOT, LANGS, absoluteUrl, indexablePages, isErrorPage, pageFile, prerenderRoutes, splitRoute } from './site-routes.mjs';
 
 const browserDir = process.argv[2] || join(ROOT, 'dist', 'ritual-service-ng', 'browser');
@@ -128,6 +136,23 @@ for (const route of routes) {
     if (!blocks.some((b) => /"@type":"FuneralHome"/.test(b))) fail(route, 'FuneralHome JSON-LD missing');
   }
 
+  // ---- Phase 1b checks -------------------------------------------------------
+  // (1) no em dash inside Georgian UI text (text nodes and alt/title attributes)
+  const bodyHtml = html.slice(html.search(/<body[\s>]/i)).replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ');
+  const segments = [
+    ...[...bodyHtml.matchAll(/>([^<]+)</g)].map((m) => m[1]),
+    ...[...bodyHtml.matchAll(/\s(?:alt|title|aria-label)="([^"]*)"/gi)].map((m) => m[1]),
+  ].map(decode);
+  const dashed = segments.filter((t) => t.includes('—') && GEORGIAN_RE.test(t));
+  if (dashed.length) fail(route, `em dash in Georgian text: "${dashed[0].trim().slice(0, 80)}"`);
+
+  // (2) years of experience = current year - FOUNDING_YEAR, Georgian "N-წლიანი"
+  const yearClaims = [...text.matchAll(/(\d{1,3})(-?)\s?(წლიანი|წელია|[Yy]ears?\b|год[а]?\b|лет\b)/g)];
+  for (const [, n, hyphen, unit] of yearClaims) {
+    if (Number(n) !== EXPECTED_YEARS) fail(route, `years claim "${n} ${unit}" != ${EXPECTED_YEARS} (${new Date().getFullYear()} - ${FOUNDING_YEAR})`);
+    if (unit === 'წლიანი' && !hyphen) fail(route, `Georgian years claim must be "${n}-წლიანი"`);
+  }
+
   // titles / descriptions must not change
   const key = route === '/' ? '/' : route;
   if (baseline && baseline[key]) {
@@ -137,6 +162,17 @@ for (const route of routes) {
     if (desc !== baseline[key].description) fail(route, `description changed:\n  was: ${baseline[key].description}\n  now: ${desc}`);
   }
 }
+
+// no backup/config/log/dot files in the build output
+(function walk(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    const rel = relative(browserDir, full);
+    if (FORBIDDEN_FILE_RE.test(rel)) fail('build output', `must not be published: ${rel}`);
+    if (entry.isDirectory()) walk(full);
+  }
+})(browserDir);
+if (!Number.isInteger(FOUNDING_YEAR)) fail('site.ts', 'FOUNDING_YEAR not found');
 
 // sitemap == indexable pages
 const sitemap = readFileSync(join(browserDir, 'sitemap.xml'), 'utf8');

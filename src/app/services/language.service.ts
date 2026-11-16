@@ -22,8 +22,8 @@ export class LanguageService {
 
       // Service detail pages - shared "why us" / contact block
       'services.why_choose_us': 'რატომ რიტუალ სერვისი?',
-      'services.experience_20_years': `${Y} წლიანი გამოცდილება სარიტუალო მომსახურებაში`,
-      'services.service_24_7': 'ვმუშაობთ 24/7 — დღე-ღამის ნებისმიერ დროს',
+      'services.experience_20_years': `${Y}-წლიანი გამოცდილება სარიტუალო მომსახურებაში`,
+      'services.service_24_7': 'ვმუშაობთ 24/7, დღე-ღამის ნებისმიერ დროს',
       'services.professional_team': 'გამოცდილი, პროფესიონალი გუნდი',
       'services.individual_approach': 'ინდივიდუალური მიდგომა ყველა ოჯახის მიმართ',
       'services.contact_info': 'ჩვენი ფილიალები თბილისში',
@@ -74,7 +74,7 @@ export class LanguageService {
       'home.ritual_products': 'სარიტუალო პროდუქცია',
       'home.branches_tbilisi': 'ფილიალები თბილისში',
       'home.why_leaders': 'რატომ ვართ ლიდერები',
-      'home.20_years_experience': `${Y} წლიანი გამოცდილება`,
+      'home.20_years_experience': `${Y}-წლიანი გამოცდილება`,
       'home.burial_field': 'დაკრძალვის სფეროში',
       'home.mourning_ceremonies': 'სამგლოვიარო ცერემონიების',
       'home.burial_services': 'დასაფლავების მომსახურება',
@@ -163,7 +163,7 @@ export class LanguageService {
       'locations.saburtalo_title': 'საბურთალო',
 
       // About & Experience
-      'about.20_years_experience': `${Y} წლიანი გამოცდილება`,
+      'about.20_years_experience': `${Y}-წლიანი გამოცდილება`,
       'about.professional_team': 'პროფესიონალური გუნდი',
       'about.individual_approach': 'ინდივიდუალური მიდგომა',
       'about.quality_service': 'ხარისხიანი მომსახურება',
@@ -205,7 +205,7 @@ export class LanguageService {
       // Why Choose Us Section
       'why_choose.title': 'რატომ ვართ ლიდერები?',
       'why_choose.subtitle': 'პროფესიონალური გუნდი',
-      'why_choose.experience': `${Y} წლიანი გამოცდილება`,
+      'why_choose.experience': `${Y}-წლიანი გამოცდილება`,
       'why_choose.quality': 'ხარისხიანი მომსახურება',
       'why_choose.individual_approach': 'ინდივიდუალური მიდგომა',
       'why_choose.agent_visit': 'აგენტის მოწვევა',
@@ -251,7 +251,7 @@ export class LanguageService {
       'why_choose_ritual.compassion_support.desc': 'ჩვენ არ ვართ მხოლოდ სერვისის მიმწოდებლები - ვართ ადამიანები, რომლებიც თქვენს გვერდით დგანან. ჩვენ გვესმის თქვენი ტკივილი და პატივისცემით ვეკიდებით თითოეულ დეტალს.',
       'why_choose_ritual.experience_trust.title': 'გამოცდილება და ნდობა',
       'why_choose_ritual.experience_trust.desc': 'მრავალი ოჯახი უკვე გვენდო და ჩვენ დავამტკიცეთ, რომ შესაძლებელია ცერემონიის გამართვა ღირსეულად, მოკრძალებულად და ყოველგვარი ზედმეტი ხარჯის გარეშე. ჩვენთან ყველაფერი წარიმართება მშვიდად, მოწესრიგებულად და ადამიანურად. თქვენზე ზრუნვა - ჩვენი მთავარი პასუხისმგებლობაა.',
-      'why_choose_ritual.years_experience.title': `${Y} წლიანი გამოცდილება`,
+      'why_choose_ritual.years_experience.title': `${Y}-წლიანი გამოცდილება`,
       'why_choose_ritual.years_experience.desc': 'ჩვენი გამოცდილება გვაძლევს საშძუალებას ვუზრუნველყოთ ღირსეული და პროფესიონალური სარიტუალო მოსმახურება.',
       'why_choose_ritual.support_24_7.title': '24/7 მხარდაჭერა',
       'why_choose_ritual.support_24_7.desc': 'ჩვენი გუნდი მზად არის დაგეხმაროთ ნებისმიერ დროს და დღეს, უზრუნველყოს სრაფი მომსახურება.',

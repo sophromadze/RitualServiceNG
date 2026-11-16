@@ -178,7 +178,7 @@ export class SeoService {
       address: BRANCHES.map((b) => address(b.street[lang])),
       location: BRANCHES.map((b) => ({
         '@type': 'FuneralHome',
-        name: `${ORG_NAME[lang]} — ${b.name[lang]}`,
+        name: `${ORG_NAME[lang]} - ${b.name[lang]}`,
         telephone: PHONE_E164,
         address: address(b.street[lang]),
         openingHoursSpecification: hours,

@@ -6,7 +6,7 @@ import { LanguageService } from '../../services/language.service';
 import { SeoService } from '../../services/seo.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { IMG } from '../../shared/responsive-image';
-import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, YEARS_EXPERIENCE } from '../../shared/site';
 
 interface Product {
   id: string;
@@ -32,6 +32,7 @@ export class ProductsComponent implements OnInit {
   readonly img = IMG;
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly heroImage = '/images/services2.webp';
+  readonly years = YEARS_EXPERIENCE;
   products: Product[] = [];
 
   constructor(
@@ -115,8 +116,8 @@ export class ProductsComponent implements OnInit {
   private updateSEO(): void {
     const seoData = {
               title: 'სარიტუალო პროდუქტები - სასახლეები, სუდარები, სასახლე მაცივრები, სასაფლაოს აქსესუარები | Ritual Service',
-        description: 'სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrеbi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7.',
-        keywords: 'სარიტუალო პროდუქტები, სასახლეები, სუდარები, სასახლე მაცივრები, სასაფლაოს აქსესუარები, sasaxleebi, sudarebi, sasaxle macivrеbi, sasapleos akseesuarebi, ხის სასახლეები, ბამბის სუდარები, სასახლე-მაცივრები, ჯვრები, საყვავილე კონსტრუქციები'
+        description: 'სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrebi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7.',
+        keywords: 'სარიტუალო პროდუქტები, სასახლეები, სუდარები, სასახლე მაცივრები, სასაფლაოს აქსესუარები, sasaxleebi, sudarebi, sasaxle macivrebi, sasapleos akseesuarebi, ხის სასახლეები, ბამბის სუდარები, სასახლე-მაცივრები, ჯვრები, საყვავილე კონსტრუქციები'
     };
     
     this.seoService.updateSEO(seoData, this.currentLanguage);

@@ -9,47 +9,109 @@
  *   (b) the generated sitemap.xml in the build output
  *   (c) gsc-pages.csv in the repo root, if present (Search Console export of
  *       pages that get clicks: Performance -> Pages -> Export -> CSV)
- * and verifies that each one is answered by a prerendered file the way the
- * Apache config (public/.htaccess) serves it. Any Search Console URL without a
- * matching page makes the script fail with a proposed 301 target - it must NOT
- * become a 404.
+ *   (d) fixed /ka/ samples that must redirect to existing pages
+ * and resolves each one the way Apache will: the RewriteRules of the BUILT
+ * .htaccess are evaluated hop by hop (plus mod_dir DirectorySlash and the
+ * deny rules). Every URL must end on a prerendered page (HTTP 200) within 5
+ * hops. Any Search Console URL that would become a 404 fails the check with a
+ * proposed 301 target - it must not be deployed as a 404.
  */
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, ORIGIN, indexablePages, prerenderRoutes } from './site-routes.mjs';
 
-const browserDir = process.argv[2] || join(ROOT, 'dist', 'ritual-service-ng', 'browser');
+const browserDir = process.argv.slice(2).find((a) => !a.startsWith('--')) || join(ROOT, 'dist', 'ritual-service-ng', 'browser');
 if (!existsSync(join(browserDir, 'index.html'))) {
   console.error(`Build output not found in ${browserDir}. Run "npm run build" first.`);
   process.exit(2);
 }
 
+// ---------------------------------------------------------------------------
+// Minimal Apache emulation from the built .htaccess
+// ---------------------------------------------------------------------------
+const htaccessPath = join(browserDir, '.htaccess');
+if (!existsSync(htaccessPath)) {
+  console.error('.htaccess missing from build output');
+  process.exit(1);
+}
+const htaccess = readFileSync(htaccessPath, 'utf8').split(/\r?\n/);
+const rules = [];
+let pendingCond = false;
+for (const raw of htaccess) {
+  const line = raw.trim();
+  if (line.startsWith('RewriteCond')) { pendingCond = true; continue; }
+  const m = line.match(/^RewriteRule\s+(\S+)\s+(\S+)(?:\s+\[([^\]]*)\])?/);
+  if (!m) continue;
+  if (pendingCond) { pendingCond = false; continue; } // conditional rules (HTTPS) do not apply here
+  const flags = (m[3] || '').split(',').map((f) => f.trim());
+  rules.push({ re: new RegExp(m[1]), target: m[2], flags });
+}
+const denyMatch = (htaccess.join('\n').match(/<FilesMatch "\(\?i\)([^"]+)">\s*\n\s*Require all denied/) || [])[1];
+const denyRe = denyMatch ? new RegExp(denyMatch, 'i') : null;
+
+function fsResolve(path) {
+  const fsPath = join(browserDir, ...path.split('/').filter(Boolean));
+  if (path.endsWith('/')) return existsSync(join(fsPath, 'index.html')) ? { status: 200 } : { status: 404 };
+  if (existsSync(fsPath) && statSync(fsPath).isFile()) return { status: 200 };
+  if (existsSync(join(fsPath, 'index.html'))) return { status: 301, location: path + '/' }; // DirectorySlash
+  return { status: 404 };
+}
+
+/** One request -> { status, location? } */
+function request(path) {
+  const rel = path.replace(/^\//, '');
+  const base = rel.split('/').pop();
+  if (denyRe && base && denyRe.test(base)) return { status: 403 };
+  for (const r of rules) {
+    const m = rel.match(r.re);
+    if (!m) continue;
+    if (r.target === '-') {
+      if (r.flags.includes('F')) return { status: 403 };
+      continue;
+    }
+    const target = r.target.replace(/\$(\d)/g, (_, n) => m[Number(n)] ?? '');
+    if (r.flags.some((f) => /^R(=30[1278])?$/.test(f))) return { status: 301, location: target };
+    break;
+  }
+  return fsResolve(path);
+}
+
+/** Follow redirects like a browser: -> { status, chain[], final } */
+function resolve(urlString) {
+  let u;
+  try { u = new URL(urlString); } catch { return { status: 'invalid', chain: [] }; }
+  if (!/^(www\.)?ritualservice\.ge$/i.test(u.hostname)) return { status: 'foreign-host', chain: [] };
+  let path = decodeURIComponent(u.pathname).replace(/\/{2,}/g, '/');
+  const chain = [];
+  for (let hop = 0; hop < 6; hop++) {
+    const r = request(path);
+    if (r.status !== 301) return { status: r.status, chain, final: path + u.search };
+    chain.push(r.location);
+    path = r.location;
+  }
+  return { status: 'redirect-loop', chain };
+}
+
+// ---------------------------------------------------------------------------
 const sources = new Map(); // url -> Set(source)
 const add = (url, src) => {
   if (!sources.has(url)) sources.set(url, new Set());
   sources.get(url).add(src);
 };
 
-// (a) prerendered routes
 for (const route of prerenderRoutes()) add(`${ORIGIN}${route === '/' ? '/' : route + '/'}`, 'prerender');
 
-// (b) sitemap
 const sitemapPath = join(browserDir, 'sitemap.xml');
-if (!existsSync(sitemapPath)) {
-  console.error('sitemap.xml missing from build output');
-  process.exit(1);
-}
+if (!existsSync(sitemapPath)) { console.error('sitemap.xml missing from build output'); process.exit(1); }
 const sitemapLocs = [...readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 sitemapLocs.forEach((u) => add(u, 'sitemap'));
 
-// (c) Search Console export
 const gscPath = join(ROOT, 'gsc-pages.csv');
 let gscCount = 0;
 if (existsSync(gscPath)) {
-  const lines = readFileSync(gscPath, 'utf8').split(/\r?\n/).filter(Boolean);
-  for (const line of lines) {
+  for (const line of readFileSync(gscPath, 'utf8').split(/\r?\n/)) {
     const first = line.split(',')[0].replace(/^"|"$/g, '').trim();
-    if (!/^https?:\/\//i.test(first)) continue; // header / other rows
+    if (!/^https?:\/\//i.test(first)) continue;
     add(first, 'gsc');
     gscCount++;
   }
@@ -57,29 +119,20 @@ if (existsSync(gscPath)) {
   console.warn('NOTE: gsc-pages.csv not found in repo root - Search Console URLs NOT checked.');
 }
 
-/** How Apache + public/.htaccess answers a path. */
-function resolve(urlString) {
-  let u;
-  try { u = new URL(urlString); } catch { return { status: 'invalid' }; }
-  if (!/^(www\.)?ritualservice\.ge$/i.test(u.hostname)) return { status: 'foreign-host' };
-  let path = decodeURIComponent(u.pathname).replace(/\/{2,}/g, '/');
-  if (/^\/ka\/?$/.test(path)) return { status: 301, target: '/' };
-  const fsPath = join(browserDir, ...path.split('/').filter(Boolean));
-  if (path.endsWith('/')) {
-    return existsSync(join(fsPath, 'index.html')) ? { status: 200 } : { status: 404 };
-  }
-  if (existsSync(fsPath) && statSync(fsPath).isFile()) return { status: 200 };
-  if (existsSync(join(fsPath, 'index.html'))) return { status: 301, target: path + '/' }; // DirectorySlash
-  return { status: 404 };
-}
+// (d) /ka/ samples: [url, expected final path]
+const KA_SAMPLES = [
+  ['/ka', '/'],
+  ['/ka/', '/'],
+  ['/ka/services/grave-stones/', '/services/grave-stones/'],
+  ['/ka/services/grave-stones', '/services/grave-stones/'],
+  ['/ka/products/coffins/?utm_source=test', '/products/coffins/?utm_source=test'],
+  ['/ka/locations', '/locations/'],
+];
+KA_SAMPLES.forEach(([p]) => add(`${ORIGIN}${p}`, 'ka-sample'));
 
 const knownPaths = indexablePages().map((p) => new URL(p.url).pathname);
 function propose(urlString) {
   const path = new URL(urlString).pathname.replace(/\/+$/, '');
-  if (/^\/ka\//.test(path)) {
-    const candidate = path.replace(/^\/ka/, '') + '/';
-    if (knownPaths.includes(candidate)) return candidate;
-  }
   const last = path.split('/').pop();
   const lang = (path.match(/^\/(en|ru)(\/|$)/) || [])[1];
   const byLast = knownPaths.filter((p) => p.replace(/\/$/, '').split('/').pop() === last &&
@@ -93,24 +146,32 @@ const rows = [];
 for (const [url, srcs] of sources) {
   const r = resolve(url);
   const s = [...srcs].join('+');
-  const ok = r.status === 200 || r.status === 301;
-  if (!ok) {
+  if (r.status !== 200) {
     failures++;
     const suggestion = srcs.has('gsc') ? ` -> propose 301 to ${propose(url)}` : '';
-    rows.push(`FAIL ${r.status} ${url} [${s}]${suggestion}`);
-  } else if (r.status === 301) {
-    rows.push(`ok   301 ${url} -> ${r.target} [${s}]`);
+    rows.push(`FAIL ${r.status} ${url} [${s}]${r.chain.length ? ' via ' + r.chain.join(' -> ') : ''}${suggestion}`);
+  } else if (r.chain.length) {
+    rows.push(`ok   ${url} -> ${r.chain.join(' -> ')} [${s}]`);
   }
 }
 
-// sitemap must list exactly the indexable prerendered pages
-const expected = new Set(indexablePages().map((p) => p.url));
-const inSitemap = new Set(sitemapLocs);
-for (const u of expected) if (!inSitemap.has(u)) { failures++; rows.push(`FAIL page missing from sitemap: ${u}`); }
-for (const u of inSitemap) if (!expected.has(u)) { failures++; rows.push(`FAIL sitemap URL is not a prerendered page: ${u}`); }
+for (const [p, expected] of KA_SAMPLES) {
+  const r = resolve(`${ORIGIN}${p}`);
+  if (r.status !== 200 || r.final !== expected) {
+    failures++;
+    rows.push(`FAIL ka-sample ${p}: ended at ${r.final} (${r.status}), expected ${expected}`);
+  }
+}
 
-rows.forEach((r) => console.log(r));
-console.log(`\nChecked ${sources.size} unique URLs (prerender ${prerenderRoutes().length}, sitemap ${sitemapLocs.length}, gsc ${gscCount}).`);
+const expectedUrls = new Set(indexablePages().map((p) => p.url));
+const inSitemap = new Set(sitemapLocs);
+for (const u of expectedUrls) if (!inSitemap.has(u)) { failures++; rows.push(`FAIL page missing from sitemap: ${u}`); }
+for (const u of inSitemap) if (!expectedUrls.has(u)) { failures++; rows.push(`FAIL sitemap URL is not a prerendered page: ${u}`); }
+
+if (process.argv.includes('--verbose')) rows.forEach((r) => console.log(r));
+else rows.filter((r) => r.startsWith('FAIL')).forEach((r) => console.log(r));
+const redirected = rows.filter((r) => r.startsWith('ok')).length;
+console.log(`\nChecked ${sources.size} unique URLs (prerender ${prerenderRoutes().length}, sitemap ${sitemapLocs.length}, gsc ${gscCount}, ka samples ${KA_SAMPLES.length}); ${redirected} resolve via 301 (--verbose to list).`);
 if (failures) {
   console.error(`${failures} problem(s). Do not deploy until every Search Console URL resolves (add a 301 for any proposed target).`);
   process.exit(1);

@@ -1,9 +1,16 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LanguageService } from '../../services/language.service';
 import { SeoService } from '../../services/seo.service';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../../shared/site';
+
+// Georgian 404 keeps the site default <title> (unchanged); en/ru get their own.
+const PAGE_TITLE: Partial<Record<Lang, string>> = {
+  en: 'Page not found - Ritual Service',
+  ru: 'Страница не найдена - Ритуал Сервис',
+};
 
 const COPY: Record<Lang, { title: string; message: string; home: string; help: string; services: string }> = {
   ka: {
@@ -54,7 +61,7 @@ export class NotFoundComponent implements OnInit {
   readonly homeLink: string;
   readonly links: { url: string; key: string }[];
 
-  constructor(private languageService: LanguageService, private seoService: SeoService) {
+  constructor(private languageService: LanguageService, private seoService: SeoService, private pageTitle: Title) {
     this.lang = this.languageService.getCurrentLanguage() as Lang;
     this.t = COPY[this.lang] ?? COPY.ka;
     this.homeLink = localizedPath(this.lang, '');
@@ -66,6 +73,8 @@ export class NotFoundComponent implements OnInit {
     // unknown routes; just make sure no page schema/preload is left behind.
     this.seoService.setJsonLd([]);
     this.seoService.setLcpPreload(null, '');
+    const title = PAGE_TITLE[this.lang];
+    if (title) this.pageTitle.setTitle(title);
   }
 
   translate(key: string): string {

@@ -7,7 +7,7 @@ import { LanguageService } from '../../services/language.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { isPlatformBrowser } from '@angular/common';
 import { IMG } from '../../shared/responsive-image';
-import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, YEARS_EXPERIENCE } from '../../shared/site';
 
 interface ServiceItem {
   id: string;
@@ -29,6 +29,7 @@ export class ServicesComponent implements OnInit, OnDestroy {
   readonly img = IMG;
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly heroImage = '/images/services.webp';
+  readonly years = YEARS_EXPERIENCE;
   private subscriptions: Subscription = new Subscription();
 
   // Services data for grid display

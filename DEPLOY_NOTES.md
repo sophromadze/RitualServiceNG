@@ -1,14 +1,24 @@
 # Deploy notes — ritualservice.ge SEO work
 
-The work is split into **two commits that are deployed separately**:
+The work is split into commits on branch `seo-fixes` that are **deployed separately**:
 
-| Phase | Commit | What | When |
+| Deploy | Commit (message) | What | When |
 |---|---|---|---|
-| 1 | "SEO Phase 1: technical fixes" | rendering/LCP, canonical, hreflang, lang, structured data, phone, 404, sitemap, analytics | first |
-| 2 | "SEO Phase 2: content cleanup" | removes hidden keyword text, one H1 per page | **2–4 weeks after Phase 1**, once Search Console looks stable |
+| 1 | **"Phase 1b: follow-up fixes"** (its parent is "SEO Phase 1: technical fixes") | rendering/LCP, canonical, hreflang, lang, structured data, phone, 404 + redirects, sitemap, analytics, deploy hygiene | first |
+| 2 | "SEO Phase 2: remove hidden keyword text, one H1 per page" (= branch head) | removes hidden keyword text, one H1 per page | **2–4 weeks after deploy 1**, once Search Console looks stable |
 
-No URL, slug, trailing-slash format, `<title>` or meta description changes in either phase
-(`npm run verify:seo` compares every page's title/description with `scripts/seo-baseline.json`).
+**Deploy 1 is built from the Phase 1b commit, NOT from the branch head** (the head also contains Phase 2):
+```bash
+git log --oneline seo-fixes          # find the hash of "Phase 1b: follow-up fixes"
+git checkout <phase-1b-hash>         # detached HEAD is fine for building
+npm ci && npm run build && npm run verify:seo && npm run check:urls
+git checkout seo-fixes               # back to the branch afterwards
+```
+
+No URL, slug or trailing-slash format changes. Titles/descriptions are unchanged except, in Phase 1b,
+the `/en/about/` and `/ru/about/` titles, the en/ru 404 page titles and a typo fix (Cyrillic "е") in the
+`/products/` description (same text on `/en/products/`, `/ru/products/`). `npm run verify:seo` compares
+every page's title/description with `scripts/seo-baseline.json`.
 
 ---
 
@@ -40,8 +50,10 @@ Upload the **contents** of `dist/ritual-service-ng/browser/` to the web root, re
 (including the hidden file **`.htaccess`**). New folders that must be uploaded: `fonts/`, `images/r/`,
 `404/`, `en/404/`, `ru/404/`.
 
-Delete from the server if present (no longer produced by the build):
+Delete from the server if present (no longer produced by the build, must not be public):
 - `/Sitemap.xml` (capital S — replaced by `/sitemap.xml`)
+- `/backup.htaccess`, `/backup.config` (old server configs; the build now excludes them via
+  `angular.json` → assets `ignore`, and `.htaccess` denies `backup*`, `*.config`, `*.bak`, `*.log`, dotfiles)
 
 ### 3. Server configuration (Apache — `public/.htaccess`, already in the repo)
 
@@ -52,31 +64,62 @@ Phase 1 changes to `.htaccess`:
 |---|---|
 | **Removed** the catch-all `RewriteRule . /index.html` | It served the home page with **HTTP 200** for every unknown URL (soft 404s). All real pages are prerendered files, so the fallback is not needed. |
 | `ErrorDocument 404 /404/index.html` (+ `/en/404/`, `/ru/404/` via `<If>`) | Real **HTTP 404** with a localized 404 page (noindex). |
-| `RewriteRule ^ka/?$ / [L,R=301]` | `/ka` previously redirected to `/` client-side; it is now a real 301 (otherwise it would become a 404). |
+| `/ka`, `/ka/` → `/` and `/ka/<path>` → `/<path>` (301, query string kept) | Georgian has no `/ka/` prefix; Search Console shows `/ka/...` URLs with clicks (old site + old hreflang bug). |
+| 301s for legacy URLs from the Search Console export (old slugs such as `services/dressing`, `services/katafalka`, `products/hearse`, `.../funeral-planning`, and `/karvices`-style URLs from the old hreflang bug) | They used to show the home page with HTTP 200; they now redirect to the equivalent current page instead of becoming 404s. **Owner review:** `services/colored-photo` → grave-stones and `services/agent-service` → services overview have no exact equivalent. |
+| Deny `backup*`, `*.config`, `*.bak`, `*.log`, … and dotfiles/dot-directories (except `/.well-known/`) | defense in depth (403) |
 | Brotli (if `mod_brotli` exists), deflate for SVG/JSON | compression |
 | Expires/Cache-Control for webp/avif/woff2/ico, `no-cache` for HTML, `immutable` for hashed JS/CSS | caching |
 
 Unchanged: HTTPS redirect, `DirectoryIndex`, Apache's default `DirectorySlash` (so `/services/grave-stones`
-still 301-redirects to `/services/grave-stones/` exactly as before). No new redirects were introduced
-besides making the existing `/ka` redirect server-side.
+still 301-redirects to `/services/grave-stones/` exactly as before). The only redirects added are the `/ka`
+and legacy-URL 301s above; `npm run check:urls` evaluates the built `.htaccess` rules hop by hop and
+requires every Search Console URL (from `gsc-pages.csv`) to end on a real page.
 
 Host requirements: Apache 2.4 with `AllowOverride` permitting `FileInfo` (for `ErrorDocument`/`<If>`) and
 `Indexes`; `mod_rewrite`; `mod_headers` and `mod_expires` recommended.
 
-**Optional (owner decision):** the old client-side hreflang bug emitted links to non-existent
-`/ka/...` URLs on Russian/English pages. If Search Console shows such URLs, add:
-```apache
-RewriteRule ^ka/(.+)$ /$1 [L,R=301]
-```
-
-If the site is ever moved to **nginx**, the equivalent is:
+If the site is ever moved to **nginx**, the equivalent is (nginx keeps the query string on `rewrite`
+by default):
 ```nginx
-location / { try_files $uri $uri/ =404; }
+# never serve backups/configs/logs/dotfiles (except /.well-known/)
+location ~* (^|/)(backup[^/]*|[^/]+\.(config|bak|old|orig|log|tmp|env|ini|sql))$ { return 403; }
+location ~ /\.(?!well-known(/|$)) { return 403; }
+
+# /ka prefix -> Georgian URL without prefix (trailing slash kept)
+rewrite ^/ka/?$ / permanent;
+rewrite ^/ka/(.+)$ /$1 permanent;
+
+# old hreflang-bug URLs
+rewrite ^/karvices(.*)$ /services$1 permanent;
+rewrite ^/(en|ru)rvices(.*)$ /$1/services$2 permanent;
+rewrite ^/kaoducts(.*)$ /products$1 permanent;
+rewrite ^/(en|ru)oducts(.*)$ /$1/products$2 permanent;
+rewrite ^/kacations/?$ /locations/ permanent;
+rewrite ^/(en|ru)cations/?$ /$1/locations/ permanent;
+rewrite ^/kaout/?$ /about/ permanent;
+rewrite ^/(en|ru)out/?$ /$1/about/ permanent;
+rewrite ^/kaang=.*$ / permanent;
+rewrite ^/(en|ru)ang=.*$ /$1/ permanent;
+
+# old site URLs
+rewrite ^/funeral-planning/?$ / permanent;
+rewrite ^/(.+?)/(?:(?:en|ru)/)?funeral-planning/?$ /$1/ permanent;
+rewrite ^/((?:en|ru)/)?services/(?:dressing|embalming)(?:/.*)?$ /$1services/embalming-dressing/ permanent;
+rewrite ^/((?:en|ru)/)?services/grave-decoration(?:/.*)?$ /$1services/cemetery-decoration/ permanent;
+rewrite ^/((?:en|ru)/)?services/banquet-hall(?:/.*)?$ /$1services/hall/ permanent;
+rewrite ^/((?:en|ru)/)?services/katafalka(?:/.*)?$ /$1services/hearse/ permanent;
+rewrite ^/((?:en|ru)/)?products/hearse(?:/.*)?$ /$1services/hearse/ permanent;
+rewrite ^/((?:en|ru)/)?services/(?:qvaze-xatva|stone-engraving|colored-photo)(?:/.*)?$ /$1services/grave-stones/ permanent;
+rewrite ^/((?:en|ru)/)?services/agent-service(?:/.*)?$ /$1services/ permanent;
+
+# prerendered pages; real 404s with the localized 404 page
+location / { try_files $uri $uri/index.html $uri/ =404; }
 error_page 404 /404/index.html;
-location ^~ /en/ { try_files $uri $uri/ =404; error_page 404 /en/404/index.html; }
-location ^~ /ru/ { try_files $uri $uri/ =404; error_page 404 /ru/404/index.html; }
-location = /ka { return 301 /; }
+location ^~ /en/ { try_files $uri $uri/index.html $uri/ =404; error_page 404 /en/404/index.html; }
+location ^~ /ru/ { try_files $uri $uri/index.html $uri/ =404; error_page 404 /ru/404/index.html; }
 ```
+(With nginx, confirm that `/services/grave-stones` still 301-redirects to `/services/grave-stones/` like
+Apache's DirectorySlash, then re-run the curl checks below.)
 
 ### 4. GA4 settings (required, in the GA4 admin UI)
 
@@ -100,6 +143,10 @@ for u in / /services/grave-stones/ /ru/ /ru/services/grave-stones/ /products/cof
   printf '%-40s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code}' "$SITE$u")"
 done
 curl -sI "$SITE/ka" | grep -iE '^HTTP|^location'                       # 301 -> /
+curl -sI "$SITE/ka/services/grave-stones/?x=1" | grep -iE '^HTTP|^location'   # 301 -> /services/grave-stones/?x=1
+curl -sI "$SITE/services/dressing/" | grep -iE '^HTTP|^location'       # 301 -> /services/embalming-dressing/
+curl -s -o /dev/null -w '%{http_code}\n' "$SITE/backup.htaccess"        # 403 or 404, never 200
+curl -s -o /dev/null -w '%{http_code}\n' "$SITE/.htaccess"              # 403
 curl -sI "$SITE/services/grave-stones" | grep -iE '^HTTP|^location'    # 301 -> /services/grave-stones/ (unchanged)
 
 # Localized 404 page is served for unknown URLs
@@ -156,9 +203,11 @@ Re-upload the previous `browser/` folder (including its `.htaccess`). No databas
 
 ## Notes for maintainers
 
-- **Years of experience** are computed from `FOUNDING_YEAR = 2004` in `src/app/shared/site.ts`
-  (2026 → 22). The prerendered pages get the number at build time, so **rebuild and redeploy at least
-  once a year** (e.g. in January).
+- **Years of experience — yearly rebuild required.** The number is computed as
+  `current year − FOUNDING_YEAR` (`FOUNDING_YEAR = 2004` in `src/app/shared/site.ts`; 2026 → 22,
+  Georgian "22-წლიანი", Russian "22 года"). Prerendered HTML gets the number **at build time**, so
+  **rebuild and redeploy every January** (put it in the calendar). `npm run verify:seo` fails if the
+  built pages show a different number than `current year − 2004`.
 - **Phone, branches, Facebook URL:** single source in `src/app/shared/site.ts`.
 - **New page?** Add the route in `src/app/app.routes.ts` (all 3 languages), add it to
   `prerender-routes.txt` and to `PAGE_PATHS` in `src/app/shared/site.ts`. The sitemap is regenerated on
