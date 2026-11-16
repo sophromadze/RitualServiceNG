@@ -415,7 +415,7 @@ export class LanguageService {
       
       // Other Product SEO Keywords
       'products.shrouds.seo_keywords': 'sudarebi, bambis sudarebi, silkis sudarebi',
-      'products.refrigeration.seo_keywords': 'macivrеbi, sasaxle-macivrеbi',
+      'products.refrigeration.seo_keywords': 'macivrebi, sasaxle-macivrebi',
       'products.cemetery_accessories.seo_keywords': 'sasapleos akseesuarebi, jvrebi, saqvaile konstrukciebi, sasantleebi',
       
       // Refrigeration Types Section
@@ -944,7 +944,7 @@ export class LanguageService {
       // Product Keywords for Related Products
       'products.coffins_keywords': 'Coffins - sasaxleebi',
       'products.shrouds_keywords': 'Shrouds - sudarebi',
-      'products.refrigeration_keywords': 'Refrigeration - macivrеbi',
+      'products.refrigeration_keywords': 'Refrigeration - macivrebi',
       'products.cemetery_accessories_keywords': 'Cemetery Accessories - sasapleos akseesuarebi',
       
       // Product Categories
@@ -1076,7 +1076,7 @@ export class LanguageService {
       
       // Other Product SEO Keywords
       'products.shrouds.seo_keywords': 'sudarebi, cotton shrouds, silk shrouds',
-      'products.refrigeration.seo_keywords': 'macivrеbi, sasaxle-macivrеbi',
+      'products.refrigeration.seo_keywords': 'macivrebi, sasaxle-macivrebi',
       'products.cemetery_accessories.seo_keywords': 'sasapleos akseesuarebi, crosses, flower structures, candles',
       
       // Refrigeration Types Section
@@ -1572,7 +1572,7 @@ export class LanguageService {
       // Product Keywords for Related Products
       'products.coffins_keywords': 'Гробы - sasaxleebi',
       'products.shrouds_keywords': 'Саваны - sudarebi',
-      'products.refrigeration_keywords': 'Холодильники - macivrеbi',
+      'products.refrigeration_keywords': 'Холодильники - macivrebi',
       'products.cemetery_accessories_keywords': 'Кладбищенские аксессуары - sasapleos akseesuarebi',
       
       // Product Categories
@@ -1704,7 +1704,7 @@ export class LanguageService {
       
       // Other Product SEO Keywords
       'products.shrouds.seo_keywords': 'sudarebi, хлопковые саваны, шелковые саваны',
-      'products.refrigeration.seo_keywords': 'macivrеbi, sasaxle-macivrеbi',
+      'products.refrigeration.seo_keywords': 'macivrebi, sasaxle-macivrebi',
       'products.cemetery_accessories.seo_keywords': 'sasapleos akseesuarebi, кресты, цветочные конструкции, свечи',
       
       // Refrigeration Types Section

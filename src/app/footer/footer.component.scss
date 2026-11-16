@@ -281,20 +281,6 @@
 
 
 
-/* SEO Keywords Section - Hidden from users but accessible to search engines */
-.footer-seo-section {
-  background: rgba(0, 0, 0, 0.2);
-  padding: 64px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
 .seo-keywords-footer h5 {
   font-family: 'Noto Sans Georgian', 'Segoe UI', sans-serif;
   font-size: 18px;

@@ -4,13 +4,13 @@ The work is split into commits on branch `seo-fixes` that are **deployed separat
 
 | Deploy | Commit (message) | What | When |
 |---|---|---|---|
-| 1 | **"Phase 1b: follow-up fixes"** (its parent is "SEO Phase 1: technical fixes") | rendering/LCP, canonical, hreflang, lang, structured data, phone, 404 + redirects, sitemap, analytics, deploy hygiene | first |
+| 1 | **`1cb5cd6` "Phase 1b: follow-up fixes"** (its parent `7cc0751` is "SEO Phase 1: technical fixes") | rendering/LCP, canonical, hreflang, lang, structured data, phone, 404 + redirects, sitemap, analytics, deploy hygiene | first |
 | 2 | "SEO Phase 2: remove hidden keyword text, one H1 per page" (= branch head) | removes hidden keyword text, one H1 per page | **2–4 weeks after deploy 1**, once Search Console looks stable |
 
 **Deploy 1 is built from the Phase 1b commit, NOT from the branch head** (the head also contains Phase 2):
 ```bash
 git log --oneline seo-fixes          # find the hash of "Phase 1b: follow-up fixes"
-git checkout <phase-1b-hash>         # detached HEAD is fine for building
+git checkout 1cb5cd6                 # Phase 1b; detached HEAD is fine for building
 npm ci && npm run build && npm run verify:seo && npm run check:urls
 git checkout seo-fixes               # back to the branch afterwards
 ```
@@ -198,6 +198,29 @@ Also open `https://ritualservice.ge/services/grave-stones/` on a phone: the page
 
 ### Rollback
 Re-upload the previous `browser/` folder (including its `.htaccess`). No database or server state is involved.
+
+---
+
+## Phase 2 (2–4 weeks after deploying Phase 1b `1cb5cd6`)
+
+Build Phase 2 from the branch head (`git checkout seo-fixes`).
+
+Deploy only when, after Phase 1, Search Console shows no ranking/indexing regressions for the top
+pages (especially `/services/grave-stones/`) and the Phase 1 canonicals have been picked up
+(URL Inspection → "User-declared canonical" = "Google-selected canonical").
+
+What changes: all hidden keyword text is removed (≈ 26 000 hidden words across 63 pages,
+380–680 per page); every page has exactly one `<h1>` (the visible page heading); the decorative
+"funeral bureau" line above the heading on service/product pages is now a `<p>` with identical
+styling; on `/locations/` the existing visible heading became the `<h1>`; keyword-stuffed `alt`
+texts on the services/products grids now contain only the title; a Cyrillic "е" inside the Latin
+word "macivrebi" was corrected. **Visible word count is identical on every page before and after**,
+titles/descriptions/URLs unchanged (both enforced by `npm run verify:seo`).
+
+Steps: same as Phase 1 sections 1, 2 and 5 (`npm run build`, `npm run verify:seo`,
+`npm run check:urls`, upload `browser/`, run the curl checks). No server-config or GA4 changes.
+Then in Search Console request indexing for `/`, `/services/grave-stones/`, `/ru/` again and watch
+the Performance report for 2–4 weeks.
 
 ---
 

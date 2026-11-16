@@ -1,15 +1,8 @@
-<!-- SEO Header Section with Keywords -->
-<div class="seo-headers" *ngIf="serviceContent">
-    <h1>{{translate(serviceContent.titleKey)}}</h1>
-    <h2 class="seo-hidden">{{serviceContent.keywords.join(' - ')}}</h2>
-    <h3 class="seo-hidden">{{serviceContent.keywords.join(' - ')}}</h3>
-</div>
-
 <!-- Service Detail Hero Section -->
 <section class="service-detail-hero" *ngIf="serviceContent">
     <div class="hero-content">
         <div class="hero-text">
-            <h1 class="hero-subtitle">{{translate('home.funeral_bureau')}}</h1>
+            <p class="hero-subtitle">{{translate('home.funeral_bureau')}}</p>
             <h1>{{translate(serviceContent.titleKey)}}</h1>
             <p class="hero-description">{{translate(serviceContent.descKey)}}</p>
             
@@ -422,8 +415,3 @@
 
 <!-- Contact CTA Section -->
 <app-cta></app-cta>
-
-<!-- Hidden SEO Keywords -->
-<div class="seo-keywords" aria-hidden="true" *ngIf="serviceContent">
-    <span *ngFor="let keyword of serviceContent.keywords">{{keyword}}</span>
-</div> 

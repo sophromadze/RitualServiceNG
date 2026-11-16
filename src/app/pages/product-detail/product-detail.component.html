@@ -1,27 +1,8 @@
-<!-- SEO Header Section -->
-<div class="seo-headers">
-    <h1 *ngIf="productContent">{{translate(productContent.titleKey)}}</h1>
-    
-    <!-- Product-specific SEO headers -->
-    <h2 class="seo-hidden" *ngIf="productType === 'coffins'">
-      {{translate('products.coffins.seo_header')}}
-    </h2>
-    <h2 class="seo-hidden" *ngIf="productType === 'shrouds'">
-      {{translate('products.shrouds.seo_header')}}
-    </h2>
-    <h2 class="seo-hidden" *ngIf="productType === 'refrigeration'">
-      {{translate('products.refrigeration.seo_header')}}
-    </h2>
-    <h2 class="seo-hidden" *ngIf="productType === 'cemetery_accessories'">
-      {{translate('products.cemetery_accessories.seo_header')}}
-    </h2>
-  </div>
-
   <!-- Hero Section -->
   <section class="product-hero" *ngIf="productContent">
     <div class="hero-content">
       <div class="hero-text">
-        <h1 class="hero-subtitle">{{translate('home.funeral_bureau_tbilisi')}}</h1>
+        <p class="hero-subtitle">{{translate('home.funeral_bureau_tbilisi')}}</p>
         <h1>{{translate(productContent.titleKey)}}</h1>
         
         <!-- Product-specific hero content -->
@@ -279,11 +260,3 @@
   
   <!-- CTA Section -->
   <app-cta></app-cta>
-  
-  <!-- Additional SEO Keywords (Hidden) -->
-  <div class="seo-keywords" aria-hidden="true">
-    <span *ngIf="productType === 'coffins'">{{translate('products.coffins.seo_keywords')}}</span>
-    <span *ngIf="productType === 'shrouds'">{{translate('products.shrouds.seo_keywords')}}</span>
-    <span *ngIf="productType === 'refrigeration'">{{translate('products.refrigeration.seo_keywords')}}</span>
-    <span *ngIf="productType === 'cemetery_accessories'">{{translate('products.cemetery_accessories.seo_keywords')}}</span>
-  </div>

@@ -51,17 +51,12 @@
             <div class="dropdown-menu" 
                  [class.show]="isServicesDropdownOpen"
                  role="menu">
-              <div class="dropdown-header">
-                <h4>{{translate('seo.funeral_services')}}</h4>
-              </div>
               <a *ngFor="let service of getCurrentServices()"
                  [routerLink]="getServicePath(service.url)"
                  class="dropdown-item"
                  role="menuitem"
                  (click)="closeAllDropdowns(); onLinkClick('services')">
                 {{service.name}}
-                <!-- Hidden SEO keywords -->
-                <span class="seo-hidden-content">{{service.keywords}}</span>
               </a>
             </div>
           </div>
@@ -84,17 +79,12 @@
             <div class="dropdown-menu" 
                  [class.show]="isProductsDropdownOpen"
                  role="menu">
-              <div class="dropdown-header">
-                <h4>{{translate('products.coffins')}}, {{translate('products.shrouds')}}, {{translate('products.refrigeration')}}</h4>
-              </div>
               <a *ngFor="let product of getCurrentProducts()"
                  [routerLink]="product.url"
                  class="dropdown-item"
                  role="menuitem"
                  (click)="closeAllDropdowns(); onLinkClick('products')">
                 {{product.name}}
-                <!-- Hidden SEO keywords -->
-                <span class="seo-hidden-content">{{product.keywords}}</span>
               </a>
             </div>
           </div>
@@ -144,16 +134,11 @@
         </div>
         
         <div class="mobile-dropdown" [class.open]="isMobileServicesOpen">
-          <div class="mobile-dropdown-header">
-            <h4>{{translate('seo.funeral_services')}}</h4>
-          </div>
           <a *ngFor="let service of getCurrentServices()"
              [routerLink]="getServicePath(service.url)"
              class="mobile-nav-link"
              (click)="isMenuOpen = false; closeMobileDropdowns(); onLinkClick('services')">
             {{service.name}}
-            <!-- Hidden SEO keywords -->
-            <span class="seo-hidden-content">{{service.keywords}}</span>
           </a>
         </div>
       </div>
@@ -170,16 +155,11 @@
         </div>
         
         <div class="mobile-dropdown" [class.open]="isMobileProductsOpen">
-          <div class="mobile-dropdown-header">
-            <h4>{{translate('products.coffins')}}, {{translate('products.shrouds')}}, {{translate('products.refrigeration')}}</h4>
-          </div>
           <a *ngFor="let product of getCurrentProducts()"
              [routerLink]="product.url"
              class="mobile-nav-link"
              (click)="isMenuOpen = false; closeMobileDropdowns(); onLinkClick('products')">
             {{product.name}}
-            <!-- Hidden SEO keywords -->
-            <span class="seo-hidden-content">{{product.keywords}}</span>
           </a>
         </div>
       </div>
@@ -210,45 +190,3 @@
 <nav class="breadcrumb-nav" aria-label="Breadcrumb">
   <app-breadcrumb [currentLanguage]="currentLanguage"></app-breadcrumb>
 </nav>
-
-<!-- Hidden SEO content for better indexing - PROPERLY HIDDEN -->
-<div class="seo-hidden-content" aria-hidden="true">
-  <!-- Primary SEO Headers -->
-  <h1 class="seo-invisible">რიტუალ სერვისი - დამკრძალავი ბიურო თბილისში</h1>
-  <h2 class="seo-invisible">damkrძალავი biuro - სარიტუალო სახლი</h2>
-  
-  <!-- SEO Content Paragraphs -->
-  <div class="seo-invisible">
-    <p>
-      <span>damkrძალავი biuro</span> - პროფესიონალური <span>სარიტუალო სახლი</span>. 
-      <span>ბალზამირება</span> (balzamireba), <span>კატაფალკა</span> (katafalka), 
-      <span>ქვაზე ხატვა</span> (qvaze xatva), <span>გადასვენება</span> (gadasveneba), 
-      <span>საფლავის მოპირკეთება</span> (mopirketeba).
-    </p>
-    
-    <!-- SEO Keywords List -->
-    <ul class="seo-keywords-hidden">
-      <li>დაკრძალვის სერვისები - dakrdzalva</li>
-      <li>მიცვალებული - micvalebuli</li>
-      <li>მიცვალებულის ჩაცმა - micvalebulis chacma</li>
-      <li>სამგლოვიარო - samgloviaro</li>
-      <li>დასაფლავება - dasaflaveba</li>
-      <li>საპანაშვიდე - sapanashvide</li>
-      <li>სუდარა - sudara</li>
-      <li>სასახლეები - sasaxleebi</li>
-      <li>სასახლე მაცივრები - sasaxle macivrები</li>
-      <li>ფერადი სურათის დამზადება</li>
-      <li>ლითონის ასოებით წარწერა</li>
-      <li>რაიონში გადასვენება</li>
-      <li>საზღვარგარეთ გადასვენება</li>
-    </ul>
-
-    <!-- Alternative spellings and transliterations -->
-    <div class="seo-keywords-hidden">
-      <span>ritual service</span>, <span>rituali servisi</span>, <span>ritualuri servisi</span>,
-      <span>funeral home tbilisi</span>, <span>georgian funeral services</span>, 
-      <span>tbilisi damkrძალavi biuro</span>, <span>balzamirebis servisi</span>,
-      <span>katafalka tbilisi</span>, <span>gadasveneba saqartveloshi</span>
-    </div>
-  </div>
-</div>

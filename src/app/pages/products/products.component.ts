@@ -6,7 +6,7 @@ import { LanguageService } from '../../services/language.service';
 import { SeoService } from '../../services/seo.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { IMG } from '../../shared/responsive-image';
-import { Lang, PHONE_DISPLAY, PHONE_TEL, YEARS_EXPERIENCE } from '../../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
 
 interface Product {
   id: string;
@@ -32,7 +32,6 @@ export class ProductsComponent implements OnInit {
   readonly img = IMG;
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly heroImage = '/images/services2.webp';
-  readonly years = YEARS_EXPERIENCE;
   products: Product[] = [];
 
   constructor(

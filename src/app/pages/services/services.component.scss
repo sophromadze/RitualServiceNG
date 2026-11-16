@@ -189,18 +189,6 @@
   }
 }
 
-/* SEO Headers */
-.seo-headers {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-
-
 /* Hero background photo as a real <img> (LCP element, preloadable). */
 .hero-bg-image {
   position: absolute;
@@ -713,17 +701,6 @@
   color: #2c3e50;
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
-}
-
-/* Hidden SEO Keywords */
-.seo-keywords {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* Responsive Design */

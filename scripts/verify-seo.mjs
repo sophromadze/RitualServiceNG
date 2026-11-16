@@ -14,7 +14,13 @@
  *  - every JSON-LD block parses; no aggregateRating / review / Product
  *  - <title> and meta description identical to scripts/seo-baseline.json
  *    (the pre-change site) - titles/descriptions must not change
+ *  - (Phase 2) exactly one <h1>; no hidden-text blocks (hidden-SEO classes,
+ *    inline display:none/visibility:hidden with text, or text inside elements
+ *    whose CSS moves them off-screen / clips them / makes them tiny);
+ *    no mixed-script keyword tokens (e.g. "damkrძალავი", Cyrillic "е" in Latin)
  * and that the sitemap lists exactly the indexable pages.
+ *
+ *   --report   also print the visible word count per page
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -28,7 +34,9 @@ const GEORGIAN_RE = /[Ⴀ-ჿᲐ-Ჿ]/;
 const FORBIDDEN_FILE_RE = /(^|[\\/])(backup[^\\/]*|[^\\/]+\.(config|bak|old|orig|log|tmp|env|ini|sql)|\.(?!htaccess$)[^\\/]+)$/i;
 import { ROOT, LANGS, absoluteUrl, indexablePages, isErrorPage, pageFile, prerenderRoutes, splitRoute } from './site-routes.mjs';
 
-const browserDir = process.argv[2] || join(ROOT, 'dist', 'ritual-service-ng', 'browser');
+const args = process.argv.slice(2);
+const REPORT = args.includes('--report');
+const browserDir = args.find((a) => !a.startsWith('--')) || join(ROOT, 'dist', 'ritual-service-ng', 'browser');
 if (!existsSync(join(browserDir, 'index.html'))) {
   console.error(`Build output not found in ${browserDir}. Run "npm run build" first.`);
   process.exit(2);
@@ -63,6 +71,7 @@ const KEY_PREFIXES = ['services', 'locations', 'products', 'home', 'about', 'hea
 const RAW_KEY_RE = new RegExp(`\\b(?:${KEY_PREFIXES.join('|')})\\.[a-z0-9_]+(?:\\.[a-z0-9_]+)*\\b`, 'g');
 
 let failures = 0;
+const wordReport = [];
 const fail = (route, msg) => { failures++; console.log(`FAIL ${route}: ${msg}`); };
 
 const routes = prerenderRoutes();
@@ -114,6 +123,46 @@ for (const route of routes) {
   // wrong number variant "+(995) 555 755 61 16" (the correct one is +995 557 55 61 16)
   if (/555[\s-]+755|\(995\)\s*555/.test(html)) fail(route, 'contains wrong phone "555 755"');
   if (/works!/.test(text)) fail(route, 'contains "works!" placeholder');
+
+  // ---- Phase 2: headings & hidden text -------------------------------------
+  const body = html.slice(html.search(/<body[\s>]/i));
+  const h1Count = (body.match(/<h1[\s>]/gi) || []).length;
+  if (h1Count !== 1) fail(route, `expected exactly 1 <h1>, found ${h1Count}`);
+
+  const HIDDEN_CLASS_RE = /class="[^"]*\b(seo-hidden|seo-hidden-content|seo-invisible|seo-headers|seo-keywords|seo-keywords-hidden|keywords-hidden|footer-seo-section|seo-keywords-footer|dropdown-header|mobile-dropdown-header|hero-keywords|service-keywords|product-keywords)\b/;
+  const hc = body.match(HIDDEN_CLASS_RE);
+  if (hc) fail(route, `hidden-SEO element present (class "${hc[1]}")`);
+
+  for (const m of body.matchAll(/<(\w+)[^>]*style="[^"]*(?:display:\s*none|visibility:\s*hidden)[^"]*"[^>]*>([\s\S]*?)<\/\1>/gi)) {
+    if (m[2].replace(/<[^>]+>/g, '').trim()) fail(route, `text inside inline display:none <${m[1]}>`);
+  }
+
+  // CSS rules (inlined component/critical CSS) that move content off-screen,
+  // clip it or shrink it: any element using such a class must not hold text.
+  const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+  const hidingClasses = new Set();
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (/left:\s*-\d{3,}px|text-indent:\s*-\d{3,}|clip:\s*rect\(0|font-size:\s*[0-2]px/.test(m[2])) {
+      for (const c of m[1].matchAll(/\.([a-zA-Z][\w-]*)/g)) hidingClasses.add(c[1]);
+    }
+  }
+  for (const cls of hidingClasses) {
+    const re = new RegExp(`<(\\w+)[^>]*class="[^"]*\\b${cls}\\b[^"]*"[^>]*>([\\s\\S]*?)</\\1>`, 'i');
+    const m = body.match(re);
+    if (m && m[2].replace(/<[^>]+>/g, '').trim()) fail(route, `text inside off-screen/clipped element ".${cls}"`);
+  }
+
+  // mixed-script tokens in visible text (e.g. "damkrძალავი", Latin word with Cyrillic "е")
+  const tokens = text.match(/[^\s,.;:()"'«»\-–—!?/|]+/g) || [];
+  const mixed = [...new Set(tokens.filter((w) => {
+    const geo = /[Ⴀ-ჿᲐ-Ჿ]/.test(w);
+    const lat = /[A-Za-z]/.test(w);
+    const cyr = /[Ѐ-ӿ]/.test(w);
+    return (geo && (lat || cyr)) || (lat && cyr);
+  }))];
+  if (mixed.length) fail(route, `mixed-script tokens: ${mixed.join(', ')}`);
+
+  if (REPORT) wordReport.push([route, tokens.filter((w) => /[\p{L}\p{N}]/u.test(w)).length]);
 
   // JSON-LD
   const blocks = [...html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
@@ -186,6 +235,11 @@ for (const u of pageUrls) if (!locs.includes(u)) fail('sitemap', `missing ${u}`)
 // robots.txt
 const robotsTxt = readFileSync(join(browserDir, 'robots.txt'), 'utf8');
 if (!robotsTxt.includes('Sitemap: https://ritualservice.ge/sitemap.xml')) fail('robots.txt', 'must reference https://ritualservice.ge/sitemap.xml');
+
+if (REPORT) {
+  console.log('\nVisible words per page:');
+  for (const [r, n] of wordReport) console.log(`  ${String(n).padStart(5)}  ${r}`);
+}
 
 console.log(`\nChecked ${routes.length} prerendered pages, ${locs.length} sitemap URLs${baseline ? ', titles/descriptions vs baseline' : ''}.`);
 if (failures) {

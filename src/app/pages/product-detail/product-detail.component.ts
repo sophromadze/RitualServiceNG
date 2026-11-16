@@ -79,7 +79,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       descKey: 'products.refrigeration_desc',
       longDescKey: 'products.refrigeration_long',
       image: '/images/kubo-macivrebi.webp',
-      keywords: ['სასახლე კუბო მაცივრები', 'sasaxle macivrеbi', 'სასახლე-მაცივრები', 'refrigeration'],
+      keywords: ['სასახლე კუბო მაცივრები', 'sasaxle macivrebi', 'სასახლე-მაცივრები', 'refrigeration'],
       relatedProducts: ['coffins', 'shrouds', 'cemetery_accessories'],
       features: [
         'products.refrigeration_feature_1',
