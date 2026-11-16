@@ -1,240 +1,24 @@
-<!-- Loading Screen -->
-<div class="loading-screen" 
-     [class.fade-out]="!isLoading"
-     *ngIf="isLoading">
-  <div class="loading-content">
-    <img src="/images/logo.webp" alt="რიტუალ სერვისი" class="loading-logo">
-    <div class="loading-spinner"></div>
-    <p>{{'loader.title' | translate}}</p>
-  </div>
-</div>
-
 <!-- Main Application -->
-<div class="app-container" [class.hidden]="isLoading">
-  
+<div class="app-container">
+
   <!-- Header -->
-  <app-header 
+  <app-header
     [currentLanguage]="currentLanguage"
     (languageChange)="onLanguageChange($event)">
   </app-header>
-  
+
   <!-- Main Content -->
   <main class="main-content" role="main">
     <router-outlet></router-outlet>
   </main>
-  
+
   <!-- Footer -->
   <app-footer [currentLanguage]="currentLanguage"></app-footer>
-  
+
   <!-- Floating Action Buttons -->
   <app-floating-action-buttons></app-floating-action-buttons>
-  
+
   <!-- Scroll to Top Button -->
   <app-scroll-to-top></app-scroll-to-top>
-  
+
 </div>
-
-<!-- SEO Structured Data - Organization -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "დამკრძალავი ბიურო - Ritual Service",
-  "alternateName": [
-    "დამკრძალავი ბიურო - Ritual Service",
-    "დამკრძალავი ბიურო რიტუალ სერვისი",
-    "damkrdzalavi biuro",
-    "Похоронный дом Ритуал Сервис",
-    "სარიტუალო სახლი"
-  ],
-  "url": "https://ritualservice.ge",
-  "logo": "https://ritualservice.ge/images/logo.webp",
-  "description": "პროფესიონალური დამკრძალავი ბიურო თბილისში. ბალზამირება, კატაფალკა, ქვაზე ხატვა, გადასვენება. სარიტუალო მომსახურება 24/7.",
-  "telephone": "+995557556116",
-  "address": [
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "14 ნოდარ ბოხუას ქუჩა",
-      "addressLocality": "თბილისი",
-      "addressRegion": "თბილისი",
-      "addressCountry": "GE",
-      "name": "დიღომის ფილიალი"
-    },
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "4 გრ. ოშკელის ქუჩა",
-      "addressLocality": "თბილისი", 
-      "addressRegion": "თბილისი",
-      "addressCountry": "GE",
-      "name": "გლდნის ფილიალი"
-    },
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "96 ალექსანდრე იოსელიანის ქუჩა",
-      "addressLocality": "თბილისი",
-      "addressRegion": "თბილისი",
-      "addressCountry": "GE", 
-      "name": "ჯიქიას ფილიალი"
-    }
-  ],
-  "geo": [
-    {
-      "@type": "GeoCoordinates",
-      "latitude": "41.78013878162857",
-      "longitude": "44.7705123053155"
-    },
-    {
-      "@type": "GeoCoordinates",
-      "latitude": "41.81655515468242", 
-      "longitude": "44.82321041488827"
-    },
-    {
-      "@type": "GeoCoordinates",
-      "latitude": "41.72027280349609",
-      "longitude": "44.7002050838214"
-    }
-  ],
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "opens": "00:00",
-    "closes": "23:59"
-  },
-  "sameAs": [
-    "https://www.facebook.com/profile.php?id=100075978162042",
-    "https://www.memento.ge/"
-  ],
-  "foundingDate": "2004",
-  "employees": {
-    "@type": "QuantitativeValue",
-    "value": "20-50"
-  },
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "თბილისი"
-    },
-    {
-      "@type": "Country", 
-      "name": "საქართველო"
-    }
-  ],
-  "serviceArea": [
-    {
-      "@type": "GeoCircle",
-      "geoMidpoint": {
-        "@type": "GeoCoordinates",
-        "latitude": "41.7151",
-        "longitude": "44.7271"
-      },
-      "geoRadius": "100000"
-    }
-  ],
-  "knowsAbout": [
-    "ბალზამირება",
-    "balzamireba", 
-    "კატაფალკა",
-    "katafalka",
-    "ქვაზე ხატვა",
-    "qvaze xatva",
-    "გადასვენება",
-    "gadasveneba",
-    "მოპირკეთება",
-    "mopirketeba",
-    "დამკრძალავი ბიურო",
-    "damkrdzalavi biuro",
-    "სარიტუალო სახლი",
-    "მიცვალებულის ჩაცმა",
-    "micvalebulis chacma",
-    "საფლავის მოპირკეთება",
-    "ფერადი სურათის დამზადება",
-    "ლითონის ასოებით წარწერა"
-  ]
-}
-</script>
-
-<!-- WebSite Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Ritual Service",
-  "alternateName": "დამკრძალავი ბიურო - Ritual Service",
-  "url": "https://ritualservice.ge/",
-  "description": "პროფესიონალური დამკრძალავი ბიურო და სარიტუალო სახლი თბილისში",
-  "inLanguage": ["ka-GE", "en-US", "ru-RU"],
-  "publisher": {
-    "@type": "Organization",
-    "name": "Ritual Service",
-    "logo": "https://ritualservice.ge/images/logo.webp"
-  },
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://ritualservice.ge/?search={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
-}
-</script>
-
-<!-- LocalBusiness Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://ritualservice.ge/#organization",
-  "name": "Ritual Service",
-  "image": "https://ritualservice.ge/images/logo300.png",
-  "telephone": "+995557556116",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "14 ნოდარ ბოხუას ქუჩა",
-    "addressLocality": "თბილისი", 
-    "addressRegion": "თბილისი",
-    "postalCode": "0159",
-    "addressCountry": "GE"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 41.78013878162857,
-    "longitude": 44.7705123053155
-  },
-  "url": "https://ritualservice.ge",
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification", 
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "opens": "00:00",
-    "closes": "23:59"
-  },
-  "priceRange": "$$",
-  "currenciesAccepted": "GEL, USD, EUR",
-  "paymentAccepted": "Cash, Credit Card, Bank Transfer"
-}
-</script>
-
-<!-- Breadcrumb Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "მთავარი",
-      "item": "https://ritualservice.ge/"
-    },
-    {
-      "@type": "ListItem", 
-      "position": 2,
-      "name": "მომსახურება",
-      "item": "https://ritualservice.ge/services"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3, 
-      "name": "პროდუქცია",
-      "item": "https://ritualservice.ge/products"
-    }
-  ]
-}
-</script>

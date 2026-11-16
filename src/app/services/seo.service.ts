@@ -1,8 +1,13 @@
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { Injectable, Inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { isPlatformBrowser } from '@angular/common';
+import {
+  BRANCHES, FACEBOOK_URL, LANGS, LOCALITY, Lang, PHONE_E164, SITE_ORIGIN,
+  absoluteUrl, parseUrl,
+} from '../shared/site';
+import { imgSrcset } from '../shared/responsive-image';
 
 export interface SEOData {
   title?: string;
@@ -11,16 +16,33 @@ export interface SEOData {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
-  ogUrl?: string;
-  canonicalUrl?: string;
-  structuredData?: any;
 }
 
+export interface BreadcrumbItem {
+  name: string;
+  /** language-neutral path, '' = home */
+  path: string;
+}
+
+const HTML_LANG: Record<Lang, string> = { ka: 'ka', en: 'en', ru: 'ru' };
+const OG_LOCALE: Record<Lang, string> = { ka: 'ka_GE', en: 'en_US', ru: 'ru_RU' };
+const ORG_NAME: Record<Lang, string> = { ka: 'რიტუალ სერვისი', en: 'Ritual Service', ru: 'Ритуал Сервис' };
+export const FUNERAL_HOME_ID = `${SITE_ORIGIN}/#funeralhome`;
+
+/**
+ * Head management that works identically during prerender (SSG) and in the
+ * browser:
+ *  - <title>, description, keywords, Open Graph / Twitter (per page component)
+ *  - <html lang>, canonical, hreflang alternates, robots (per route, on every
+ *    NavigationEnd - including the server render)
+ *  - JSON-LD blocks (per page component, replaced - never duplicated)
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class SeoService {
-  
+
+  // NOTE: titles/descriptions are intentionally unchanged.
   private defaultSEO = {
     ka: {
       title: 'დამკრძალავი ბიურო - Ritual Service',
@@ -39,284 +61,200 @@ export class SeoService {
     }
   };
 
+  private currentUrl = '/';
+
   constructor(
     private title: Title,
     private meta: Meta,
     private router: Router,
-    @Inject(PLATFORM_ID) private platformId: Object
+    @Inject(DOCUMENT) private document: Document
   ) {
-    // Subscribe to route changes to update canonical URL
+    // Runs on the server during prerender AND in the browser.
     this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      if (isPlatformBrowser(this.platformId)) {
-        this.updateCanonicalUrl(this.router.url);
-      }
-    });
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+    ).subscribe((event) => this.applyRouteHead(event.urlAfterRedirects));
   }
 
+  // ---------------------------------------------------------------------------
+  // Title / description / social tags (called by page components)
+  // ---------------------------------------------------------------------------
   updateSEO(data: SEOData, language: string = 'ka'): void {
-    // Update title
-    if (data.title) {
-      this.title.setTitle(data.title);
-    } else {
-      this.title.setTitle(this.defaultSEO[language as keyof typeof this.defaultSEO]?.title || this.defaultSEO.ka.title);
-    }
+    const defaults = this.defaultSEO[language as keyof typeof this.defaultSEO] || this.defaultSEO.ka;
 
-    // Update meta description
-    this.updateMetaTag('description', data.description || this.defaultSEO[language as keyof typeof this.defaultSEO]?.description || this.defaultSEO.ka.description);
-    
-    // Update keywords
-    this.updateMetaTag('keywords', data.keywords || this.defaultSEO[language as keyof typeof this.defaultSEO]?.keywords || this.defaultSEO.ka.keywords);
-    
-    // Update Open Graph tags
-    this.updateMetaTag('og:title', data.ogTitle || data.title || this.defaultSEO[language as keyof typeof this.defaultSEO]?.title);
-    this.updateMetaTag('og:description', data.ogDescription || data.description || this.defaultSEO[language as keyof typeof this.defaultSEO]?.description);
-    this.updateMetaTag('og:image', data.ogImage || 'https://ritualservice.ge/images/logo300.png');
-    this.updateMetaTag('og:url', data.ogUrl || this.getCurrentUrl());
-    this.updateMetaTag('og:type', 'website');
-    this.updateMetaTag('og:site_name', 'Ritual Service');
-    
-    // Update Twitter Card tags
-    this.updateMetaTag('twitter:card', 'summary_large_image');
-    this.updateMetaTag('twitter:title', data.title || this.defaultSEO[language as keyof typeof this.defaultSEO]?.title);
-    this.updateMetaTag('twitter:description', data.description || this.defaultSEO[language as keyof typeof this.defaultSEO]?.description);
-    this.updateMetaTag('twitter:image', data.ogImage || 'https://ritualservice.ge/images/logo300.png');
-    
-    // Language and alternate links
-    this.updateMetaTag('language', language);
-    this.updateLanguageAlternates();
-    
-    // Add structured data if provided
-    if (data.structuredData) {
-      this.updateStructuredData(data.structuredData);
+    this.title.setTitle(data.title || defaults.title);
+    this.setMetaName('description', data.description || defaults.description);
+    this.setMetaName('keywords', data.keywords || defaults.keywords);
+
+    this.setMetaProperty('og:title', data.ogTitle || data.title || defaults.title);
+    this.setMetaProperty('og:description', data.ogDescription || data.description || defaults.description);
+    this.setMetaProperty('og:image', data.ogImage || `${SITE_ORIGIN}/images/logo300.png`);
+    this.setMetaProperty('og:type', 'website');
+    this.setMetaProperty('og:site_name', 'Ritual Service');
+
+    this.setMetaProperty('twitter:card', 'summary_large_image');
+    this.setMetaProperty('twitter:title', data.title || defaults.title);
+    this.setMetaProperty('twitter:description', data.description || defaults.description);
+    this.setMetaProperty('twitter:image', data.ogImage || `${SITE_ORIGIN}/images/logo300.png`);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Per-route head: lang, canonical, hreflang, robots, og:url
+  // ---------------------------------------------------------------------------
+  applyRouteHead(url: string): void {
+    this.currentUrl = url;
+    const { lang, path, known } = parseUrl(url);
+    const head = this.document.head;
+
+    this.document.documentElement.setAttribute('lang', HTML_LANG[lang]);
+
+    // Replace - never duplicate - existing tags.
+    head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]')
+      .forEach((el) => el.remove());
+
+    if (known) {
+      this.addLink({ rel: 'canonical', href: absoluteUrl(lang, path) });
+      for (const l of LANGS) {
+        this.addLink({ rel: 'alternate', hreflang: l, href: absoluteUrl(l, path) });
+      }
+      this.addLink({ rel: 'alternate', hreflang: 'x-default', href: absoluteUrl('ka', path) });
+      this.setMetaName('robots', 'index, follow');
+      this.setMetaProperty('og:url', absoluteUrl(lang, path));
     } else {
-      this.setDefaultStructuredData(language);
+      // 404 / unknown URL: keep it out of the index.
+      this.setMetaName('robots', 'noindex, follow');
+      this.meta.removeTag('property="og:url"');
+    }
+    this.setMetaProperty('og:locale', OG_LOCALE[lang]);
+  }
+
+  /** Canonical URL of the current route (absolute, trailing slash). */
+  canonicalUrl(): string {
+    const { lang, path } = parseUrl(this.currentUrl);
+    return absoluteUrl(lang, path);
+  }
+
+  // ---------------------------------------------------------------------------
+  // JSON-LD
+  // ---------------------------------------------------------------------------
+  /** Replace all JSON-LD blocks managed by this service with `blocks`. */
+  setJsonLd(blocks: object[]): void {
+    const head = this.document.head;
+    head.querySelectorAll('script[data-seo-jsonld]').forEach((el) => el.remove());
+    for (const block of blocks) {
+      const script = this.document.createElement('script');
+      script.setAttribute('type', 'application/ld+json');
+      script.setAttribute('data-seo-jsonld', '');
+      // Escape "<" so the JSON can never close the <script> element.
+      script.textContent = JSON.stringify(block).replace(/</g, '\\u003c');
+      head.appendChild(script);
     }
   }
 
-  private updateMetaTag(name: string, content: string): void {
-    if (name.startsWith('og:') || name.startsWith('twitter:')) {
-      this.meta.updateTag({ property: name, content: content });
-    } else {
-      this.meta.updateTag({ name: name, content: content });
-    }
-  }
-
-  private updateCanonicalUrl(url: string): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    // Remove existing canonical link
-    const existingCanonical = document.querySelector('link[rel="canonical"]');
-    if (existingCanonical) {
-      existingCanonical.remove();
-    }
-    
-    // Add new canonical link
-    const canonical = document.createElement('link');
-    canonical.setAttribute('rel', 'canonical');
-    canonical.setAttribute('href', `https://ritualservice.ge${url}`);
-    document.head.appendChild(canonical);
-  }
-
-  private updateLanguageAlternates(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    // Remove existing hreflang links
-    document.querySelectorAll('link[hreflang]').forEach(link => link.remove());
-    
-    const currentPath = this.router.url.substring(3); // Remove language prefix
-    const languages = ['ka', 'en', 'ru'];
-    
-    languages.forEach(lang => {
-      const link = document.createElement('link');
-      link.setAttribute('rel', 'alternate');
-      link.setAttribute('hreflang', lang === 'ka' ? 'ka-GE' : lang === 'en' ? 'en-US' : 'ru-RU');
-      link.setAttribute('href', `https://ritualservice.ge/${lang}${currentPath}`);
-      document.head.appendChild(link);
+  /** FuneralHome with the three Tbilisi branches (real data only). */
+  funeralHomeSchema(lang: Lang): object {
+    const hours = {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    };
+    const address = (street: string) => ({
+      '@type': 'PostalAddress',
+      streetAddress: street,
+      addressLocality: LOCALITY[lang],
+      addressCountry: 'GE',
     });
-    
-    // Add x-default
-    const defaultLink = document.createElement('link');
-    defaultLink.setAttribute('rel', 'alternate');
-    defaultLink.setAttribute('hreflang', 'x-default');
-    defaultLink.setAttribute('href', `https://ritualservice.ge${currentPath}`);
-    document.head.appendChild(defaultLink);
-  }
-
-  private updateStructuredData(data: any): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    // Remove existing structured data
-    const existingScript = document.querySelector('script[type="application/ld+json"]');
-    if (existingScript) {
-      existingScript.remove();
-    }
-    
-    // Add new structured data
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    document.head.appendChild(script);
-  }
-
-  private setDefaultStructuredData(language: string): void {
-    const structuredData = {
-      "@context": "https://schema.org",
-      "@type": "FuneralHome",
-      "name": language === 'ka' ? "დამკრძალავი ბიურო - Ritual Service" : 
-             language === 'en' ? "Funeral Bureau - Ritual Service" : 
-             "Похоронное бюро - Ritual Service",
-      "alternateName": [
-        "დამკრძალავი ბიურო რიტუალ სერვისი",
-        "damkrdzalavi biuro",
-        "Похоронный дом Ритуал Сервис",
-        "Ritual Service Funeral Home"
-      ],
-      "url": "https://ritualservice.ge",
-      "logo": "https://ritualservice.ge/images/logo.webp",
-      "image": "https://ritualservice.ge/images/logo300.png",
-      "telephone": "+995557556116",
-      "description": this.getMultiLanguageDescription(),
-      "address": [
-        {
-          "@type": "PostalAddress",
-          "streetAddress": "14 ნოდარ ბოხუას ქუჩა",
-          "addressLocality": "თბილისი",
-          "addressRegion": "თბილისი",
-          "addressCountry": "GE"
-        },
-        {
-          "@type": "PostalAddress", 
-          "streetAddress": "4 გრ. ოშკელის ქუჩა",
-          "addressLocality": "თბილისი",
-          "addressRegion": "თბილისი", 
-          "addressCountry": "GE"
-        },
-        {
-          "@type": "PostalAddress",
-          "streetAddress": "96 ალექსანდრე იოსელიანის ქუჩა",
-          "addressLocality": "თბილისი",
-          "addressRegion": "თბილისი",
-          "addressCountry": "GE"
-        }
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "00:00",
-        "closes": "23:59"
-      },
-      "availableService": this.getAvailableServices(language),
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100075978162042",
-        "https://www.memento.ge/"
-      ],
-      "priceRange": "$$",
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": language === 'ka' ? "სარიტუალო მომსახურება" : 
-               language === 'en' ? "Funeral Services" : 
-               "Ритуальные услуги"
-      }
-    };
-    
-    this.updateStructuredData(structuredData);
-  }
-
-  private getMultiLanguageDescription(): any {
     return {
-      "@type": "MultipleLanguageValue",
-      "ka": "ჩვენ გთავაზობთ პროფესიონალურ მომსახურებას დაკრძალვის ორგანიზებაში. ბალზამირება, კატაფალკი, ქვაზე ხატვა, გადასვენება.",
-      "ru": "Мы предоставляем профессиональную поддержку во всех вопросах организации похорон. Бальзамирование, катафалк, роспись на камне.",
-      "en": "We provide professional support for all funeral arrangements. Embalming, hearse services, stone engraving, transportation."
+      '@context': 'https://schema.org',
+      '@type': 'FuneralHome',
+      '@id': FUNERAL_HOME_ID,
+      name: ORG_NAME[lang],
+      description: this.defaultSEO[lang].description,
+      url: absoluteUrl(lang, ''),
+      logo: `${SITE_ORIGIN}/images/logo300.png`,
+      image: `${SITE_ORIGIN}/images/logo300.png`,
+      telephone: PHONE_E164,
+      openingHoursSpecification: hours,
+      address: BRANCHES.map((b) => address(b.street[lang])),
+      location: BRANCHES.map((b) => ({
+        '@type': 'FuneralHome',
+        name: `${ORG_NAME[lang]} — ${b.name[lang]}`,
+        telephone: PHONE_E164,
+        address: address(b.street[lang]),
+        openingHoursSpecification: hours,
+      })),
+      areaServed: { '@type': 'City', name: LOCALITY[lang] },
+      sameAs: [FACEBOOK_URL],
     };
   }
 
-  private getAvailableServices(language: string): any[] {
-    const services = [
-      {
-        ka: { name: "მიცვალებულის ჩაცმა მოწესრიგება", desc: "პროფესიონალური მიცვალებულის ჩაცმა და მოწესრიგება" },
-        en: { name: "Dressing and Preparation", desc: "Professional dressing and preparation of the deceased" },
-        ru: { name: "Подготовка усопшего", desc: "Профессиональная подготовка и облачение усопшего" }
-      },
-      {
-        ka: { name: "ბალზამირება", desc: "თანამედროვე ბალზამირების მეთოდები" },
-        en: { name: "Embalming", desc: "Modern embalming methods" },
-        ru: { name: "Бальзамирование", desc: "Современные методы бальзамирования" }
-      },
-      {
-        ka: { name: "კატაფალკის მომსახურება", desc: "კატაფალკით ტრანსპორტირება" },
-        en: { name: "Hearse Service", desc: "Professional hearse transportation" },
-        ru: { name: "Услуги катафалка", desc: "Профессиональная перевозка катафалком" }
-      },
-      {
-        ka: { name: "გადასვენება", desc: "რაიონში და საზღვარგარეთ გადასვენება" },
-        en: { name: "Transportation", desc: "Local and international transportation" },
-        ru: { name: "Перевозка", desc: "Перевозка по региону и за границу" }
-      },
-      {
-        ka: { name: "ქვაზე ხატვა", desc: "ხელოვნური ქვაზე ხატვა და გრავიურა" },
-        en: { name: "Stone Engraving", desc: "Artistic stone engraving and memorial work" },
-        ru: { name: "Роспись на камне", desc: "Художественная роспись на камне и мемориальные работы" }
-      },
-      {
-        ka: { name: "საფლავის მოპირკეთება", desc: "საფლავის პროფესიონალური მოპირკეთება" },
-        en: { name: "Grave Decoration", desc: "Professional grave decoration and landscaping" },
-        ru: { name: "Благоустройство могил", desc: "Профессиональное благоустройство могил" }
-      }
-    ];
-
-    return services.map(service => ({
-      "@type": "Service",
-      "name": service[language as keyof typeof service]?.name || service.ka.name,
-      "description": service[language as keyof typeof service]?.desc || service.ka.desc
-    }));
-  }
-
-  private getCurrentUrl(): string {
-    return `https://ritualservice.ge${this.router.url}`;
-  }
-
-  // Method to generate service-specific structured data
-  generateServiceStructuredData(serviceType: string, language: string): any {
-    const baseData = {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "provider": {
-        "@type": "FuneralHome",
-        "name": "Ritual Service",
-        "telephone": "+995557556116",
-        "url": "https://ritualservice.ge"
-      }
+  breadcrumbSchema(lang: Lang, items: BreadcrumbItem[]): object {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: items.map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        item: absoluteUrl(lang, item.path),
+      })),
     };
+  }
 
-    switch (serviceType) {
-      case 'embalming':
-        return {
-          ...baseData,
-          "name": language === 'ka' ? "ბალზამირება" : language === 'en' ? "Embalming" : "Бальзамирование",
-          "description": language === 'ka' ? "პროფესიონალური ბალზამირების მომსახურება" : 
-                        language === 'en' ? "Professional embalming services" : 
-                        "Профессиональные услуги бальзамирования",
-          "serviceType": "Embalming"
-        };
-      
-      case 'hearse':
-        return {
-          ...baseData,
-          "name": language === 'ka' ? "კატაფალკის მომსახურება" : language === 'en' ? "Hearse Service" : "Услуги катафалка",
-          "description": language === 'ka' ? "კატაფალკის პროფესიონალური მომსახურება" : 
-                        language === 'en' ? "Professional hearse transportation services" : 
-                        "Профессиональные услуги катафалка",
-          "serviceType": "Transportation"
-        };
-      
-      default:
-        return baseData;
+  serviceSchema(lang: Lang, path: string, name: string, description: string): object {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name,
+      description,
+      url: absoluteUrl(lang, path),
+      provider: { '@id': FUNERAL_HOME_ID },
+      areaServed: { '@type': 'City', name: LOCALITY[lang] },
+    };
+  }
+
+  /**
+   * Preload the page's LCP (hero) image from the prerendered <head>, using the
+   * same responsive AVIF candidates as the <picture> element so the browser
+   * fetches exactly one file. Pass null to remove.
+   */
+  setLcpPreload(src: string | null, sizes: string): void {
+    const head = this.document.head;
+    head.querySelectorAll('link[data-lcp-preload]').forEach((el) => el.remove());
+    if (!src) return;
+    const link = this.document.createElement('link');
+    link.setAttribute('rel', 'preload');
+    link.setAttribute('as', 'image');
+    link.setAttribute('fetchpriority', 'high');
+    link.setAttribute('data-lcp-preload', '');
+    const avif = imgSrcset(src, 'avif');
+    if (avif) {
+      link.setAttribute('type', 'image/avif');
+      link.setAttribute('imagesrcset', avif);
+      link.setAttribute('imagesizes', sizes);
+    } else {
+      link.setAttribute('href', src);
     }
+    head.appendChild(link);
+  }
+
+  /** Localized organisation name (for breadcrumbs / schema). */
+  orgName(lang: Lang): string {
+    return ORG_NAME[lang];
+  }
+
+  // ---------------------------------------------------------------------------
+  private setMetaName(name: string, content: string): void {
+    this.meta.updateTag({ name, content });
+  }
+
+  private setMetaProperty(property: string, content: string): void {
+    this.meta.updateTag({ property, content });
+  }
+
+  private addLink(attrs: Record<string, string>): void {
+    const link = this.document.createElement('link');
+    for (const [k, v] of Object.entries(attrs)) link.setAttribute(k, v);
+    this.document.head.appendChild(link);
   }
 }

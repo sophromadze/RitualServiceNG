@@ -10,7 +10,7 @@
                  class="footer-brand-link"
                  [attr.aria-label]="translate('header.company_name')"
                  (click)="onHomeClick()">
-                <img src="/images/logo.webp" alt="რიტუალ სერვისი - დამკრძალავი ბიურო">
+                <img src="/images/logo.webp" alt="რიტუალ სერვისი - დამკრძალავი ბიურო" width="274" height="262" loading="lazy" decoding="async">
                 <h3>{{translate('header.company_name')}}</h3>
               </a>
             </div>
@@ -22,9 +22,9 @@
             </p>
             
             <div class="footer-contact">
-              <a class="footer-phone" href="tel:+995557556116" (click)="callPhone(); $event.preventDefault()">
+              <a class="footer-phone" [attr.href]="phone.tel">
                 <i class="fa-solid fa-phone"></i>
-                <span>+(995) 555 755 61 16</span>
+                <span>{{ phone.display }}</span>
               </a>
               <div class="footer-hours">
                 <i class="fa-solid fa-clock"></i>
@@ -33,7 +33,7 @@
             </div>
             
             <div class="footer-social">
-              <a href="https://www.facebook.com/profile.php?id=100075978162042" 
+              <a [attr.href]="facebookUrl" 
                  target="_blank" 
                  rel="noopener noreferrer"
                  class="social-link facebook"
@@ -45,10 +45,12 @@
                  rel="noopener noreferrer" 
                  class="social-link memento"
                  title="Memento">
-                <img src="/images/memento.svg" 
+                <img src="/images/memento.webp" 
                      alt="Memento"
                      width="34"
-                     height="34">
+                     height="34"
+                     loading="lazy"
+                     decoding="async">
               </a>
             </div>
           </div>

@@ -11,7 +11,11 @@
     <div class="container">
       <div class="section-content reverse">
         <div class="image-content">
-          <img src="/images/services.webp" alt="{{translate('about.what_offer.image_alt')}}" class="section-image">
+          <picture>
+            <source type="image/avif" [attr.srcset]="img.srcset('/images/services.webp', 'avif')" sizes="(max-width: 768px) 100vw, 50vw">
+            <source type="image/webp" [attr.srcset]="img.srcset('/images/services.webp', 'webp')" sizes="(max-width: 768px) 100vw, 50vw">
+            <img src="/images/services.webp" alt="{{translate('about.what_offer.image_alt')}}" class="section-image" width="1024" height="387" decoding="async">
+          </picture>
         </div>
         <div class="text-content">
           <h2 class="section-title">{{translate('about.what_offer.title_new')}}</h2>
@@ -69,7 +73,11 @@
           </div>
         </div>
         <div class="image-content">
-          <img src="/images/services2.webp" alt="{{translate('about.our_goal.image_alt')}}" class="section-image">
+          <picture>
+            <source type="image/avif" [attr.srcset]="img.srcset('/images/services2.webp', 'avif')" sizes="(max-width: 768px) 100vw, 50vw">
+            <source type="image/webp" [attr.srcset]="img.srcset('/images/services2.webp', 'webp')" sizes="(max-width: 768px) 100vw, 50vw">
+            <img src="/images/services2.webp" alt="{{translate('about.our_goal.image_alt')}}" class="section-image" width="1600" height="789" loading="lazy" decoding="async">
+          </picture>
         </div>
       </div>
     </div>

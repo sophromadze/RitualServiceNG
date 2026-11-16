@@ -6,12 +6,18 @@
 <!-- Hero Section with Keywords -->
 <main class="hero-section">
   <!-- LCP Image - Critical for performance -->
-  <img src="/images/mainImage2.webp" 
-       alt="Ritual Service - დამკრძალავი ბიურო თბილისში"
-       class="hero-bg-image"
-       fetchpriority="high"
-       decoding="sync"
-       loading="eager">
+  <picture>
+    <source type="image/avif" [attr.srcset]="img.srcset(heroImage, 'avif')" [attr.sizes]="img.sizes.fullWidth">
+    <source type="image/webp" [attr.srcset]="img.srcset(heroImage, 'webp')" [attr.sizes]="img.sizes.fullWidth">
+    <img [src]="heroImage"
+         alt="Ritual Service - დამკრძალავი ბიურო თბილისში"
+         class="hero-bg-image"
+         [attr.width]="img.width(heroImage)"
+         [attr.height]="img.height(heroImage)"
+         fetchpriority="high"
+         decoding="async"
+         loading="eager">
+  </picture>
   
   <div class="hero-content">
     <div class="hero-text">
@@ -19,8 +25,8 @@
       <h1>{{translate('home.funeral_bureau_tbilisi')}}</h1>
       <h2>{{translate('home.subtitle')}}</h2>
       <div class="cta-buttons">
-        <a class="btn btn-primary" href="tel:+995557556116" (click)="callPhone(); $event.preventDefault()">
-          <i class="fa-solid fa-phone-volume"></i> +995 557 55 61 16
+        <a class="btn btn-primary" [attr.href]="phone.tel">
+          <i class="fa-solid fa-phone-volume"></i> {{ phone.display }}
         </a>
       </div>
     </div>
@@ -38,11 +44,17 @@
     <div class="services-grid">
       <div class="service-card" *ngFor="let service of serviceCards; trackBy: trackByService" 
            (click)="navigateToService(service.url)">
-        <img [src]="service.image" 
-             [alt]="translate(service.titleKey)"
-             loading="lazy"
-             decoding="async"
-             class="service-card-bg">
+        <picture>
+          <source type="image/avif" [attr.srcset]="img.srcset(service.image, 'avif')" [attr.sizes]="img.sizes.card">
+          <source type="image/webp" [attr.srcset]="img.srcset(service.image, 'webp')" [attr.sizes]="img.sizes.card">
+          <img [src]="service.image"
+               [alt]="translate(service.titleKey)"
+               [attr.width]="img.width(service.image)"
+               [attr.height]="img.height(service.image)"
+               loading="lazy"
+               decoding="async"
+               class="service-card-bg">
+        </picture>
         <div class="card-overlay">
           <div class="card-content">
             <h3>{{translate(service.titleKey)}}</h3>
@@ -62,21 +74,21 @@
     <div class="diff-container">
       <div class="diff-head">
         <h3>{{translate('what_makes_us.title')}} - {{translate('home.funeral_bureau_tbilisi')}}</h3>
-        <img src="/images/orn2.webp" alt="საორნამენტო ელემენტი" class="ornament">
+        <img src="/images/orn2.webp" alt="საორნამენტო ელემენტი" class="ornament" width="500" height="46" loading="lazy" decoding="async">
       </div>
       <div class="diff-content">
         <div class="diff-feature">
-          <img src="/images/experience.webp" alt="გამოცდილება" class="feature-icon">
+          <img src="/images/experience.webp" alt="გამოცდილება" class="feature-icon" width="100" height="100" loading="lazy" decoding="async">
           <h3>{{translate('what_makes_us.professionalism.title')}}</h3>
           <p>{{translate('what_makes_us.professionalism.desc')}}</p>
         </div>
         <div class="diff-feature">
-          <img src="/images/trust.webp" alt="სანდოობა" class="feature-icon">
+          <img src="/images/trust.webp" alt="სანდოობა" class="feature-icon" width="100" height="100" loading="lazy" decoding="async">
           <h3>{{translate('what_makes_us.trust.title')}}</h3>
           <p>{{translate('what_makes_us.trust.desc')}}</p>
         </div>
         <div class="diff-feature">
-          <img src="/images/care1.webp" alt="ზრუნვა" class="feature-icon">
+          <img src="/images/care1.webp" alt="ზრუნვა" class="feature-icon" width="100" height="100" loading="lazy" decoding="async">
           <h3>{{translate('what_makes_us.care.title')}}</h3>
           <p>{{translate('what_makes_us.care.desc')}} - {{translate('home.funeral_bureau')}}</p>
         </div>
@@ -92,7 +104,7 @@
       <div class="rs-description-img"></div>
       <div class="rs-description-content">
         <h3>{{translate('ritual_service.title')}} - {{translate('home.funeral_bureau_tbilisi')}}</h3>
-        <img src="/images/orn2.webp" alt="საორნამენტო ელემენტი" class="ornament">
+        <img src="/images/orn2.webp" alt="საორნამენტო ელემენტი" class="ornament" width="500" height="46" loading="lazy" decoding="async">
         <p>{{translate('ritual_service.description')}}</p>
         <button class="btn btn-primary" (click)="goToServicePage()">
           <i class="fa-solid fa-arrow-right"></i>

@@ -6,22 +6,22 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  <!-- Google Fonts - Noto Sans Georgian, Courgette, Playwrite IN, Open Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Courgette&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Courgette&family=Playwrite+IN:wght@100..400&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-  
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  
-  <!-- Critical Resource Hints for LCP -->
-  <link rel="preload" as="image" href="/images/mainImage2.webp" fetchpriority="high">
-  <link rel="dns-prefetch" href="//fonts.googleapis.com">
-  <link rel="dns-prefetch" href="//fonts.gstatic.com">
-  <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
-  
+  <!-- Self-hosted fonts (Noto Sans Georgian variable font, split by script like
+       Google Fonts does; Courgette for the logo text). font-display: swap. -->
+  <link rel="preload" href="/fonts/noto-sans-georgian-georgian.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:100 900;font-stretch:100%;font-display:swap;src:url(/fonts/noto-sans-georgian-georgian.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBA,U+1CBD-1CBF,U+205A,U+2D00-2D2F,U+2E31}
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:100 900;font-stretch:100%;font-display:swap;src:url(/fonts/noto-sans-georgian-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:100 900;font-stretch:100%;font-display:swap;src:url(/fonts/noto-sans-georgian-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:100 900;font-stretch:100%;font-display:swap;src:url(/fonts/noto-sans-georgian-cyrillic.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+    @font-face{font-family:'Courgette';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/courgette-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  </style>
+
+  <!-- Font Awesome icons: loaded without blocking the first render. -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+
   <!-- SEO Meta Tags with Target Keywords -->
   <meta name="description" content="დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა.">
   <meta name="description" lang="ru" content="Похоронное бюро в Тбилиси - damkrdzalavi biuro tbilisshi. Профессиональные ритуальные услуги hermesi и ritualebi 24/7. Мы предоставляем профессиональную поддержку во всех вопросах организации похорон.">
@@ -31,8 +31,7 @@
   <meta name="keywords" lang="ka" content="damkrdzalavi biuro tbilisshi, დამკრძალავი ბიურო თბილისში, დამკრძალავი ბიურო, damkrdzalavi biuro, hermesi, ritualebi, სარიტუალო სახლი, დაკრძალვის სერვისები, დასაფლავების მომსახურება, სამგლოვიარო ცერემონიები, დაკრძალვა, დამკრძალავი, დამკრძალავი ბიურო, სასაფლაო, საფლავის მოპირკეთება, ქვაზე ხატვა, სუდარა, მიცვალებული, მიცვალებულის ჩაცმა, ბალზამირება, კატაფალკი, კატაფალკა, რაიონში გადასვენება, საზღვარგარეთ გადასვენება, საპანაშვიდე დარბაზი, საბანკეტო დარბაზი, ფერადი სურათის დამზადება, ლითონის ასოებით წარწერა, dakrdzalva, micvalebuli, micvalebulis chacma, sapanashvide, dasaflaveba, samgloviaro, saritualo saxli">
   <meta name="author" content="Ritual Service - დამკრძალავი ბიურო">
   <meta name="robots" content="index, follow">
-  <meta http-equiv="content-language" content="ka, en, ru">
-  
+
   <!-- Open Graph Meta Tags with Keywords -->
   <meta property="og:title" content="დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi | hermesi ritualebi">
   <meta property="og:description" content="დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური მომსახურება 24/7. Ritual Service - თქვენი სანდო პარტნიორი.">
@@ -40,7 +39,6 @@
   <meta property="og:image:width" content="300" />
   <meta property="og:image:height" content="300" />
   <meta property="og:image:type" content="image/png">
-  <meta property="og:url" content="https://ritualservice.ge">
   <meta property="og:site_name" content="Ritual Service - დამკრძალავი ბიურო">
   <meta property="og:type" content="website">
   
@@ -53,13 +51,9 @@
   <!-- Bing Webmaster Tools -->
   <meta name="msvalidate.01" content="11884B08FE6B92E889546C6545C02B0C" />
   
-  <!-- Canonical and Alternate Language Links -->
-  <link rel="canonical" href="https://ritualservice.ge/">
-  <link rel="alternate" hreflang="ka" href="https://ritualservice.ge/"/>
-  <link rel="alternate" hreflang="en" href="https://ritualservice.ge/en/"/>
-  <link rel="alternate" hreflang="ru" href="https://ritualservice.ge/ru/"/>
-  <link rel="alternate" hreflang="x-default" href="https://ritualservice.ge/" />
-  
+  <!-- canonical, hreflang, <html lang> and JSON-LD are generated per page by
+       SeoService during prerender (see src/app/services/seo.service.ts). -->
+
   <!-- Favicon and Icons -->
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
@@ -72,212 +66,24 @@
     (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.googleapis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
     ({key: "AIzaSyA0y9wta4SAyQk034aGXuawsad6Z_Rgv6g", v: "beta"});
   </script>
-  
-  <!-- Main Organization/FuneralHome Schema with Keywords -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FuneralHome",
-      "name": "Ritual Service - დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi",
-      "alternateName": ["დამკრძალავი ბიურო", "damkrdzalavi biuro", "დამკრძალავი ბიურო თბილისში", "damkrdzalavi biuro tbilisshi", "hermesi", "ritualebi", "Похоронный дом Ритуал Сервис"],
-      "url": "https://ritualservice.ge",
-      "logo": "https://ritualservice.ge/images/logo.webp",
-      "image": "https://ritualservice.ge/images/logo300.png",
-      "telephone": "+995557556116",
-      "description": {
-        "@type": "MultipleLanguageValue",
-        "ka": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება. ჩვენ გთავაზობთ პროფესიონალურ მომსახურებას დაკრძალვის ორგანიზებაში.",
-        "ru": "Похоронное бюро в Тбилиси - damkrdzalavi biuro tbilisshi. Профессиональные ритуальные услуги hermesi и ritualebi. Мы предоставляем профессиональную поддержку во всех вопросах организации похорон.",
-        "en": "Funeral bureau in Tbilisi - damkrdzalavi biuro tbilisshi. Professional hermesi and ritualebi services. We provide professional support for all funeral arrangements."
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "14 ნოდარ ბოხუას ქუჩა",
-        "addressLocality": "თბილისი",
-        "addressRegion": "თბილისი",
-        "addressCountry": "GE"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "41.78013878162857",
-        "longitude": "44.7705123053155"
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-        ],
-        "opens": "00:00",
-        "closes": "23:59"
-      },
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100075978162042",
-        "https://www.memento.ge/"
-      ],
-      "availableService": [
-        {
-          "@type": "Service",
-          "name": {
-            "@type": "MultipleLanguageValue",
-            "ka": "მიცვალებულის ჩაცმა მოწესრიგება",
-            "en": "Dressing and Preparation",
-            "ru": "Подготовка усопшего"
-          }
-        },
-        {
-          "@type": "Service",
-          "name": {
-            "@type": "MultipleLanguageValue",
-            "ka": "ბალზამირება",
-            "en": "Embalming",
-            "ru": "Бальзамирование"
-          }
-        },
-        {
-          "@type": "Service",
-          "name": {
-            "@type": "MultipleLanguageValue",
-            "ka": "კატაფალკის მომსახურება",
-            "en": "Hearse Service",
-            "ru": "Услуги катафалка"
-          }
-        },
-        {
-          "@type": "Service",
-          "name": {
-            "@type": "MultipleLanguageValue",
-            "ka": "რაიონში და საზღვარგარეთ გადასვენება",
-            "en": "Local and International Transportation",
-            "ru": "Перевозка по региону и за границу"
-          }
-        },
-        {
-          "@type": "Service",
-          "name": {
-            "@type": "MultipleLanguageValue",
-            "ka": "საპანაშვიდე დარბაზი",
-            "en": "Mourning Hall",
-            "ru": "Зал прощания"
-          }
-        }
-      ],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Funeral Services",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": {
-                "@type": "MultipleLanguageValue",
-                "ka": "სასახლეები",
-                "en": "Coffins",
-                "ru": "Гробы"
-              },
-              "description": {
-                "@type": "MultipleLanguageValue",
-                "ka": "რიტუალ სერვისი გთავაზობთ - ქართულ, უკრაინულ და იტალიური სტილის სასახლეებს",
-                "en": "Ritual Service offers Georgian, Ukrainian, and Italian-style coffins",
-                "ru": "Ритуал Сервис предлагает гробы грузинского, украинского и итальянского стилей"
-              }
-            }
-          }
-        ]
-      }
-    }
-  </script>
-  
-  <!-- Locations Schema with Keywords -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Ritual Service - დამკრძალავი ბიურო",
-    "location": [
-      {
-        "@type": "FuneralHome",
-        "name": "Ritual Service - Dighomi - დამკრძალავი ბიურო",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "14 ნოდარ ბოხუას ქუჩა",
-          "addressLocality": "თბილისი",
-          "addressRegion": "თბილისი",
-          "addressCountry": "GE"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "41.78013878162857",
-          "longitude": "44.7705123053155"
-        },
-        "telephone": "+995557556116"
-      },
-      {
-        "@type": "FuneralHome",
-        "name": "Ritual Service - Gldani - დამკრძალავი ბიურო",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "4 გრ. ოშკელის ქუჩა",
-          "addressLocality": "თბილისი",
-          "addressRegion": "თბილისი",
-          "addressCountry": "GE"
-        },
-        "telephone": "+995557556116"
-      },
-      {
-        "@type": "FuneralHome",
-        "name": "Ritual Service - Jiqia - დამკრძალავი ბიურო",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "96 ალექსანდრე იოსელიანის ქუჩა",
-          "addressLocality": "თბილისი",
-          "addressRegion": "თბილისი",
-          "addressCountry": "GE"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "41.72027280349609",
-          "longitude": "44.7002050838214"
-        },
-        "telephone": "+995557556116"
-      }
-    ]
-  }
-  </script>
-  
-  <!-- WebSite Schema with Keywords -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "url": "https://ritualservice.ge/",
-    "name": "Ritual Service - დამკრძალავი ბიურო თბილისში",
-    "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური მომსახურება",
-    "inLanguage": ["ka", "en", "ru"]
-  }
-  </script>
-  
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-125SWN391Z"></script>
+
+  <!-- Google Analytics 4. page_view is sent by AnalyticsService once per route
+       view (send_page_view:false here); gtag.js itself is loaded after the
+       window load event so it never competes with the LCP image. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-125SWN391Z');
+    gtag('config', 'G-125SWN391Z', { send_page_view: false });
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-125SWN391Z';
+        document.head.appendChild(s);
+      }, 0);
+    });
   </script>
-  
-  <!-- Prevent FOUC - Hide content until Angular loads -->
-  <style>
-    /* Hide app content initially to prevent FOUC */
-    app-root {
-      display: none;
-    }
-    
-    /* Show app content when Angular is ready */
-    app-root.angular-ready {
-      display: block;
-    }
-  </style>
 </head>
 <body>
   <app-root></app-root>

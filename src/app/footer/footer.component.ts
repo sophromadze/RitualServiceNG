@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { LanguageService } from '../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
+import { FACEBOOK_URL, PHONE_DISPLAY, PHONE_TEL } from '../shared/site';
 
 @Component({
   selector: 'app-footer',
@@ -13,6 +14,8 @@ import { isPlatformBrowser } from '@angular/common';
 })
 export class FooterComponent {
   @Input() currentLanguage: string = 'ka';
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
+  readonly facebookUrl = FACEBOOK_URL;
 
   constructor(
     private languageService: LanguageService,
@@ -22,13 +25,6 @@ export class FooterComponent {
 
   translate(key: string): string {
     return this.languageService.translate(key);
-  }
-
-  callPhone(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    window.location.href = 'tel:+995557556116';
   }
 
   navigateToLocation(location: string): void {

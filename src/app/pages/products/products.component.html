@@ -7,6 +7,13 @@
   
   <!-- Hero Section -->
   <section class="products-hero">
+    <picture>
+      <source type="image/avif" [attr.srcset]="img.srcset(heroImage, 'avif')" [attr.sizes]="img.sizes.fullWidth">
+      <source type="image/webp" [attr.srcset]="img.srcset(heroImage, 'webp')" [attr.sizes]="img.sizes.fullWidth">
+      <img [src]="heroImage" alt="" class="hero-bg-image"
+           [attr.width]="img.width(heroImage)" [attr.height]="img.height(heroImage)"
+           fetchpriority="high" loading="eager" decoding="async">
+    </picture>
     <div class="hero-content">
       <div class="hero-text">
         <div class="hero-brand">Ritual Service</div>
@@ -21,7 +28,7 @@
         </div>
         
         <div class="hero-cta">
-          <a class="btn btn-primary" (click)="callPhone()">
+          <a class="btn btn-primary" [attr.href]="phone.tel">
             <i class="fa-solid fa-phone-volume"></i> {{translate('header.phone')}}
           </a>
         </div>
@@ -43,9 +50,14 @@
              (click)="navigateToProduct(product.url)">
           
           <div class="product-image">
-            <img [src]="product.image" 
-                 [alt]="translate(product.titleKey) + ' - ' + product.keywords"
-                 loading="lazy">
+            <picture>
+              <source type="image/avif" [attr.srcset]="img.srcset(product.image, 'avif')" [attr.sizes]="img.sizes.card">
+              <source type="image/webp" [attr.srcset]="img.srcset(product.image, 'webp')" [attr.sizes]="img.sizes.card">
+              <img [src]="product.image"
+                   [alt]="translate(product.titleKey) + ' - ' + product.keywords"
+                   [attr.width]="img.width(product.image)" [attr.height]="img.height(product.image)"
+                   loading="lazy" decoding="async">
+            </picture>
             <div class="product-overlay">
               <i class="fa-solid fa-arrow-right"></i>
             </div>

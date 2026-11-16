@@ -6,6 +6,8 @@ import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
+import { IMG } from '../../shared/responsive-image';
+import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
 
 @Component({
   selector: 'app-home',
@@ -17,6 +19,9 @@ import { CtaComponent } from '../../shared/components/cta/cta.component';
 export class HomeComponent implements OnInit, OnDestroy {
   
   currentLanguage: string = 'ka';
+  readonly img = IMG;
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
+  readonly heroImage = '/images/mainImage2.webp';
   private subscriptions: Subscription = new Subscription();
   private translateCache = new Map<string, string>();
 
@@ -171,19 +176,22 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   private updateSEO(routeData?: any): void {
+    // Title/description precedence intentionally reproduces what the site has
+    // always rendered (verified against scripts/seo-baseline.json): Georgian
+    // pages use the route data, /en/ and /ru/ use the component's own values.
+    // Do not "fix" this without a deliberate decision to change titles.
+    if (routeData && this.currentLanguage !== 'ka') {
+      routeData = undefined;
+    }
     const seoData = routeData || {
       title: this.getSEOTitle(),
       description: this.getSEODescription(),
       keywords: this.getSEOKeywords()
     };
 
-    // Add structured data for home page
-    const structuredData = this.generateHomeStructuredData();
-    
-    this.seoService.updateSEO({
-      ...seoData,
-      structuredData: structuredData
-    }, this.currentLanguage);
+    this.seoService.updateSEO(seoData, this.currentLanguage);
+    this.seoService.setJsonLd([this.seoService.funeralHomeSchema(this.currentLanguage as Lang)]);
+    this.seoService.setLcpPreload(this.heroImage, IMG.sizes.fullWidth);
   }
 
   private getSEOTitle(): string {
@@ -211,107 +219,6 @@ export class HomeComponent implements OnInit, OnDestroy {
       ru: 'похоронный дом, ритуальные услуги, похоронные услуги, бальзамирование, катафалк, роспись на камне, перевозка покойного, благоустройство могил, изготовление цветного фото, надписи металлическими буквами, одевание усопшего, траурный зал, банкетный зал, траурные церемонии, погребение, похороны, похоронное бюро, кладбище, саван, покойный, перевозка по региону, международная перевозка'
     };
     return keywords[this.currentLanguage as keyof typeof keywords] || keywords.ka;
-  }
-
-  private generateHomeStructuredData(): any {
-    return {
-      "@context": "https://schema.org",
-      "@type": "FuneralHome",
-      "name": this.languageService.translate('header.company_name'),
-      "alternateName": [
-        "დამკრძალავი ბიურო რიტუალ სერვისი",
-        "damkrdzalavi biuro",
-        "Похоронный дом Ритуал Сервис",
-        "Ritual Service Funeral Home",
-        "სარიტუალო სახლი",
-        "saritualo saxli"
-      ],
-      "url": `https://ritualservice.ge/${this.currentLanguage}`,
-      "logo": "https://ritualservice.ge/images/logo.webp",
-      "image": "https://ritualservice.ge/images/logo300.png",
-      "telephone": "+995557556116",
-      "description": this.getSEODescription(),
-      "address": [
-        {
-          "@type": "PostalAddress",
-          "streetAddress": "14 ნოდარ ბოხუას ქუჩა",
-          "addressLocality": "თბილისი",
-          "addressRegion": "თბილისი",
-          "addressCountry": "GE",
-          "name": "დიღომის ფილიალი"
-        },
-        {
-          "@type": "PostalAddress",
-          "streetAddress": "4 გრ. ოშკელის ქუჩა", 
-          "addressLocality": "თბილისი",
-          "addressRegion": "თბილისი",
-          "addressCountry": "GE",
-          "name": "გლდნის ფილიალი"
-        },
-        {
-          "@type": "PostalAddress",
-          "streetAddress": "96 ალექსანდრე იოსელიანის ქუჩა",
-          "addressLocality": "თბილისი",
-          "addressRegion": "თბილისი", 
-          "addressCountry": "GE",
-          "name": "ჯიქიას ფილიალი"
-        }
-      ],
-      "geo": [
-        {
-          "@type": "GeoCoordinates",
-          "latitude": "41.78013878162857",
-          "longitude": "44.7705123053155"
-        },
-        {
-          "@type": "GeoCoordinates", 
-          "latitude": "41.81655515468242",
-          "longitude": "44.82321041488827"
-        },
-        {
-          "@type": "GeoCoordinates",
-          "latitude": "41.72027280349609", 
-          "longitude": "44.7002050838214"
-        }
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "00:00",
-        "closes": "23:59"
-      },
-      "availableService": [
-        {
-          "@type": "Service",
-          "name": this.languageService.translate('services.embalming_dressing'),
-          "description": this.languageService.translate('services.embalming_service.description'),
-          "url": `https://ritualservice.ge${this.currentLanguage === 'ka' ? '' : `/${this.currentLanguage}`}/services/balzamireba`
-        },
-        {
-          "@type": "Service", 
-          "name": this.languageService.translate('services.hearse_service'),
-          "description": this.languageService.translate('services.hearse_service.description'),
-          "url": `https://ritualservice.ge${this.currentLanguage === 'ka' ? '' : `/${this.currentLanguage}`}/services/katafalka`
-        },
-        {
-          "@type": "Service",
-          "name": this.languageService.translate('services.transportation'),
-          "description": this.languageService.translate('services.transportation_service.description'),
-          "url": `https://ritualservice.ge${this.currentLanguage === 'ka' ? '' : `/${this.currentLanguage}`}/services/gadasveneba`
-        },
-        {
-          "@type": "Service",
-          "name": this.languageService.translate('services.grave_stones_painting'),
-          "description": this.languageService.translate('services.stone_engraving_service.description'),
-          "url": `https://ritualservice.ge${this.currentLanguage === 'ka' ? '' : `/${this.currentLanguage}`}/services/qvaze-xatva`
-        }
-      ],
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=100075978162042",
-        "https://www.memento.ge/"
-      ],
-      "priceRange": "$$"
-    };
   }
 
   // Methods for template
@@ -348,13 +255,6 @@ export class HomeComponent implements OnInit, OnDestroy {
       // For other languages, add language prefix
       this.router.navigate([this.currentLanguage, ...segments]);
     }
-  }
-
-  callPhone(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    window.location.href = 'tel:+995557556116';
   }
 
   goToServicePage(): void {

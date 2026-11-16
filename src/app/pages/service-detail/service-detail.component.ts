@@ -6,6 +6,8 @@ import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { isPlatformBrowser } from '@angular/common';
+import { IMG } from '../../shared/responsive-image';
+import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
 
 interface ServiceContent {
   id: string;
@@ -30,6 +32,8 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
 
   currentLanguage: string = 'ka';
   serviceType: string = '';
+  readonly img = IMG;
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   serviceContent?: ServiceContent;
   private subscriptions: Subscription = new Subscription();
 
@@ -416,13 +420,27 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
       keywords: this.getSEOKeywords()
     };
 
-    // Add structured data for service detail page
-    const structuredData = this.generateServiceStructuredData();
-    
-    this.seoService.updateSEO({
-      ...seoData,
-      structuredData: structuredData
-    }, this.currentLanguage);
+    this.seoService.updateSEO(seoData, this.currentLanguage);
+
+    const lang = this.currentLanguage as Lang;
+    const path = `/services/${this.serviceType}`;
+    const name = this.translate(this.serviceContent.titleKey);
+    this.seoService.setJsonLd([
+      this.seoService.serviceSchema(lang, path, name, this.translate(this.serviceContent.descKey)),
+      this.seoService.breadcrumbSchema(lang, [
+        { name: this.translate('nav.home'), path: '' },
+        { name: this.translate('nav.services'), path: '/services' },
+        { name, path },
+      ]),
+    ]);
+    this.seoService.setLcpPreload(this.heroImage, IMG.sizes.heroColumn);
+  }
+
+  /** Hero (LCP) image for the current service. */
+  get heroImage(): string {
+    return this.serviceType === 'mourning-hall'
+      ? this.mourningHallHeroImages[0]
+      : (this.serviceContent?.image ?? '');
   }
 
   private getSEOTitle(): string {
@@ -448,22 +466,6 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
     return this.serviceContent.keywords.join(', ');
   }
 
-  private generateServiceStructuredData(): any {
-    if (!this.serviceContent) return {};
-
-    return {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": this.translate(this.serviceContent.titleKey),
-      "description": this.translate(this.serviceContent.descKey),
-      "provider": {
-        "@type": "FuneralHome",
-        "name": "Ritual Service",
-        "telephone": "+995557556116"
-      }
-    };
-  }
-
   // Template methods
   translate(key: string): string {
     return this.languageService.translate(key);
@@ -480,13 +482,6 @@ export class ServiceDetailComponent implements OnInit, OnDestroy {
 
   navigateToService(relatedService: string): void {
     this.router.navigate([this.getServiceUrl(relatedService)]);
-  }
-
-  callPhone(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    window.location.href = 'tel:+995557556116';
   }
 
   // Type guard to ensure serviceContent is defined

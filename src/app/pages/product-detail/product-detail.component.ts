@@ -5,7 +5,8 @@ import { Subscription } from 'rxjs';
 import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
-import { isPlatformBrowser } from '@angular/common';
+import { IMG } from '../../shared/responsive-image';
+import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
 
 interface ProductContent {
   id: string;
@@ -31,6 +32,8 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   currentLanguage: string = 'ka';
   productType: string = '';
+  readonly img = IMG;
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   productContent?: ProductContent;
   private subscriptions: Subscription = new Subscription();
 
@@ -289,11 +292,21 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
       const seoData = {
         title: this.getSEOTitle(),
         description: this.getSEODescription(),
-        keywords: this.getSEOKeywords(),
-        structuredData: this.generateProductStructuredData()
+        keywords: this.getSEOKeywords()
       };
-      
+
       this.seoService.updateSEO(seoData, this.currentLanguage);
+
+      // No Product schema: we have no real prices, offers or reviews to publish.
+      const lang = this.currentLanguage as Lang;
+      this.seoService.setJsonLd([
+        this.seoService.breadcrumbSchema(lang, [
+          { name: this.translate('nav.home'), path: '' },
+          { name: this.translate('nav.products'), path: '/products' },
+          { name: this.translate(this.productContent.titleKey), path: `/products/${this.getProductUrl(this.productType).split('/products/')[1]}` },
+        ]),
+      ]);
+      this.seoService.setLcpPreload(this.productContent.image, IMG.sizes.heroColumn);
     }
   }
 
@@ -314,56 +327,6 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     if (!this.productContent) return '';
     
     return this.productContent.keywords.join(', ');
-  }
-
-  private generateProductStructuredData(): any {
-    if (!this.productContent) return {};
-
-    // Get current date for priceValidUntil (set to 1 year from now)
-    const currentDate = new Date();
-    const validUntilDate = new Date(currentDate.getFullYear() + 1, currentDate.getMonth(), currentDate.getDate());
-    const priceValidUntil = validUntilDate.toISOString().split('T')[0]; // Format as YYYY-MM-DD
-
-    return {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": this.translate(this.productContent.titleKey),
-      "description": this.translate(this.productContent.descKey),
-      "image": this.productContent.image,
-      "brand": {
-        "@type": "Brand",
-        "name": this.translate('header.company_name')
-      },
-      "offers": {
-        "@type": "Offer",
-        "availability": "https://schema.org/InStock",
-        "priceCurrency": "GEL",
-        "price": "500",
-        "priceValidUntil": priceValidUntil
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "reviewCount": "127",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "review": [
-        {
-          "@type": "Review",
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Customer"
-          },
-          "reviewBody": this.translate(this.productContent.descKey)
-        }
-      ]
-    };
   }
 
   translate(key: string): string {
@@ -392,11 +355,5 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     this.router.navigateByUrl(this.getProductUrl(relatedProduct));
   }
 
-  callPhone(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    window.location.href = 'tel:+995557556116';
-  }
 
 }

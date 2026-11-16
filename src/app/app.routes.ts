@@ -8,6 +8,7 @@ import { AboutComponent } from './pages/about/about.component';
 
 import { LocationsComponent } from './pages/locations/locations.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
+import { YEARS_EXPERIENCE } from './shared/site';
 
 export const routes: Routes = [
   // Georgian routes (default) - no /ka prefix
@@ -202,8 +203,8 @@ export const routes: Routes = [
         path: 'about', 
         component: AboutComponent,
         data: { 
-          title: 'ჩვენს შესახებ - 20 წლიანი გამოცდილება | რიტუალ სერვისი',
-          description: '20 წლიანი გამოცდილება სარიტუალო მომსახურებაში. პროფესიონალური დამკრძალავი ბიურო, ღირსეული მომსახურება.',
+          title: `ჩვენს შესახებ - ${YEARS_EXPERIENCE} წლიანი გამოცდილება | რიტუალ სერვისი`,
+          description: `${YEARS_EXPERIENCE} წლიანი გამოცდილება სარიტუალო მომსახურებაში. პროფესიონალური დამკრძალავი ბიურო, ღირსეული მომსახურება.`,
           keywords: 'რიტუალ სერვისი ისტორია, გამოცდილება, დამკრძალავი ბიურო, პროფესიონალური გუნდი'
         }
       },
@@ -268,7 +269,8 @@ export const routes: Routes = [
       { path: 'products/refrigeration', component: ProductDetailComponent, data: { product: 'refrigeration' }},
       { path: 'products/cemetery-accessories', component: ProductDetailComponent, data: { product: 'cemetery_accessories' }},
       { path: 'about', component: AboutComponent },
-      { path: 'locations', component: LocationsComponent }
+      { path: 'locations', component: LocationsComponent },
+      { path: '404', component: NotFoundComponent }
     ]
   },
   
@@ -316,11 +318,14 @@ export const routes: Routes = [
       { path: 'products/refrigeration', component: ProductDetailComponent, data: { product: 'refrigeration' }},
       { path: 'products/cemetery-accessories', component: ProductDetailComponent, data: { product: 'cemetery_accessories' }},
       { path: 'about', component: AboutComponent },
-      { path: 'locations', component: LocationsComponent }
+      { path: 'locations', component: LocationsComponent },
+      { path: '404', component: NotFoundComponent }
     ]
   },
   
-  // 404 page
+  // 404 page (prerendered at /404/, /en/404/, /ru/404/ and served by the web
+  // server for unknown URLs). Unknown client-side routes render it too instead
+  // of silently redirecting to the home page (that produced soft 404s).
   { path: '404', component: NotFoundComponent },
-  { path: '**', redirectTo: '' }
+  { path: '**', component: NotFoundComponent }
 ];

@@ -6,9 +6,9 @@
         <h3>{{ translate('locations.title') || 'დამკრძალავი ბიურო' }}</h3>
       </div>
       <p>{{ translate('ritual_offer') }}</p>
-      <a class="phoneFM" (click)="callPhone()">
+      <a class="phoneFM" [attr.href]="phone.tel">
         <i class="fa-solid fa-phone"></i>
-        <span>+(995) 555 755 61 16</span>
+        <span>{{ phone.display }}</span>
       </a>
     </div>
     
@@ -42,7 +42,7 @@
           <i class="fa-solid fa-building"></i>
         </div>
         <div class="location-details">
-          <h4>{{ translate('locations.saburtalo_title') || 'საბურთალო' }}</h4>
+          <h4>{{ translate('locations.jikia') }}</h4>
           <p>{{ translate('saburtalo_address') }}</p>
         </div>
       </div>

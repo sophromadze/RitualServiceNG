@@ -1,6 +1,10 @@
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { isPlatformBrowser } from '@angular/common';
+import { PlatformLocation } from '@angular/common';
+import { PHONE_DISPLAY, YEARS_EXPERIENCE, ruYears, parseUrl } from '../shared/site';
+
+const Y = YEARS_EXPERIENCE;
+const RU_Y = `${YEARS_EXPERIENCE} ${ruYears(YEARS_EXPERIENCE)}`;
 
 export interface Translation {
   [key: string]: string | Translation;
@@ -15,6 +19,15 @@ export class LanguageService {
 
   private translations: { [lang: string]: Translation } = {
     ka: {
+
+      // Service detail pages - shared "why us" / contact block
+      'services.why_choose_us': 'რატომ რიტუალ სერვისი?',
+      'services.experience_20_years': `${Y} წლიანი გამოცდილება სარიტუალო მომსახურებაში`,
+      'services.service_24_7': 'ვმუშაობთ 24/7 — დღე-ღამის ნებისმიერ დროს',
+      'services.professional_team': 'გამოცდილი, პროფესიონალი გუნდი',
+      'services.individual_approach': 'ინდივიდუალური მიდგომა ყველა ოჯახის მიმართ',
+      'services.contact_info': 'ჩვენი ფილიალები თბილისში',
+      'locations.jikia': 'ჯიქია',
       // Header & Navigation
       'nav.home': 'დამკრძალავი ბიურო - მთავარი',
       'nav.home_short': 'მთავარი',
@@ -61,7 +74,7 @@ export class LanguageService {
       'home.ritual_products': 'სარიტუალო პროდუქცია',
       'home.branches_tbilisi': 'ფილიალები თბილისში',
       'home.why_leaders': 'რატომ ვართ ლიდერები',
-      'home.20_years_experience': '20 წლიანი გამოცდილება',
+      'home.20_years_experience': `${Y} წლიანი გამოცდილება`,
       'home.burial_field': 'დაკრძალვის სფეროში',
       'home.mourning_ceremonies': 'სამგლოვიარო ცერემონიების',
       'home.burial_services': 'დასაფლავების მომსახურება',
@@ -113,8 +126,7 @@ export class LanguageService {
       
 
       
-      'header.phone': '+995 557 55 61 16',
-
+      'header.phone': `${PHONE_DISPLAY}`,
       // Common SEO Terms
       'seo.funeral_services': 'დაკრძალვის სერვისები',
       'seo.burial_services': 'დასაფლავების მომსახურება',
@@ -151,7 +163,7 @@ export class LanguageService {
       'locations.saburtalo_title': 'საბურთალო',
 
       // About & Experience
-      'about.20_years_experience': '20 წლიანი გამოცდილება',
+      'about.20_years_experience': `${Y} წლიანი გამოცდილება`,
       'about.professional_team': 'პროფესიონალური გუნდი',
       'about.individual_approach': 'ინდივიდუალური მიდგომა',
       'about.quality_service': 'ხარისხიანი მომსახურება',
@@ -193,7 +205,7 @@ export class LanguageService {
       // Why Choose Us Section
       'why_choose.title': 'რატომ ვართ ლიდერები?',
       'why_choose.subtitle': 'პროფესიონალური გუნდი',
-      'why_choose.experience': '20 წლიანი გამოცდილება',
+      'why_choose.experience': `${Y} წლიანი გამოცდილება`,
       'why_choose.quality': 'ხარისხიანი მომსახურება',
       'why_choose.individual_approach': 'ინდივიდუალური მიდგომა',
       'why_choose.agent_visit': 'აგენტის მოწვევა',
@@ -201,11 +213,6 @@ export class LanguageService {
       // About Page
       'about.hero.title': 'რიტუალ სერვისის შესახებ',
       'about.hero.title_new': 'ჩვენს შესახებ',
-      
-      'about.how_created.title': 'როგორ შეიქმნა',
-      'about.how_created.description1': '1995 წელს პეტროვების ოჯახმა დააარსა რიტუალ სერვისი, როგორც პატარა ადგილობრივი დამკრძალავი ბიურო მარტივი მისიით: ოჯახებს ღირსეული და პატივისცემული სარიტუალო მომსახურების მიწოდება მათი ყველაზე რთულ დროში. რაც ერთი ფილიალით დაიწყო, გადაიქცა რეგიონის ერთ-ერთ ყველაზე სანდო სარიტუალო მომსახურებად.',
-      'about.how_created.description2': 'ჩვენი მოგზაურობა დაიწყო მაშინ, როცა პეტროვების ოჯახმა განიცადა ნაცნობის დაკარგვა და აღმოაჩინა, რომ არსებულ მომსახურებას აკლდა პირადი შეხება და კულტურული მგრძნობელობა, რაც ოჯახებს ნამდვილად სჭირდებოდათ. ეს პირადი გამოცდილება გახდა ჩვენი კომპანიის ფილოსოფიის საფუძველი - ყველა ოჯახთან ისე ვექცევით, თითქოს ჩვენი საკუთარი ოჯახი იყოს.',
-      'about.how_created.image_alt': 'ჩვენი თავმოყრილი დასაწყისი',
       
       'about.what_offer.title': 'რას ვთავაზობთ',
       'about.what_offer.title_new': 'რას გთავაზობთ',
@@ -244,7 +251,7 @@ export class LanguageService {
       'why_choose_ritual.compassion_support.desc': 'ჩვენ არ ვართ მხოლოდ სერვისის მიმწოდებლები - ვართ ადამიანები, რომლებიც თქვენს გვერდით დგანან. ჩვენ გვესმის თქვენი ტკივილი და პატივისცემით ვეკიდებით თითოეულ დეტალს.',
       'why_choose_ritual.experience_trust.title': 'გამოცდილება და ნდობა',
       'why_choose_ritual.experience_trust.desc': 'მრავალი ოჯახი უკვე გვენდო და ჩვენ დავამტკიცეთ, რომ შესაძლებელია ცერემონიის გამართვა ღირსეულად, მოკრძალებულად და ყოველგვარი ზედმეტი ხარჯის გარეშე. ჩვენთან ყველაფერი წარიმართება მშვიდად, მოწესრიგებულად და ადამიანურად. თქვენზე ზრუნვა - ჩვენი მთავარი პასუხისმგებლობაა.',
-      'why_choose_ritual.years_experience.title': '15 წლიანი გამოცდილება',
+      'why_choose_ritual.years_experience.title': `${Y} წლიანი გამოცდილება`,
       'why_choose_ritual.years_experience.desc': 'ჩვენი გამოცდილება გვაძლევს საშძუალებას ვუზრუნველყოთ ღირსეული და პროფესიონალური სარიტუალო მოსმახურება.',
       'why_choose_ritual.support_24_7.title': '24/7 მხარდაჭერა',
       'why_choose_ritual.support_24_7.desc': 'ჩვენი გუნდი მზად არის დაგეხმაროთ ნებისმიერ დროს და დღეს, უზრუნველყოს სრაფი მომსახურება.',
@@ -254,7 +261,7 @@ export class LanguageService {
       // What Makes Us Different Section
       'what_makes_us.title': 'რა გვხდის ჩვენ გამორჩეულს',
       'what_makes_us.professionalism.title': 'პროფესიონალიზმი და გამოცდილება',
-      'what_makes_us.professionalism.desc': 'მრავალწლიანი გამოცდილება და ნდობა - დამკრძალავი ბიურო "Ritual service" 15 წელია ფუნქციონირებს, შესაბამისად გამოცდილება გვაძლევს საშუალებას შევინარჩუნოთ ორგანიზებულობა. ჩვენი მიზანია, ადამიანებს დავეხმაროთ ცხოვრების ყველაზე რთულ მომენტში - მშვიდად, ღირსეულად ჩაატარონ სარიტუალო პროცესი.',
+      'what_makes_us.professionalism.desc': `მრავალწლიანი გამოცდილება და ნდობა - დამკრძალავი ბიურო "Ritual service" ${Y} წელია ფუნქციონირებს, შესაბამისად გამოცდილება გვაძლევს საშუალებას შევინარჩუნოთ ორგანიზებულობა. ჩვენი მიზანია, ადამიანებს დავეხმაროთ ცხოვრების ყველაზე რთულ მომენტში - მშვიდად, ღირსეულად ჩაატარონ სარიტუალო პროცესი.`,
       'what_makes_us.trust.title': 'სანდო და გამჭირვალე მომსახურება',
       'what_makes_us.trust.desc': 'ჩვენ მზად ვართ 24 საათის განმავლობაში, კვირაში 7 დღე, რათა დაგეხმაროთ ყველა თქვენი სერვისის მოწყობაში და სპეციალიზირდეთ მემორიალური სერვისების მიწოდებაში ცხოვრების ყველა ფენის ადამიანებისთვის.',
       'what_makes_us.care.title': 'თანაგრძნობა, განსაკუთრებული ზრუნვა',
@@ -615,9 +622,9 @@ export class LanguageService {
       'services.microbus_service.final_message': 'დაგვიკავშირდით და ჩვენ ვიზრუნებთ სტუმართა მარტივ და უსაფრთხო გადაადგილებაზე. 24/7 გამოძახება.',
       'services.hall_service.title': 'დარბაზი',
       'services.hall_service.description': 'გთავაზობთ სრულად აღჭურვილ დარბაზს, სადაც შეგიძლიათ შეხვდეთ და მიიღოთ სტუმრები დაკრძალვის შემდეგ მშვიდ, მოწესრიგებულ და სოლიდურ გარემოში.',
-      'services.hall_service.long_description': 'გთავაზობთ სრულად აღჭურვილ დარბაზს, სადაც შეგიძლიათ შეხვდეთ და მიიღოთ სტუმრები დაკრძალვის შემდეგ მშვიდ, მოწესრიგებულ და სოლიდურ გარემოში. ჩვენი დარბაზი შექმნილია იმისთვის, რომ ეს მძიმე წუთებში შეძლოთ ყველა სერვისის ერთ სივრცეში მიღება. წინასწარ დაჯავშნა აუცილებელია დაგვიკავშირდით ნომერზე +995 557 55 61 16.',
+      'services.hall_service.long_description': `გთავაზობთ სრულად აღჭურვილ დარბაზს, სადაც შეგიძლიათ შეხვდეთ და მიიღოთ სტუმრები დაკრძალვის შემდეგ მშვიდ, მოწესრიგებულ და სოლიდურ გარემოში. ჩვენი დარბაზი შექმნილია იმისთვის, რომ ეს მძიმე წუთებში შეძლოთ ყველა სერვისის ერთ სივრცეში მიღება. წინასწარ დაჯავშნა აუცილებელია დაგვიკავშირდით ნომერზე ${PHONE_DISPLAY}.`,
       'services.hall_service.process_1': 'საბანკეტო დარბაზი',
-      'services.hall_service.process_2': 'ჩვენი დარბაზი შექმნილია იმისთვის, რომ ეს მძიმე წუთებში შეძლოთ ყველა სერვისის ერთ სივრცეში მიღება. წინასწარ დაჯავშნა აუცილებელია დაგვიკავშირდით ნომერზე +995 557 55 61 16.',
+      'services.hall_service.process_2': `ჩვენი დარბაზი შექმნილია იმისთვის, რომ ეს მძიმე წუთებში შეძლოთ ყველა სერვისის ერთ სივრცეში მიღება. წინასწარ დაჯავშნა აუცილებელია დაგვიკავშირდით ნომერზე ${PHONE_DISPLAY}.`,
       'services.hall_service.feature_1': 'კომფორტული სივრცე',
       'services.hall_service.feature_2': 'ყველა საჭირო ინფრასტრუქტურით უზრუნველყოფილი',
       'services.hall_service.feature_3': 'მოსახერხებელი მდებარეობა',
@@ -675,6 +682,15 @@ export class LanguageService {
     },
 
     en: {
+
+      // Service detail pages - shared "why us" / contact block
+      'services.why_choose_us': 'Why Ritual Service?',
+      'services.experience_20_years': `${Y} years of experience in funeral services`,
+      'services.service_24_7': 'Available 24/7, day and night',
+      'services.professional_team': 'An experienced, professional team',
+      'services.individual_approach': 'A personal approach to every family',
+      'services.contact_info': 'Our branches in Tbilisi',
+      'locations.jikia': 'Jikia',
       // Header & Navigation
       'nav.home': 'Funeral Home - Home',
       'nav.home_short': 'Home',
@@ -721,7 +737,7 @@ export class LanguageService {
       'home.ritual_products': 'Ritual Products',
       'home.branches_tbilisi': 'Branches in Tbilisi',
       'home.why_leaders': 'Why We Are Leaders',
-      'home.20_years_experience': '20 Years of Experience',
+      'home.20_years_experience': `${Y} Years of Experience`,
       'home.burial_field': 'in the burial field',
       'home.mourning_ceremonies': 'mourning ceremonies',
       'home.burial_services': 'burial services',
@@ -770,8 +786,7 @@ export class LanguageService {
       'products.shrouds': 'Shrouds',
       'products.refrigeration': 'Refrigeration',
       'products.cemetery_accessories': 'Cemetery Accessories',
-      'header.phone': '+995 557 55 61 16',
-
+      'header.phone': `${PHONE_DISPLAY}`,
       // Common SEO Terms
       'seo.funeral_services': 'Funeral Services',
       'seo.burial_services': 'Burial Services',
@@ -808,7 +823,7 @@ export class LanguageService {
       'locations.saburtalo_title': 'Saburtalo',
 
       // About & Experience
-      'about.20_years_experience': '20 Years of Experience',
+      'about.20_years_experience': `${Y} Years of Experience`,
       'about.professional_team': 'Professional Team',
       'about.individual_approach': 'Individual Approach',
       'about.quality_service': 'Quality Service',
@@ -850,7 +865,7 @@ export class LanguageService {
       // Why Choose Us Section
       'why_choose.title': 'Why Choose Ritual Service?',
       'why_choose.subtitle': 'Professional Team',
-      'why_choose.experience': '20 Years of Experience',
+      'why_choose.experience': `${Y} Years of Experience`,
       'why_choose.quality': 'Quality Service',
       'why_choose.individual_approach': 'Individual Approach',
       'why_choose.agent_visit': 'Agent Visit',
@@ -858,11 +873,6 @@ export class LanguageService {
       // About Page
       'about.hero.title': 'About RitualService',
       'about.hero.title_new': 'About Us',
-      
-      'about.how_created.title': 'How We Created',
-      'about.how_created.description1': 'Founded in 1995 by the Petrov family, RitualService began as a small local funeral home with a simple mission: to provide dignified and respectful funeral services to families during their most difficult times. What started as a single location has grown into one of the most trusted names in funeral services across the region.',
-      'about.how_created.description2': 'Our journey began when the Petrov family experienced the loss of a loved one and found that existing services lacked the personal touch and cultural sensitivity that families truly needed. This personal experience became the foundation of our company\'s philosophy - treating every family as if they were our own.',
-      'about.how_created.image_alt': 'Our humble beginnings',
       
       'about.what_offer.title': 'What We Offer',
       'about.what_offer.title_new': 'What We Offer',
@@ -901,7 +911,7 @@ export class LanguageService {
       'why_choose_ritual.compassion_support.desc': 'We are not just service providers - we are people who stand by your side. We understand your pain and treat every detail with respect.',
       'why_choose_ritual.experience_trust.title': 'Experience and Trust',
       'why_choose_ritual.experience_trust.desc': 'Many families already trust us and we have proven that it is possible to conduct ceremonies with dignity, modesty, and without any unnecessary expenses. Everything with us will proceed peacefully, orderly, and humanely. Taking care of you is our main responsibility.',
-      'why_choose_ritual.years_experience.title': '15 Years of Experience',
+      'why_choose_ritual.years_experience.title': `${Y} Years of Experience`,
       'why_choose_ritual.years_experience.desc': 'Our experience enables us to provide dignified and professional ritual services.',
       'why_choose_ritual.support_24_7.title': '24/7 Support',
       'why_choose_ritual.support_24_7.desc': 'Our team is ready to help you at any time and day, providing prompt service.',
@@ -912,7 +922,7 @@ export class LanguageService {
       // What Makes Us Different Section
       'what_makes_us.title': 'What Makes Us Different',
       'what_makes_us.professionalism.title': 'Professionalism and Experience',
-      'what_makes_us.professionalism.desc': 'Years of experience and trust - "Ritual Service" funeral bureau has been operating for 15 years, so experience allows us to maintain organization. Our goal is to help people in life\'s most difficult moment - to conduct the ritual process peacefully and with dignity.',
+      'what_makes_us.professionalism.desc': `Years of experience and trust - "Ritual Service" funeral bureau has been operating for ${Y} years, so experience allows us to maintain organization. Our goal is to help people in life's most difficult moment - to conduct the ritual process peacefully and with dignity.`,
       'what_makes_us.trust.title': 'Reliable and Transparent Service',
       'what_makes_us.trust.desc': 'We are ready 24 hours a day, 7 days a week to help you organize all your services and specialize in providing memorial services for people of all walks of life.',
       'what_makes_us.care.title': 'Compassion, Special Care',
@@ -1273,9 +1283,9 @@ export class LanguageService {
       'services.microbus_service.final_message': 'Contact us and we will take care of easy and safe movement of guests. 24/7 call service.',
       'services.hall_service.title': 'Hall',
       'services.hall_service.description': 'We offer a fully equipped hall where you can meet and receive guests after the funeral in a peaceful, orderly, and dignified environment.',
-      'services.hall_service.long_description': 'We offer a fully equipped hall where you can meet and receive guests after the funeral in a peaceful, orderly, and dignified environment. Our hall is designed so that in these difficult moments you can receive all services in one space. Advance booking is required, contact us at +995 557 55 61 16.',
+      'services.hall_service.long_description': `We offer a fully equipped hall where you can meet and receive guests after the funeral in a peaceful, orderly, and dignified environment. Our hall is designed so that in these difficult moments you can receive all services in one space. Advance booking is required, contact us at ${PHONE_DISPLAY}.`,
       'services.hall_service.process_1': 'Banquet Hall',
-      'services.hall_service.process_2': 'Our hall is designed so that in these difficult moments you can receive all services in one space. Advance booking is required, contact us at +995 557 55 61 16.',
+      'services.hall_service.process_2': `Our hall is designed so that in these difficult moments you can receive all services in one space. Advance booking is required, contact us at ${PHONE_DISPLAY}.`,
       'services.hall_service.feature_1': 'Comfortable space',
       'services.hall_service.feature_2': 'Equipped with all necessary infrastructure',
       'services.hall_service.feature_3': 'Convenient location',
@@ -1333,6 +1343,15 @@ export class LanguageService {
     },
 
     ru: {
+
+      // Service detail pages - shared "why us" / contact block
+      'services.why_choose_us': 'Почему Ритуал Сервис?',
+      'services.experience_20_years': `${RU_Y} опыта в ритуальных услугах`,
+      'services.service_24_7': 'Работаем 24/7, днём и ночью',
+      'services.professional_team': 'Опытная профессиональная команда',
+      'services.individual_approach': 'Индивидуальный подход к каждой семье',
+      'services.contact_info': 'Наши филиалы в Тбилиси',
+      'locations.jikia': 'Джикия',
       // Header & Navigation
       'nav.home': 'Похоронный дом - Главная',
       'nav.home_short': 'Главная',
@@ -1396,8 +1415,7 @@ export class LanguageService {
       'products.shrouds': 'Саваны',
       'products.refrigeration': 'Холодильники',
       'products.cemetery_accessories': 'Кладбищенские аксессуары',
-      'header.phone': '+995 557 55 61 16',
-
+      'header.phone': `${PHONE_DISPLAY}`,
       // Common SEO Terms
       'seo.funeral_services': 'Ритуальные услуги',
       'seo.burial_services': 'Похоронные услуги',
@@ -1422,11 +1440,11 @@ export class LanguageService {
       'contact.24_7_service': '24/7 обслуживание',
       'locations.tbilisi_branches': 'Филиалы в Тбилиси',
       'locations.gldani': 'Глдани - ул. Гр. Ошкели, 4',
-      'locations.dighomi': 'Дигоми - ул. Нодара Бохлуа, 14',
+      'locations.dighomi': 'Дигоми - ул. Нодара Бохуа, 14',
       'locations.jiqia': 'Джикия - ул. Александра Иоселиани, 96',
       'ritual_offer': '"Ритуал Сервис" предлагает бесплатную первичную консультацию, после которой, при желании, наш ритуальный агент приедет к вам на место.',
       'gldani_address': 'ул. Гр. Ошкели, 4, Тбилиси',
-      'dighomi_address': 'ул. Нодара Бохлуа, 14, Тбилиси',
+      'dighomi_address': 'ул. Нодара Бохуа, 14, Тбилиси',
       'saburtalo_address': 'ул. Александра Иоселиани, 96, Тбилиси',
       'locations.title': 'Похоронный дом',
       'locations.gldani_title': 'Глдани',
@@ -1434,7 +1452,7 @@ export class LanguageService {
       'locations.saburtalo_title': 'Сабуртало',
 
       // About & Experience
-      'about.20_years_experience': '20 лет опыта',
+      'about.20_years_experience': `${RU_Y} опыта`,
       'about.professional_team': 'Профессиональная команда',
       'about.individual_approach': 'Индивидуальный подход',
       'about.quality_service': 'Качественное обслуживание',
@@ -1474,7 +1492,7 @@ export class LanguageService {
       // Why Choose Us Section
       'why_choose.title': 'Почему стоит выбрать Ритуал Сервис?',
       'why_choose.subtitle': 'Профессиональная команда',
-      'why_choose.experience': '20 лет опыта',
+      'why_choose.experience': `${RU_Y} опыта`,
       'why_choose.quality': 'Качественное обслуживание',
       'why_choose.individual_approach': 'Индивидуальный подход',
       'why_choose.agent_visit': 'Визит агента',
@@ -1482,12 +1500,6 @@ export class LanguageService {
       // About Page
       'about.hero.title': 'О Ритуал Сервисе',
       'about.hero.title_new': 'О нас',
-      'about.hero.subtitle': 'Предоставляем сострадательные и профессиональные похоронные услуги с 1995 года',
-      
-      'about.how_created.title': 'Как мы создавались',
-      'about.how_created.description1': 'Основанная в 1995 году семьей Петровых, Ритуал Сервис начал как небольшой местный похоронный дом с простой миссией: предоставлять достойные и уважительные похоронные услуги семьям в их самые трудные времена. То, что начиналось как одно место, выросло в одно из самых доверенных имен в похоронных услугах по всему региону.',
-      'about.how_created.description2': 'Наш путь начался, когда семья Петровых пережила потерю близкого человека и обнаружила, что существующие услуги не хватало личного подхода и культурной чувствительности, которые действительно нужны семьям. Этот личный опыт стал основой философии нашей компании - относиться к каждой семье так, как если бы это была наша собственная семья.',
-      'about.how_created.image_alt': 'Наши скромные начинания',
       
       'about.what_offer.title': 'Что мы предлагаем',
       'about.what_offer.title_new': 'Что мы предлагаем',
@@ -1526,7 +1538,7 @@ export class LanguageService {
       'why_choose_ritual.compassion_support.desc': 'Мы не просто поставщики услуг - мы люди, которые стоят рядом с вами. Мы понимаем вашу боль и относимся к каждой детали с уважением.',
       'why_choose_ritual.experience_trust.title': 'Опыт и доверие',
       'why_choose_ritual.experience_trust.desc': 'Многие семьи уже доверяют нам, и мы доказали, что возможно провести церемонию достойно, скромно и без каких-либо лишних расходов. С нами все пройдет спокойно, организованно и по-человечески. Забота о вас - наша главная ответственность.',
-      'why_choose_ritual.years_experience.title': '15 лет опыта',
+      'why_choose_ritual.years_experience.title': `${RU_Y} опыта`,
       'why_choose_ritual.years_experience.desc': 'Наш опыт позволяет нам обеспечить достойное и профессиональное ритуальное обслуживание.',
       'why_choose_ritual.support_24_7.title': '24/7 поддержка',
       'why_choose_ritual.support_24_7.desc': 'Наша команда готова помочь вам в любое время и день, обеспечивая оперативное обслуживание.',
@@ -1536,7 +1548,7 @@ export class LanguageService {
       // What Makes Us Different Section
       'what_makes_us.title': 'Что делает нас особенными',
       'what_makes_us.professionalism.title': 'Профессионализм и опыт',
-      'what_makes_us.professionalism.desc': 'Многолетний опыт и доверие - похоронное бюро "Ritual Service" функционирует уже 15 лет, поэтому опыт позволяет нам поддерживать организованность. Наша цель - помочь людям в самый сложный момент жизни - провести ритуальный процесс спокойно и достойно.',
+      'what_makes_us.professionalism.desc': `Многолетний опыт и доверие - похоронное бюро "Ritual Service" функционирует уже ${RU_Y}, поэтому опыт позволяет нам поддерживать организованность. Наша цель - помочь людям в самый сложный момент жизни - провести ритуальный процесс спокойно и достойно.`,
       'what_makes_us.trust.title': 'Надежное и прозрачное обслуживание',
       'what_makes_us.trust.desc': 'Мы готовы 24 часа в сутки, 7 дней в неделю помочь вам организовать все ваши услуги и специализируемся на предоставлении мемориальных услуг для людей всех слоев общества.',
       'what_makes_us.care.title': 'Сострадание, особая забота',
@@ -1899,9 +1911,9 @@ export class LanguageService {
       'services.microbus_service.final_message': 'Свяжитесь с нами, и мы позаботимся о легком и безопасном передвижении гостей. Вызов 24/7.',
       'services.hall_service.title': 'Зал',
       'services.hall_service.description': 'Мы предлагаем полностью оборудованный зал, где вы можете встретить и принять гостей после похорон в спокойной, упорядоченной и достойной обстановке.',
-      'services.hall_service.long_description': 'Мы предлагаем полностью оборудованный зал, где вы можете встретить и принять гостей после похорон в спокойной, упорядоченной и достойной обстановке. Наш зал создан для того, чтобы в эти тяжелые моменты вы могли получить все услуги в одном пространстве. Предварительное бронирование обязательно, свяжитесь с нами по номеру +995 557 55 61 16.',
+      'services.hall_service.long_description': `Мы предлагаем полностью оборудованный зал, где вы можете встретить и принять гостей после похорон в спокойной, упорядоченной и достойной обстановке. Наш зал создан для того, чтобы в эти тяжелые моменты вы могли получить все услуги в одном пространстве. Предварительное бронирование обязательно, свяжитесь с нами по номеру ${PHONE_DISPLAY}.`,
       'services.hall_service.process_1': 'Банкетный зал',
-      'services.hall_service.process_2': 'Наш зал создан для того, чтобы в эти тяжелые моменты вы могли получить все услуги в одном пространстве. Предварительное бронирование обязательно, свяжитесь с нами по номеру +995 557 55 61 16.',
+      'services.hall_service.process_2': `Наш зал создан для того, чтобы в эти тяжелые моменты вы могли получить все услуги в одном пространстве. Предварительное бронирование обязательно, свяжитесь с нами по номеру ${PHONE_DISPLAY}.`,
       'services.hall_service.feature_1': 'Комфортное пространство',
       'services.hall_service.feature_2': 'Обеспечено всей необходимой инфраструктурой',
       'services.hall_service.feature_3': 'Удобное расположение',
@@ -1959,50 +1971,19 @@ export class LanguageService {
     }
   };
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
-    // Set initial language based on URL or browser preference
-    this.initializeLanguage();
-  }
-
-  private initializeLanguage(): void {
-    let language = 'ka'; // default
-
-    if (isPlatformBrowser(this.platformId)) {
-      try {
-        const urlPath = window.location.pathname;
-        
-        if (urlPath.startsWith('/en')) {
-          language = 'en';
-        } else if (urlPath.startsWith('/ru')) {
-          language = 'ru';
-        } else {
-          // Default to Georgian for root path and any other paths
-          language = 'ka';
-          // Try to get from localStorage
-          const savedLanguage = localStorage.getItem('selectedLanguage');
-          if (savedLanguage && this.translations[savedLanguage]) {
-            language = savedLanguage;
-          }
-        }
-      } catch (error) {
-        // Fallback to default
-        language = 'ka';
-      }
-    }
-
-    this.setLanguage(language);
+  constructor(private platformLocation: PlatformLocation) {
+    // The language is determined ONLY by the URL (no /ka/ prefix = Georgian,
+    // /en/ = English, /ru/ = Russian). PlatformLocation works both during
+    // prerender and in the browser, so the server-rendered HTML and the first
+    // client render always use the same language (no flash, no hydration
+    // mismatch). A previously stored preference is no longer applied: it
+    // made "/" render in English/Russian for returning visitors.
+    this.currentLanguageSubject.next(parseUrl(this.platformLocation.pathname).lang);
   }
 
   setLanguage(language: string): void {
-    if (this.translations[language]) {
+    if (this.translations[language] && this.currentLanguageSubject.value !== language) {
       this.currentLanguageSubject.next(language);
-      if (isPlatformBrowser(this.platformId)) {
-        try {
-          localStorage.setItem('selectedLanguage', language);
-        } catch (error) {
-          // Silently handle localStorage error
-        }
-      }
     }
   }
 
@@ -2045,186 +2026,4 @@ export class LanguageService {
     return Object.keys(this.translations);
   }
 
-  // Get language-specific content for SEO
-  getSEOContent(contentType: 'services' | 'products' | 'about' | 'contact', language?: string): any {
-    const lang = language || this.getCurrentLanguage();
-    
-    const seoContent = {
-      services: {
-        ka: {
-          title: 'მომსახურება - სრული სარიტუალო მომსახურება | რიტუალ სერვისი',
-          description: 'სრული სარიტუალო მომსახურება: ბალზამირება, კატაფალკი, ქვაზე ხატვა, გადასვენება, საპანაშვიდე დარბაზი, მიცვალებულის ჩაცმა.',
-          keywords: 'დაკრძალვის სერვისები, ბალზამირება, კატაფალკები, ქვაზე ხატვა, გადასვენება, damkrdzalavi biuro, მიცვალებულის ჩაცმა, საფლავის მოპირკეთება',
-          h1: 'სარიტუალო მომსახურება - დამკრძალავი ბიურო',
-          services: [
-            { name: 'ბალზამირება, გრიმი, ჩაცმა', url: '/services/embalming-dressing', desc: 'პროფესიონალური ბალზამირება, გრიმი და მიცვალებულის ჩაცმა' },
-            { name: 'კატაფალკები', url: '/services/hearse', desc: 'კატაფალკების მომსახურება ყველა მიმართულებით' },
-            { name: 'გადასვენება', url: '/services/transportation', desc: 'მიცვალებულის გადასვენება რაიონში და საზღვარგარეთ' },
-
-          ]
-        },
-        en: {
-          title: 'Services - Complete Funeral Services | Ritual Service',
-          description: 'Complete funeral services: embalming, hearse, stone engraving, transportation, mourning hall, dressing and preparation.',
-          keywords: 'funeral services, embalming, hearse, stone engraving, transportation, funeral home, dressing and preparation, grave decoration',
-          h1: 'Professional Funeral Services',
-          services: [
-            { name: 'Embalming, Makeup, Dressing', url: '/en/services/embalming-dressing', desc: 'Professional embalming, makeup and dressing of the deceased' },
-            { name: 'Hearse Service', url: '/en/services/hearse', desc: 'Hearse services in all directions' },
-            { name: 'Transportation', url: '/en/services/transportation', desc: 'Transportation locally and internationally' },
-
-          ]
-        },
-        ru: {
-          title: 'Услуги - Полный комплекс ритуальных услуг | Ритуал Сервис',
-          description: 'Полный комплекс ритуальных услуг: бальзамирование, катафалк, роспись на камне, перевозка, траурный зал, одевание усопшего.',
-          keywords: 'ритуальные услуги, бальзамирование, катафалк, роспись на камне, перевозка покойного, похоронный дом, одевание усопшего, благоустройство могил',
-          h1: 'Профессиональные ритуальные услуги',
-          services: [
-            { name: 'Бальзамирование, грим, одевание', url: '/ru/services/embalming-dressing', desc: 'Профессиональное бальзамирование, грим и одевание усопшего' },
-            { name: 'Услуги катафалка', url: '/ru/services/hearse', desc: 'Услуги катафалка во всех направлениях' },
-            { name: 'Перевозка', url: '/ru/services/transportation', desc: 'Перевозка по региону и за границу' },
-
-          ]
-        }
-      },
-      
-      products: {
-        ka: {
-                  title: 'პროდუქცია - სასახლეები, სუდარები, სასახლე მაცივრები | რიტუალ სერვისი',
-        description: 'ხარისხიანი სარიტუალო პროდუქცია: სასახლეები, სუდარები, სასახლე მაცივრები. ფართო არჩევანი, მაღალი ხარისხი.',
-        keywords: 'სასახლეები, სუდარები, სასახლე მაცივრები, sasaxleebi, sudarebi, sasaxle macivrebi, კუბო, სარიტუალო პროდუქცია',
-          h1: 'სარიტუალო პროდუქცია',
-          products: [
-                    { name: 'სასახლეები', url: '/products/coffins', desc: 'ხარისხიანი სასახლეები ყველა სტილში' },
-        { name: 'სუდარები', url: '/products/shrouds', desc: 'ტრადიციული და თანამედროვე სუდარები' },
-                          { name: 'სასახლე მაცივრები', url: '/products/refrigeration', desc: 'სასახლე-მაცივრები ხანგრძლივი შენახვისთვის' }
-          ]
-        },
-        en: {
-          title: 'Products - Coffins, Shrouds, Refrigeration | Ritual Service',
-          description: 'Quality funeral products: coffins, shrouds, refrigeration. Wide selection, high quality.',
-          keywords: 'coffins, shrouds, refrigeration, funeral products, caskets, burial products',
-          h1: 'Funeral Products',
-          products: [
-            { name: 'Coffins', url: '/en/products/coffins', desc: 'Quality coffins in all styles' },
-            { name: 'Shrouds', url: '/en/products/shrouds', desc: 'Traditional and modern shrouds' },
-            { name: 'Refrigeration', url: '/en/products/refrigeration', desc: 'Coffin refrigeration for long-term preservation' }
-          ]
-        },
-        ru: {
-          title: 'Продукция - Гробы, Саваны, Холодильники | Ритуал Сервис',
-          description: 'Качественная ритуальная продукция: гробы, саваны, холодильники. Широкий выбор, высокое качество.',
-          keywords: 'гробы, саваны, холодильники, ритуальная продукция, гробы-холодильники, похоронная продукция',
-          h1: 'Ритуальная продукция',
-          products: [
-            { name: 'Гробы', url: '/ru/products/coffins', desc: 'Качественные гробы во всех стилях' },
-            { name: 'Саваны', url: '/ru/products/shrouds', desc: 'Традиционные и современные саваны' },
-            { name: 'Холодильники', url: '/ru/products/refrigeration', desc: 'Гробы-холодильники для длительного хранения' }
-          ]
-        }
-      },
-
-      about: {
-        ka: {
-          title: 'ჩვენს შესახებ - 20 წლიანი გამოცდილება | რიტუალ სერვისი',
-          description: '20 წლიანი გამოცდილება სარიტუალო მომსახურებაში. პროფესიონალური დამკრძალავი ბიურო.',
-          keywords: 'რიტუალ სერვისი ისტორია, გამოცდილება, damkrdzalavi biuro',
-          h1: 'ჩვენს შესახებ - რიტუალ სერვისი'
-        },
-        en: {
-          title: 'About Us - 20 Years Experience | Ritual Service',
-          description: '20 years of experience in funeral services. Professional funeral home.',
-          keywords: 'Ritual Service history, experience, funeral home',
-          h1: 'About Ritual Service'
-        },
-        ru: {
-          title: 'О нас - 20 лет опыта | Ритуал Сервис',
-          description: '20 лет опыта в ритуальных услугах. Профессиональный похоронный дом.',
-          keywords: 'история Ритуал Сервис, опыт, похоронный дом',
-          h1: 'О Ритуал Сервис'
-        }
-      },
-      
-      contact: {
-        ka: {
-          title: 'კონტაქტი - 24/7 მომსახურება | რიტუალ სერვისი',
-          description: 'დაგვიკავშირდით 24/7. პროფესიონალური კონსულტაცია, სწრაფი რეაგირება.',
-          keywords: 'კონტაქტი, 24/7 მომსახურება, damkrdzalavi biuro',
-          h1: 'კონტაქტი - რიტუალ სერვისი'
-        },
-        en: {
-          title: 'Contact - 24/7 Service | Ritual Service',
-          description: 'Contact us 24/7. Professional consultation, quick response.',
-          keywords: 'contact, 24/7 service, funeral home',
-          h1: 'Contact Ritual Service'
-        },
-        ru: {
-          title: 'Контакт - 24/7 обслуживание | Ритуал Сервис',
-          description: 'Свяжитесь с нами 24/7. Профессиональная консультация, быстрый ответ.',
-          keywords: 'контакт, 24/7 обслуживание, похоронный дом',
-          h1: 'Контакт Ритуал Сервис'
-        }
-      },
-      
-    };
-
-    return (seoContent[contentType] as any)[lang] || seoContent[contentType]['ka'];
-  }
-
-  // Get formatted keywords for different pages
-  getKeywordsByPage(page: string, language?: string): string[] {
-    const lang = language || this.getCurrentLanguage();
-    
-    const pageKeywords = {
-      home: {
-        ka: [
-          'დამკრძალავი ბიურო', 'სარიტუალო სახლი', 'ბალზამირება', 'კატაფალკი', 
-          'ქვაზე ხატვა', 'გადასვენება', 'damkrdzalavi biuro', 'მიცვალებულის ჩაცმა',
-          'საფლავის მოპირკეთება', 'ფერადი სურათის დამზადება', 'ლითონის ასოებით წარწერა',
-          'რიტუალ სერვისი', 'დაკრძალვის სერვისები', 'სამგლოვიარო ცერემონიები'
-        ],
-        en: [
-          'funeral home', 'funeral services', 'embalming', 'hearse', 'stone engraving', 
-          'transportation', 'burial services', 'memorial services', 'grave decoration',
-          'colored photo creation', 'metal letter inscriptions', 'ritual service'
-        ],
-        ru: [
-          'похоронный дом', 'ритуальные услуги', 'бальзамирование', 'катафалк', 
-          'роспись на камне', 'перевозка покойного', 'благоустройство могил',
-          'изготовление цветного фото', 'надписи металлическими буквами', 'ритуал сервис'
-        ]
-      },
-      services: {
-        ka: [
-          'ბალზამირება', 'balzamireba', 'კატაფალკები', 'katafalka', 'ქვაზე ხატვა', 
-          'qvaze xatva', 'გადასვენება', 'gadasveneba', 'მიცვალებულის ჩაცმა',
-          'მოპირკეთება', 'mopirketeba', 'დამკრძალავი ბიურო სერვისები'
-        ],
-        en: [
-          'embalming services', 'hearse services', 'stone engraving', 'transportation services',
-          'dressing and preparation', 'grave decoration', 'funeral home services'
-        ],
-        ru: [
-          'услуги бальзамирования', 'услуги катафалка', 'роспись на камне', 
-          'услуги перевозки', 'одевание усопшего', 'благоустройство могил', 'услуги похоронного дома'
-        ]
-      },
-      products: {
-        ka: [
-          'სასახლეები', 'sasaxleebi', 'სუდარები', 'sudarebi', 'სასახლე მაცივრები', 'sasaxle macivrebi',
-          'კუბო', 'სუდარა', 'sudara', 'სასახლე მაცივარი'
-        ],
-        en: [
-          'coffins', 'caskets', 'shrouds', 'refrigeration', 'coffin refrigeration', 'burial products'
-        ],
-        ru: [
-          'гробы', 'саваны', 'холодильники', 'гробы-холодильники', 'ритуальная продукция'
-        ]
-      }
-    };
-
-    return pageKeywords[page as keyof typeof pageKeywords]?.[lang as keyof typeof pageKeywords['home']] || 
-       pageKeywords[page as keyof typeof pageKeywords]?.['ka'] || [];
-  }
 }

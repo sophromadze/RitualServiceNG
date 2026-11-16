@@ -250,10 +250,4 @@ export class BreadcrumbComponent implements OnInit {
     }
   }
 
-  callPhone(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    window.open('tel:+995557556116', '_self');
-  }
 }

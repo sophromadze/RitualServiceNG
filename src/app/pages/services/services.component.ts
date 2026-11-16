@@ -6,6 +6,8 @@ import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { isPlatformBrowser } from '@angular/common';
+import { IMG } from '../../shared/responsive-image';
+import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
 
 interface ServiceItem {
   id: string;
@@ -24,6 +26,9 @@ interface ServiceItem {
 })
 export class ServicesComponent implements OnInit, OnDestroy {
   currentLanguage: string = 'ka';
+  readonly img = IMG;
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
+  readonly heroImage = '/images/services.webp';
   private subscriptions: Subscription = new Subscription();
 
   // Services data for grid display
@@ -197,19 +202,28 @@ export class ServicesComponent implements OnInit, OnDestroy {
   }
 
   private updateSEO(routeData?: any): void {
+    // Title/description precedence intentionally reproduces what the site has
+    // always rendered (verified against scripts/seo-baseline.json): Georgian
+    // pages use the route data, /en/ and /ru/ use the component's own values.
+    // Do not "fix" this without a deliberate decision to change titles.
+    if (routeData && this.currentLanguage !== 'ka') {
+      routeData = undefined;
+    }
     const seoData = routeData || {
       title: this.getSEOTitle(),
       description: this.getSEODescription(),
       keywords: this.getSEOKeywords()
     };
 
-    // Add structured data for services page
-    const structuredData = this.generateServicesStructuredData();
-    
-    this.seoService.updateSEO({
-      ...seoData,
-      structuredData: structuredData
-    }, this.currentLanguage);
+    this.seoService.updateSEO(seoData, this.currentLanguage);
+    const lang = this.currentLanguage as Lang;
+    this.seoService.setJsonLd([
+      this.seoService.breadcrumbSchema(lang, [
+        { name: this.translate('nav.home'), path: '' },
+        { name: this.translate('nav.services'), path: '/services' },
+      ]),
+    ]);
+    this.seoService.setLcpPreload(this.heroImage, IMG.sizes.fullWidth);
   }
 
   private getSEOTitle(): string {
@@ -239,30 +253,9 @@ export class ServicesComponent implements OnInit, OnDestroy {
     return keywords[this.currentLanguage as keyof typeof keywords] || keywords.ka;
   }
 
-  private generateServicesStructuredData(): any {
-    return {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": this.languageService.translate('nav.services'),
-      "description": this.getSEODescription(),
-      "provider": {
-        "@type": "FuneralHome",
-        "name": "Ritual Service",
-        "telephone": "+995557556116"
-      }
-    };
-  }
-
   // Template methods
   translate(key: string): string {
     return this.languageService.translate(key);
-  }
-
-  callPhone(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    window.location.href = 'tel:+995557556116';
   }
 
   navigateToService(serviceId: string): void {

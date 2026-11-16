@@ -1,3 +1,9 @@
+# ritualservice.ge - Apache config (copied to the web root by the Angular build)
+#
+# Every indexable page is a prerendered file: /<path>/index.html. Apache serves
+# them directly; /<path> (no slash) is 301-redirected to /<path>/ by mod_dir
+# (DirectorySlash, Apache default) exactly as before.
+
 # Enable rewrite engine
 RewriteEngine On
 
@@ -9,23 +15,43 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # Set index.html as the default document
 DirectoryIndex index.html
 
-# Handle Angular routing - redirect all requests to index.html
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
+# Legacy /ka URL -> Georgian home (this redirect already existed client-side;
+# it is now a real 301 because unknown URLs no longer fall back to index.html).
+RewriteRule ^ka/?$ / [L,R=301]
+
+# Unknown URLs: real HTTP 404 with the localized 404 page.
+# (Previously every unknown path was rewritten to /index.html = the home page
+#  with HTTP 200, i.e. a "soft 404".)
+ErrorDocument 404 /404/index.html
+<If "%{REQUEST_URI} =~ m#^/en(/|$)#">
+    ErrorDocument 404 /en/404/index.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/ru(/|$)#">
+    ErrorDocument 404 /ru/404/index.html
+</If>
 
 # Enable compression
+<IfModule mod_brotli.c>
+    AddOutputFilterByType BROTLI_COMPRESS text/plain text/html text/xml text/css image/svg+xml application/xml application/xhtml+xml application/rss+xml application/javascript application/x-javascript application/json
+</IfModule>
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE text/plain
     AddOutputFilterByType DEFLATE text/html
     AddOutputFilterByType DEFLATE text/xml
     AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE image/svg+xml
     AddOutputFilterByType DEFLATE application/xml
     AddOutputFilterByType DEFLATE application/xhtml+xml
     AddOutputFilterByType DEFLATE application/rss+xml
     AddOutputFilterByType DEFLATE application/javascript
     AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
 </IfModule>
+
+# Make sure modern formats get correct content types
+AddType image/avif .avif
+AddType image/webp .webp
+AddType font/woff2 .woff2
 
 # Set cache headers for static assets
 <IfModule mod_expires.c>
@@ -37,4 +63,22 @@ RewriteRule . /index.html [L]
     ExpiresByType image/jpeg "access plus 1 year"
     ExpiresByType image/gif "access plus 1 year"
     ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/avif "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/xml "access plus 1 day"
+    ExpiresByType text/xml "access plus 1 day"
+</IfModule>
+
+<IfModule mod_headers.c>
+    # HTML must always be revalidated so deploys are picked up immediately.
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    # Angular bundles have content hashes in their names -> safe to cache forever.
+    <FilesMatch "-[A-Z0-9]{8}\.(js|css)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
 </IfModule>

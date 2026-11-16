@@ -1,6 +1,7 @@
-import { Component, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { LanguageService } from '../../../services/language.service';
+import { PHONE_DISPLAY, PHONE_TEL } from '../../site';
 
 @Component({
   selector: 'app-floating-action-buttons',
@@ -10,22 +11,11 @@ import { LanguageService } from '../../../services/language.service';
   styleUrl: './floating-action-buttons.component.scss'
 })
 export class FloatingActionButtonsComponent {
-  private isBrowser: boolean;
-  
-  constructor(
-    private languageService: LanguageService,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) {
-    this.isBrowser = isPlatformBrowser(this.platformId);
-  }
-  
-  callPhone() {
-    if (this.isBrowser) {
-      window.location.href = 'tel:+995557556116';
-    }
-  }
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
+
+  constructor(private languageService: LanguageService) {}
 
   translate(key: string): string {
     return this.languageService.translate(key);
   }
-} 
+}

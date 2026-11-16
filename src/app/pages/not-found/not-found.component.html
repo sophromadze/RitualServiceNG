@@ -1,1 +1,23 @@
-<p>not-found works!</p>
+<section class="not-found-page">
+  <div class="not-found-container">
+    <div class="error-code" aria-hidden="true">404</div>
+    <h1 class="error-title">{{ t.title }}</h1>
+    <p class="error-message">{{ t.message }}</p>
+
+    <div class="error-actions">
+      <a class="btn btn-primary" [routerLink]="homeLink">{{ t.home }}</a>
+      <a class="btn btn-secondary" [attr.href]="phone.tel">
+        <i class="fa-solid fa-phone-volume"></i> {{ phone.display }}
+      </a>
+    </div>
+
+    <p class="error-description">{{ t.help }} <a [attr.href]="phone.tel">{{ phone.display }}</a></p>
+
+    <div class="quick-links">
+      <h2>{{ t.services }}</h2>
+      <div class="links-grid">
+        <a class="quick-link" *ngFor="let link of links" [routerLink]="link.url">{{ translate(link.key) }}</a>
+      </div>
+    </div>
+  </div>
+</section>

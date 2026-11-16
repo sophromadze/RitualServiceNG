@@ -5,7 +5,8 @@ import { Router, RouterModule } from '@angular/router';
 import { LanguageService } from '../../services/language.service';
 import { SeoService } from '../../services/seo.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
-import { isPlatformBrowser } from '@angular/common';
+import { IMG } from '../../shared/responsive-image';
+import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
 
 interface Product {
   id: string;
@@ -28,6 +29,9 @@ interface Product {
 export class ProductsComponent implements OnInit {
 
   currentLanguage: string = 'ka';
+  readonly img = IMG;
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
+  readonly heroImage = '/images/services2.webp';
   products: Product[] = [];
 
   constructor(
@@ -116,6 +120,14 @@ export class ProductsComponent implements OnInit {
     };
     
     this.seoService.updateSEO(seoData, this.currentLanguage);
+    const lang = this.currentLanguage as Lang;
+    this.seoService.setJsonLd([
+      this.seoService.breadcrumbSchema(lang, [
+        { name: this.translate('nav.home'), path: '' },
+        { name: this.translate('nav.products'), path: '/products' },
+      ]),
+    ]);
+    this.seoService.setLcpPreload(this.heroImage, IMG.sizes.fullWidth);
   }
 
   translate(key: string): string {
@@ -133,12 +145,5 @@ export class ProductsComponent implements OnInit {
     }
     // For other languages, add language prefix
     return `/${this.currentLanguage}/products/${productId}`;
-  }
-
-  callPhone(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    window.location.href = 'tel:+995557556116';
   }
 }

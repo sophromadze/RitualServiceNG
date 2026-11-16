@@ -59,3 +59,5 @@
 /ru/products/refrigeration
 /ru/products/cemetery-accessories
 /404
+/en/404
+/ru/404

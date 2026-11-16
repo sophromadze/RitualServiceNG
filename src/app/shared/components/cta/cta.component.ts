@@ -2,7 +2,7 @@ import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LanguageService } from '../../../services/language.service';
-import { isPlatformBrowser } from '@angular/common';
+import { PHONE_DISPLAY, PHONE_TEL } from '../../site';
 
 @Component({
   selector: 'app-cta',
@@ -13,6 +13,7 @@ import { isPlatformBrowser } from '@angular/common';
 })
 export class CtaComponent {
   currentLanguage: string = 'ka';
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
 
   constructor(
     private languageService: LanguageService,
@@ -25,12 +26,6 @@ export class CtaComponent {
     return this.languageService.translate(key);
   }
 
-  callPhone(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    window.location.href = 'tel:+995557556116';
-  }
 
 
 

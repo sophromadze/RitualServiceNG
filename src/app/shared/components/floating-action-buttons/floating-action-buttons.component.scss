@@ -23,7 +23,8 @@
   transition: all 0.3s ease;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   color: white;
-  
+  text-decoration: none; // now an <a href="tel:"> instead of a <button>
+
   &:hover {
     background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);

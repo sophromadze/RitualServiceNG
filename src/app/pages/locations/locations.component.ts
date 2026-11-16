@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
+import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
 
 declare global {
   interface Window {
@@ -21,6 +22,7 @@ declare global {
 })
 export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   currentLanguage: string = 'ka';
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   private subscriptions: Subscription = new Subscription();
   
   // Google Maps properties
@@ -197,8 +199,8 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
             <h3 style="margin: 0 0 4px 0; color: #444; font-size: 14px; font-weight: 600;">${item.textContent}</h3>
             <p style="margin: 0 0 6px 0; font-size: 11px; color: #666;">Ritual Service</p>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
-              <a onclick="window.location.href='tel:+995557556116'" style="color: #5184ed; display: flex; align-items: center; text-decoration: none; font-size: 11px; cursor: pointer;">
-                <i class="fa-solid fa-phone" style="margin-right: 4px;"></i>+995 557 55 61 16
+              <a href="${PHONE_TEL}" style="color: #5184ed; display: flex; align-items: center; text-decoration: none; font-size: 11px; cursor: pointer;">
+                <i class="fa-solid fa-phone" style="margin-right: 4px;"></i>${PHONE_DISPLAY}
               </a>
               <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" 
                  target="_blank" 
@@ -459,6 +461,13 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
 
 
   private updateSEO(routeData?: any): void {
+    // Title/description precedence intentionally reproduces what the site has
+    // always rendered (verified against scripts/seo-baseline.json): Georgian
+    // pages use the route data, /en/ and /ru/ use the component's own values.
+    // Do not "fix" this without a deliberate decision to change titles.
+    if (routeData && this.currentLanguage !== 'ka') {
+      routeData = undefined;
+    }
     const seoData = routeData || {
       title: 'ფილიალები - თბილისის ფილიალები | რიტუალ სერვისი - damkrdzalavi biuro',
       description: 'რიტუალ სერვისის ფილიალები თბილისში: გლდანი, დიღომი, ჯიქია. ადვილად მისაწვდომი ლოკაციები. damkrdzalavi biuro',
@@ -466,13 +475,12 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     };
 
     this.seoService.updateSEO(seoData, this.currentLanguage);
+    this.seoService.setJsonLd([this.seoService.funeralHomeSchema(this.currentLanguage as Lang)]);
+    this.seoService.setLcpPreload(null, '');
   }
 
   translate(key: string): string {
     return this.languageService.translate(key);
   }
 
-  callPhone(): void {
-    window.location.href = 'tel:+995557556116';
-  }
 }

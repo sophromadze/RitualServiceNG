@@ -7,6 +7,13 @@
   
 <!-- Hero Section -->
 <section class="services-hero">
+    <picture>
+      <source type="image/avif" [attr.srcset]="img.srcset(heroImage, 'avif')" [attr.sizes]="img.sizes.fullWidth">
+      <source type="image/webp" [attr.srcset]="img.srcset(heroImage, 'webp')" [attr.sizes]="img.sizes.fullWidth">
+      <img [src]="heroImage" alt="" class="hero-bg-image"
+           [attr.width]="img.width(heroImage)" [attr.height]="img.height(heroImage)"
+           fetchpriority="high" loading="eager" decoding="async">
+    </picture>
     <div class="hero-content">
     <div class="hero-text">
       <div class="hero-brand">Ritual Service</div>
@@ -16,7 +23,7 @@
 
       
       <div class="hero-cta">
-        <a class="btn btn-primary" (click)="callPhone()">
+        <a class="btn btn-primary" [attr.href]="phone.tel">
           <i class="fa-solid fa-phone-volume"></i> {{translate('header.phone')}}
         </a>
       </div>
@@ -38,9 +45,14 @@
            (click)="navigateToService(service.id)">
         
         <div class="service-image">
-          <img [src]="service.image" 
-               [alt]="translate(service.titleKey) + ' - ' + service.keywords"
-               loading="lazy">
+          <picture>
+            <source type="image/avif" [attr.srcset]="img.srcset(service.image, 'avif')" [attr.sizes]="img.sizes.card">
+            <source type="image/webp" [attr.srcset]="img.srcset(service.image, 'webp')" [attr.sizes]="img.sizes.card">
+            <img [src]="service.image"
+                 [alt]="translate(service.titleKey) + ' - ' + service.keywords"
+                 [attr.width]="img.width(service.image)" [attr.height]="img.height(service.image)"
+                 loading="lazy" decoding="async">
+          </picture>
           <div class="service-overlay">
             <i class="fa-solid fa-arrow-right"></i>
           </div>

@@ -14,7 +14,7 @@
             <p class="hero-description">{{translate(serviceContent.descKey)}}</p>
             
             <div class="hero-cta">
-                <a class="btn btn-primary" (click)="callPhone()">
+                <a class="btn btn-primary" [attr.href]="phone.tel">
                     <i class="fa-solid fa-phone-volume"></i> {{translate('header.phone')}}
                 </a>
             </div>
@@ -28,17 +28,33 @@
               <button type="button" class="hero-slider-arrow hero-slider-arrow-right" (click)="goToNextMourningHallImage($event)" aria-label="Next image">
                 <i class="fa-solid fa-chevron-right"></i>
               </button>
-              <img [src]="mourningHallCurrentImage" 
-                   [alt]="translate(serviceContent.titleKey)"
-                   [class.fade-out]="heroSliderFadeOut"
-                   [class.hero-image-center-bottom]="currentMourningHallImageIndex === 4"
-                   loading="eager"
-                   (click)="openMourningHallModal()"
-                   class="hero-slider-clickable">
+              <picture>
+                <source type="image/avif" [attr.srcset]="img.srcset(mourningHallCurrentImage, 'avif')" [attr.sizes]="img.sizes.heroColumn">
+                <source type="image/webp" [attr.srcset]="img.srcset(mourningHallCurrentImage, 'webp')" [attr.sizes]="img.sizes.heroColumn">
+                <img [src]="mourningHallCurrentImage"
+                     [alt]="translate(serviceContent.titleKey)"
+                     [attr.width]="img.width(mourningHallCurrentImage)"
+                     [attr.height]="img.height(mourningHallCurrentImage)"
+                     [class.fade-out]="heroSliderFadeOut"
+                     [class.hero-image-center-bottom]="currentMourningHallImageIndex === 4"
+                     [attr.fetchpriority]="currentMourningHallImageIndex === 0 ? 'high' : null"
+                     loading="eager"
+                     decoding="async"
+                     (click)="openMourningHallModal()"
+                     class="hero-slider-clickable">
+              </picture>
             </ng-container>
-            <img *ngIf="serviceType !== 'mourning-hall'" [src]="serviceContent.image" 
-                 [alt]="translate(serviceContent.titleKey)"
-                 loading="eager">
+            <picture *ngIf="serviceType !== 'mourning-hall'">
+                <source type="image/avif" [attr.srcset]="img.srcset(serviceContent.image, 'avif')" [attr.sizes]="img.sizes.heroColumn">
+                <source type="image/webp" [attr.srcset]="img.srcset(serviceContent.image, 'webp')" [attr.sizes]="img.sizes.heroColumn">
+                <img [src]="serviceContent.image"
+                     [alt]="translate(serviceContent.titleKey)"
+                     [attr.width]="img.width(serviceContent.image)"
+                     [attr.height]="img.height(serviceContent.image)"
+                     fetchpriority="high"
+                     loading="eager"
+                     decoding="async">
+            </picture>
         </div>
     </div>
 </section>
@@ -52,7 +68,7 @@
     <i class="fa-solid fa-chevron-left"></i>
   </button>
   <div class="hero-image-modal-content" (click)="$event.stopPropagation()">
-    <img [src]="mourningHallCurrentImage" [alt]="translate(serviceContent?.titleKey || '')">
+    <img [src]="mourningHallCurrentImage" [alt]="translate(serviceContent?.titleKey || '')" loading="lazy" decoding="async">
   </div>
   <button type="button" class="hero-image-modal-arrow hero-image-modal-next" (click)="modalNextImage($event)" aria-label="Next image">
     <i class="fa-solid fa-chevron-right"></i>
@@ -80,7 +96,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -102,7 +118,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -124,7 +140,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -146,7 +162,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -168,7 +184,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -190,7 +206,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -212,7 +228,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -234,7 +250,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -266,7 +282,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -301,7 +317,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 1">
-                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[1])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
 
@@ -346,7 +362,7 @@
 
             <!-- Final Message -->
             <div class="final-message" *ngIf="serviceContent!.process && serviceContent!.process.length > 2">
-                <p>{{translate(serviceContent!.process[2])}} <a class="phone-link" (click)="callPhone()">+995 557 55 61 16</a></p>
+                <p>{{translate(serviceContent!.process[2])}} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
             </div>
         </div>
     </div>
@@ -391,9 +407,9 @@
 
                 <h4>{{translate('services.contact_info')}}</h4>
                 <ul>
-                    <li><strong>{{translate('locations.gldani')}}</strong> - {{translate('locations.gldani_address')}}</li>
-                    <li><strong>{{translate('locations.dighomi')}}</strong> - {{translate('locations.dighomi_address')}}</li>
-                    <li><strong>{{translate('locations.jikia')}}</strong> - {{translate('locations.jikia_address')}}</li>
+                    <li><strong>{{translate('locations.gldani_title')}}</strong> - {{translate('gldani_address')}}</li>
+                    <li><strong>{{translate('locations.dighomi_title')}}</strong> - {{translate('dighomi_address')}}</li>
+                    <li><strong>{{translate('locations.jikia')}}</strong> - {{translate('saburtalo_address')}}</li>
                 </ul>
 
                 <p>
