@@ -5,6 +5,7 @@
  */
 import { DEFAULT_LANG, LANGS, Lang, SITE, ruYears } from '../data/site-config';
 import { CITY, LOCATIONS, LocationId } from '../data/locations';
+import { PAGE_PATHS as STRUCTURE_PATHS } from '../data/site-structure';
 
 export { DEFAULT_LANG, LANGS, ruYears };
 export type { Lang };
@@ -24,34 +25,9 @@ export const FOUNDING_YEAR = SITE.foundingYear;
 export const YEARS_EXPERIENCE = SITE.yearsInBusiness;
 
 // ---- Pages -------------------------------------------------------------------
-/** Every indexable page path (language-neutral, no trailing slash, '' = home).
- *  Each one exists in all three languages. Must match prerender-routes.txt. */
-export const PAGE_PATHS: string[] = [
-  '',
-  '/about',
-  '/locations',
-  '/services',
-  '/products',
-  '/services/primary-ritual-service',
-  '/services/hearse',
-  '/services/transportation',
-  '/services/mourning-hall',
-  '/services/grave-preparation',
-  '/services/metal-letters',
-  '/services/embalming-dressing',
-  '/services/microbus',
-  '/services/hall',
-  '/services/cemetery-decoration',
-  '/services/grave-stones',
-  '/services/lifting-machine',
-  '/products/coffins',
-  '/products/shrouds',
-  '/products/refrigeration',
-  '/products/cemetery-accessories',
-  '/cemetery-services',
-  '/services/sculptures',
-  '/services/qr-codes',
-];
+/** Every indexable page path (language-neutral, no trailing slash, '' = home),
+ *  from data/site-structure.ts. Each exists in all three languages. */
+export const PAGE_PATHS: string[] = STRUCTURE_PATHS;
 
 export interface ParsedUrl {
   lang: Lang;

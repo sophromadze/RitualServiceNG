@@ -4,9 +4,11 @@ import { Title, Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import {
-  BRANCHES, FACEBOOK_URL, LANGS, LOCALITY, Lang, PHONE_E164, SITE_ORIGIN,
+  BRANCHES, LANGS, LOCALITY, Lang, PHONE_E164, SITE_ORIGIN,
   absoluteUrl, parseUrl,
 } from '../shared/site';
+import { SITE, socialLinks } from '../data/site-config';
+import { SECTION_HUB, navItems, pageById } from '../data/site-structure';
 import { imgSrcset } from '../shared/responsive-image';
 
 export interface SEOData {
@@ -26,7 +28,7 @@ export interface BreadcrumbItem {
 
 const HTML_LANG: Record<Lang, string> = { ka: 'ka', en: 'en', ru: 'ru' };
 const OG_LOCALE: Record<Lang, string> = { ka: 'ka_GE', en: 'en_US', ru: 'ru_RU' };
-const ORG_NAME: Record<Lang, string> = { ka: 'რიტუალ სერვისი', en: 'Ritual Service', ru: 'Ритуал Сервис' };
+const ORG_NAME: Record<Lang, string> = SITE.brand;
 export const FUNERAL_HOME_ID = `${SITE_ORIGIN}/#funeralhome`;
 
 /**
@@ -87,14 +89,14 @@ export class SeoService {
 
     this.setMetaProperty('og:title', data.ogTitle || data.title || defaults.title);
     this.setMetaProperty('og:description', data.ogDescription || data.description || defaults.description);
-    this.setMetaProperty('og:image', data.ogImage || `${SITE_ORIGIN}/images/logo300.png`);
+    this.setMetaProperty('og:image', data.ogImage || `${SITE_ORIGIN}${SITE.ogImage}`);
     this.setMetaProperty('og:type', 'website');
     this.setMetaProperty('og:site_name', 'Ritual Service');
 
     this.setMetaProperty('twitter:card', 'summary_large_image');
     this.setMetaProperty('twitter:title', data.title || defaults.title);
     this.setMetaProperty('twitter:description', data.description || defaults.description);
-    this.setMetaProperty('twitter:image', data.ogImage || `${SITE_ORIGIN}/images/logo300.png`);
+    this.setMetaProperty('twitter:image', data.ogImage || `${SITE_ORIGIN}${SITE.ogImage}`);
   }
 
   // ---------------------------------------------------------------------------
@@ -171,8 +173,8 @@ export class SeoService {
       name: ORG_NAME[lang],
       description: this.defaultSEO[lang].description,
       url: absoluteUrl(lang, ''),
-      logo: `${SITE_ORIGIN}/images/logo300.png`,
-      image: `${SITE_ORIGIN}/images/logo300.png`,
+      logo: `${SITE_ORIGIN}${SITE.ogImage}`,
+      image: `${SITE_ORIGIN}${SITE.ogImage}`,
       telephone: PHONE_E164,
       openingHoursSpecification: hours,
       address: BRANCHES.map((b) => address(b.street[lang])),
@@ -184,7 +186,29 @@ export class SeoService {
         openingHoursSpecification: hours,
       })),
       areaServed: { '@type': 'City', name: LOCALITY[lang] },
-      sameAs: [FACEBOOK_URL],
+      foundingDate: String(SITE.foundingYear),
+      sameAs: socialLinks(),
+      hasOfferCatalog: this.offerCatalog(lang),
+    };
+  }
+
+  /** Services and products as in the navigation (site-structure.ts) - only live URLs, no prices. */
+  private offerCatalog(lang: Lang): object {
+    const sections = Object.entries(SECTION_HUB) as [keyof typeof SECTION_HUB, string][];
+    return {
+      '@type': 'OfferCatalog',
+      name: pageById('services').navLabel[lang],
+      itemListElement: sections.map(([section, hubId]) => ({
+        '@type': 'OfferCatalog',
+        name: pageById(hubId).navLabel[lang],
+        url: absoluteUrl(lang, pageById(hubId).path),
+        // Products are listed as plain offers (a bare Product without price
+        // would be reported as incomplete); real Product + Offer data is on
+        // the coffins page (ItemList).
+        itemListElement: navItems(section).map((p) => (section === 'products'
+          ? { '@type': 'Offer', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) }
+          : { '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) } })),
+      })),
     };
   }
 

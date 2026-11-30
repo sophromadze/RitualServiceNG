@@ -1,254 +1,242 @@
 {
- "/": {
-  "title": "დამკრძალავი ბიურო - Ritual Service",
-  "description": "რიტუალ სერვისი - პროფესიონალური დამკრძალავი ბიურო. ბალზამირება, კატაფალკა, ქვაზე ხატვა, გადასვენება. სარიტუალო მომსახურება 24/7."
- },
- "/404": {
-  "title": "დამკრძალავი ბიურო თბილისში - Ritual Service | damkrdzalavi biuro tbilisshi | hermesi ritualebi",
-  "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
- },
- "/about": {
-  "title": "დამკრძალავი ბიურო თბილისში - Ritual Service | damkrdzalavi biuro tbilisshi | hermesi ritualebi",
-  "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
- },
- "/en": {
-  "title": "Funeral Bureau - Ritual Service",
-  "description": "Ritual Service - Professional funeral home in Tbilisi. Embalming, hearse services, stone engraving, transportation, dressing and preparation. 24/7 funeral services."
- },
- "/en/about": {
-  "title": "About Us - Ritual Service, Funeral Home in Tbilisi",
-  "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
- },
- "/en/locations": {
-  "title": "ფილიალები - თბილისის ფილიალები | რიტუალ სერვისი - damkrdzalavi biuro",
-  "description": "რიტუალ სერვისის ფილიალები თბილისში: გლდანი, დიღომი, ჯიქია. ადვილად მისაწვდომი ლოკაციები. damkrdzalavi biuro"
- },
- "/en/products": {
-  "title": "სარიტუალო პროდუქტები - სასახლეები, სუდარები, სასახლე მაცივრები, სასაფლაოს აქსესუარები | Ritual Service",
-  "description": "სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrebi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7."
- },
- "/en/products/cemetery-accessories": {
-  "title": "Cemetery Accessories - Ritual Service",
-  "description": "Quality cemetery accessories"
- },
- "/en/products/coffins": {
-  "title": "Coffins - Ritual Service",
-  "description": "Quality coffins with natural materials"
- },
- "/en/products/refrigeration": {
-  "title": "Refrigeration - Ritual Service",
-  "description": "Coffin-refrigerators and stationary refrigerators"
- },
- "/en/products/shrouds": {
-  "title": "Shrouds - Ritual Service",
-  "description": "Natural material shrouds"
- },
- "/en/services": {
-  "title": "Services - Complete Funeral Services | Ritual Service",
-  "description": "Complete funeral services: embalming, hearse, stone engraving, transportation, mourning hall, dressing and preparation. Professional funeral home 24/7."
- },
- "/en/services/cemetery-decoration": {
-  "title": "Cemetery Decoration - Ritual Service",
-  "description": "Funeral Bureau Ritual Service offers cemetery decoration service by a group of professional craftsmen, designed for the dignified and permanent arrangement of your loved one's grave."
- },
- "/en/services/embalming-dressing": {
-  "title": "Embalming, Makeup, Dressing - Ritual Service",
-  "description": "Funeral Bureau Ritual Service offers professional preparatory services before burial."
- },
- "/en/services/grave-preparation": {
-  "title": "Grave Digging - Ritual Service",
-  "description": "Funeral Bureau Ritual Service offers grave digging service for conducting the burial process. Grave preparation requires precision, experience, and a high sense of responsibility - and that's exactly what we offer."
- },
- "/en/services/grave-stones": {
-  "title": "Grave Stones, Stone Painting - Ritual Service",
-  "description": "Funeral Bureau Ritual Service offers grave stones both for installation and placement. We offer quality grave stones of various materials, designs and sizes so that you can arrange a dignified memorial for your loved one."
- },
- "/en/services/hall": {
-  "title": "Hall - Ritual Service",
-  "description": "We offer a fully equipped hall where you can meet and receive guests after the funeral in a peaceful, orderly, and dignified environment."
- },
- "/en/services/hearse": {
-  "title": "Hearse Service - Ritual Service",
-  "description": "Funeral Bureau Ritual Service offers hearse service that ensures dignified and safe transportation of the deceased before burial."
- },
- "/en/services/lifting-machine": {
-  "title": "Lifting Machine - Ritual Service",
-  "description": "Funeral Bureau Ritual Service offers a lifting machine service. We offer the deceased lifting machine service, which ensures safe, orderly and dignified lowering of the coffin into the grave."
- },
- "/en/services/metal-letters": {
-  "title": "Metal Inscriptions - Ritual Service",
-  "description": "Funeral Bureau Ritual Service offers attachable inscriptions on grave stones, we have inscriptions made from aluminum and brass materials."
- },
- "/en/services/microbus": {
-  "title": "Minibus - Ritual Service",
-  "description": "Funeral Bureau Ritual Service offers minibus service. Safe and comfortable transportation of guests."
- },
- "/en/services/mourning-hall": {
-  "title": "Mourning Hall - Ritual Service",
-  "description": "Funeral Bureau Ritual Service offers a choice of mourning halls"
- },
- "/en/services/transportation": {
-  "title": "Transportation - Ritual Service",
-  "description": "Transportation of the deceased - from any location to any location"
- },
- "/locations": {
-  "title": "ფილიალები - თბილისის ფილიალები | რიტუალ სერვისი",
-  "description": "რიტუალ სერვისის ფილიალები თბილისში: გლდანი, დიღომი, ჯიქია. ადვილად მისაწვდომი ლოკაციები."
- },
- "/products": {
-  "title": "სარიტუალო პროდუქტები - სასახლეები, სუდარები, სასახლე მაცივრები, სასაფლაოს აქსესუარები | Ritual Service",
-  "description": "სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrebi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7."
- },
- "/products/cemetery-accessories": {
-  "title": "სასაფლაოს აქსესუარები - რიტუალ სერვისი",
-  "description": "ხარისხიანი სასაფლაოს აქსესუარები"
- },
- "/products/coffins": {
-  "title": "სასახლე კუბოები - რიტუალ სერვისი",
-  "description": "ხარისხიანი სასახლეები ბუნებრივი მასალებით"
- },
- "/products/refrigeration": {
-  "title": "სასახლე კუბო მაცივრები - რიტუალ სერვისი",
-  "description": "სასახლე-მაცივრები და სტაციონარული მაცივრები"
- },
- "/products/shrouds": {
-  "title": "სუდარები - რიტუალ სერვისი",
-  "description": "ბუნებრივი მასალების სუდარები"
- },
- "/ru": {
-  "title": "Похоронное бюро - Ritual Service",
-  "description": "Ритуал Сервис - профессиональный похоронный дом в Тбилиси. Бальзамирование, катафалк, роспись на камне, перевозка, одевание усопшего. Ритуальные услуги 24/7."
- },
- "/ru/about": {
-  "title": "О нас - Ритуал Сервис, похоронное бюро в Тбилиси",
-  "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
- },
- "/ru/locations": {
-  "title": "ფილიალები - თბილისის ფილიალები | რიტუალ სერვისი - damkrdzalavi biuro",
-  "description": "რიტუალ სერვისის ფილიალები თბილისში: გლდანი, დიღომი, ჯიქია. ადვილად მისაწვდომი ლოკაციები. damkrdzalavi biuro"
- },
- "/ru/products": {
-  "title": "სარიტუალო პროდუქტები - სასახლეები, სუდარები, სასახლე მაცივრები, სასაფლაოს აქსესუარები | Ritual Service",
-  "description": "სარიტუალო პროდუქტები უმაღლესი ხარისხით: სასახლეები (sasaxleebi), სუდარები (sudarebi), სასახლე მაცივრები (sasaxle macivrebi), სასაფლაოს აქსესუარები (sasapleos akseesuarebi). ყველა პროდუქტი მზადაა 24/7."
- },
- "/ru/products/cemetery-accessories": {
-  "title": "Кладбищенские аксессуары - Ритуал Сервис",
-  "description": "Качественные кладбищенские аксессуары"
- },
- "/ru/products/coffins": {
-  "title": "Гробы - Ритуал Сервис",
-  "description": "Качественные гробы из натуральных материалов"
- },
- "/ru/products/refrigeration": {
-  "title": "Холодильники - Ритуал Сервис",
-  "description": "Гробы-холодильники и стационарные холодильники"
- },
- "/ru/products/shrouds": {
-  "title": "Саваны - Ритуал Сервис",
-  "description": "Саваны из натуральных материалов"
- },
- "/ru/services": {
-  "title": "Услуги - Полный комплекс ритуальных услуг | Ритуал Сервис",
-  "description": "Полный комплекс ритуальных услуг: бальзамирование, катафалк, роспись на камне, перевозка, траурный зал, одевание усопшего. Похоронный дом 24/7."
- },
- "/ru/services/cemetery-decoration": {
-  "title": "Благоустройство кладбища - Ритуал Сервис",
-  "description": "Похоронное бюро Ритуал Сервис предлагает услуги по благоустройству кладбища группой профессиональных мастеров, предназначенные для достойного и постоянного обустройства могилы вашего близкого человека."
- },
- "/ru/services/embalming-dressing": {
-  "title": "Бальзамирование, макияж, одевание - Ритуал Сервис",
-  "description": "Похоронное бюро Ритуал Сервис предлагает профессиональные подготовительные услуги перед захоронением."
- },
- "/ru/services/grave-preparation": {
-  "title": "Копание могилы - Ритуал Сервис",
-  "description": "Похоронное бюро Ритуал Сервис предлагает услуги по копанию могилы для проведения процесса захоронения. Подготовка могилы требует точности, опыта и высокого чувства ответственности - и именно это мы предлагаем."
- },
- "/ru/services/grave-stones": {
-  "title": "Надгробные камни, роспись на камне - Ритуал Сервис",
-  "description": "Похоронное бюро Ритуал Сервис предлагает надгробные камни как для установки, так и для размещения. Мы предлагаем качественные надгробные камни различных материалов, дизайнов и размеров, чтобы вы могли достойно обустроить мемориал для вашего близкого человека."
- },
- "/ru/services/hall": {
-  "title": "Зал - Ритуал Сервис",
-  "description": "Мы предлагаем полностью оборудованный зал, где вы можете встретить и принять гостей после похорон в спокойной, упорядоченной и достойной обстановке."
- },
- "/ru/services/hearse": {
-  "title": "Услуги катафалка - Ритуал Сервис",
-  "description": "Похоронное бюро Ритуал Сервис предлагает услуги катафалка, которые обеспечивают достойную и безопасную перевозку усопшего перед захоронением."
- },
- "/ru/services/lifting-machine": {
-  "title": "Подъемная машина - Ритуал Сервис",
-  "description": "Похоронное бюро Ритуал Сервис предлагает услуги подъемной машины. Мы предлагаем услуги подъемной машины для умершего, которая обеспечивает безопасное, упорядоченное и достойное опускание гроба в могилу."
- },
- "/ru/services/metal-letters": {
-  "title": "Металлические надписи - Ритуал Сервис",
-  "description": "Похоронное бюро Ритуал Сервис предлагает прикрепляемые надписи на надгробных камнях, у нас есть надписи из алюминия и латуни."
- },
- "/ru/services/microbus": {
-  "title": "Маршрутка - Ритуал Сервис",
-  "description": "Похоронное бюро Ритуал Сервис предлагает услуги маршрутки. Безопасная и комфортная перевозка гостей."
- },
- "/ru/services/mourning-hall": {
-  "title": "Траурный зал - Ритуал Сервис",
-  "description": "Похоронное бюро Ритуал Сервис предлагает выбор траурных залов"
- },
- "/ru/services/transportation": {
-  "title": "Перевозка - Ритуал Сервис",
-  "description": "Перевозка усопшего - из любого места в любое место"
- },
- "/services": {
-  "title": "მომსახურება - რიტუალ სერვისი | დაკრძალვის სერვისები",
-  "description": "სრული სარიტუალო მომსახურება: ბალზამირება, კატაფალკა, ქვაზე ხატვა, გადასვენება, საპანაშვიდე დარბაზი. დამკრძალავი ბიურო 24/7."
- },
- "/services/cemetery-decoration": {
-  "title": "სასაფლაოს მოპირკეთება - რიტუალ სერვისი",
-  "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ პროფესიონალი ხელოსნების ჯგუფის მიერ სასაფლაოს მოპირკეთების სერვისს, რომელიც განკუთვნილია თქვენი საყვარელი ადამიანის საფლავის ღირსეულად და სამარადისოდ მოწესრიგებისთვის."
- },
- "/services/embalming-dressing": {
-  "title": "ბალზამირება, გრიმი, ჩაცმა - რიტუალ სერვისი",
-  "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ პროფესიონალურ მოსამზადებელ მომსახურებას დაკრძალვამდე."
- },
- "/services/grave-preparation": {
-  "title": "სამარხის გაჭრა - რიტუალ სერვისი",
-  "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ სამარხის გაჭრის მომსახურებას დაკრძალვის პროცესია წარმართვისთვის. სამარხის მომზადება ითხოვს სიზუსტეს, გამოცდილებას და მაღალი პასუხისმგებლობის განცდას - და სწორედ ამას გთავაზობთ ჩვენ."
- },
- "/services/grave-stones": {
-  "title": "საფლავის ქვები, ქვაზე ხატვა - რიტუალ სერვისი",
-  "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ საფლავის ქვებს როგორც დასადგამს ასევე დასადებს. გთავაზობთ ხარისხიან საფლავის ქვებს სხვადასხვა მასალის დიზაინისა და ზომია რათა თქვენ შეძლოთ საყვარელი ადამიანის მემორიალის ღირსეული მოწყობა."
- },
- "/services/hall": {
-  "title": "დარბაზი - რიტუალ სერვისი",
-  "description": "გთავაზობთ სრულად აღჭურვილ დარბაზს, სადაც შეგიძლიათ შეხვდეთ და მიიღოთ სტუმრები დაკრძალვის შემდეგ მშვიდ, მოწესრიგებულ და სოლიდურ გარემოში."
- },
- "/services/hearse": {
-  "title": "კატაფალკის მომსახურება - რიტუალ სერვისი",
-  "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ კატაფალკის მომსახურებას, რომელიც უზრუნველყოფს მიცვალებულის ღირსეულ და უსაფრთხო გადაყვანას დაკრძალვამდე."
- },
- "/services/lifting-machine": {
-  "title": "ჩასასვენებელი ლიფტი - რიტუალ სერვისი",
-  "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ ჩასასვენებელ ლიფტს ჩვენ გთავაზობთ მიცვალებულის ჩასასვენებელი ლიფტის მომსახურებას, რომელიც უზრუნველყოფს კუბოს უსაფრთხო, მოწესრიგებულ და ღირსეულ დაშვებას სამარხში."
- },
- "/services/metal-letters": {
-  "title": "ლითონის წარწერები - რიტუალ სერვისი",
-  "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ საფლავის ქვაზე მისაკრავ წაწერებს, გვქვს ალუმინის და ლატუნუს მასალისგან დამზადებული წარწერები."
- },
- "/services/microbus": {
-  "title": "მარშუტკა - რიტუალ სერვისი",
-  "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ მარშუტკის მომსახურების სერვისს. სტუმრების უსაფრთხო და კომფორტული გადაყვანა."
- },
- "/services/mourning-hall": {
-  "title": "საპანაშვიდე დარბაზი - რიტუალ სერვისი",
-  "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ საპანაშვიდე დარბაზების არჩევანს"
- },
- "/services/transportation": {
-  "title": "გადასვენება - რიტუალ სერვისი",
-  "description": "მიცვალებულის გადაასვენება - ნებისმიერი ლოკაციიდან, ნებისმიერი ლოკაციაზე"
- },
- "/en/404": {
-  "title": "Page not found - Ritual Service",
-  "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
- },
- "/ru/404": {
-  "title": "Страница не найдена - Ритуал Сервис",
-  "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
- }
+  "/": {
+    "title": "დამკრძალავი ბიურო - Ritual Service",
+    "description": "რიტუალ სერვისი - პროფესიონალური დამკრძალავი ბიურო. ბალზამირება, კატაფალკა, ქვაზე ხატვა, გადასვენება. სარიტუალო მომსახურება 24/7."
+  },
+  "/services": {
+    "title": "სარიტუალო მომსახურება 24/7 - დამკრძალავი ბიურო რიტუალ სერვისი",
+    "description": "პირველადი სარიტუალო მომსახურება, სასახლეები, გადასვენება კატაფალკით, საპანაშვიდე დარბაზები და საქელეხო სივრცე თბილისში. 24/7."
+  },
+  "/services/primary-ritual-service": {
+    "title": "პირველადი სარიტუალო მომსახურება - ბალზამირება, მაცივარი, სუდარა | რიტუალ სერვისი",
+    "description": "სასახლის მიტანა, სარიტუალო მაცივარი, ბალზამირება, ჩაცმა, გრიმი, სუდარა და ხის ჯვრები - ყველაფერი ერთი ზარით. 24/7."
+  },
+  "/services/transportation": {
+    "title": "გადასვენება კატაფალკით ან კადილაკით - თბილისი და რეგიონები | რიტუალ სერვისი",
+    "description": "გარდაცვლილის გადასვენება კატაფალკით ან კადილაკით თბილისსა და საქართველოს ნებისმიერ რეგიონში. 24/7."
+  },
+  "/services/hall": {
+    "title": "საქელეხო სივრცე (დარბაზი ქელეხისთვის) და მარშრუტკა | რიტუალ სერვისი",
+    "description": "კეთილმოწყობილი საქელეხო სივრცე და სტუმრების ტრანსპორტირება მარშრუტკით."
+  },
+  "/services/mourning-hall": {
+    "title": "საპანაშვიდე დარბაზები თბილისში - გლდანი, დიღომი, ჯიქია | რიტუალ სერვისი",
+    "description": "სრულად აღჭურვილი საპანაშვიდე დარბაზები სამ ლოკაციაზე: გლდანი, დიღომი, ჯიქია."
+  },
+  "/services/lifting-machine": {
+    "title": "ჩასასვენებელი ლიფტი - რიტუალ სერვისი",
+    "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ ჩასასვენებელ ლიფტს ჩვენ გთავაზობთ მიცვალებულის ჩასასვენებელი ლიფტის მომსახურებას, რომელიც უზრუნველყოფს კუბოს უსაფრთხო, მოწესრიგებულ და ღირსეულ დაშვებას სამარხში."
+  },
+  "/products": {
+    "title": "სარიტუალო პროდუქცია - სასახლეები და სასაფლაოს აქსესუარები | რიტუალ სერვისი",
+    "description": "ქართული და უკრაინული სასახლეები 600 ლარიდან და სასაფლაოს აქსესუარები - სასანთლეები, საყვავილეები, ჯვრები."
+  },
+  "/products/coffins": {
+    "title": "სასახლეები (კუბო) 600 ლარიდან - ქართული და უკრაინული | რიტუალ სერვისი",
+    "description": "ქართული სასახლეები წიფლის, წაბლის, კაკლისა და MDF-ისგან 600 ლარიდან და უკრაინული პრემიუმ სასახლეები. მიტანა თბილისსა და რეგიონებში."
+  },
+  "/products/cemetery-accessories": {
+    "title": "სასაფლაოს აქსესუარები - სასანთლეები, საყვავილეები, ჯვრები | რიტუალ სერვისი",
+    "description": "სასანთლეები, საყვავილეები, ჯვრები და ხელოვნური ყვავილები სხვადასხვა დიზაინით."
+  },
+  "/cemetery-services": {
+    "title": "სასაფლაოს მომსახურება - საფლავის მოპირკეთება, ქვები, წარწერები | რიტუალ სერვისი",
+    "description": "საფლავის მოპირკეთება, ამოჭრა, საფლავის ქვები და მონტაჟი, წარწერები, ქანდაკებები, QR კოდები და აქსესუარები."
+  },
+  "/services/cemetery-decoration": {
+    "title": "საფლავის მოპირკეთება ბუნებრივი ქვით - თბილისი | რიტუალ სერვისი",
+    "description": "საფლავის მოპირკეთება ბაზალტით, გრანიტით, გაბროთი, მარმარილოთი და ლაბრადორიტით თბილისის ნებისმიერ სასაფლაოზე."
+  },
+  "/services/grave-preparation": {
+    "title": "საფლავის ამოჭრა (სამარხის გაჭრა) | რიტუალ სერვისი",
+    "description": "საფლავის ამოჭრა და დაკრძალვისთვის მომზადება - დროულად და პასუხისმგებლობით."
+  },
+  "/services/grave-stones": {
+    "title": "საფლავის ქვები, მონტაჟი და ქვაზე ხატვა | რიტუალ სერვისი",
+    "description": "უკრაინული, ინდური და ჩინური გრანიტის და მარმარილოს საფლავის ქვები პროფესიონალური მონტაჟით. ქვაზე ხატვა."
+  },
+  "/services/metal-letters": {
+    "title": "საფლავის წარწერები - ალუმინის, ლითონის, უჟანგავი ფოლადის | რიტუალ სერვისი",
+    "description": "საფლავის ქვაზე დასამონტაჟებელი ალუმინის, ლითონის და უჟანგავი ფოლადის წარწერები."
+  },
+  "/services/sculptures": {
+    "title": "საფლავის ქანდაკებები და ინდივიდუალური ნამუშევრები | რიტუალ სერვისი",
+    "description": "ქანდაკებები და დეკორატიული ნამუშევრები თქვენი სურვილითა და ინდივიდუალური დიზაინით."
+  },
+  "/services/qr-codes": {
+    "title": "QR კოდი საფლავის ქვაზე | რიტუალ სერვისი",
+    "description": "ინდივიდუალური QR კოდი საფლავის ქვაზე - ფოტოები, ვიდეოები და მოგონებები ერთი დასკანერებით."
+  },
+  "/about": {
+    "title": "დამკრძალავი ბიურო თბილისში - Ritual Service | damkrdzalavi biuro tbilisshi | hermesi ritualebi",
+    "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
+  },
+  "/locations": {
+    "title": "ფილიალები - თბილისის ფილიალები | რიტუალ სერვისი",
+    "description": "რიტუალ სერვისის ფილიალები თბილისში: გლდანი, დიღომი, ჯიქია. ადვილად მისაწვდომი ლოკაციები."
+  },
+  "/en": {
+    "title": "Funeral Bureau - Ritual Service",
+    "description": "Ritual Service - Professional funeral home in Tbilisi. Embalming, hearse services, stone engraving, transportation, dressing and preparation. 24/7 funeral services."
+  },
+  "/en/services": {
+    "title": "Funeral Services 24/7 - Ritual Service Funeral Home",
+    "description": "Primary funeral service, coffins, hearse transportation, mourning halls and a memorial reception hall in Tbilisi. 24/7."
+  },
+  "/en/services/primary-ritual-service": {
+    "title": "Primary Funeral Service - Embalming, Refrigeration, Shroud | Ritual Service",
+    "description": "Coffin delivery, funeral refrigerator, embalming, dressing, makeup, shroud and wooden crosses - everything with one call. 24/7."
+  },
+  "/en/services/transportation": {
+    "title": "Transportation by Hearse or Cadillac - Tbilisi and Regions | Ritual Service",
+    "description": "Transportation of the deceased by hearse or Cadillac in Tbilisi and to any region of Georgia. 24/7."
+  },
+  "/en/services/hall": {
+    "title": "Memorial Reception Hall and Minibus for Guests | Ritual Service",
+    "description": "A well-appointed memorial reception hall and transportation of guests by minibus."
+  },
+  "/en/services/mourning-hall": {
+    "title": "Mourning Halls in Tbilisi - Gldani, Digomi, Jikia | Ritual Service",
+    "description": "Fully equipped mourning halls at three locations: Gldani, Digomi and Jikia."
+  },
+  "/en/services/lifting-machine": {
+    "title": "Lifting Machine - Ritual Service",
+    "description": "Funeral Bureau Ritual Service offers a lifting machine service. We offer the deceased lifting machine service, which ensures safe, orderly and dignified lowering of the coffin into the grave."
+  },
+  "/en/products": {
+    "title": "Funeral Products - Coffins and Cemetery Accessories | Ritual Service",
+    "description": "Georgian and Ukrainian coffins from 600 GEL and cemetery accessories - candle holders, flower vases, crosses."
+  },
+  "/en/products/coffins": {
+    "title": "Coffins from 600 GEL - Georgian and Ukrainian | Ritual Service",
+    "description": "Georgian coffins in beech, chestnut, walnut and MDF from 600 GEL and premium Ukrainian coffins. Delivery in Tbilisi and the regions."
+  },
+  "/en/products/cemetery-accessories": {
+    "title": "Cemetery Accessories - Candle Holders, Flower Vases, Crosses | Ritual Service",
+    "description": "Candle holders, flower vases, crosses and artificial flowers in a variety of designs."
+  },
+  "/en/cemetery-services": {
+    "title": "Cemetery Services - Grave Cladding, Gravestones, Inscriptions | Ritual Service",
+    "description": "Grave cladding, grave digging, gravestones and installation, inscriptions, sculptures, QR codes and cemetery accessories."
+  },
+  "/en/services/cemetery-decoration": {
+    "title": "Grave Cladding with Natural Stone - Tbilisi | Ritual Service",
+    "description": "Grave cladding with basalt, granite, gabbro, marble and labradorite at any cemetery in Tbilisi."
+  },
+  "/en/services/grave-preparation": {
+    "title": "Grave Digging and Preparation | Ritual Service",
+    "description": "Grave digging and preparation for the funeral - on time and with responsibility."
+  },
+  "/en/services/grave-stones": {
+    "title": "Gravestones, Installation and Stone Painting | Ritual Service",
+    "description": "Ukrainian, Indian and Chinese granite and marble gravestones with professional installation. Painting on stone."
+  },
+  "/en/services/metal-letters": {
+    "title": "Grave Inscriptions - Aluminium, Metal, Stainless Steel | Ritual Service",
+    "description": "Inscriptions in aluminium, metal and stainless steel for mounting on gravestones."
+  },
+  "/en/services/sculptures": {
+    "title": "Grave Sculptures and Custom Works | Ritual Service",
+    "description": "Sculptures and decorative works made to your wishes and an individual design."
+  },
+  "/en/services/qr-codes": {
+    "title": "QR Code for a Gravestone | Ritual Service",
+    "description": "A personal QR code on the gravestone - photos, videos and memories with a single scan."
+  },
+  "/en/about": {
+    "title": "About Us - Ritual Service, Funeral Home in Tbilisi",
+    "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
+  },
+  "/en/locations": {
+    "title": "ფილიალები - თბილისის ფილიალები | რიტუალ სერვისი - damkrdzalavi biuro",
+    "description": "რიტუალ სერვისის ფილიალები თბილისში: გლდანი, დიღომი, ჯიქია. ადვილად მისაწვდომი ლოკაციები. damkrdzalavi biuro"
+  },
+  "/ru": {
+    "title": "Похоронное бюро - Ritual Service",
+    "description": "Ритуал Сервис - профессиональный похоронный дом в Тбилиси. Бальзамирование, катафалк, роспись на камне, перевозка, одевание усопшего. Ритуальные услуги 24/7."
+  },
+  "/ru/services": {
+    "title": "Ритуальные услуги 24/7 - похоронное бюро Ритуал Сервис",
+    "description": "Первичные ритуальные услуги, гробы, перевозка на катафалке, траурные залы и зал для поминок в Тбилиси. 24/7."
+  },
+  "/ru/services/primary-ritual-service": {
+    "title": "Первичные ритуальные услуги - бальзамирование, холодильник, саван | Ритуал Сервис",
+    "description": "Доставка гроба, ритуальный холодильник, бальзамирование, одевание, грим, саван и деревянные кресты - всё одним звонком. 24/7."
+  },
+  "/ru/services/transportation": {
+    "title": "Перевозка на катафалке или кадиллаке - Тбилиси и регионы | Ритуал Сервис",
+    "description": "Перевозка усопшего на катафалке или кадиллаке по Тбилиси и в любой регион Грузии. 24/7."
+  },
+  "/ru/services/hall": {
+    "title": "Зал для поминок и маршрутка для гостей | Ритуал Сервис",
+    "description": "Благоустроенный зал для поминок и перевозка гостей на маршрутке."
+  },
+  "/ru/services/mourning-hall": {
+    "title": "Траурные залы в Тбилиси - Глдани, Дигоми, Джикия | Ритуал Сервис",
+    "description": "Полностью оборудованные траурные залы в трех местах: Глдани, Дигоми и Джикия."
+  },
+  "/ru/services/lifting-machine": {
+    "title": "Подъемная машина - Ритуал Сервис",
+    "description": "Похоронное бюро Ритуал Сервис предлагает услуги подъемной машины. Мы предлагаем услуги подъемной машины для умершего, которая обеспечивает безопасное, упорядоченное и достойное опускание гроба в могилу."
+  },
+  "/ru/products": {
+    "title": "Ритуальная продукция - гробы и кладбищенские аксессуары | Ритуал Сервис",
+    "description": "Грузинские и украинские гробы от 600 лари и кладбищенские аксессуары - подсвечники, вазы для цветов, кресты."
+  },
+  "/ru/products/coffins": {
+    "title": "Гробы от 600 лари - грузинские и украинские | Ритуал Сервис",
+    "description": "Грузинские гробы из бука, каштана, ореха и МДФ от 600 лари и украинские гробы премиум-класса. Доставка по Тбилиси и регионам."
+  },
+  "/ru/products/cemetery-accessories": {
+    "title": "Кладбищенские аксессуары - подсвечники, вазы, кресты | Ритуал Сервис",
+    "description": "Подсвечники, вазы для цветов, кресты и искусственные цветы разного дизайна."
+  },
+  "/ru/cemetery-services": {
+    "title": "Услуги на кладбище - облицовка могил, надгробия, надписи | Ритуал Сервис",
+    "description": "Облицовка могил, копание могилы, надгробные камни и установка, надписи, скульптуры, QR-коды и кладбищенские аксессуары."
+  },
+  "/ru/services/cemetery-decoration": {
+    "title": "Облицовка могил натуральным камнем - Тбилиси | Ритуал Сервис",
+    "description": "Облицовка могил базальтом, гранитом, габбро, мрамором и лабрадоритом на любом кладбище Тбилиси."
+  },
+  "/ru/services/grave-preparation": {
+    "title": "Копание могилы и подготовка к захоронению | Ритуал Сервис",
+    "description": "Копание могилы и подготовка к захоронению - своевременно и ответственно."
+  },
+  "/ru/services/grave-stones": {
+    "title": "Надгробные камни, установка и роспись на камне | Ритуал Сервис",
+    "description": "Надгробные камни из украинского, индийского и китайского гранита и мрамора с профессиональной установкой. Роспись на камне."
+  },
+  "/ru/services/metal-letters": {
+    "title": "Надписи на надгробие - алюминий, металл, нержавеющая сталь | Ритуал Сервис",
+    "description": "Надписи из алюминия, металла и нержавеющей стали для установки на надгробный камень."
+  },
+  "/ru/services/sculptures": {
+    "title": "Скульптуры на могилу и индивидуальные работы | Ритуал Сервис",
+    "description": "Скульптуры и декоративные работы по вашему желанию и индивидуальному дизайну."
+  },
+  "/ru/services/qr-codes": {
+    "title": "QR-код на надгробный камень | Ритуал Сервис",
+    "description": "Индивидуальный QR-код на надгробии - фотографии, видео и воспоминания одним сканированием."
+  },
+  "/ru/about": {
+    "title": "О нас - Ритуал Сервис, похоронное бюро в Тбилиси",
+    "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
+  },
+  "/ru/locations": {
+    "title": "ფილიალები - თბილისის ფილიალები | რიტუალ სერვისი - damkrdzalavi biuro",
+    "description": "რიტუალ სერვისის ფილიალები თბილისში: გლდანი, დიღომი, ჯიქია. ადვილად მისაწვდომი ლოკაციები. damkrdzalavi biuro"
+  },
+  "/404": {
+    "title": "დამკრძალავი ბიურო თბილისში - Ritual Service | damkrdzalavi biuro tbilisshi | hermesi ritualebi",
+    "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
+  },
+  "/en/404": {
+    "title": "Page not found - Ritual Service",
+    "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
+  },
+  "/ru/404": {
+    "title": "Страница не найдена - Ритуал Сервис",
+    "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
+  }
 }

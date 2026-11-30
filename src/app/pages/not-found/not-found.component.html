@@ -16,7 +16,7 @@
     <div class="quick-links">
       <h2>{{ t.services }}</h2>
       <div class="links-grid">
-        <a class="quick-link" *ngFor="let link of links" [routerLink]="link.url">{{ translate(link.key) }}</a>
+        <a class="quick-link" *ngFor="let link of links" [routerLink]="link.url">{{ link.label }}</a>
       </div>
     </div>
   </div>

@@ -22,12 +22,13 @@
  *
  *   --report   also print the visible word count per page
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 // Phase 1b: years-of-experience rule, Georgian text detection
-const FOUNDING_YEAR = Number((readFileSync(new URL('../src/app/shared/site.ts', import.meta.url), 'utf8')
-  .match(/export const FOUNDING_YEAR = (\d{4});/) || [])[1]);
+// (2026-11 restructure: the founding year lives in src/app/data/site-config.ts)
+const FOUNDING_YEAR = Number((readFileSync(new URL('../src/app/data/site-config.ts', import.meta.url), 'utf8')
+  .match(/foundingYear: (\d{4}),/) || [])[1]);
 const EXPECTED_YEARS = new Date().getFullYear() - FOUNDING_YEAR;
 const GEORGIAN_RE = /[Ⴀ-ჿᲐ-Ჿ]/;
 // Files that must never be published (backups, server configs, logs, dotfiles except .htaccess)
@@ -36,6 +37,11 @@ import { ROOT, LANGS, absoluteUrl, indexablePages, isErrorPage, pageFile, preren
 
 const args = process.argv.slice(2);
 const REPORT = args.includes('--report');
+// --update-baseline: write the current titles/descriptions to seo-baseline.json
+// (only after a deliberate title/description change) and print what changed.
+const UPDATE_BASELINE = args.includes('--update-baseline');
+const newBaseline = {};
+const baselineChanges = [];
 const browserDir = args.find((a) => !a.startsWith('--')) || join(ROOT, 'dist', 'ritual-service-ng', 'browser');
 if (!existsSync(join(browserDir, 'index.html'))) {
   console.error(`Build output not found in ${browserDir}. Run "npm run build" first.`);
@@ -170,7 +176,15 @@ for (const route of routes) {
     let data;
     try { data = JSON.parse(raw); } catch (e) { fail(route, `invalid JSON-LD: ${e.message}`); continue; }
     const s = JSON.stringify(data);
-    if (/"aggregateRating"|"review"|"Review"|"@type":"Product"/.test(s)) fail(route, 'JSON-LD contains rating/review/Product');
+    if (/"aggregateRating"|"review"|"Review"/.test(s)) fail(route, 'JSON-LD contains rating/review');
+    // Product only as priced catalog items on the coffins page (ItemList of Product + Offer)
+    if (/"@type":"Product"/.test(s)) {
+      if (path !== '/products/coffins' || data['@type'] !== 'ItemList') fail(route, 'JSON-LD Product outside the coffins ItemList');
+      for (const el of data.itemListElement || []) {
+        const o = el.item?.offers;
+        if (o && (typeof o.price !== 'number' || o.priceCurrency !== 'GEL')) fail(route, `Product ${el.item.sku}: invalid Offer`);
+      }
+    }
     if (/"geo"/.test(s)) fail(route, 'JSON-LD contains unverified geo coordinates');
   }
   if (!errorPage && /^\/services\/.+/.test(path)) {
@@ -204,11 +218,20 @@ for (const route of routes) {
 
   // titles / descriptions must not change
   const key = route === '/' ? '/' : route;
-  if (baseline && baseline[key]) {
-    const title = decode((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
-    const desc = attr((head.match(/<meta name="description"[^>]*>/i) || [''])[0], 'content');
+  const title = decode((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '');
+  const desc = attr((head.match(/<meta name="description"[^>]*>/i) || [''])[0], 'content');
+  newBaseline[key] = { title, description: desc };
+  // new/changed descriptions: max 160 characters
+  if (!errorPage && desc && desc.length > 160 && baseline?.[key]?.description !== desc) {
+    fail(route, `description longer than 160 characters (${desc.length})`);
+  }
+  if (baseline && baseline[key] && !UPDATE_BASELINE) {
     if (title !== baseline[key].title) fail(route, `title changed:\n  was: ${baseline[key].title}\n  now: ${title}`);
     if (desc !== baseline[key].description) fail(route, `description changed:\n  was: ${baseline[key].description}\n  now: ${desc}`);
+  } else if (UPDATE_BASELINE && (!baseline?.[key] || title !== baseline[key].title || desc !== baseline[key].description)) {
+    baselineChanges.push([key, baseline?.[key] ?? null, { title, description: desc }]);
+  } else if (baseline && !baseline[key]) {
+    fail(route, 'page missing from seo-baseline.json (run with --update-baseline after reviewing its title/description)');
   }
 }
 
@@ -221,7 +244,7 @@ for (const route of routes) {
     if (entry.isDirectory()) walk(full);
   }
 })(browserDir);
-if (!Number.isInteger(FOUNDING_YEAR)) fail('site.ts', 'FOUNDING_YEAR not found');
+if (!Number.isInteger(FOUNDING_YEAR)) fail('site-config.ts', 'foundingYear not found');
 
 // sitemap == indexable pages
 const sitemap = readFileSync(join(browserDir, 'sitemap.xml'), 'utf8');
@@ -235,6 +258,17 @@ for (const u of pageUrls) if (!locs.includes(u)) fail('sitemap', `missing ${u}`)
 // robots.txt
 const robotsTxt = readFileSync(join(browserDir, 'robots.txt'), 'utf8');
 if (!robotsTxt.includes('Sitemap: https://ritualservice.ge/sitemap.xml')) fail('robots.txt', 'must reference https://ritualservice.ge/sitemap.xml');
+
+if (UPDATE_BASELINE) {
+  for (const k of Object.keys(baseline || {})) {
+    if (!(k in newBaseline)) baselineChanges.push([k, baseline[k], null]);
+  }
+  writeFileSync(baselinePath, JSON.stringify(newBaseline, null, 2) + '\n');
+  console.log(`\nseo-baseline.json updated (${baselineChanges.length} change(s)):`);
+  for (const [k, was, now] of baselineChanges) {
+    console.log(`  ${k}\n    was: ${was ? `${was.title} | ${was.description}` : '(new page)'}\n    now: ${now ? `${now.title} | ${now.description}` : '(removed - 301 redirect)'}`);
+  }
+}
 
 if (REPORT) {
   console.log('\nVisible words per page:');

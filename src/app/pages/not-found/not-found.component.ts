@@ -5,6 +5,7 @@ import { RouterModule } from '@angular/router';
 import { LanguageService } from '../../services/language.service';
 import { SeoService } from '../../services/seo.service';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../../shared/site';
+import { pageById } from '../../data/site-structure';
 
 // Georgian 404 keeps the site default <title> (unchanged); en/ru get their own.
 const PAGE_TITLE: Partial<Record<Lang, string>> = {
@@ -36,16 +37,8 @@ const COPY: Record<Lang, { title: string; message: string; home: string; help: s
   },
 };
 
-// Main services (labels come from the existing translations).
-const LINKS = [
-  { path: '/services/grave-stones', key: 'services.grave_stones_painting' },
-  { path: '/services/embalming-dressing', key: 'services.embalming_dressing' },
-  { path: '/services/hearse', key: 'services.hearse_service' },
-  { path: '/services/transportation', key: 'services.transportation' },
-  { path: '/services/mourning-hall', key: 'services.mourning_hall' },
-  { path: '/services/cemetery-decoration', key: 'services.cemetery_decoration' },
-  { path: '/products/coffins', key: 'services.coffins' },
-];
+// Main pages (ids from data/site-structure.ts; labels = navigation labels).
+const LINKS = ['primary-ritual-service', 'coffins', 'transportation', 'mourning-hall', 'cemetery-services', 'grave-stones', 'cemetery-decoration'];
 
 @Component({
   selector: 'app-not-found',
@@ -59,13 +52,13 @@ export class NotFoundComponent implements OnInit {
   readonly lang: Lang;
   readonly t: (typeof COPY)['ka'];
   readonly homeLink: string;
-  readonly links: { url: string; key: string }[];
+  readonly links: { url: string; label: string }[];
 
   constructor(private languageService: LanguageService, private seoService: SeoService, private pageTitle: Title) {
     this.lang = this.languageService.getCurrentLanguage() as Lang;
     this.t = COPY[this.lang] ?? COPY.ka;
     this.homeLink = localizedPath(this.lang, '');
-    this.links = LINKS.map((l) => ({ url: localizedPath(this.lang, l.path), key: l.key }));
+    this.links = LINKS.map((id) => pageById(id)).map((p) => ({ url: localizedPath(this.lang, p.path), label: p.navLabel[this.lang] }));
   }
 
   ngOnInit(): void {
