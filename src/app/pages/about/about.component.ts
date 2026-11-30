@@ -13,6 +13,11 @@ const ABOUT_TITLE: Partial<Record<Lang, string>> = {
   en: 'About Us - Ritual Service, Funeral Home in Tbilisi',
   ru: 'О нас - Ритуал Сервис, похоронное бюро в Тбилиси',
 };
+// en/ru used to fall back to the Georgian site description (2026-11 restructure).
+const ABOUT_DESCRIPTION: Partial<Record<Lang, string>> = {
+  en: 'Ritual Service funeral home in Tbilisi: a full range of funeral services 24/7, mourning halls at three locations, coffins and cemetery services.',
+  ru: 'Похоронное бюро Ритуал Сервис в Тбилиси: полный комплекс ритуальных услуг 24/7, траурные залы в трех местах, гробы и услуги на кладбище.',
+};
 
 @Component({
   selector: 'app-about',
@@ -33,7 +38,9 @@ export class AboutComponent implements OnInit {
     // Description intentionally untouched (site default, as before).
     const lang = this.currentLanguage as Lang;
     const title = ABOUT_TITLE[lang];
-    if (title) this.title.setTitle(title);
+    const description = ABOUT_DESCRIPTION[lang];
+    if (title && description) this.seoService.updateSEO({ title, description }, lang);
+    else if (title) this.title.setTitle(title);
     this.seoService.setJsonLd([
       this.seoService.breadcrumbSchema(lang, [
         { name: this.translate('nav.home'), path: '' },

@@ -469,7 +469,19 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     if (routeData && this.currentLanguage !== 'ka') {
       routeData = undefined;
     }
-    const seoData = routeData || {
+    const localized: Record<string, { title: string; description: string; keywords: string }> = {
+      en: {
+        title: 'Locations - Our Branches in Tbilisi | Ritual Service',
+        description: 'Ritual Service branches and mourning halls in Tbilisi: Gldani, Digomi and Jikia. Addresses, map and directions. 24/7.',
+        keywords: 'Ritual Service locations, funeral home Tbilisi address, Gldani, Digomi, Jikia, mourning hall Tbilisi',
+      },
+      ru: {
+        title: 'Филиалы - наши филиалы в Тбилиси | Ритуал Сервис',
+        description: 'Филиалы и траурные залы Ритуал Сервис в Тбилиси: Глдани, Дигоми и Джикия. Адреса, карта и маршрут. 24/7.',
+        keywords: 'филиалы Ритуал Сервис, похоронное бюро Тбилиси адрес, Глдани, Дигоми, Джикия, траурный зал Тбилиси',
+      },
+    };
+    const seoData = routeData || localized[this.currentLanguage] || {
       title: 'ფილიალები - თბილისის ფილიალები | რიტუალ სერვისი - damkrdzalavi biuro',
       description: 'რიტუალ სერვისის ფილიალები თბილისში: გლდანი, დიღომი, ჯიქია. ადვილად მისაწვდომი ლოკაციები. damkrdzalavi biuro',
       keywords: 'ფილიალები, თბილისის ფილიალები, გლდანი, დიღომი, ჯიქია, damkrdzalavi biuro ადგილმდებარეობა'

@@ -22,6 +22,9 @@ export class LanguageService {
   private translations: { [lang: string]: Translation } = {
     ka: {
       // ---- Restructure 2026-11 (UI strings) ----
+      'common.and': 'და',
+
+      // ---- Restructure 2026-11 (UI strings) ----
       'home.coffins_title': 'სასახლეები[[ - {FROM_PRICE} ლარიდან]]',
       'home.coffins_text': 'ქართული და უკრაინული წარმოების სასახლეები - ხელმისაწვდომი ფასის მოდელებიდან პრემიუმ კოლექციამდე. სასახლის ადგილზე მიტანა შესაძლებელია თბილისსა და რეგიონებში.',
       'home.georgian_coffins': 'ქართული სასახლეები',
@@ -257,6 +260,9 @@ export class LanguageService {
 
     en: {
       // ---- Restructure 2026-11 (UI strings) ----
+      'common.and': 'and',
+
+      // ---- Restructure 2026-11 (UI strings) ----
       'home.coffins_title': 'Coffins[[ - from {FROM_PRICE} GEL]]',
       'home.coffins_text': 'Georgian and Ukrainian made coffins - from affordable models to a premium collection. Delivery is available in Tbilisi and the regions.',
       'home.georgian_coffins': 'Georgian coffins',
@@ -489,6 +495,9 @@ export class LanguageService {
     },
 
     ru: {
+      // ---- Restructure 2026-11 (UI strings) ----
+      'common.and': 'и',
+
       // ---- Restructure 2026-11 (UI strings) ----
       'home.coffins_title': 'Гробы[[ - от {FROM_PRICE} лари]]',
       'home.coffins_text': 'Гробы грузинского и украинского производства - от моделей по доступной цене до премиальной коллекции. Доставка по Тбилиси и регионам.',
