@@ -45,7 +45,7 @@ export function socialLinks(): string[] {
   return Object.values(SITE.social).filter((v): v is string => !!v);
 }
 
-/** Russian plural form for "год": 1 год, 2-4 года, 5-20 лет, 21 год ... */
+/** Russian plural form for "год": 1 год, 2-4 года, 5 и больше: лет, 21 год ... */
 export function ruYears(n: number): string {
   const mod10 = n % 10;
   const mod100 = n % 100;

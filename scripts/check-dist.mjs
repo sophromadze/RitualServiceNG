@@ -1,0 +1,159 @@
+#!/usr/bin/env node
+/**
+ * Acceptance checks of the prerendered build (RESTRUCTURE.md §13).
+ *
+ *   npm run build && node scripts/check-dist.mjs [path/to/browser-dir]
+ *
+ *  1. every page of site-structure.ts x ka/en/ru exists as <path>/index.html with
+ *     the expected H1, <title>, meta description (from the content files),
+ *     self canonical and hreflang ka/en/ru/x-default
+ *  2. /products/coffins: all Georgian models and prices are in the HTML
+ *     (catalog collapsed, but present)
+ *  3. crawl: every internal <a href> on every page points directly at a
+ *     prerendered page (no redirect, no 404); no link to a redirected URL
+ *  4. prerender-routes.txt, routes.txt and sitemap.xml list the same pages;
+ *     no redirected URL in any of them
+ *  5. no em/en dash in Georgian content texts (content files, ka)
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { build } from 'esbuild';
+import { ROOT, ORIGIN, LANGS } from './site-routes.mjs';
+
+const browserDir = process.argv.slice(2).find((a) => !a.startsWith('--')) || join(ROOT, 'dist', 'ritual-service-ng', 'browser');
+if (!existsSync(join(browserDir, 'index.html'))) {
+  console.error(`Build output not found in ${browserDir}. Run "npm run build" first.`);
+  process.exit(2);
+}
+
+// Load the TS data/content modules (no Angular imports) through esbuild.
+const entry = `
+  export * from './src/app/data/site-structure';
+  export { PAGE_CONTENT, HUB_CONTENT } from './src/app/content/registry';
+  export { fill } from './src/app/content/placeholders';
+  export { COFFINS, coffinsOf, getFromPrice } from './src/app/data/coffins';
+`;
+const out = await build({
+  stdin: { contents: entry, resolveDir: ROOT, loader: 'ts' },
+  bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent',
+});
+const M = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString('base64')}`);
+
+let failures = 0;
+const fail = (where, msg) => { failures++; console.log(`FAIL ${where}: ${msg}`); };
+const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+const strip = (s) => decode(s.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+const prefix = (lang) => (lang === 'ka' ? '' : `/${lang}`);
+const rel = (lang, path) => `${prefix(lang)}${path}/`;
+const abs = (lang, path) => `${ORIGIN}${rel(lang, path)}`;
+const fileOf = (urlPath) => join(browserDir, ...urlPath.split('/').filter(Boolean), 'index.html');
+
+const pages = new Map(); // url path -> html
+const table = [];
+
+// ---- 1. pages ---------------------------------------------------------------------
+for (const page of M.PAGES) {
+  for (const lang of LANGS) {
+    const url = rel(lang, page.path);
+    const file = fileOf(url);
+    if (!existsSync(file)) { fail(url, 'index.html missing'); continue; }
+    const html = readFileSync(file, 'utf8');
+    pages.set(url, html);
+    const head = html.slice(0, html.indexOf('</head>'));
+    const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => strip(m[1]));
+    const title = decode((head.match(/<title>([^<]*)<\/title>/) || [])[1] || '');
+    const desc = decode((head.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
+    const canon = [...head.matchAll(/<link rel="canonical" href="([^"]*)"/g)].map((m) => m[1]);
+    const alts = [...head.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((m) => `${m[1]} ${m[2]}`).sort();
+    const expAlts = [...LANGS.map((l) => `${l} ${abs(l, page.path)}`), `x-default ${abs('ka', page.path)}`].sort();
+
+    if (h1s.length !== 1) fail(url, `${h1s.length} <h1>`);
+    if (canon.length !== 1 || canon[0] !== abs(lang, page.path)) fail(url, `canonical ${canon.join(',')}`);
+    if (alts.join('|') !== expAlts.join('|')) fail(url, `hreflang ${alts.join(', ')}`);
+    if (!title) fail(url, 'empty <title>');
+    if (!desc) fail(url, 'empty description');
+
+    const content = M.PAGE_CONTENT[page.id]?.[lang] ?? M.HUB_CONTENT[page.id]?.[lang];
+    if (content) {
+      const expH1 = M.fill(content.hero.h1, lang);
+      const expTitle = M.fill(content.seo.title, lang);
+      const expDesc = M.fill(content.seo.description, lang);
+      if (h1s[0] !== expH1) fail(url, `H1 "${h1s[0]}" != "${expH1}"`);
+      if (title !== expTitle) fail(url, `title "${title}" != "${expTitle}"`);
+      if (desc !== expDesc) fail(url, `description "${desc}" != "${expDesc}"`);
+    } else if (['content', 'hub'].includes(page.kind)) {
+      fail(url, 'no content file');
+    }
+    table.push([url, h1s[0], title]);
+  }
+}
+
+// ---- 2. coffins catalog in the HTML ------------------------------------------------------
+for (const lang of LANGS) {
+  const url = rel(lang, '/products/coffins');
+  const html = pages.get(url) || '';
+  const body = html.slice(html.indexOf('<body'));
+  const cards = (body.match(/class="rs-coffin"/g) || []).length;
+  const models = M.coffinsOf('georgian');
+  if (cards !== models.length) fail(url, `${cards} catalog cards, expected ${models.length}`);
+  for (const c of models) {
+    const price = lang === 'en' ? `${c.price} GEL` : `${c.price} ₾`;
+    if (c.price !== null && !body.includes(price)) fail(url, `price ${price} (${c.id}) missing`);
+    if (!body.includes(c.name[lang])) fail(url, `model name ${c.name[lang]} (${c.id}) missing`);
+  }
+  if (!/rs-catalog__collapse/.test(body)) fail(url, 'catalog markup missing');
+  if (!/id="georgian"/.test(body) || !/id="ukrainian"/.test(body)) fail(url, 'section anchors missing');
+}
+
+// ---- 3. internal link crawl -------------------------------------------------------------
+const redirected = new Set(M.REDIRECTS.flatMap((r) => LANGS.map((l) => rel(l, r.from))));
+const valid = new Set([...pages.keys(), '/404/', '/en/404/', '/ru/404/']);
+let linkCount = 0;
+const crawl = new Map([...pages]);
+for (const p of ['/404/', '/en/404/', '/ru/404/']) crawl.set(p, readFileSync(fileOf(p), 'utf8'));
+for (const [url, html] of crawl) {
+  const body = html.slice(html.indexOf('<body'));
+  for (const m of body.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+    let href = decode(m[1]);
+    if (/^(tel:|mailto:|#)/.test(href)) continue;
+    if (/^https?:\/\//.test(href)) {
+      if (!href.startsWith(ORIGIN)) continue;
+      href = href.slice(ORIGIN.length);
+    }
+    const path = href.split(/[?#]/)[0];
+    if (/\.[a-z0-9]+$/i.test(path)) continue; // files
+    linkCount++;
+    if (redirected.has(path) || redirected.has(`${path}/`)) fail(url, `links to redirected URL ${href}`);
+    else if (!valid.has(path)) fail(url, `link to non-page URL ${href}`);
+  }
+}
+
+// ---- 4. route lists ------------------------------------------------------------------------
+const readList = (f) => readFileSync(join(ROOT, f), 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+const prerender = readList('prerender-routes.txt').filter((r) => !/(^|\/)404$/.test(r)).map((r) => (r === '/' ? '/' : `${r}/`)).sort();
+const routesTxt = readList('routes.txt').map((r) => (r === '/' ? '/' : `${r}/`)).sort();
+const sitemap = [...readFileSync(join(browserDir, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].slice(ORIGIN.length)).sort();
+const expected = [...valid].filter((p) => !/404\/$/.test(p)).sort();
+for (const [name, list] of [['prerender-routes.txt', prerender], ['routes.txt', routesTxt], ['sitemap.xml', sitemap]]) {
+  if (list.join('|') !== expected.join('|')) fail(name, `does not match site-structure (${list.length} vs ${expected.length})`);
+  for (const r of list) if (redirected.has(r)) fail(name, `contains redirected URL ${r}`);
+}
+
+// ---- 5. no em/en dash in Georgian content ------------------------------------------------------
+const kaTexts = JSON.stringify([
+  ...Object.values(M.PAGE_CONTENT).map((c) => c.ka),
+  ...Object.values(M.HUB_CONTENT).map((c) => c.ka),
+]);
+const dash = kaTexts.match(/.{0,40}[–—].{0,40}/);
+if (dash) fail('content (ka)', `em/en dash: ${dash[0]}`);
+
+// ---- report ----------------------------------------------------------------------------------
+if (process.argv.includes('--table')) {
+  for (const [u, h, t] of table) console.log(`${u}\n   H1: ${h}\n   title: ${t}`);
+}
+console.log(`\nChecked ${table.length} pages (${M.PAGES.length} x ${LANGS.length}), ${linkCount} internal links, coffins catalog, route lists.`);
+if (failures) {
+  console.error(`${failures} problem(s).`);
+  process.exit(1);
+}
+console.log('check-dist: all checks passed.');

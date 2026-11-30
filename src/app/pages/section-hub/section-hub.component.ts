@@ -89,7 +89,7 @@ export class SectionHubComponent implements OnInit, OnDestroy {
       page,
       title: page.navLabel[this.lang],
       text: entry.text ?? firstP?.text ?? '',
-      points: entry.variant === 'small' ? [] : points,
+      points: entry.variant === 'small' || entry.variant === 'coffins' ? [] : points,
     };
   }
 
