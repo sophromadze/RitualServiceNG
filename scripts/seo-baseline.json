@@ -27,10 +27,6 @@
     "title": "ჩასასვენებელი ლიფტი - რიტუალ სერვისი",
     "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ ჩასასვენებელ ლიფტს ჩვენ გთავაზობთ მიცვალებულის ჩასასვენებელი ლიფტის მომსახურებას, რომელიც უზრუნველყოფს კუბოს უსაფრთხო, მოწესრიგებულ და ღირსეულ დაშვებას სამარხში."
   },
-  "/products": {
-    "title": "სარიტუალო პროდუქცია - სასახლეები და სასაფლაოს აქსესუარები | რიტუალ სერვისი",
-    "description": "ქართული და უკრაინული სასახლეები 600 ლარიდან და სასაფლაოს აქსესუარები - სასანთლეები, საყვავილეები, ჯვრები."
-  },
   "/products/coffins": {
     "title": "სასახლეები (კუბო) 600 ლარიდან - ქართული და უკრაინული | რიტუალ სერვისი",
     "description": "ქართული სასახლეები წიფლის, წაბლის, კაკლისა და MDF-ისგან 600 ლარიდან და უკრაინული პრემიუმ სასახლეები. მიტანა თბილისსა და რეგიონებში."
@@ -103,10 +99,6 @@
     "title": "Lifting Machine - Ritual Service",
     "description": "Funeral Bureau Ritual Service offers a lifting machine service. We offer the deceased lifting machine service, which ensures safe, orderly and dignified lowering of the coffin into the grave."
   },
-  "/en/products": {
-    "title": "Funeral Products - Coffins and Cemetery Accessories | Ritual Service",
-    "description": "Georgian and Ukrainian coffins from 600 GEL and cemetery accessories - candle holders, flower vases, crosses."
-  },
   "/en/products/coffins": {
     "title": "Coffins from 600 GEL - Georgian and Ukrainian | Ritual Service",
     "description": "Georgian coffins in beech, chestnut, walnut and MDF from 600 GEL and premium Ukrainian coffins. Delivery in Tbilisi and the regions."
@@ -178,10 +170,6 @@
   "/ru/services/lifting-machine": {
     "title": "Подъемная машина - Ритуал Сервис",
     "description": "Похоронное бюро Ритуал Сервис предлагает услуги подъемной машины. Мы предлагаем услуги подъемной машины для умершего, которая обеспечивает безопасное, упорядоченное и достойное опускание гроба в могилу."
-  },
-  "/ru/products": {
-    "title": "Ритуальная продукция - гробы и кладбищенские аксессуары | Ритуал Сервис",
-    "description": "Грузинские и украинские гробы от 600 лари и кладбищенские аксессуары - подсвечники, вазы для цветов, кресты."
   },
   "/ru/products/coffins": {
     "title": "Гробы от 600 лари - грузинские и украинские | Ритуал Сервис",

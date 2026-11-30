@@ -21,7 +21,7 @@ export interface HubBlock {
 }
 
 /**
- * Hub pages (/services, /products, /cemetery-services). Each entry shows the
+ * Hub pages (/services, /cemetery-services). Each entry shows the
  * target page's image, title, first paragraph and 3-4 list points (taken from
  * the page content, so hubs never drift from the pages) + "Learn more".
  * Route data: { pageId, lang }.

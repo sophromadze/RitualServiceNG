@@ -42,8 +42,11 @@ RewriteRule ^ka/(.+)$ /$1 [L,R=301]
 # e.g. /services -> /karvices, /?lang=ru -> /enang=ru).
 RewriteRule ^karvices(.*)$ /services$1 [L,R=301]
 RewriteRule ^(en|ru)rvices(.*)$ /$1/services$2 [L,R=301]
-RewriteRule ^kaoducts(.*)$ /products$1 [L,R=301]
-RewriteRule ^(en|ru)oducts(.*)$ /$1/products$2 [L,R=301]
+# (/products itself is no longer a page: straight to the coffins page.)
+RewriteRule ^kaoducts/?$ /products/coffins/ [L,R=301]
+RewriteRule ^(en|ru)oducts/?$ /$1/products/coffins/ [L,R=301]
+RewriteRule ^kaoducts(/.+)$ /products$1 [L,R=301]
+RewriteRule ^(en|ru)oducts(/.+)$ /$1/products$2 [L,R=301]
 RewriteRule ^kacations/?$ /locations/ [L,R=301]
 RewriteRule ^(en|ru)cations/?$ /$1/locations/ [L,R=301]
 RewriteRule ^kaout/?$ /about/ [L,R=301]
@@ -75,6 +78,7 @@ RewriteRule ^((?:en|ru)/)?products/shrouds/?$ /$1services/primary-ritual-service
 RewriteRule ^((?:en|ru)/)?products/refrigeration/?$ /$1services/primary-ritual-service/ [L,R=301]
 RewriteRule ^((?:en|ru)/)?services/hearse/?$ /$1services/transportation/ [L,R=301]
 RewriteRule ^((?:en|ru)/)?services/microbus/?$ /$1services/hall/ [L,R=301]
+RewriteRule ^((?:en|ru)/)?products/?$ /$1products/coffins/ [L,R=301]
 # END generated redirects
 
 # Unknown URLs: real HTTP 404 with the localized 404 page.

@@ -13,10 +13,12 @@ import { Lang } from './site-config';
  */
 
 export type SectionId = 'services' | 'products' | 'cemetery' | 'general';
+/** Sections that have a dropdown menu in the header (and a hub page). */
+export type DropdownSection = 'services' | 'cemetery';
 export type PageKind = 'home' | 'hub' | 'content' | 'about' | 'locations';
 
 export interface NavPlacement {
-  section: Exclude<SectionId, 'general'>;
+  section: DropdownSection;
   order: number;
 }
 
@@ -27,7 +29,10 @@ export interface PageNode {
   section: SectionId;
   /** Language-neutral path without trailing slash; '' = home. */
   path: string;
+  /** Short label: header, mobile menu, footer, breadcrumbs. */
   navLabel: Record<Lang, string>;
+  /** Full name where navLabel is shortened (home section title, JSON-LD). Defaults to navLabel. */
+  fullLabel?: Record<Lang, string>;
   /** Logical parent for breadcrumbs (may differ from the URL, e.g. cemetery pages live under /services/). */
   parentId?: string;
   /** Card/hub image. Omitted = media placeholder. */
@@ -84,29 +89,18 @@ export const PAGES: PageNode[] = [
     navLabel: { ka: 'ჩასასვენებელი ლიფტი', en: 'Lifting Machine', ru: 'Подъемная машина' },
   },
 
-  // ---- Products ---------------------------------------------------------------
-  {
-    id: 'products', kind: 'hub', section: 'products', path: '/products', parentId: 'home', inNav: true, lastmod: RESTRUCTURE_DATE,
-    navLabel: { ka: 'პროდუქცია', en: 'Products', ru: 'Продукция' },
-  },
+  // ---- Coffins (top-level link; /products itself redirects here) -------------
   {
     id: 'coffins', kind: 'content', section: 'products', path: '/products/coffins',
-    parentId: 'products', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/kuboebi-2.webp',
-    nav: [{ section: 'products', order: 1 }],
+    parentId: 'home', inNav: true, lastmod: RESTRUCTURE_DATE, image: '/images/kuboebi-2.webp',
     navLabel: { ka: 'სასახლეები', en: 'Coffins', ru: 'Гробы' },
-  },
-  {
-    // Shown in two menus; the breadcrumb follows the URL / products menu (see report).
-    id: 'cemetery-accessories', kind: 'content', section: 'products', path: '/products/cemetery-accessories',
-    parentId: 'products', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sasaflaos-aqsesuarebi.webp',
-    nav: [{ section: 'products', order: 2 }, { section: 'cemetery', order: 7 }],
-    navLabel: { ka: 'სასაფლაოს აქსესუარები', en: 'Cemetery Accessories', ru: 'Кладбищенские аксессуары' },
   },
 
   // ---- Cemetery services (URLs stay under /services/ to keep rankings) -------
   {
     id: 'cemetery-services', kind: 'hub', section: 'cemetery', path: '/cemetery-services', parentId: 'home', inNav: true, lastmod: RESTRUCTURE_DATE,
-    navLabel: { ka: 'სასაფლაოს მომსახურება', en: 'Cemetery Services', ru: 'Услуги на кладбище' },
+    navLabel: { ka: 'სასაფლაო', en: 'Cemetery', ru: 'Кладбище' },
+    fullLabel: { ka: 'სასაფლაოს მომსახურება', en: 'Cemetery Services', ru: 'Услуги на кладбище' },
   },
   {
     id: 'cemetery-decoration', kind: 'content', section: 'cemetery', path: '/services/cemetery-decoration',
@@ -145,6 +139,14 @@ export const PAGES: PageNode[] = [
     navLabel: { ka: 'QR კოდები', en: 'QR Codes', ru: 'QR-коды' },
   },
 
+  {
+    // URL kept under /products/ (rankings); menu + breadcrumb: cemetery.
+    id: 'cemetery-accessories', kind: 'content', section: 'cemetery', path: '/products/cemetery-accessories',
+    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sasaflaos-aqsesuarebi.webp',
+    nav: [{ section: 'cemetery', order: 7 }],
+    navLabel: { ka: 'სასაფლაოს აქსესუარები', en: 'Cemetery Accessories', ru: 'Кладбищенские аксессуары' },
+  },
+
   // ---- General ----------------------------------------------------------------
   {
     id: 'about', kind: 'about', section: 'general', path: '/about', parentId: 'home', inNav: true, lastmod: '2026-11-17',
@@ -157,14 +159,13 @@ export const PAGES: PageNode[] = [
 ];
 
 /** Hub page id of each dropdown section. */
-export const SECTION_HUB: Record<Exclude<SectionId, 'general'>, string> = {
+export const SECTION_HUB: Record<DropdownSection, string> = {
   services: 'services',
-  products: 'products',
   cemetery: 'cemetery-services',
 };
 
 /** Top-level navigation order. */
-export const TOP_NAV: string[] = ['services', 'products', 'cemetery-services', 'about', 'locations'];
+export const TOP_NAV: string[] = ['services', 'coffins', 'cemetery-services', 'about', 'locations'];
 
 /**
  * Old URLs whose topic moved into another page: 301 in every language
@@ -176,6 +177,8 @@ export const REDIRECTS: { from: string; to: string }[] = [
   { from: '/products/refrigeration', to: '/services/primary-ritual-service' },
   { from: '/services/hearse', to: '/services/transportation' },
   { from: '/services/microbus', to: '/services/hall' },
+  // The products hub was dropped (coffins became a top-level link).
+  { from: '/products', to: '/products/coffins' },
 ];
 
 // ---- helpers ------------------------------------------------------------------
@@ -193,7 +196,7 @@ export function pageByPath(path: string): PageNode | undefined {
 }
 
 /** Pages of a dropdown section, in menu order. */
-export function navItems(section: Exclude<SectionId, 'general'>): PageNode[] {
+export function navItems(section: DropdownSection): PageNode[] {
   return PAGES
     .filter((p) => p.nav?.some((n) => n.section === section))
     .sort((a, b) => order(a, section) - order(b, section));
@@ -212,6 +215,10 @@ export function ancestry(id: string): PageNode[] {
     cur = cur.parentId ? BY_ID.get(cur.parentId) : undefined;
   }
   return trail;
+}
+
+export function fullLabel(p: PageNode, lang: Lang): string {
+  return (p.fullLabel ?? p.navLabel)[lang];
 }
 
 /** Every indexable language-neutral path. */

@@ -38,7 +38,7 @@ Trailing-slash URLs + serializer; self canonical; hreflang ka/en/ru/x-default; `
 
 **Information architecture** (`src/app/data/site-structure.ts` = single source for header, footer, breadcrumbs, hubs, related blocks, home, routes, sitemap, prerender list, redirects):
 - Services: primary ritual service (new) / transportation / memorial reception hall ("საქელეხო სივრცე", was "დარბაზი") / mourning halls (plural) / lifting machine ("ჩასასვენებელი").
-- Products: coffins (one page, `#georgian` + `#ukrainian`) / cemetery accessories.
+- Products: coffins (one page, `#georgian` + `#ukrainian`) / cemetery accessories. *(Changed in §8: coffins is a top-level link, accessories moved to the cemetery menu, `/products` redirects.)*
 - Cemetery services (new hub `/cemetery-services`): grave cladding, grave digging, gravestones + installation, inscriptions, sculptures (new), QR codes (new), cemetery accessories (same page as under Products).
 
 **Code**
@@ -75,7 +75,7 @@ Every rule applies in ka (`/`), `/en/` and `/ru/`, with or without trailing slas
 | `/services/mourning-hall/` | 200 | "საპანაშვიდე დარბაზები" |
 | `/services/lifting-machine/` | 200 | content unchanged, spelling fixed |
 | `/services/cemetery-decoration/`, `/services/grave-preparation/`, `/services/grave-stones/`, `/services/metal-letters/` | 200 | new content, breadcrumb under Cemetery services |
-| `/products/` | 200 | reduced to 2 cards |
+| `/products/` | **301** | `/products/coffins/` (since the §8 follow-up; was a 2-card hub) |
 | `/products/coffins/` | 200 | new content + catalog |
 | `/products/cemetery-accessories/` | 200 | new content |
 | `/services/embalming-dressing/` | **301** | `/services/primary-ritual-service/` |
@@ -100,12 +100,12 @@ Verified with the Apache emulation in `check-urls.mjs`: all 60 URLs of the previ
 | - | Ukrainian coffins: empty group -> conspicuous dashed "models and prices coming soon" block + call button; build prints a warning; red "⚠ TODO: ფასები" label only in dev builds | `data/coffins.ts` (`// TODO: უკრაინული მოდელები და ფასები - კლიენტისგან`) |
 | - | Missing photos -> `<app-media-placeholder>` (sculptures, QR codes, coffin models, Digomi/Jikia halls) | |
 | - | Primary-service hero: `balzamireba.webp` until `/images/primary-service/hero.webp`; mourning-halls hero: `sapanashvide-darbazi.webp` until `/images/halls/gldani/exterior.webp` | content file / `HALLS_HERO` |
-| conflict | Accessories breadcrumb: §2 says Home > Products, §4 C7 says Home > Cemetery services. Chose **Products** (matches the URL `/products/...` and the IA table); the page is still in both menus. Change `parentId` in `site-structure.ts` to switch. | |
+| conflict | Accessories breadcrumb: §2 says Home > Products, §4 C7 says Home > Cemetery services. First chose Products; **superseded by §8 below: Home > Cemetery > Cemetery accessories.** | |
 | conflict | §7.2 asks for `lastmod` = today; local code had none on purpose ("a fake single date is worse"). Solved with a real per-page `lastmod` field (2026-11-30 for changed pages, 2026-11-17 for about). | |
 | - | Geo coordinates not added to JSON-LD (local decision, see §1). | |
 | - | `{PHONE}`/`{YEARS}` in LanguageService strings: the existing strings already interpolate from the config at build time; `translate()` additionally resolves the new placeholders. | |
 | - | Removed the old `/services/` keyword section ("ბალზამირება (balzamireba) ...") with the hub rewrite; it pre-dates the local SEO work and listed products that no longer exist as products. | |
-| - | Hamburger below 860px (see §2). | |
+| - | Hamburger below 860px (see §2); **superseded by §8 below: below 803px.** | |
 
 ---
 
@@ -145,7 +145,44 @@ Verified with the Apache emulation in `check-urls.mjs`: all 60 URLs of the previ
 3. Upload `dist/ritual-service-ng/browser/` (including `.htaccess`).
 4. **Delete these stale prerender folders on the server** (the 301 rules fire before the file check anyway, but stale files must not linger):
    `services/embalming-dressing/`, `services/hearse/`, `services/microbus/`, `products/shrouds/`, `products/refrigeration/` and the same five under `en/` and `ru/`.
+   **`/products`, `/en/products`, `/ru/products`: delete only `index.html` inside them, NOT the folders** - they still hold the live `coffins/` and `cemetery-accessories/` pages.
    Easiest: upload to a fresh directory and switch, or delete the whole web root's page folders before uploading.
 5. Spot-check: `curl -I https://ritualservice.ge/services/hearse/` -> `301` to `/services/transportation/`; same for `/en/...` and without trailing slash; `/products/coffins/#ukrainian` opens the Ukrainian section.
-6. Search Console: submit `https://ritualservice.ge/sitemap.xml`; request indexing for `/services/primary-ritual-service/`, `/cemetery-services/`, `/products/coffins/`; watch the 5 redirected URLs drop out over the next weeks.
+6. Search Console: submit `https://ritualservice.ge/sitemap.xml`; request indexing for `/services/primary-ritual-service/`, `/cemetery-services/`, `/products/coffins/`; watch the 6 redirected URLs (incl. `/products/`) drop out over the next weeks. Also `curl -I https://ritualservice.ge/products` -> `301` to `/products/coffins/` (same for `/products/`, `/en/products`, `/ru/products/`).
 7. Rebuild every January (years are computed at build time) - as already noted in `DEPLOY_NOTES.md`.
+
+---
+
+## 8. Follow-up: navigation and duplicate fixes (2026-11-30)
+
+Requested after the restructure; overrides §2 of RESTRUCTURE.md (a note was added there).
+
+**Navigation**
+- Header order: `სერვისები ▾ | სასახლეები | სასაფლაო ▾ | ჩვენს შესახებ | ფილიალები | language` (en: Services / Coffins / Cemetery / About Us / Locations; ru: Услуги / Гробы / Кладбище / О нас / Филиалы). The footer quick links come from the same `TOP_NAV`, no duplicates.
+- The "hub →" link at the bottom of each dropdown is gone (desktop and mobile). The top-level label is the hub link.
+  - Desktop: the dropdown opens on hover and on keyboard focus (`focusin`), closes when focus leaves it or on Escape; `aria-expanded` / `aria-controls` on the label. The ARIA `menu`/`menuitem` roles were removed (it is a disclosure navigation, not an application menu).
+  - Mobile: label = link to the hub, plus a separate chevron button (`aria-expanded`, `aria-controls`, `aria-label` "ქვემენიუ: …" / "Submenu: …" / "Подменю: …"). A closed submenu is `visibility: hidden`, so its links are not tabbable.
+- "სასაფლაოს მომსახურება" -> **"სასაფლაო"** (Cemetery / Кладбище) in header, mobile menu, footer and breadcrumbs (`navLabel`). The full name stays in a new `fullLabel` field and is used for the home page section title and the JSON-LD catalog name. The hub's H1, title and description are unchanged.
+- "პროდუქცია" is no longer a dropdown: the top-level link "სასახლეები" goes to `/products/coffins/`. Breadcrumb: Home › სასახლეები.
+- "სასაფლაოს აქსესუარები" is only in the cemetery menu (item 7). The URL stays `/products/cemetery-accessories/`. Breadcrumb (UI + BreadcrumbList): Home › სასაფლაო › სასაფლაოს აქსესუარები. Its "related" block now shows the other cemetery pages.
+- The coffins page no longer has a "related" block (its only sibling was accessories); the `related.products` translation keys were removed.
+- **Hamburger breakpoint: 803px** (was 860px). Measured on the built site: the full desktop nav in Georgian, the longest language, needs 803px including a 15px scrollbar (en 648px, ru 620px). Desktop nav from 803px, hamburger at 802px and below. Verified at 802/803/1024/1440px in ka/en/ru: one line, language selector inside the container, no horizontal overflow.
+
+**`/products` removed**
+- `products` hub removed from `site-structure.ts`; `content/hubs/products.ts` deleted (the section-hub component is still used by `/services` and `/cemetery-services`).
+- 301 `/products` -> `/products/coffins/` in ka/en/ru, with and without the trailing slash, in one step: added to `REDIRECTS` (generated .htaccess rule `^((?:en|ru)/)?products/?$`) and Angular `redirectTo`.
+- The legacy rule for the old hreflang-bug URLs (`/kaoducts`, `/enoducts`, `/ruoducts`) used to go to `/products`; it now goes straight to `/products/coffins/`, so there is no chain.
+- Sitemap, `prerender-routes.txt` and `routes.txt`: 54 URLs (18 pages x 3) instead of 57. No internal link points to `/products/` any more (check-dist crawl: 3,027 links, all to live pages).
+
+**JSON-LD**
+- BreadcrumbList follows the new breadcrumbs (coffins: 2 items; accessories: Home › Cemetery › Accessories; cemetery hub: Home › სასაფლაო).
+- FuneralHome `hasOfferCatalog` (home, locations): was Services / Products (coffins, accessories) / Cemetery services. Now it follows the header: Services catalog (5), the coffins page as a plain `Offer`, Cemetery services catalog (7, accessories as a plain `Offer`, as before).
+
+**verify:seo baseline (`scripts/seo-baseline.json`)**
+- Only change: the entries for `/products`, `/en/products` and `/ru/products` were removed (page no longer exists). No other title or description changed: the renamed label is not part of any title or description.
+
+**Checks (after this change)**
+- `ng build`: 57 prerendered routes (54 pages + 3 404s), no warnings.
+- `verify:seo`, `check:dist` (54 pages, 3,027 internal links), `generate-routes --check`: pass; the only prebuild message is the intended "ukrainian has no models" warning.
+- `check:urls`: 204 URLs including 178 Search Console URLs, all end on a prerendered page.
+- All 72 URLs of the previous sitemaps (the original one and the restructure one) end on a live page: 54 directly, 18 with one 301 (the 5 merged pages + `/products` in 3 languages).

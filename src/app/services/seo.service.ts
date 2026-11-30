@@ -8,7 +8,7 @@ import {
   absoluteUrl, parseUrl,
 } from '../shared/site';
 import { SITE, socialLinks } from '../data/site-config';
-import { SECTION_HUB, navItems, pageById } from '../data/site-structure';
+import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, fullLabel, navItems, pageById } from '../data/site-structure';
 import { imgSrcset } from '../shared/responsive-image';
 
 export interface SEOData {
@@ -194,21 +194,29 @@ export class SeoService {
 
   /** Services and products as in the navigation (site-structure.ts) - only live URLs, no prices. */
   private offerCatalog(lang: Lang): object {
-    const sections = Object.entries(SECTION_HUB) as [keyof typeof SECTION_HUB, string][];
+    // Products are listed as plain offers (a bare Product without price would
+    // be reported as incomplete); real Product + Offer data is on the coffins
+    // page (ItemList).
+    const offer = (p: PageNode): object => (p.path.startsWith('/products/')
+      ? { '@type': 'Offer', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) }
+      : { '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) } });
+    const sectionOf = (id: string) => (Object.keys(SECTION_HUB) as DropdownSection[]).find((s) => SECTION_HUB[s] === id);
     return {
       '@type': 'OfferCatalog',
       name: pageById('services').navLabel[lang],
-      itemListElement: sections.map(([section, hubId]) => ({
-        '@type': 'OfferCatalog',
-        name: pageById(hubId).navLabel[lang],
-        url: absoluteUrl(lang, pageById(hubId).path),
-        // Products are listed as plain offers (a bare Product without price
-        // would be reported as incomplete); real Product + Offer data is on
-        // the coffins page (ItemList).
-        itemListElement: navItems(section).map((p) => (section === 'products'
-          ? { '@type': 'Offer', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) }
-          : { '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) } })),
-      })),
+      itemListElement: TOP_NAV.map((id) => pageById(id))
+        .filter((p) => p.kind === 'hub' || p.kind === 'content')
+        .map((p) => {
+          const section = sectionOf(p.id);
+          return section
+            ? {
+                '@type': 'OfferCatalog',
+                name: fullLabel(p, lang),
+                url: absoluteUrl(lang, p.path),
+                itemListElement: navItems(section).map(offer),
+              }
+            : offer(p);
+        }),
     };
   }
 

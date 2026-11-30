@@ -225,16 +225,6 @@
   background-color: #f8f9fa;
 }
 
-/* "All ..." link to the section hub at the end of each dropdown */
-.dropdown-item-hub {
-  font-weight: 600;
-  color: var(--rs-color-accent);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
 /* First dropdown-item border radius */
 .dropdown-item:first-of-type {
   border-top-left-radius: 16px;
@@ -310,55 +300,61 @@
 
 .mobile-nav-header {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   width: 100%;
-  padding: 14px 16px;
-  background: none;
-  border: none;
-  color: #2c3e50;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
   border-bottom: 1px solid #f8f9fa;
-  transition: all 0.15s ease-in-out;
-  white-space: nowrap;
-}
-
-.mobile-nav-header {
-  font-family: inherit;
-  text-align: left;
-}
-
-.mobile-nav-hub {
-  font-weight: 600;
-  color: var(--rs-color-accent) !important;
-}
-
-.mobile-nav-header:hover {
-  background-color: transparent;
-}
-
-.mobile-nav-header.active {
-  background-color: transparent;
-  color: #2c3e50;
 }
 
 .mobile-nav-header.active-border {
   border-bottom: 2px solid #e74c3c;
 }
 
-.mobile-nav-header i {
+.mobile-nav-hub-link {
+  flex: 1;
+  padding: 14px 16px;
+  color: #2c3e50;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mobile-nav-toggle {
+  flex: 0 0 auto;
+  width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-left: 1px dotted #dee2e6;
+  color: #2c3e50;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.mobile-nav-toggle i {
   transition: transform 0.15s ease-in-out;
 }
 
-.mobile-nav-header i.rotated {
+.mobile-nav-toggle i.rotated {
   transform: rotate(180deg);
+}
+
+.mobile-nav-hub-link:focus-visible,
+.mobile-nav-toggle:focus-visible,
+.mobile-nav-link:focus-visible,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible {
+  outline: 2px solid #f39c12;
+  outline-offset: -2px;
 }
 
 .mobile-dropdown {
   max-height: 0;
   overflow: hidden;
+  visibility: hidden;
   transition: max-height 0.3s ease-in-out;
   background-color: #f8f9fa;
   border: 1px solid #e9ecef;
@@ -367,6 +363,7 @@
 }
 
 .mobile-dropdown.open {
+  visibility: visible;
   max-height: 800px;
   padding: 8px 0;
   opacity: 1;
@@ -471,15 +468,17 @@
   }
 }
 
-/* Five top-level items (incl. cemetery services) no longer fit next to the
-   logo below ~800px: use the mobile menu there (labels are never shortened). */
-@media (min-width: 861px) {
+/* Hamburger breakpoint = the smallest viewport at which the full desktop nav
+   (logo + 5 items + language selector) fits on one line in the longest
+   language (Georgian): 803px incl. a 15px scrollbar (measured 2026-11-30;
+   en needs 648px, ru 620px). Re-measure when nav labels change. */
+@media (min-width: 803px) {
   .mobile-menu {
     display: none;
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 802px) {
   .desktop-nav {
     display: none;
   }
@@ -544,7 +543,6 @@
   transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out, transform 0.15s ease-in-out;
 }
 
-.mobile-nav-header,
 .mobile-nav-link,
 .mobile-menu-toggle {
   outline: none;

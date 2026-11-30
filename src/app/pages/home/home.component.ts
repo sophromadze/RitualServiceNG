@@ -8,7 +8,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { IMG } from '../../shared/responsive-image';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../../shared/site';
-import { PageNode, navItems, pageById } from '../../data/site-structure';
+import { PageNode, fullLabel, navItems, pageById } from '../../data/site-structure';
 import { LOCATIONS } from '../../data/locations';
 import { MediaPlaceholderComponent } from '../../shared/components/media-placeholder/media-placeholder.component';
 
@@ -52,6 +52,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   readonly cemeteryCards: PageNode[] = navItems('cemetery');
   readonly servicesHub = pageById('services');
   readonly cemeteryHub = pageById('cemetery-services');
+  readonly fullLabel = fullLabel;
   readonly coffins = pageById('coffins');
   readonly mourningHall = pageById('mourning-hall');
   readonly coffinsImage = '/images/kuboebi-2.webp';

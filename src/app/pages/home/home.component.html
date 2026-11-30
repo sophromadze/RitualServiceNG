@@ -109,7 +109,7 @@
 <!-- Cemetery services (data/site-structure.ts) -->
 <section class="rs-home-section rs-home-cemetery">
   <div class="container">
-    <h2 class="rs-home-title rs-home-title--center">{{ label(cemeteryHub) }}</h2>
+    <h2 class="rs-home-title rs-home-title--center">{{ fullLabel(cemeteryHub, lang) }}</h2>
     <p class="rs-home-text rs-home-text--center">{{ translate('home.cemetery_text') }}</p>
     <ul class="rs-home-cemetery__grid">
       @for (p of cemeteryCards; track p.id) {

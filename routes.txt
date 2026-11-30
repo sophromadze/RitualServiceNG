@@ -6,9 +6,7 @@
 /services/hall
 /services/mourning-hall
 /services/lifting-machine
-/products
 /products/coffins
-/products/cemetery-accessories
 /cemetery-services
 /services/cemetery-decoration
 /services/grave-preparation
@@ -16,6 +14,7 @@
 /services/metal-letters
 /services/sculptures
 /services/qr-codes
+/products/cemetery-accessories
 /about
 /locations
 /en
@@ -25,9 +24,7 @@
 /en/services/hall
 /en/services/mourning-hall
 /en/services/lifting-machine
-/en/products
 /en/products/coffins
-/en/products/cemetery-accessories
 /en/cemetery-services
 /en/services/cemetery-decoration
 /en/services/grave-preparation
@@ -35,6 +32,7 @@
 /en/services/metal-letters
 /en/services/sculptures
 /en/services/qr-codes
+/en/products/cemetery-accessories
 /en/about
 /en/locations
 /ru
@@ -44,9 +42,7 @@
 /ru/services/hall
 /ru/services/mourning-hall
 /ru/services/lifting-machine
-/ru/products
 /ru/products/coffins
-/ru/products/cemetery-accessories
 /ru/cemetery-services
 /ru/services/cemetery-decoration
 /ru/services/grave-preparation
@@ -54,5 +50,6 @@
 /ru/services/metal-letters
 /ru/services/sculptures
 /ru/services/qr-codes
+/ru/products/cemetery-accessories
 /ru/about
 /ru/locations

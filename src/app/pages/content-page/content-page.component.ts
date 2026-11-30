@@ -109,7 +109,7 @@ export class ContentPageComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     const section = this.page.nav?.[0]?.section;
     this.related = section ? navItems(section).filter((p) => p.id !== pageId) : [];
-    this.relatedTitleKey = section === 'products' ? 'related.products' : section === 'cemetery' ? 'related.cemetery' : 'related.services';
+    this.relatedTitleKey = section === 'cemetery' ? 'related.cemetery' : 'related.services';
     this.applySeo();
   }
 

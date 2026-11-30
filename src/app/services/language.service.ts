@@ -58,7 +58,6 @@ export class LanguageService {
       'halls.directions': 'გზის მითითება',
       'halls.all_locations': 'ყველა ფილიალი რუკაზე',
       'related.services': 'სხვა სერვისები',
-      'related.products': 'სხვა პროდუქცია',
       'related.cemetery': 'სასაფლაოს სხვა მომსახურება',
 
 
@@ -72,6 +71,7 @@ export class LanguageService {
       // Header & Navigation
       'nav.home': 'დამკრძალავი ბიურო - მთავარი',
       'nav.home_short': 'მთავარი',
+      'nav.submenu': 'ქვემენიუ',
       'header.company_name': 'რიტუალ სერვისი',
       'nav.about': 'ჩვენს შესახებ',
       
@@ -296,7 +296,6 @@ export class LanguageService {
       'halls.directions': 'Get directions',
       'halls.all_locations': 'All locations on the map',
       'related.services': 'Other services',
-      'related.products': 'Other products',
       'related.cemetery': 'Other cemetery services',
 
 
@@ -310,6 +309,7 @@ export class LanguageService {
       // Header & Navigation
       'nav.home': 'Funeral Home - Home',
       'nav.home_short': 'Home',
+      'nav.submenu': 'Submenu',
       'header.company_name': 'Ritual Service',
       'nav.about': 'About Us',
       
@@ -532,7 +532,6 @@ export class LanguageService {
       'halls.directions': 'Проложить маршрут',
       'halls.all_locations': 'Все филиалы на карте',
       'related.services': 'Другие услуги',
-      'related.products': 'Другая продукция',
       'related.cemetery': 'Другие услуги на кладбище',
 
 
@@ -546,6 +545,7 @@ export class LanguageService {
       // Header & Navigation
       'nav.home': 'Похоронный дом - Главная',
       'nav.home_short': 'Главная',
+      'nav.submenu': 'Подменю',
       'header.company_name': 'Ритуал Сервис',
       'nav.about': 'О нас',
       

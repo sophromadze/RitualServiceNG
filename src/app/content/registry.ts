@@ -1,6 +1,5 @@
 import { LocalizedHub, LocalizedPage } from './types';
 import { SERVICES_HUB } from './hubs/services';
-import { PRODUCTS_HUB } from './hubs/products';
 import { PRIMARY_RITUAL_SERVICE } from './pages/primary-ritual-service';
 import { COFFINS_PAGE } from './pages/coffins';
 import { TRANSPORTATION } from './pages/transportation';
@@ -38,6 +37,5 @@ export const PAGE_CONTENT: Record<string, LocalizedPage> = {
 
 export const HUB_CONTENT: Record<string, LocalizedHub> = {
   services: SERVICES_HUB,
-  products: PRODUCTS_HUB,
   'cemetery-services': CEMETERY_HUB,
 };

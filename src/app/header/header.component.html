@@ -34,26 +34,28 @@
         <div class="navbar-nav desktop-nav">
           @for (e of entries; track e.page.id) {
             @if (e.section; as section) {
+              <!-- Label = link to the hub; the submenu opens on hover and on keyboard focus. -->
               <div class="nav-item dropdown"
                    (mouseenter)="openDropdown = section"
-                   (mouseleave)="openDropdown = null">
+                   (mouseleave)="openDropdown = null"
+                   (focusin)="openDropdown = section"
+                   (focusout)="onFocusOut($event, section)"
+                   (keydown.escape)="openDropdown = null">
                 <a [routerLink]="href(e.page)"
                    class="nav-link dropdown-toggle"
                    [class.active]="openDropdown === section"
                    [class.active-border]="isActive(e)"
-                   [attr.aria-expanded]="openDropdown === section"
                    aria-haspopup="true"
-                   (click)="toggleDropdown(section); $event.preventDefault()">
+                   [attr.aria-expanded]="openDropdown === section"
+                   [attr.aria-controls]="'nav-sub-' + section"
+                   (click)="closeAll()">
                   {{ label(e.page) }}
                   <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </a>
-                <div class="dropdown-menu" [class.show]="openDropdown === section" role="menu">
+                <div class="dropdown-menu" [id]="'nav-sub-' + section" [class.show]="openDropdown === section">
                   @for (item of e.items; track item.id) {
-                    <a [routerLink]="href(item)" class="dropdown-item" role="menuitem" (click)="closeAll()">{{ label(item) }}</a>
+                    <a [routerLink]="href(item)" class="dropdown-item" (click)="closeAll()">{{ label(item) }}</a>
                   }
-                  <a [routerLink]="href(e.page)" class="dropdown-item dropdown-item-hub" role="menuitem" (click)="closeAll()">
-                    {{ label(e.page) }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                  </a>
                 </div>
               </div>
             } @else {
@@ -76,22 +78,22 @@
     <div class="mobile-menu" id="mobile-menu" [class.open]="isMenuOpen">
       @for (e of entries; track e.page.id) {
         @if (e.section; as section) {
+          <!-- Label = link to the hub; the chevron button toggles the submenu. -->
           <div class="mobile-nav-section">
-            <button type="button" class="mobile-nav-header"
-                    [class.active]="openMobile === section"
-                    [class.active-border]="isActive(e)"
-                    [attr.aria-expanded]="openMobile === section"
-                    (click)="toggleMobile(section)">
-              <span>{{ label(e.page) }}</span>
-              <i class="fa-solid fa-chevron-down" [class.rotated]="openMobile === section" aria-hidden="true"></i>
-            </button>
-            <div class="mobile-dropdown" [class.open]="openMobile === section">
+            <div class="mobile-nav-header" [class.active-border]="isActive(e)">
+              <a [routerLink]="href(e.page)" class="mobile-nav-hub-link" (click)="closeAll()">{{ label(e.page) }}</a>
+              <button type="button" class="mobile-nav-toggle"
+                      [attr.aria-expanded]="openMobile === section"
+                      [attr.aria-controls]="'mobile-sub-' + section"
+                      [attr.aria-label]="translate('nav.submenu') + ': ' + label(e.page)"
+                      (click)="toggleMobile(section)">
+                <i class="fa-solid fa-chevron-down" [class.rotated]="openMobile === section" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="mobile-dropdown" [id]="'mobile-sub-' + section" [class.open]="openMobile === section">
               @for (item of e.items; track item.id) {
                 <a [routerLink]="href(item)" class="mobile-nav-link" (click)="closeAll()">{{ label(item) }}</a>
               }
-              <a [routerLink]="href(e.page)" class="mobile-nav-link mobile-nav-hub" (click)="closeAll()">
-                {{ label(e.page) }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </a>
             </div>
           </div>
         } @else {

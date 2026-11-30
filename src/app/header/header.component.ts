@@ -6,9 +6,7 @@ import { LanguageService } from '../services/language.service';
 import { LanguageSelectorComponent } from '../shared/components/language-selector/language-selector.component';
 import { BreadcrumbComponent } from '../shared/components/breadcrumb/breadcrumb.component';
 import { Lang, localizedPath, parseUrl } from '../shared/site';
-import { PageNode, SECTION_HUB, SectionId, TOP_NAV, navItems, pageById, pageByPath } from '../data/site-structure';
-
-type DropdownSection = Exclude<SectionId, 'general'>;
+import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, navItems, pageById, pageByPath } from '../data/site-structure';
 
 interface NavEntry {
   page: PageNode;
@@ -104,8 +102,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (!this.isMenuOpen) this.openMobile = null;
   }
 
-  toggleDropdown(section: DropdownSection): void {
-    this.openDropdown = this.openDropdown === section ? null : section;
+  /** Close the desktop submenu when keyboard focus leaves it. */
+  onFocusOut(event: FocusEvent, section: DropdownSection): void {
+    const next = event.relatedTarget as Node | null;
+    const host = event.currentTarget as HTMLElement;
+    if ((!next || !host.contains(next)) && this.openDropdown === section) this.openDropdown = null;
   }
 
   toggleMobile(section: DropdownSection): void {
