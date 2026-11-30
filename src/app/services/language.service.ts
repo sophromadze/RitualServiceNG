@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { PlatformLocation } from '@angular/common';
 import { PHONE_DISPLAY, YEARS_EXPERIENCE, ruYears, parseUrl } from '../shared/site';
+import { fill } from '../content/placeholders';
+import { Lang } from '../data/site-config';
 
 const Y = YEARS_EXPERIENCE;
 const RU_Y = `${YEARS_EXPERIENCE} ${ruYears(YEARS_EXPERIENCE)}`;
@@ -19,6 +21,31 @@ export class LanguageService {
 
   private translations: { [lang: string]: Translation } = {
     ka: {
+      // ---- Restructure 2026-11 (UI strings) ----
+      'media.photo_soon': 'ფოტო მალე დაემატება',
+      'gallery.open': 'ფოტოს გადიდება',
+      'gallery.close': 'დახურვა',
+      'gallery.prev': 'წინა',
+      'gallery.next': 'შემდეგი',
+      'gallery.play': 'ვიდეოს ნახვა',
+      'catalog.open': 'კატალოგის ნახვა',
+      'catalog.close': 'დახურვა',
+      'catalog.filter_label': 'მასალა',
+      'catalog.filter_all': 'ყველა',
+      'catalog.sort_label': 'დალაგება',
+      'catalog.sort_order': 'რიგით',
+      'catalog.sort_price_asc': 'ფასი ↑',
+      'catalog.sort_price_desc': 'ფასი ↓',
+      'catalog.model': 'მოდელი №{{n}}',
+      'catalog.price_tbc': 'ფასი დაზუსტდება',
+      'catalog.coming_soon': 'ფასები და მოდელები მალე დაემატება',
+      'catalog.call_for_price': 'ფასის გასაგებად დაგვირეკეთ: {PHONE}',
+      'halls.directions': 'გზის მითითება',
+      'halls.all_locations': 'ყველა ფილიალი რუკაზე',
+      'related.services': 'სხვა სერვისები',
+      'related.products': 'სხვა პროდუქცია',
+      'related.cemetery': 'სასაფლაოს სხვა მომსახურება',
+
 
       // Service detail pages - shared "why us" / contact block
       'services.why_choose_us': 'რატომ რიტუალ სერვისი?',
@@ -682,6 +709,31 @@ export class LanguageService {
     },
 
     en: {
+      // ---- Restructure 2026-11 (UI strings) ----
+      'media.photo_soon': 'Photo coming soon',
+      'gallery.open': 'Enlarge photo',
+      'gallery.close': 'Close',
+      'gallery.prev': 'Previous',
+      'gallery.next': 'Next',
+      'gallery.play': 'Play video',
+      'catalog.open': 'View catalog',
+      'catalog.close': 'Close',
+      'catalog.filter_label': 'Material',
+      'catalog.filter_all': 'All',
+      'catalog.sort_label': 'Sort',
+      'catalog.sort_order': 'Default order',
+      'catalog.sort_price_asc': 'Price ↑',
+      'catalog.sort_price_desc': 'Price ↓',
+      'catalog.model': 'Model No. {{n}}',
+      'catalog.price_tbc': 'Price to be confirmed',
+      'catalog.coming_soon': 'Models and prices coming soon',
+      'catalog.call_for_price': 'For prices, please call us: {PHONE}',
+      'halls.directions': 'Get directions',
+      'halls.all_locations': 'All locations on the map',
+      'related.services': 'Other services',
+      'related.products': 'Other products',
+      'related.cemetery': 'Other cemetery services',
+
 
       // Service detail pages - shared "why us" / contact block
       'services.why_choose_us': 'Why Ritual Service?',
@@ -1343,6 +1395,31 @@ export class LanguageService {
     },
 
     ru: {
+      // ---- Restructure 2026-11 (UI strings) ----
+      'media.photo_soon': 'Фото скоро появится',
+      'gallery.open': 'Увеличить фото',
+      'gallery.close': 'Закрыть',
+      'gallery.prev': 'Назад',
+      'gallery.next': 'Далее',
+      'gallery.play': 'Смотреть видео',
+      'catalog.open': 'Смотреть каталог',
+      'catalog.close': 'Свернуть',
+      'catalog.filter_label': 'Материал',
+      'catalog.filter_all': 'Все',
+      'catalog.sort_label': 'Сортировка',
+      'catalog.sort_order': 'По порядку',
+      'catalog.sort_price_asc': 'Цена ↑',
+      'catalog.sort_price_desc': 'Цена ↓',
+      'catalog.model': 'Модель №{{n}}',
+      'catalog.price_tbc': 'Цена уточняется',
+      'catalog.coming_soon': 'Модели и цены скоро появятся',
+      'catalog.call_for_price': 'Чтобы узнать цену, позвоните нам: {PHONE}',
+      'halls.directions': 'Проложить маршрут',
+      'halls.all_locations': 'Все филиалы на карте',
+      'related.services': 'Другие услуги',
+      'related.products': 'Другая продукция',
+      'related.cemetery': 'Другие услуги на кладбище',
+
 
       // Service detail pages - shared "why us" / contact block
       'services.why_choose_us': 'Почему Ритуал Сервис?',
@@ -1992,20 +2069,23 @@ export class LanguageService {
   }
 
   translate(key: string, params?: { [key: string]: string }): string {
-    const language = this.getCurrentLanguage();
-    const translation = this.getNestedTranslation(this.translations[language], key);
-    
-    if (!translation) {
+    return this.translateIn(this.getCurrentLanguage(), key, params);
+  }
+
+  /**
+   * Translation in an explicit language (pages pass the language of their
+   * route, so the text never depends on when setLanguage() runs).
+   * Supports {{param}} and the site placeholders {PHONE}, {YEARS}, {BRAND} ...
+   */
+  translateIn(language: string, key: string, params?: { [key: string]: string }): string {
+    const lang = (this.translations[language] ? language : 'ka') as Lang;
+    const translation = this.getNestedTranslation(this.translations[lang], key)
       // Fallback to Georgian if translation not found
-      const fallbackTranslation = this.getNestedTranslation(this.translations['ka'], key);
-      
-      if (!fallbackTranslation) {
-        return key;
-      }
-      return this.interpolateParams(fallbackTranslation, params);
+      ?? this.getNestedTranslation(this.translations['ka'], key);
+    if (!translation) {
+      return key;
     }
-    
-    return this.interpolateParams(translation, params);
+    return fill(this.interpolateParams(translation, params), lang);
   }
 
   private getNestedTranslation(obj: Translation, key: string): string {

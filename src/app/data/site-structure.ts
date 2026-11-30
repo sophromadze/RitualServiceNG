@@ -1,0 +1,218 @@
+import { Lang } from './site-config';
+
+/**
+ * Single source of truth for the information architecture.
+ *
+ * Read by: header + footer navigation, breadcrumbs (+ BreadcrumbList JSON-LD),
+ * hub pages, related blocks, the home page, app.routes.ts and
+ * scripts/generate-routes.mjs (prerender-routes.txt, routes.txt, sitemap.xml
+ * and the redirect block in public/.htaccess).
+ *
+ * URLs are the same in every language; only the prefix differs
+ * ('' for ka, '/en', '/ru'), so one language-neutral `path` per page.
+ */
+
+export type SectionId = 'services' | 'products' | 'cemetery' | 'general';
+export type PageKind = 'home' | 'hub' | 'content' | 'about' | 'locations';
+
+export interface NavPlacement {
+  section: Exclude<SectionId, 'general'>;
+  order: number;
+}
+
+export interface PageNode {
+  id: string;
+  kind: PageKind;
+  /** Primary section (drives breadcrumbs and active nav state). */
+  section: SectionId;
+  /** Language-neutral path without trailing slash; '' = home. */
+  path: string;
+  navLabel: Record<Lang, string>;
+  /** Logical parent for breadcrumbs (may differ from the URL, e.g. cemetery pages live under /services/). */
+  parentId?: string;
+  /** Card/hub image. Omitted = media placeholder. */
+  image?: string;
+  /** Dropdown menus this page appears in (a page may appear in more than one). */
+  nav?: NavPlacement[];
+  /** Shown in the top-level navigation bar (hubs, about, locations). */
+  inNav: boolean;
+  /** Sitemap <lastmod> (YYYY-MM-DD): date the page content last changed. */
+  lastmod: string;
+}
+
+const RESTRUCTURE_DATE = '2026-11-30';
+
+export const PAGES: PageNode[] = [
+  {
+    id: 'home', kind: 'home', section: 'general', path: '', inNav: false, lastmod: RESTRUCTURE_DATE,
+    navLabel: { ka: 'მთავარი', en: 'Home', ru: 'Главная' },
+  },
+
+  // ---- Services -------------------------------------------------------------
+  {
+    id: 'services', kind: 'hub', section: 'services', path: '/services', parentId: 'home', inNav: true, lastmod: RESTRUCTURE_DATE,
+    navLabel: { ka: 'სერვისები', en: 'Services', ru: 'Услуги' },
+  },
+  {
+    id: 'primary-ritual-service', kind: 'content', section: 'services', path: '/services/primary-ritual-service',
+    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/balzamireba.webp',
+    nav: [{ section: 'services', order: 1 }],
+    navLabel: { ka: 'პირველადი სარიტუალო მომსახურება', en: 'Primary Funeral Service', ru: 'Первичные ритуальные услуги' },
+  },
+  {
+    id: 'transportation', kind: 'content', section: 'services', path: '/services/transportation',
+    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/katafalka.webp',
+    nav: [{ section: 'services', order: 2 }],
+    navLabel: { ka: 'გადასვენება', en: 'Transportation', ru: 'Перевозка' },
+  },
+  {
+    id: 'hall', kind: 'content', section: 'services', path: '/services/hall',
+    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sabanketo-darbazi.webp',
+    nav: [{ section: 'services', order: 3 }],
+    navLabel: { ka: 'საქელეხო სივრცე', en: 'Memorial Reception Hall', ru: 'Зал для поминок' },
+  },
+  {
+    id: 'mourning-hall', kind: 'content', section: 'services', path: '/services/mourning-hall',
+    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sapanashvide-darbazi.webp',
+    nav: [{ section: 'services', order: 4 }],
+    navLabel: { ka: 'საპანაშვიდე დარბაზები', en: 'Mourning Halls', ru: 'Траурные залы' },
+  },
+  {
+    id: 'lifting-machine', kind: 'content', section: 'services', path: '/services/lifting-machine',
+    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/chasasvenebeli-lifti.webp',
+    nav: [{ section: 'services', order: 5 }],
+    navLabel: { ka: 'ჩასასვენებელი ლიფტი', en: 'Lifting Machine', ru: 'Подъемная машина' },
+  },
+
+  // ---- Products ---------------------------------------------------------------
+  {
+    id: 'products', kind: 'hub', section: 'products', path: '/products', parentId: 'home', inNav: true, lastmod: RESTRUCTURE_DATE,
+    navLabel: { ka: 'პროდუქცია', en: 'Products', ru: 'Продукция' },
+  },
+  {
+    id: 'coffins', kind: 'content', section: 'products', path: '/products/coffins',
+    parentId: 'products', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/kuboebi-2.webp',
+    nav: [{ section: 'products', order: 1 }],
+    navLabel: { ka: 'სასახლეები', en: 'Coffins', ru: 'Гробы' },
+  },
+  {
+    // Shown in two menus; the breadcrumb follows the URL / products menu (see report).
+    id: 'cemetery-accessories', kind: 'content', section: 'products', path: '/products/cemetery-accessories',
+    parentId: 'products', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sasaflaos-aqsesuarebi.webp',
+    nav: [{ section: 'products', order: 2 }, { section: 'cemetery', order: 7 }],
+    navLabel: { ka: 'სასაფლაოს აქსესუარები', en: 'Cemetery Accessories', ru: 'Кладбищенские аксессуары' },
+  },
+
+  // ---- Cemetery services (URLs stay under /services/ to keep rankings) -------
+  {
+    id: 'cemetery-services', kind: 'hub', section: 'cemetery', path: '/cemetery-services', parentId: 'home', inNav: true, lastmod: RESTRUCTURE_DATE,
+    navLabel: { ka: 'სასაფლაოს მომსახურება', en: 'Cemetery Services', ru: 'Услуги на кладбище' },
+  },
+  {
+    id: 'cemetery-decoration', kind: 'content', section: 'cemetery', path: '/services/cemetery-decoration',
+    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sasaflao.webp',
+    nav: [{ section: 'cemetery', order: 1 }],
+    navLabel: { ka: 'საფლავის მოპირკეთება', en: 'Grave Cladding', ru: 'Облицовка могил' },
+  },
+  {
+    id: 'grave-preparation', kind: 'content', section: 'cemetery', path: '/services/grave-preparation',
+    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/samarxis-gachra.webp',
+    nav: [{ section: 'cemetery', order: 2 }],
+    navLabel: { ka: 'საფლავის ამოჭრა', en: 'Grave Digging', ru: 'Копание могилы' },
+  },
+  {
+    id: 'grave-stones', kind: 'content', section: 'cemetery', path: '/services/grave-stones',
+    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/qvaze-xatva.webp',
+    nav: [{ section: 'cemetery', order: 3 }],
+    navLabel: { ka: 'საფლავის ქვები და მონტაჟი', en: 'Gravestones and Installation', ru: 'Надгробные камни и установка' },
+  },
+  {
+    id: 'metal-letters', kind: 'content', section: 'cemetery', path: '/services/metal-letters',
+    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/litonis-warwerebi.webp',
+    nav: [{ section: 'cemetery', order: 4 }],
+    navLabel: { ka: 'წარწერები', en: 'Inscriptions', ru: 'Надписи' },
+  },
+  {
+    id: 'sculptures', kind: 'content', section: 'cemetery', path: '/services/sculptures',
+    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE,
+    nav: [{ section: 'cemetery', order: 5 }],
+    navLabel: { ka: 'ქანდაკებები', en: 'Sculptures', ru: 'Скульптуры' },
+  },
+  {
+    id: 'qr-codes', kind: 'content', section: 'cemetery', path: '/services/qr-codes',
+    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE,
+    nav: [{ section: 'cemetery', order: 6 }],
+    navLabel: { ka: 'QR კოდები', en: 'QR Codes', ru: 'QR-коды' },
+  },
+
+  // ---- General ----------------------------------------------------------------
+  {
+    id: 'about', kind: 'about', section: 'general', path: '/about', parentId: 'home', inNav: true, lastmod: '2026-11-17',
+    navLabel: { ka: 'ჩვენს შესახებ', en: 'About Us', ru: 'О нас' },
+  },
+  {
+    id: 'locations', kind: 'locations', section: 'general', path: '/locations', parentId: 'home', inNav: true, lastmod: RESTRUCTURE_DATE,
+    navLabel: { ka: 'ფილიალები', en: 'Locations', ru: 'Филиалы' },
+  },
+];
+
+/** Hub page id of each dropdown section. */
+export const SECTION_HUB: Record<Exclude<SectionId, 'general'>, string> = {
+  services: 'services',
+  products: 'products',
+  cemetery: 'cemetery-services',
+};
+
+/** Top-level navigation order. */
+export const TOP_NAV: string[] = ['services', 'products', 'cemetery-services', 'about', 'locations'];
+
+/**
+ * Old URLs whose topic moved into another page: 301 in every language
+ * (.htaccess, generated) and redirectTo in the Angular router.
+ */
+export const REDIRECTS: { from: string; to: string }[] = [
+  { from: '/services/embalming-dressing', to: '/services/primary-ritual-service' },
+  { from: '/products/shrouds', to: '/services/primary-ritual-service' },
+  { from: '/products/refrigeration', to: '/services/primary-ritual-service' },
+  { from: '/services/hearse', to: '/services/transportation' },
+  { from: '/services/microbus', to: '/services/hall' },
+];
+
+// ---- helpers ------------------------------------------------------------------
+
+const BY_ID = new Map(PAGES.map((p) => [p.id, p]));
+
+export function pageById(id: string): PageNode {
+  const p = BY_ID.get(id);
+  if (!p) throw new Error(`Unknown page id "${id}"`);
+  return p;
+}
+
+export function pageByPath(path: string): PageNode | undefined {
+  return PAGES.find((p) => p.path === path);
+}
+
+/** Pages of a dropdown section, in menu order. */
+export function navItems(section: Exclude<SectionId, 'general'>): PageNode[] {
+  return PAGES
+    .filter((p) => p.nav?.some((n) => n.section === section))
+    .sort((a, b) => order(a, section) - order(b, section));
+}
+
+function order(p: PageNode, section: string): number {
+  return p.nav?.find((n) => n.section === section)?.order ?? 99;
+}
+
+/** Breadcrumb trail from home to the page (inclusive). */
+export function ancestry(id: string): PageNode[] {
+  const trail: PageNode[] = [];
+  let cur: PageNode | undefined = BY_ID.get(id);
+  while (cur) {
+    trail.unshift(cur);
+    cur = cur.parentId ? BY_ID.get(cur.parentId) : undefined;
+  }
+  return trail;
+}
+
+/** Every indexable language-neutral path. */
+export const PAGE_PATHS: string[] = PAGES.map((p) => p.path);

@@ -1,0 +1,86 @@
+import { BreadcrumbItem, FUNERAL_HOME_ID, SeoService } from '../../services/seo.service';
+import { Lang, SITE } from '../../data/site-config';
+import { PageNode } from '../../data/site-structure';
+import { PageContent } from '../../content/types';
+import { COFFINS, MATERIAL_LABEL, modelNumber } from '../../data/coffins';
+import { HALL_MEDIA } from '../../data/halls';
+import { LOCATIONS } from '../../data/locations';
+import { absoluteUrl } from '../../shared/site';
+
+/**
+ * JSON-LD of a content page:
+ *  - Service (every /services/* page) + BreadcrumbList (every page)
+ *  - ItemList of Product + Offer for the coffin catalog (real prices only,
+ *    no ratings/reviews; models without a price get no Offer)
+ *  - VideoObject for hall videos (only when a video with uploadDate exists)
+ * The site-wide FuneralHome block is added by the home/locations pages.
+ */
+export function pageJsonLd(
+  seo: SeoService, lang: Lang, page: PageNode, content: PageContent,
+  crumbs: BreadcrumbItem[], f: (s: string) => string,
+): object[] {
+  const blocks: object[] = [];
+  const description = f(content.seo.description);
+
+  if (page.path.startsWith('/services/')) {
+    blocks.push(seo.serviceSchema(lang, page.path, page.navLabel[lang], description));
+  }
+  blocks.push(seo.breadcrumbSchema(lang, crumbs));
+
+  if (page.id === 'coffins') {
+    const items = COFFINS.filter((c) => c.active);
+    if (items.length) {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: f(content.hero.h1),
+        url: absoluteUrl(lang, page.path),
+        numberOfItems: items.length,
+        itemListElement: items.map((c, i) => {
+          const name = `${c.name[lang]} - ${modelLabel(lang, modelNumber(c))}`;
+          const product: Record<string, unknown> = {
+            '@type': 'Product',
+            name,
+            sku: c.id,
+            material: MATERIAL_LABEL[c.material][lang],
+            brand: { '@type': 'Brand', name: SITE.brand[lang] },
+            url: `${absoluteUrl(lang, page.path)}#${c.group}`,
+          };
+          if (c.images.length) product['image'] = c.images.map((src) => `${SITE.domain}${src}`);
+          if (c.price !== null) {
+            product['offers'] = {
+              '@type': 'Offer',
+              price: c.price,
+              priceCurrency: 'GEL',
+              availability: 'https://schema.org/InStock',
+              seller: { '@id': FUNERAL_HOME_ID },
+            };
+          }
+          return { '@type': 'ListItem', position: i + 1, item: product };
+        }),
+      });
+    }
+  }
+
+  if (page.id === 'mourning-hall') {
+    for (const loc of LOCATIONS) {
+      for (const m of HALL_MEDIA[loc.id]) {
+        if (m.type !== 'video' || !m.uploadDate || !m.poster) continue;
+        blocks.push({
+          '@context': 'https://schema.org',
+          '@type': 'VideoObject',
+          name: loc.hallTitle[lang],
+          description: `${loc.hallTitle[lang]} - ${loc.address[lang]}`,
+          thumbnailUrl: `${SITE.domain}${m.poster}`,
+          uploadDate: m.uploadDate,
+          contentUrl: `${SITE.domain}${m.src}`,
+        });
+      }
+    }
+  }
+  return blocks;
+}
+
+export function modelLabel(lang: Lang, n: number): string {
+  return lang === 'en' ? `Model No. ${n}` : lang === 'ru' ? `Модель №${n}` : `მოდელი №${n}`;
+}

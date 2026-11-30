@@ -1,39 +1,29 @@
 /**
- * Single source of truth for site-wide facts and URL rules.
- * Anything that is shown to users in several places (phone, years of
- * experience, branch addresses) MUST come from here.
+ * URL rules + convenience re-exports of the site facts.
+ * The facts themselves live in src/app/data/ (site-config.ts, locations.ts,
+ * site-structure.ts) - change them there, never here.
  */
+import { DEFAULT_LANG, LANGS, Lang, SITE, ruYears } from '../data/site-config';
+import { CITY, LOCATIONS, LocationId } from '../data/locations';
 
-export const SITE_ORIGIN = 'https://ritualservice.ge';
+export { DEFAULT_LANG, LANGS, ruYears };
+export type { Lang };
+
+export const SITE_ORIGIN = SITE.domain;
 
 // ---- Phone -----------------------------------------------------------------
-export const PHONE_DISPLAY = '+995 557 55 61 16';
-export const PHONE_TEL = 'tel:+995557556116';
-export const PHONE_E164 = '+995557556116';
+export const PHONE_DISPLAY = SITE.contact.phone.display;
+export const PHONE_E164 = SITE.contact.phone.tel;
+export const PHONE_TEL = `tel:${SITE.contact.phone.tel}`;
 
 // ---- Social ----------------------------------------------------------------
-export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=100075978162042';
+export const FACEBOOK_URL = SITE.social.facebook;
 
 // ---- Years of experience ----------------------------------------------------
-/** Company founding year. Years of experience are derived from it, so the
- *  number updates automatically with every build in a new calendar year. */
-export const FOUNDING_YEAR = 2004;
-export const YEARS_EXPERIENCE = new Date().getFullYear() - FOUNDING_YEAR;
+export const FOUNDING_YEAR = SITE.foundingYear;
+export const YEARS_EXPERIENCE = SITE.yearsInBusiness;
 
-/** Russian plural form for "год": 1 год, 2-4 года, 5-20 лет, 21 год, 22 года ... */
-export function ruYears(n: number): string {
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if (mod10 === 1 && mod100 !== 11) return 'год';
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'года';
-  return 'лет';
-}
-
-// ---- Languages & pages -------------------------------------------------------
-export type Lang = 'ka' | 'en' | 'ru';
-export const LANGS: Lang[] = ['ka', 'en', 'ru'];
-export const DEFAULT_LANG: Lang = 'ka';
-
+// ---- Pages -------------------------------------------------------------------
 /** Every indexable page path (language-neutral, no trailing slash, '' = home).
  *  Each one exists in all three languages. Must match prerender-routes.txt. */
 export const PAGE_PATHS: string[] = [
@@ -91,29 +81,13 @@ export function absoluteUrl(lang: Lang, path: string): string {
   return `${SITE_ORIGIN}${localizedPath(lang, path)}`;
 }
 
-// ---- Branches (NAP data) ------------------------------------------------------
+// ---- Branches (NAP data, from data/locations.ts) -------------------------------
 export interface Branch {
-  id: 'digomi' | 'gldani' | 'jikia';
+  id: LocationId;
   name: Record<Lang, string>;
   street: Record<Lang, string>;
 }
 
-export const LOCALITY: Record<Lang, string> = { ka: 'თბილისი', en: 'Tbilisi', ru: 'Тбилиси' };
+export const LOCALITY: Record<Lang, string> = CITY;
 
-export const BRANCHES: Branch[] = [
-  {
-    id: 'digomi',
-    name: { ka: 'დიღომი', en: 'Digomi', ru: 'Дигоми' },
-    street: { ka: 'ნოდარ ბოხუას ქ. 14', en: '14 Nodar Bokhua St', ru: 'ул. Нодара Бохуа, 14' },
-  },
-  {
-    id: 'gldani',
-    name: { ka: 'გლდანი', en: 'Gldani', ru: 'Глдани' },
-    street: { ka: 'გრ. ოშკელის ქ. 4', en: '4 Gr. Oshkeli St', ru: 'ул. Гр. Ошкели, 4' },
-  },
-  {
-    id: 'jikia',
-    name: { ka: 'ჯიქია', en: 'Jikia', ru: 'Джикия' },
-    street: { ka: 'ალ. იოსელიანის ქ. 96', en: '96 Al. Ioseliani St', ru: 'ул. Ал. Иоселиани, 96' },
-  },
-];
+export const BRANCHES: Branch[] = LOCATIONS.map(({ id, name, street }) => ({ id, name, street }));

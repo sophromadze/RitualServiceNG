@@ -1,0 +1,97 @@
+// Shared hero (content pages + hubs). Same look as the previous service-page
+// hero: dark band, text left, image right; tokens only.
+
+.rs-hero {
+  background: var(--rs-color-hero-bg);
+  color: var(--rs-color-white);
+  padding: var(--rs-space-5) 0;
+
+  &__inner {
+    max-width: var(--rs-container);
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--rs-space-6);
+    align-items: center;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      text-align: center;
+      padding: 0 15px;
+    }
+  }
+
+  &--wide &__inner { grid-template-columns: 1fr; text-align: center; }
+
+  &__eyebrow {
+    font-family: var(--rs-font-heading);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0 0 10px;
+    opacity: 0.9;
+    color: var(--rs-color-text-on-dark);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+
+    @media (max-width: 768px) { font-size: 1.2rem; margin-bottom: 8px; }
+  }
+
+  &__title {
+    font-size: 2.6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: var(--rs-color-white);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+
+    @media (max-width: 768px) { font-size: 1.8rem; margin-bottom: 15px; }
+    @media (max-width: 480px) { font-size: 1.55rem; }
+  }
+
+  &__subtitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--rs-color-gold);
+    margin-bottom: var(--rs-space-3);
+  }
+
+  &__lead {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: var(--rs-color-text-on-dark);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+
+    @media (max-width: 768px) { font-size: 1rem; margin-bottom: 20px; }
+  }
+
+  &__cta {
+    display: flex;
+    gap: var(--rs-space-3);
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) { justify-content: center; }
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    max-height: 400px;
+    width: 100%;
+    border-radius: var(--rs-radius-md);
+    overflow: hidden;
+    box-shadow: var(--rs-shadow-lg);
+
+    picture, img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    img { object-fit: cover; }
+
+    @media (max-width: 768px) { max-height: 300px; }
+  }
+}

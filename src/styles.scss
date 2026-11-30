@@ -2,6 +2,64 @@
 
 /* Global Styles for Ritual Service NG - Manual Styling */
 
+/* Design tokens. Existing values of the current design, collected so that a
+   later redesign only changes this block. New components (rs-*) use ONLY
+   these variables - no hardcoded colors. */
+:root {
+  --rs-color-primary: #2c3e50;
+  --rs-color-primary-dark: #1a252f;
+  --rs-color-accent: #e74c3c;
+  --rs-color-accent-dark: #c0392b;
+  --rs-color-gold: #ffd700;
+  --rs-color-gold-light: #ffed4e;
+  --rs-color-brown: #8b4513;
+  --rs-color-header-bg: #1a1a1a;
+  --rs-color-hero-bg: #2d2d2d;
+  --rs-color-text: #343a40;
+  --rs-color-text-strong: #1a1a1a;
+  --rs-color-text-muted: #6c757d;
+  --rs-color-text-on-dark: #f0f0f0;
+  --rs-color-white: #ffffff;
+  --rs-color-surface: #ffffff;
+  --rs-color-surface-alt: #f8f9fa;
+  --rs-color-surface-alt-2: #e9ecef;
+  --rs-color-border: #dee2e6;
+  --rs-color-overlay: rgba(0, 0, 0, 0.5);
+  --rs-color-overlay-strong: rgba(0, 0, 0, 0.92);
+  --rs-color-danger: #d32f2f;
+
+  --rs-font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --rs-font-heading: 'Noto Sans Georgian', 'Segoe UI', sans-serif;
+  --rs-font-brand: 'Courgette', serif;
+
+  --rs-radius-sm: 8px;
+  --rs-radius-md: 12px;
+  --rs-radius-lg: 16px;
+
+  --rs-space-1: 4px;
+  --rs-space-2: 8px;
+  --rs-space-3: 16px;
+  --rs-space-4: 24px;
+  --rs-space-5: 40px;
+  --rs-space-6: 60px;
+
+  --rs-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --rs-shadow-md: 0 5px 15px rgba(0, 0, 0, 0.1);
+  --rs-shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+  --rs-container: 1200px;
+  /* fixed header height (matches body padding-top below) */
+  --rs-header-h: 72px;
+}
+
+@media (max-width: 1135px) {
+  :root { --rs-header-h: 58px; }
+}
+
+@media (max-width: 768px) {
+  :root { --rs-header-h: 53px; }
+}
+
 /* Reset and Base Styles */
 * {
   margin: 0;
@@ -312,5 +370,57 @@ html {
 @media (max-width: 768px) {
   body {
       padding-top: 53px;
+  }
+}
+
+/* Shared button of the new rs-* components (tokens only). */
+.rs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 14px 28px;
+  border-radius: var(--rs-radius-sm);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+  &--gold {
+    background: var(--rs-color-gold);
+    color: var(--rs-color-text-strong);
+
+    &:hover { background: var(--rs-color-gold-light); color: var(--rs-color-text-strong); transform: translateY(-2px); }
+  }
+
+  &--outline-gold {
+    background: transparent;
+    color: var(--rs-color-white);
+    border-color: var(--rs-color-gold);
+
+    &:hover { background: var(--rs-color-gold); color: var(--rs-color-text-strong); }
+  }
+
+  &--primary {
+    background: var(--rs-color-primary);
+    color: var(--rs-color-white);
+
+    &:hover { background: var(--rs-color-primary-dark); color: var(--rs-color-white); }
+  }
+
+  &--outline {
+    background: var(--rs-color-surface);
+    color: var(--rs-color-primary);
+    border-color: var(--rs-color-primary);
+
+    &:hover { background: var(--rs-color-primary); color: var(--rs-color-white); }
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px 20px;
+    font-size: 0.95rem;
   }
 }

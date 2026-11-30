@@ -1,0 +1,269 @@
+// Content page (all service/cemetery/product pages). Uses only the design
+// tokens from styles.scss so a redesign can swap the look in one place.
+@use '../../shared/styles/rs-hero';
+
+:host { display: block; }
+
+.rs-container {
+  max-width: var(--rs-container);
+  margin: 0 auto;
+  padding: 0 20px;
+
+  @media (max-width: 768px) { padding: 0 12px; }
+}
+
+.rs-section { padding: var(--rs-space-5) 0; }
+
+.rs-page-body {
+  background: linear-gradient(135deg, var(--rs-color-surface-alt) 0%, var(--rs-color-surface-alt-2) 100%);
+}
+
+.rs-content {
+  max-width: 960px;
+
+  &__p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--rs-color-text);
+    margin: 0 0 var(--rs-space-3);
+
+    &--strong {
+      font-weight: 600;
+      color: var(--rs-color-text-strong);
+      border-left: 4px solid var(--rs-color-gold);
+      padding-left: var(--rs-space-3);
+    }
+  }
+
+  &__contact .phone-link {
+    color: var(--rs-color-accent);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &__h2 {
+    font-size: 1.75rem;
+    color: var(--rs-color-text-strong);
+    margin: var(--rs-space-5) 0 var(--rs-space-3);
+
+    @media (max-width: 768px) { font-size: 1.4rem; }
+  }
+
+  &__h3 {
+    font-size: 1.3rem;
+    color: var(--rs-color-text-strong);
+    margin: var(--rs-space-4) 0 var(--rs-space-2);
+  }
+
+  > :first-child, .rs-anchor-section > :first-child { margin-top: 0; }
+}
+
+.rs-list {
+  list-style: none;
+  margin: 0 0 var(--rs-space-4);
+  padding: 0;
+  display: grid;
+  gap: var(--rs-space-2);
+
+  &__item {
+    display: flex;
+    gap: var(--rs-space-3);
+    align-items: flex-start;
+    background: var(--rs-color-surface);
+    border-radius: var(--rs-radius-md);
+    padding: 14px var(--rs-space-3);
+    box-shadow: var(--rs-shadow-md);
+    line-height: 1.6;
+    color: var(--rs-color-text);
+
+    strong { color: var(--rs-color-text-strong); }
+  }
+
+  &__icon {
+    color: var(--rs-color-accent);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+}
+
+.rs-cards {
+  list-style: none;
+  margin: 0 0 var(--rs-space-4);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--rs-space-3);
+
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
+.rs-card {
+  background: var(--rs-color-surface);
+  border-radius: var(--rs-radius-lg);
+  padding: var(--rs-space-4);
+  box-shadow: var(--rs-shadow-md);
+
+  &__title { font-size: 1.1rem; margin: 0 0 var(--rs-space-2); color: var(--rs-color-text-strong); }
+  &__text { margin: 0; color: var(--rs-color-text); line-height: 1.6; }
+}
+
+.rs-highlight {
+  margin: var(--rs-space-4) 0;
+  padding: var(--rs-space-4);
+  border-radius: var(--rs-radius-lg);
+  background: var(--rs-color-primary);
+  color: var(--rs-color-white);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  box-shadow: var(--rs-shadow-md);
+}
+
+.rs-link-card {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rs-space-2);
+  margin: var(--rs-space-2) 0 var(--rs-space-3);
+  padding: 12px 18px;
+  border-radius: var(--rs-radius-md);
+  border: 2px solid var(--rs-color-primary);
+  color: var(--rs-color-primary);
+  font-weight: 600;
+  background: var(--rs-color-surface);
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &:hover { background: var(--rs-color-primary); color: var(--rs-color-white); }
+}
+
+// Sticky anchor switcher (coffins page)
+.rs-switcher {
+  position: sticky;
+  top: var(--rs-header-h);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rs-space-2);
+  padding: 12px 0;
+  margin: var(--rs-space-3) 0 var(--rs-space-4);
+  background: var(--rs-color-surface-alt);
+
+  &__item {
+    flex: 1 1 200px;
+    text-align: center;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--rs-color-primary);
+    background: var(--rs-color-surface);
+    color: var(--rs-color-primary);
+    font-weight: 700;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover, &.is-active {
+      background: var(--rs-color-primary);
+      color: var(--rs-color-white);
+    }
+  }
+}
+
+.rs-anchor-section {
+  // header + sticky switcher
+  scroll-margin-top: calc(var(--rs-header-h) + 80px);
+  padding-top: var(--rs-space-3);
+
+  & + .rs-anchor-section {
+    margin-top: var(--rs-space-5);
+    border-top: 1px solid var(--rs-color-border);
+    padding-top: var(--rs-space-5);
+  }
+}
+
+// Text carried over from merged pages
+.rs-legacy {
+  margin-top: var(--rs-space-5);
+
+  &__item {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--rs-space-4);
+    align-items: start;
+    margin-bottom: var(--rs-space-4);
+    background: var(--rs-color-surface);
+    border-radius: var(--rs-radius-lg);
+    padding: var(--rs-space-3);
+    box-shadow: var(--rs-shadow-md);
+
+    &:not(:has(.rs-legacy__media)) { grid-template-columns: 1fr; }
+
+    @media (max-width: 768px) { grid-template-columns: 1fr; }
+  }
+
+  &__media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--rs-radius-md);
+  }
+
+  &__text .rs-content__h3 { margin-top: 0; }
+  &__text .rs-content__p:last-child { margin-bottom: 0; }
+}
+
+// Related pages
+.rs-related {
+  background: var(--rs-color-surface);
+
+  &__title { font-size: 1.5rem; margin-bottom: var(--rs-space-3); color: var(--rs-color-text-strong); }
+
+  &__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--rs-space-2);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rs-space-2);
+    padding: 14px 18px;
+    border-radius: var(--rs-radius-md);
+    background: var(--rs-color-surface-alt);
+    color: var(--rs-color-primary);
+    font-weight: 600;
+    border: 1px solid var(--rs-color-border);
+    transition: border-color 0.2s ease, color 0.2s ease;
+
+    &:hover { border-color: var(--rs-color-accent); color: var(--rs-color-accent); }
+  }
+}
+
+// Company block (why us + branches)
+.rs-about-block {
+  background: var(--rs-color-surface-alt);
+
+  &__title { font-size: 1.5rem; color: var(--rs-color-text-strong); }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--rs-space-4);
+
+    @media (max-width: 768px) { grid-template-columns: 1fr; }
+  }
+
+  &__h { font-size: 1.15rem; margin-bottom: var(--rs-space-2); }
+
+  &__list {
+    margin: 0 0 var(--rs-space-3);
+    padding-left: 20px;
+    color: var(--rs-color-text);
+    line-height: 1.8;
+  }
+
+  &__note { margin: 0; color: var(--rs-color-text-muted); }
+}

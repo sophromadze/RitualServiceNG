@@ -1,0 +1,108 @@
+<section class="rs-hero">
+  <div class="rs-hero__inner">
+    <div class="rs-hero__text">
+      <p class="rs-hero__eyebrow">{{ t('home.funeral_bureau') }}</p>
+      <h1 class="rs-hero__title">{{ f(hub.hero.h1) }}</h1>
+      @if (hub.intro[0]) {
+        <p class="rs-hero__lead">{{ f(hub.intro[0]) }}</p>
+      }
+      <div class="rs-hero__cta">
+        <a class="rs-btn rs-btn--gold" [attr.href]="phone.tel">
+          <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> {{ phone.display }}
+        </a>
+      </div>
+    </div>
+    <div class="rs-hero__media">
+      <picture>
+        @if (img.srcset(hub.hero.image, 'avif'); as avif) {
+          <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.heroColumn">
+          <source type="image/webp" [attr.srcset]="img.srcset(hub.hero.image, 'webp')" [attr.sizes]="img.sizes.heroColumn">
+        }
+        <img [src]="hub.hero.image" [alt]="f(hub.hero.h1)"
+             [attr.width]="img.width(hub.hero.image) || 1200" [attr.height]="img.height(hub.hero.image) || 800"
+             fetchpriority="high" loading="eager" decoding="async">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section class="rs-hub">
+  <div class="rs-hub__container">
+    @for (para of hub.intro.slice(1); track $index) {
+      <p class="rs-hub__intro">{{ f(para) }}</p>
+    }
+
+    @for (b of blocks; track b.page.id; let odd = $odd) {
+      @if (b.entry.variant === 'small') {
+        <a class="rs-hub-small" [routerLink]="href(b.page.id)">
+          <span class="rs-hub-small__media">
+            @if (b.page.image; as src) {
+              <img [src]="src" [alt]="b.title" [attr.width]="img.width(src) || 400" [attr.height]="img.height(src) || 300" loading="lazy" decoding="async">
+            } @else {
+              <app-media-placeholder [lang]="lang"></app-media-placeholder>
+            }
+          </span>
+          <span class="rs-hub-small__body">
+            <h2 class="rs-hub-small__title">{{ b.title }}</h2>
+            @if (b.text) { <span class="rs-hub-small__text">{{ f(b.text) }}</span> }
+          </span>
+          <i class="fa-solid fa-arrow-right rs-hub-small__arrow" aria-hidden="true"></i>
+        </a>
+      } @else {
+        <article class="rs-hub-block" [class.rs-hub-block--reverse]="odd" [id]="b.page.id">
+          <div class="rs-hub-block__media">
+            @if (b.page.image; as src) {
+              <picture>
+                @if (img.srcset(src, 'avif'); as avif) {
+                  <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
+                  <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
+                }
+                <img [src]="src" [alt]="b.title" [attr.width]="img.width(src) || 640" [attr.height]="img.height(src) || 427" loading="lazy" decoding="async">
+              </picture>
+            } @else {
+              <app-media-placeholder [lang]="lang"></app-media-placeholder>
+            }
+          </div>
+          <div class="rs-hub-block__body">
+            <h2 class="rs-hub-block__title">
+              <a [routerLink]="href(b.page.id)">{{ b.title }}</a>
+            </h2>
+            @if (b.text) { <p class="rs-hub-block__text">{{ f(b.text) }}</p> }
+            @if (b.points.length) {
+              <ul class="rs-hub-block__points">
+                @for (pt of b.points; track $index) { <li>{{ f(pt) }}</li> }
+              </ul>
+            }
+            <div class="rs-hub-block__actions">
+              @if (b.entry.buttons?.length) {
+                @for (btn of b.entry.buttons; track btn.fragment) {
+                  <a class="rs-btn rs-btn--primary" [routerLink]="href(b.page.id)" [fragment]="btn.fragment">{{ f(btn.label) }}</a>
+                }
+              } @else {
+                <a class="rs-btn rs-btn--primary" [routerLink]="href(b.page.id)">
+                  {{ t('common.learn_more') }} <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    }
+
+    @for (a of hub.after; track $index) {
+      @switch (a.type) {
+        @case ('p') { <p class="rs-hub__intro">{{ f(a.text) }}</p> }
+        @case ('contact') {
+          <p class="rs-hub__intro">{{ f(a.text) }} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
+        }
+        @case ('link') {
+          <a class="rs-hub-link" [routerLink]="href(a.pageId)" [fragment]="a.fragment">
+            <span>{{ f(a.text) }}</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        }
+      }
+    }
+  </div>
+</section>
+
+<app-cta></app-cta>

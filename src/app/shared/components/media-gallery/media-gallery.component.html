@@ -1,0 +1,59 @@
+@if (items.length) {
+  <ul class="rs-gallery" [class.rs-gallery--single]="items.length === 1">
+    @for (item of items; track item.src; let i = $index) {
+      <li class="rs-gallery__item">
+        <button type="button" class="rs-gallery__thumb" (click)="open(i)"
+                [attr.aria-label]="item.type === 'video' ? t('gallery.play') : t('gallery.open')">
+          @if (item.type === 'video') {
+            @if (item.poster) {
+              <img [src]="item.poster" [alt]="altOf(item, i)" width="640" height="360" loading="lazy" decoding="async">
+            } @else {
+              <app-media-placeholder [lang]="lang" [dark]="true"></app-media-placeholder>
+            }
+            <span class="rs-gallery__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+          } @else {
+            <picture>
+              @if (img.srcset(item.src, 'avif'); as avif) {
+                <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
+                <source type="image/webp" [attr.srcset]="img.srcset(item.src, 'webp')" [attr.sizes]="img.sizes.card">
+              }
+              <img [src]="item.src" [alt]="altOf(item, i)"
+                   [attr.width]="img.width(item.src) || 640" [attr.height]="img.height(item.src) || 427"
+                   loading="lazy" decoding="async">
+            </picture>
+          }
+        </button>
+      </li>
+    }
+  </ul>
+} @else {
+  <div class="rs-gallery__empty">
+    <app-media-placeholder [lang]="lang"></app-media-placeholder>
+  </div>
+}
+
+@if (current; as item) {
+  <div class="rs-lightbox" role="dialog" aria-modal="true" [attr.aria-label]="alt" (click)="close()">
+    <button type="button" class="rs-lightbox__btn rs-lightbox__close" (click)="close()" [attr.aria-label]="t('gallery.close')">
+      <i class="fa-solid fa-times" aria-hidden="true"></i>
+    </button>
+    @if (items.length > 1) {
+      <button type="button" class="rs-lightbox__btn rs-lightbox__prev" (click)="step(-1, $event)" [attr.aria-label]="t('gallery.prev')">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="rs-lightbox__btn rs-lightbox__next" (click)="step(1, $event)" [attr.aria-label]="t('gallery.next')">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    }
+    <div class="rs-lightbox__stage" (click)="$event.stopPropagation()">
+      @if (item.type === 'video') {
+        <video controls preload="none" playsinline [attr.poster]="item.poster || null">
+          @if (item.webm) { <source [src]="item.webm" type="video/webm"> }
+          <source [src]="item.src" type="video/mp4">
+        </video>
+      } @else {
+        <img [src]="item.src" [alt]="altOf(item, openIndex ?? 0)" decoding="async">
+      }
+    </div>
+  </div>
+}
