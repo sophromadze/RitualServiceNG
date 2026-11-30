@@ -3,14 +3,13 @@
     <div class="navbar-container">
       <!-- Brand Logo -->
       <div class="navbar-brand">
-        <a [routerLink]="getHomeLink()" 
+        <a [routerLink]="homeHref()"
            class="brand-link"
-           [attr.aria-label]="translate('header.company_name')"
-           (click)="onLinkClick('home')">
-          <img src="/images/logo2.webp" 
+           [attr.aria-label]="translate('header.company_name')">
+          <img src="/images/logo2.webp"
                alt="Ritual Service Logo"
                class="brand-logo"
-               width="40" 
+               width="40"
                height="40">
           <span class="brand-text">Ritual Service</span>
         </a>
@@ -33,83 +32,39 @@
 
         <!-- Desktop Navigation -->
         <div class="navbar-nav desktop-nav">
-          <!-- Services Dropdown -->
-          <div class="nav-item dropdown"
-               (mouseenter)="isServicesDropdownOpen = true"
-               (mouseleave)="isServicesDropdownOpen = false">
-            <a [routerLink]="getServicesLink()" 
-               class="nav-link dropdown-toggle"
-               [class.active]="isServicesDropdownOpen"
-               [class.active-border]="isLinkActive('services')"
-               [attr.aria-expanded]="isServicesDropdownOpen"
-               aria-haspopup="true"
-               (click)="toggleServicesDropdown(); $event.preventDefault(); onLinkClick('services')">
-              {{translate('nav.services')}}
-              <i class="fa-solid fa-chevron-down"></i>
-            </a>
-            
-            <div class="dropdown-menu" 
-                 [class.show]="isServicesDropdownOpen"
-                 role="menu">
-              <a *ngFor="let service of getCurrentServices()"
-                 [routerLink]="getServicePath(service.url)"
-                 class="dropdown-item"
-                 role="menuitem"
-                 (click)="closeAllDropdowns(); onLinkClick('services')">
-                {{service.name}}
-              </a>
-            </div>
-          </div>
-
-          <!-- Products Dropdown -->
-          <div class="nav-item dropdown"
-               (mouseenter)="isProductsDropdownOpen = true"
-               (mouseleave)="isProductsDropdownOpen = false">
-            <a [routerLink]="getProductsLink()" 
-               class="nav-link dropdown-toggle"
-               [class.active]="isProductsDropdownOpen"
-               [class.active-border]="isLinkActive('products')"
-               [attr.aria-expanded]="isProductsDropdownOpen"
-               aria-haspopup="true"
-               (click)="toggleProductsDropdown(); $event.preventDefault(); onLinkClick('products')">
-              {{translate('nav.products')}}
-              <i class="fa-solid fa-chevron-down"></i>
-            </a>
-            
-            <div class="dropdown-menu" 
-                 [class.show]="isProductsDropdownOpen"
-                 role="menu">
-              <a *ngFor="let product of getCurrentProducts()"
-                 [routerLink]="product.url"
-                 class="dropdown-item"
-                 role="menuitem"
-                 (click)="closeAllDropdowns(); onLinkClick('products')">
-                {{product.name}}
-              </a>
-            </div>
-          </div>
-
-          <!-- Direct Navigation Links -->
-          <a [routerLink]="getAboutLink()" 
-             class="nav-link"
-             [class.active-border]="isLinkActive('about')"
-             (click)="onLinkClick('about')">
-            {{translate('nav.about')}}
-          </a>
-          
-          <a [routerLink]="getLocationsLink()" 
-             class="nav-link"
-             [class.active-border]="isLinkActive('locations')"
-             (click)="onLinkClick('locations')">
-            {{translate('nav.locations')}}
-          </a>
+          @for (e of entries; track e.page.id) {
+            @if (e.section; as section) {
+              <div class="nav-item dropdown"
+                   (mouseenter)="openDropdown = section"
+                   (mouseleave)="openDropdown = null">
+                <a [routerLink]="href(e.page)"
+                   class="nav-link dropdown-toggle"
+                   [class.active]="openDropdown === section"
+                   [class.active-border]="isActive(e)"
+                   [attr.aria-expanded]="openDropdown === section"
+                   aria-haspopup="true"
+                   (click)="toggleDropdown(section); $event.preventDefault()">
+                  {{ label(e.page) }}
+                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </a>
+                <div class="dropdown-menu" [class.show]="openDropdown === section" role="menu">
+                  @for (item of e.items; track item.id) {
+                    <a [routerLink]="href(item)" class="dropdown-item" role="menuitem" (click)="closeAll()">{{ label(item) }}</a>
+                  }
+                  <a [routerLink]="href(e.page)" class="dropdown-item dropdown-item-hub" role="menuitem" (click)="closeAll()">
+                    {{ label(e.page) }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            } @else {
+              <a [routerLink]="href(e.page)" class="nav-link" [class.active-border]="isActive(e)">{{ label(e.page) }}</a>
+            }
+          }
         </div>
-
-
 
         <!-- Language Selector -->
         <div class="navbar-language">
-          <app-language-selector 
+          <app-language-selector
             [currentLanguage]="currentLanguage"
             (languageChange)="onLanguageChange($event)">
           </app-language-selector>
@@ -117,76 +72,37 @@
       </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu"
-         id="mobile-menu"
-         [class.open]="isMenuOpen">
-      
-      <!-- Mobile Services -->
-      <div class="mobile-nav-section">
-        <div class="mobile-nav-header"
-             [class.active]="isMobileServicesOpen"
-             [class.active-border]="isLinkActive('services')"
-             (click)="toggleMobileServices(); onLinkClick('services')">
-          <span>{{translate('nav.services')}}</span>
-          <i class="fa-solid fa-chevron-down" 
-             [class.rotated]="isMobileServicesOpen"></i>
-        </div>
-        
-        <div class="mobile-dropdown" [class.open]="isMobileServicesOpen">
-          <a *ngFor="let service of getCurrentServices()"
-             [routerLink]="getServicePath(service.url)"
-             class="mobile-nav-link"
-             (click)="isMenuOpen = false; closeMobileDropdowns(); onLinkClick('services')">
-            {{service.name}}
-          </a>
-        </div>
-      </div>
-
-      <!-- Mobile Products -->
-      <div class="mobile-nav-section">
-        <div class="mobile-nav-header"
-             [class.active]="isMobileProductsOpen"
-             [class.active-border]="isLinkActive('products')"
-             (click)="toggleMobileProducts(); onLinkClick('products')">
-          <span>{{translate('nav.products')}}</span>
-          <i class="fa-solid fa-chevron-down" 
-             [class.rotated]="isMobileProductsOpen"></i>
-        </div>
-        
-        <div class="mobile-dropdown" [class.open]="isMobileProductsOpen">
-          <a *ngFor="let product of getCurrentProducts()"
-             [routerLink]="product.url"
-             class="mobile-nav-link"
-             (click)="isMenuOpen = false; closeMobileDropdowns(); onLinkClick('products')">
-            {{product.name}}
-          </a>
-        </div>
-      </div>
-
-      <!-- Mobile Direct Links -->
-      <a [routerLink]="getAboutLink()" 
-         class="mobile-nav-link main-link"
-         [class.active-border]="isLinkActive('about')"
-         (click)="isMenuOpen = false; onLinkClick('about')">
-        {{translate('nav.about')}}
-      </a>
-      
-      <a [routerLink]="getLocationsLink()"
-         class="mobile-nav-link main-link"
-         [class.active-border]="isLinkActive('locations')"
-         (click)="isMenuOpen = false; onLinkClick('locations')">
-        {{translate('nav.locations')}}
-      </a>
-
-
-
-
+    <!-- Mobile Menu: one collapsible group per dropdown section -->
+    <div class="mobile-menu" id="mobile-menu" [class.open]="isMenuOpen">
+      @for (e of entries; track e.page.id) {
+        @if (e.section; as section) {
+          <div class="mobile-nav-section">
+            <button type="button" class="mobile-nav-header"
+                    [class.active]="openMobile === section"
+                    [class.active-border]="isActive(e)"
+                    [attr.aria-expanded]="openMobile === section"
+                    (click)="toggleMobile(section)">
+              <span>{{ label(e.page) }}</span>
+              <i class="fa-solid fa-chevron-down" [class.rotated]="openMobile === section" aria-hidden="true"></i>
+            </button>
+            <div class="mobile-dropdown" [class.open]="openMobile === section">
+              @for (item of e.items; track item.id) {
+                <a [routerLink]="href(item)" class="mobile-nav-link" (click)="closeAll()">{{ label(item) }}</a>
+              }
+              <a [routerLink]="href(e.page)" class="mobile-nav-link mobile-nav-hub" (click)="closeAll()">
+                {{ label(e.page) }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        } @else {
+          <a [routerLink]="href(e.page)" class="mobile-nav-link main-link" [class.active-border]="isActive(e)" (click)="closeAll()">{{ label(e.page) }}</a>
+        }
+      }
     </div>
   </nav>
 </header>
 
-<!-- SEO-focused breadcrumb -->
+<!-- Breadcrumb -->
 <nav class="breadcrumb-nav" aria-label="Breadcrumb">
   <app-breadcrumb [currentLanguage]="currentLanguage"></app-breadcrumb>
 </nav>

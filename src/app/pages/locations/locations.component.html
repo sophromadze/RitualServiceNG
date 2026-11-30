@@ -12,41 +12,19 @@
       </a>
     </div>
     
-    <div class="location-item" data-lat="41.81655515468242" data-lng="44.82321041488827" data-key="gldani">
-      <div class="location-content">
-        <div class="location-icon">
-          <i class="fa-solid fa-building"></i>
-        </div>
-        <div class="location-details">
-          <h4>{{ translate('locations.gldani_title') || 'გლდანი' }}</h4>
-          <p>{{ translate('gldani_address') }}</p>
-        </div>
-      </div>
-    </div>
-    
-    <div class="location-item" data-lat="41.78013878162857" data-lng="44.7705123053155" data-key="dighomi">
-      <div class="location-content">
-        <div class="location-icon">
-          <i class="fa-solid fa-building"></i>
-        </div>
-        <div class="location-details">
-          <h4>{{ translate('locations.dighomi_title') || 'დიღომი' }}</h4>
-          <p>{{ translate('dighomi_address') }}</p>
+    @for (l of locations; track l.id) {
+      <div class="location-item" [attr.data-key]="l.id" [id]="l.id">
+        <div class="location-content">
+          <div class="location-icon">
+            <i class="fa-solid fa-building"></i>
+          </div>
+          <div class="location-details">
+            <h4>{{ l.name[lang] }}</h4>
+            <p>{{ l.address[lang] }}</p>
+          </div>
         </div>
       </div>
-    </div>
-    
-    <div class="location-item" data-lat="41.72027280349609" data-lng="44.7002050838214" data-key="jiqia">
-      <div class="location-content">
-        <div class="location-icon">
-          <i class="fa-solid fa-building"></i>
-        </div>
-        <div class="location-details">
-          <h4>{{ translate('locations.jikia') }}</h4>
-          <p>{{ translate('saburtalo_address') }}</p>
-        </div>
-      </div>
-    </div> 
+    }
   </div>
   
   <div id="map">

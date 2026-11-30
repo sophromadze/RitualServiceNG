@@ -6,6 +6,7 @@ import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
+import { LOCATIONS, MAP_CENTER, locationById } from '../../data/locations';
 
 declare global {
   interface Window {
@@ -23,6 +24,7 @@ declare global {
 export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   currentLanguage: string = 'ka';
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
+  readonly locations = LOCATIONS;
   private subscriptions: Subscription = new Subscription();
   
   // Google Maps properties
@@ -134,7 +136,7 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       const { Map } = await window.google.maps.importLibrary("maps");
       
       this.map = new Map(document.getElementById("map"), {
-        center: { lat: 41.7151, lng: 44.7271 }, // Tbilisi center
+        center: MAP_CENTER, // Tbilisi center
         zoom: 12,
         mapId: "RITUAL_SERVICE_MAP",
         mapTypeControl: false,
@@ -174,11 +176,10 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
         const item = locationItems[i] as HTMLElement;
         let position;
         
-        if (item.dataset['lat'] && item.dataset['lng']) {
-          position = { 
-            ['lat']: parseFloat(item.dataset['lat']), 
-            ['lng']: parseFloat(item.dataset['lng']) 
-          };
+        // Coordinates come from data/locations.ts (not from HTML attributes).
+        const loc = locationById(item.dataset['key'] ?? '');
+        if (loc) {
+          position = { ['lat']: loc.lat, ['lng']: loc.lng };
         } else {
           console.warn("No location data for item:", item);
           continue;
@@ -481,6 +482,10 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
 
   translate(key: string): string {
     return this.languageService.translate(key);
+  }
+
+  get lang(): Lang {
+    return this.currentLanguage as Lang;
   }
 
 }

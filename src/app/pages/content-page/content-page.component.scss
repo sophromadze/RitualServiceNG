@@ -149,7 +149,8 @@
   background: var(--rs-color-surface-alt);
 
   &__item {
-    flex: 1 1 200px;
+    flex: 1 1 0;
+    min-width: 0;
     text-align: center;
     padding: 12px 18px;
     border-radius: 999px;
@@ -158,6 +159,8 @@
     color: var(--rs-color-primary);
     font-weight: 700;
     transition: background 0.2s ease, color 0.2s ease;
+
+    @media (max-width: 600px) { padding: 10px 8px; font-size: 0.9rem; }
 
     &:hover, &.is-active {
       background: var(--rs-color-primary);

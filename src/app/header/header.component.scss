@@ -225,6 +225,16 @@
   background-color: #f8f9fa;
 }
 
+/* "All ..." link to the section hub at the end of each dropdown */
+.dropdown-item-hub {
+  font-weight: 600;
+  color: var(--rs-color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 /* First dropdown-item border radius */
 .dropdown-item:first-of-type {
   border-top-left-radius: 16px;
@@ -313,6 +323,16 @@
   border-bottom: 1px solid #f8f9fa;
   transition: all 0.15s ease-in-out;
   white-space: nowrap;
+}
+
+.mobile-nav-header {
+  font-family: inherit;
+  text-align: left;
+}
+
+.mobile-nav-hub {
+  font-weight: 600;
+  color: var(--rs-color-accent) !important;
 }
 
 .mobile-nav-header:hover {
@@ -448,6 +468,24 @@
   
   .dropdown-header h4 {
     font-size: 14px;
+  }
+}
+
+/* Five top-level items (incl. cemetery services) no longer fit next to the
+   logo below ~800px: use the mobile menu there (labels are never shortened). */
+@media (min-width: 861px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
   }
 }
 

@@ -6,7 +6,7 @@
           <!-- Company Info -->
           <div class="footer-section company-info">
             <div class="footer-logo">
-              <a [routerLink]="getHomeLink()" 
+              <a [routerLink]="homeHref()" 
                  class="footer-brand-link"
                  [attr.aria-label]="translate('header.company_name')"
                  (click)="onHomeClick()">
@@ -33,19 +33,21 @@
             </div>
             
             <div class="footer-social">
-              <a [attr.href]="facebookUrl" 
-                 target="_blank" 
-                 rel="noopener noreferrer"
-                 class="social-link facebook"
-                 title="Facebook">
-                <i class="fa-brands fa-square-facebook"></i>
-              </a>
-              <a href="https://www.memento.ge/" 
+              @if (facebookUrl) {
+                <a [attr.href]="facebookUrl"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="social-link facebook"
+                   title="Facebook">
+                  <i class="fa-brands fa-square-facebook"></i>
+                </a>
+              }
+              <a [attr.href]="mementoUrl"
                  target="_blank"
-                 rel="noopener noreferrer" 
+                 rel="noopener noreferrer"
                  class="social-link memento"
                  title="Memento">
-                <img src="/images/memento.webp" 
+                <img src="/images/memento.webp"
                      alt="Memento"
                      width="34"
                      height="34"
@@ -54,42 +56,29 @@
               </a>
             </div>
           </div>
-  
-          <!-- Locations -->
+
+          <!-- Locations (data/locations.ts) -->
           <div class="footer-section locations">
             <h4>{{translate('footer.branches_tbilisi')}}</h4>
-            <div class="location-item" (click)="navigateToLocation('dighomi')">
-              <h5>{{translate('footer.dighomi_branch')}}</h5>
-              <p>
-                <i class="fa-solid fa-location-dot"></i>
-                {{translate('locations.dighomi')}}
-              </p>
-            </div>
-            <div class="location-item" (click)="navigateToLocation('gldani')">
-              <h5>{{translate('footer.gldani_branch')}}</h5>
-              <p>
-                <i class="fa-solid fa-location-dot"></i>
-                {{translate('locations.gldani')}}
-              </p>
-            </div>
-            <div class="location-item" (click)="navigateToLocation('jiqia')">
-              <h5>{{translate('footer.jiqia_branch')}}</h5>
-              <p>
-                <i class="fa-solid fa-location-dot"></i>
-                {{translate('locations.jiqia')}}
-              </p>
-            </div>
+            @for (l of locations; track l.id) {
+              <a class="location-item" [routerLink]="locationsHref()" [fragment]="l.id">
+                <h5>{{ l.branchName[lang] }}</h5>
+                <p>
+                  <i class="fa-solid fa-location-dot"></i>
+                  {{ l.name[lang] }} - {{ l.address[lang] }}
+                </p>
+              </a>
+            }
           </div>
-  
+
           <!-- Quick Links -->
           <div class="footer-section quick-links">
             <h4>{{translate('footer.quick_links')}}</h4>
-                        <ul>
-              <li><a [routerLink]="getHomeLink()">{{translate('nav.home')}}</a></li>
-              <li><a [routerLink]="getServicesLink()">{{translate('nav.services')}}</a></li>
-              <li><a [routerLink]="getProductsLink()">{{translate('nav.products')}}</a></li>
-              <li><a [routerLink]="getAboutLink()">{{translate('nav.about')}}</a></li>
-              <li><a [routerLink]="getLocationsLink()">{{translate('nav.locations')}}</a></li>
+            <ul>
+              <li><a [routerLink]="homeHref()">{{translate('nav.home')}}</a></li>
+              @for (p of quickLinks; track p.id) {
+                <li><a [routerLink]="href(p)">{{ p.navLabel[lang] }}</a></li>
+              }
             </ul>
 
 
@@ -103,7 +92,7 @@
       <div class="container">
         <div class="footer-bottom-content">
           <div class="copyright">
-            <p>&copy; 2025 {{translate('footer.copyright_text')}}</p>
+            <p>&copy; {{ year }} {{translate('footer.copyright_text')}}</p>
           </div>
         </div>
       </div>

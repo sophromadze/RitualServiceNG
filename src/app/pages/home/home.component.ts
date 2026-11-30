@@ -7,12 +7,15 @@ import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { IMG } from '../../shared/responsive-image';
-import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../../shared/site';
+import { PageNode, navItems, pageById } from '../../data/site-structure';
+import { LOCATIONS } from '../../data/locations';
+import { MediaPlaceholderComponent } from '../../shared/components/media-placeholder/media-placeholder.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, CtaComponent],
+  imports: [CommonModule, RouterModule, CtaComponent, MediaPlaceholderComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -44,99 +47,15 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   ];
 
-  // Service cards with SEO-optimized URLs and keywords
-  serviceCards = [
-    {
-      titleKey: 'services.coffins',
-      url: '/products/coffins',
-      image: '/images/kuboebi-2.webp',
-      keywords: 'სასახლეები, sasaxleebi, კუბოები'
-    },
-    {
-      titleKey: 'services.coffin_refrigeration',
-      url: '/products/refrigeration',
-      image: '/images/kubo-macivrebi.webp',
-      keywords: 'სასახლე მაცივრები, sasaxle macivrebi, სასახლე-მაცივრები'
-    },
-    {
-      titleKey: 'services.shrouds',
-      url: '/products/shrouds',
-      image: '/images/sudarebi.webp',
-      keywords: 'სუდარა, sudara, სუდარები'
-    },
-    {
-      titleKey: 'services.embalming_dressing',
-      url: '/services/embalming-dressing',
-      image: '/images/balzamireba.webp',
-      keywords: 'ბალზამირება, balzamireba, მიცვალებულის ჩაცმა'
-    },
-    {
-      titleKey: 'services.transportation',
-      url: '/services/transportation',
-      image: '/images/gadasveneba.webp',
-      keywords: 'გადასვენება, gadasveneba, ტრანსპორტირება'
-    },
-    {
-      titleKey: 'services.mourning_hall',
-      url: '/services/mourning-hall',
-      image: '/images/sapanashvide-darbazi.webp',
-      keywords: 'საპანაშვიდე დარბაზი, sapanashvide darbazi, სამგლოვიარო დარბაზი'
-    },
-    {
-      titleKey: 'services.hearse_service',
-      url: '/services/hearse',
-      image: '/images/katafalka.webp',
-      keywords: 'კატაფალკის მომსახურება, katafalkis momserva, კატაფალკა'
-    },
-    {
-      titleKey: 'services.marshutka',
-      url: '/services/microbus',
-      image: '/images/marshutka.webp',
-      keywords: 'მარშუტკა, marshutka, სტუმრების გადაყვანა'
-    },
-    {
-      titleKey: 'services.hall',
-      url: '/services/hall',
-      image: '/images/sabanketo-darbazi.webp',
-      keywords: 'დარბაზი, darbazi, საბანკეტო დარბაზი'
-    },
-    {
-      titleKey: 'services.cemetery_decoration',
-      url: '/services/cemetery-decoration',
-      image: '/images/sasaflao.webp',
-      keywords: 'სასაფლაოს მოპირკეთება, sasaflaos mopirketeba, საფლავის მოპირკეთება'
-    },
-    {
-      titleKey: 'services.grave_stones_painting',
-      url: '/services/grave-stones',
-      image: '/images/qvaze-xatva.webp',
-      keywords: 'საფლავის ქვები, saflavis qvebi, ქვაზე ხატვა'
-    },
-    {
-      titleKey: 'services.metal_letters.title',
-      url: '/services/metal-letters',
-      image: '/images/litonis-warwerebi.webp',
-      keywords: 'ლითონის წარწერები, litonis tsartserebi, metal inscriptions'
-    },
-    {
-      titleKey: 'services.grave_excavation',
-      url: '/services/grave-preparation',
-      image: '/images/samarxis-gachra.webp',
-      keywords: 'სამარხის გაჭრა, samarkhis gachra, საფლავის გაჭრა'
-    },
-    {
-      titleKey: 'services.cemetery_accessories',
-      url: '/products/cemetery-accessories',
-      image: '/images/sasaflaos-aqsesuarebi.webp',
-      keywords: 'სასაფლაოს აქსესუარები, sasaflaos akseesuarebi, საფლავის აქსესუარები'
-    },
-    {
-      titleKey: 'services.lifting_machine',
-      url: '/services/lifting-machine',
-      image: '/images/chasasvenebeli-lifti.webp',
-      keywords: 'ჩასასვენებელი ლიფტი, chasasvenebeli lifti, მწევი მანქანა'
-    }
-  ];
+  // Sections built from data/site-structure.ts and data/locations.ts
+  readonly serviceCards: PageNode[] = navItems('services');
+  readonly cemeteryCards: PageNode[] = navItems('cemetery');
+  readonly servicesHub = pageById('services');
+  readonly cemeteryHub = pageById('cemetery-services');
+  readonly coffins = pageById('coffins');
+  readonly mourningHall = pageById('mourning-hall');
+  readonly coffinsImage = '/images/kuboebi-2.webp';
+  readonly locations = LOCATIONS;
 
   constructor(
     private route: ActivatedRoute,
@@ -151,6 +70,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.subscriptions.add(
       this.languageService.currentLanguage$.subscribe(language => {
         this.currentLanguage = language;
+        this.translateCache.clear();
         this.updateSEO();
       })
     );
@@ -231,41 +151,15 @@ export class HomeComponent implements OnInit, OnDestroy {
     return translation;
   }
 
-  trackByService(index: number, service: any): string {
-    return service.url;
+  get lang(): Lang {
+    return this.currentLanguage as Lang;
   }
 
-  getServiceUrl(serviceUrl: string): string {
-    // For Georgian (default), don't add language prefix
-    if (this.currentLanguage === 'ka') {
-      return serviceUrl;
-    }
-    // For other languages, add language prefix
-    return `/${this.currentLanguage}${serviceUrl}`;
+  label(p: PageNode): string {
+    return p.navLabel[this.lang];
   }
 
-  navigateToService(serviceUrl: string): void {
-    // Navigate to service or product detail pages
-    const segments = serviceUrl.split('/').filter(s => s);
-    
-    // For Georgian (default), don't add language prefix
-    if (this.currentLanguage === 'ka') {
-      this.router.navigate([...segments]);
-    } else {
-      // For other languages, add language prefix
-      this.router.navigate([this.currentLanguage, ...segments]);
-    }
+  href(p: PageNode): string {
+    return localizedPath(this.lang, p.path);
   }
-
-  goToServicePage(): void {
-    // For Georgian (default), don't add language prefix
-    if (this.currentLanguage === 'ka') {
-      this.router.navigate(['services']);
-    } else {
-      // For other languages, add language prefix
-      this.router.navigate([this.currentLanguage, 'services']);
-    }
-  }
-
-
 }

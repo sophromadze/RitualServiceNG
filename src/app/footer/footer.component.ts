@@ -1,9 +1,11 @@
 import { Component, Input, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { LanguageService } from '../services/language.service';
-import { isPlatformBrowser } from '@angular/common';
-import { FACEBOOK_URL, PHONE_DISPLAY, PHONE_TEL } from '../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../shared/site';
+import { SITE } from '../data/site-config';
+import { LOCATIONS } from '../data/locations';
+import { PageNode, TOP_NAV, pageById } from '../data/site-structure';
 
 @Component({
   selector: 'app-footer',
@@ -15,7 +17,11 @@ import { FACEBOOK_URL, PHONE_DISPLAY, PHONE_TEL } from '../shared/site';
 export class FooterComponent {
   @Input() currentLanguage: string = 'ka';
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
-  readonly facebookUrl = FACEBOOK_URL;
+  readonly facebookUrl = SITE.social.facebook;
+  readonly mementoUrl = SITE.partners.memento;
+  readonly locations = LOCATIONS;
+  readonly quickLinks: PageNode[] = TOP_NAV.map((id) => pageById(id));
+  readonly year = new Date().getFullYear();
 
   constructor(
     private languageService: LanguageService,
@@ -23,74 +29,28 @@ export class FooterComponent {
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
+  get lang(): Lang {
+    return this.currentLanguage as Lang;
+  }
+
   translate(key: string): string {
     return this.languageService.translate(key);
   }
 
-  navigateToLocation(location: string): void {
-    // For Georgian (default), don't add language prefix
-    if (this.currentLanguage === 'ka') {
-      this.router.navigate(['locations'], { 
-        fragment: location 
-      });
-    } else {
-      // For other languages, add language prefix
-      this.router.navigate([this.currentLanguage, 'locations'], { 
-        fragment: location 
-      });
-    }
+  href(p: PageNode): string {
+    return localizedPath(this.lang, p.path);
   }
 
-  getServicesLink(): string[] {
-    // For Georgian (default), don't add language prefix
-    if (this.currentLanguage === 'ka') {
-      return ['services'];
-    }
-    // For other languages, add language prefix
-    return [this.currentLanguage, 'services'];
+  homeHref(): string {
+    return localizedPath(this.lang, '');
   }
 
-  getProductsLink(): string[] {
-    // For Georgian (default), don't add language prefix
-    if (this.currentLanguage === 'ka') {
-      return ['products'];
-    }
-    // For other languages, add language prefix
-    return [this.currentLanguage, 'products'];
-  }
-
-  getAboutLink(): string[] {
-    // For Georgian (default), don't add language prefix
-    if (this.currentLanguage === 'ka') {
-      return ['about'];
-    }
-    // For other languages, add language prefix
-    return [this.currentLanguage, 'about'];
-  }
-
-  getLocationsLink(): string[] {
-    // For Georgian (default), don't add language prefix
-    if (this.currentLanguage === 'ka') {
-      return ['locations'];
-    }
-    // For other languages, add language prefix
-    return [this.currentLanguage, 'locations'];
-  }
-
-
-
-  getHomeLink(): string[] {
-    // For Georgian (default), don't add language prefix
-    if (this.currentLanguage === 'ka') {
-      return ['/'];
-    }
-    // For other languages, add language prefix
-    return [this.currentLanguage];
+  locationsHref(): string {
+    return localizedPath(this.lang, '/locations');
   }
 
   onHomeClick(): void {
-    // Navigate to home and scroll to top
-    this.router.navigate(this.getHomeLink()).then(() => {
+    this.router.navigateByUrl(this.homeHref()).then(() => {
       if (isPlatformBrowser(this.platformId)) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }

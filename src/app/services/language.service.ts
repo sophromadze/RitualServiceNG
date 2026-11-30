@@ -22,6 +22,18 @@ export class LanguageService {
   private translations: { [lang: string]: Translation } = {
     ka: {
       // ---- Restructure 2026-11 (UI strings) ----
+      'home.coffins_title': 'სასახლეები[[ - {FROM_PRICE} ლარიდან]]',
+      'home.coffins_text': 'ქართული და უკრაინული წარმოების სასახლეები - ხელმისაწვდომი ფასის მოდელებიდან პრემიუმ კოლექციამდე. სასახლის ადგილზე მიტანა შესაძლებელია თბილისსა და რეგიონებში.',
+      'home.georgian_coffins': 'ქართული სასახლეები',
+      'home.ukrainian_coffins': 'უკრაინული სასახლეები',
+      'home.halls_title': 'საპანაშვიდე დარბაზები სამ ლოკაციაზე',
+      'home.halls_text': 'კეთილმოწყობილი და სრულად აღჭურვილი საპანაშვიდე დარბაზები თბილისში - გლდანში, დიღომსა და ჯიქიაზე.',
+      'home.hall_more': 'დარბაზის ნახვა',
+      'home.cemetery_text': 'საფლავის მოპირკეთება, საფლავის ქვები, წარწერები და სხვა სამუშაოები - თქვენი სურვილისა და ინდივიდუალური დიზაინის გათვალისწინებით.',
+      'home.all_services': 'ყველა სერვისი',
+      'home.all_cemetery': 'სასაფლაოს ყველა მომსახურება',
+
+      // ---- Restructure 2026-11 (UI strings) ----
       'media.photo_soon': 'ფოტო მალე დაემატება',
       'gallery.open': 'ფოტოს გადიდება',
       'gallery.close': 'დახურვა',
@@ -710,6 +722,18 @@ export class LanguageService {
 
     en: {
       // ---- Restructure 2026-11 (UI strings) ----
+      'home.coffins_title': 'Coffins[[ - from {FROM_PRICE} GEL]]',
+      'home.coffins_text': 'Georgian and Ukrainian made coffins - from affordable models to a premium collection. Delivery is available in Tbilisi and the regions.',
+      'home.georgian_coffins': 'Georgian coffins',
+      'home.ukrainian_coffins': 'Ukrainian coffins',
+      'home.halls_title': 'Mourning halls at three locations',
+      'home.halls_text': 'Well-appointed, fully equipped mourning halls in Tbilisi - in Gldani, Digomi and Jikia.',
+      'home.hall_more': 'View the hall',
+      'home.cemetery_text': 'Grave cladding, gravestones, inscriptions and other work - according to your wishes and an individual design.',
+      'home.all_services': 'All services',
+      'home.all_cemetery': 'All cemetery services',
+
+      // ---- Restructure 2026-11 (UI strings) ----
       'media.photo_soon': 'Photo coming soon',
       'gallery.open': 'Enlarge photo',
       'gallery.close': 'Close',
@@ -1395,6 +1419,18 @@ export class LanguageService {
     },
 
     ru: {
+      // ---- Restructure 2026-11 (UI strings) ----
+      'home.coffins_title': 'Гробы[[ - от {FROM_PRICE} лари]]',
+      'home.coffins_text': 'Гробы грузинского и украинского производства - от моделей по доступной цене до премиальной коллекции. Доставка по Тбилиси и регионам.',
+      'home.georgian_coffins': 'Грузинские гробы',
+      'home.ukrainian_coffins': 'Украинские гробы',
+      'home.halls_title': 'Траурные залы в трех местах',
+      'home.halls_text': 'Благоустроенные, полностью оборудованные траурные залы в Тбилиси - в Глдани, Дигоми и на Джикия.',
+      'home.hall_more': 'Смотреть зал',
+      'home.cemetery_text': 'Облицовка могил, надгробные камни, надписи и другие работы - с учетом ваших пожеланий и индивидуального дизайна.',
+      'home.all_services': 'Все услуги',
+      'home.all_cemetery': 'Все услуги на кладбище',
+
       // ---- Restructure 2026-11 (UI strings) ----
       'media.photo_soon': 'Фото скоро появится',
       'gallery.open': 'Увеличить фото',
