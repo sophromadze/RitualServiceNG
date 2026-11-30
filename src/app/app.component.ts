@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, ViewportScroller, isPlatformBrowser } from '@angular/common';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -31,9 +31,19 @@ export class AppComponent implements OnInit, OnDestroy {
     private seoService: SeoService,
     private languageService: LanguageService,
     private analytics: AnalyticsService,
+    viewportScroller: ViewportScroller,
     @Inject(PLATFORM_ID) platformId: object
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
+    if (this.isBrowser) {
+      // Anchor links (#georgian, #ukrainian ...) land below the fixed header
+      // and the sticky section switcher.
+      viewportScroller.setOffset(() => {
+        const header = document.querySelector('.site-header') as HTMLElement | null;
+        const switcher = document.querySelector('.rs-switcher') as HTMLElement | null;
+        return [0, (header?.offsetHeight ?? 0) + (switcher?.offsetHeight ?? 0) + 12];
+      });
+    }
     // Language is derived from the URL inside LanguageService, synchronously,
     // so the very first render (server and client) is already correct.
     this.currentLanguage = this.languageService.getCurrentLanguage();
@@ -45,7 +55,8 @@ export class AppComponent implements OnInit, OnDestroy {
         filter((event): event is NavigationEnd => event instanceof NavigationEnd)
       ).subscribe((event) => {
         this.languageService.setLanguage(parseUrl(event.urlAfterRedirects).lang);
-        if (this.isBrowser) {
+        // Fragment URLs are scrolled to their anchor by the router (anchorScrolling).
+        if (this.isBrowser && !event.urlAfterRedirects.includes('#')) {
           window.scrollTo(0, 0);
         }
         this.analytics.pageView();

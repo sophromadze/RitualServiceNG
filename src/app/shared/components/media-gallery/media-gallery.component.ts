@@ -23,6 +23,8 @@ export class MediaGalleryComponent {
   /** Fallback alt text (e.g. the hall title). */
   @Input() alt = '';
   @Input() lang = 'ka';
+  /** Show only the first item as thumbnail (the lightbox still has all). */
+  @Input() firstOnly = false;
 
   readonly img = IMG;
   openIndex: number | null = null;
@@ -39,6 +41,10 @@ export class MediaGalleryComponent {
   altOf(item: MediaItem, i: number): string {
     const own = item.alt?.[this.lang as 'ka' | 'en' | 'ru'];
     return own || (this.items.length > 1 ? `${this.alt} - ${i + 1}` : this.alt);
+  }
+
+  get thumbs(): MediaItem[] {
+    return this.firstOnly ? this.items.slice(0, 1) : this.items;
   }
 
   get current(): MediaItem | null {

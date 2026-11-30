@@ -32,6 +32,7 @@ export const PAGE_PATHS: string[] = [
   '/locations',
   '/services',
   '/products',
+  '/services/primary-ritual-service',
   '/services/hearse',
   '/services/transportation',
   '/services/mourning-hall',

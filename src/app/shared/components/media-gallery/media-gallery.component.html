@@ -1,6 +1,6 @@
 @if (items.length) {
-  <ul class="rs-gallery" [class.rs-gallery--single]="items.length === 1">
-    @for (item of items; track item.src; let i = $index) {
+  <ul class="rs-gallery" [class.rs-gallery--single]="thumbs.length === 1">
+    @for (item of thumbs; track item.src; let i = $index) {
       <li class="rs-gallery__item">
         <button type="button" class="rs-gallery__thumb" (click)="open(i)"
                 [attr.aria-label]="item.type === 'video' ? t('gallery.play') : t('gallery.open')">

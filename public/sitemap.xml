@@ -38,6 +38,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritualservice.ge/products/"/>
   </url>
   <url>
+    <loc>https://ritualservice.ge/services/primary-ritual-service/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://ritualservice.ge/services/primary-ritual-service/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ritualservice.ge/en/services/primary-ritual-service/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ritualservice.ge/ru/services/primary-ritual-service/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ritualservice.ge/services/primary-ritual-service/"/>
+  </url>
+  <url>
     <loc>https://ritualservice.ge/services/hearse/</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://ritualservice.ge/services/hearse/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ritualservice.ge/en/services/hearse/"/>
@@ -178,6 +185,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritualservice.ge/products/"/>
   </url>
   <url>
+    <loc>https://ritualservice.ge/en/services/primary-ritual-service/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://ritualservice.ge/services/primary-ritual-service/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ritualservice.ge/en/services/primary-ritual-service/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ritualservice.ge/ru/services/primary-ritual-service/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ritualservice.ge/services/primary-ritual-service/"/>
+  </url>
+  <url>
     <loc>https://ritualservice.ge/en/services/hearse/</loc>
     <xhtml:link rel="alternate" hreflang="ka" href="https://ritualservice.ge/services/hearse/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ritualservice.ge/en/services/hearse/"/>
@@ -316,6 +330,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ritualservice.ge/en/products/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ritualservice.ge/ru/products/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ritualservice.ge/products/"/>
+  </url>
+  <url>
+    <loc>https://ritualservice.ge/ru/services/primary-ritual-service/</loc>
+    <xhtml:link rel="alternate" hreflang="ka" href="https://ritualservice.ge/services/primary-ritual-service/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ritualservice.ge/en/services/primary-ritual-service/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ritualservice.ge/ru/services/primary-ritual-service/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ritualservice.ge/services/primary-ritual-service/"/>
   </url>
   <url>
     <loc>https://ritualservice.ge/ru/services/hearse/</loc>

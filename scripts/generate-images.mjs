@@ -35,6 +35,7 @@ const IMAGES = [
   'sapanashvide-darbazi-5.jpeg', 'sapanashvide-darbazi-6.jpeg',
   'kuboebi-2.webp', 'kuboebi-3.webp', 'sudarebi.webp', 'kubo-macivrebi.webp', 'sasaflaos-aqsesuarebi.webp',
   'services.webp', 'services2.webp',
+  'transport.webp', 'samarxis-gachra-2.webp',
 ];
 const STEPS = [400, 640, 960, 1280, 1920];
 

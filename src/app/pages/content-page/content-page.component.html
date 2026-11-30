@@ -92,6 +92,12 @@
           }
         </nav>
       }
+      @case ('catalog') {
+        <app-coffin-catalog [group]="b.group" [title]="b.title" [lang]="lang"></app-coffin-catalog>
+      }
+      @case ('locations') {
+        <app-hall-locations [lang]="lang"></app-hall-locations>
+      }
       @case ('section') {
         <section class="rs-anchor-section" [id]="b.id">
           <ng-container *ngTemplateOutlet="blocksTpl; context: { $implicit: b.blocks }"></ng-container>

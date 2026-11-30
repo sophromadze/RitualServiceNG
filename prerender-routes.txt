@@ -3,6 +3,7 @@
 /locations
 /services
 /products
+/services/primary-ritual-service
 /services/hearse
 /services/transportation
 /services/mourning-hall
@@ -23,6 +24,7 @@
 /en/locations
 /en/services
 /en/products
+/en/services/primary-ritual-service
 /en/services/hearse
 /en/services/transportation
 /en/services/mourning-hall
@@ -43,6 +45,7 @@
 /ru/locations
 /ru/services
 /ru/products
+/ru/services/primary-ritual-service
 /ru/services/hearse
 /ru/services/transportation
 /ru/services/mourning-hall

@@ -261,5 +261,26 @@ export const IMAGE_MANIFEST: Record<string, ImageEntry> = {
       1280,
       1600
     ]
+  },
+  "/images/transport.webp": {
+    "name": "transport",
+    "w": 984,
+    "h": 656,
+    "widths": [
+      400,
+      640,
+      960,
+      984
+    ]
+  },
+  "/images/samarxis-gachra-2.webp": {
+    "name": "samarxis-gachra-2",
+    "w": 743,
+    "h": 338,
+    "widths": [
+      400,
+      640,
+      743
+    ]
   }
 };

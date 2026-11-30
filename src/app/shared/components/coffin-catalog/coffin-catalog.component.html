@@ -1,0 +1,80 @@
+<div class="rs-catalog" [class.rs-catalog--open]="open">
+  @if (models.length) {
+    <div class="rs-catalog__head">
+      <h3 class="rs-catalog__title">{{ f(title) }}</h3>
+      <button type="button" class="rs-btn rs-btn--primary rs-catalog__toggle"
+              [attr.aria-expanded]="open" [attr.aria-controls]="listId" (click)="toggle()">
+        {{ open ? t('catalog.close') : t('catalog.open') }}
+        <i class="fa-solid fa-chevron-down rs-catalog__chevron" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    @if (devMode && missingPrices) {
+      <p class="rs-catalog__dev">⚠ TODO: ფასები</p>
+    }
+
+    <!-- Always in the DOM: collapsed state is CSS only (SEO: all models + prices in the HTML) -->
+    <div class="rs-catalog__collapse" [id]="listId" [attr.inert]="open ? null : ''">
+      <div class="rs-catalog__inner">
+        @if (materials.length > 1 || models.length > 1) {
+          <div class="rs-catalog__tools">
+            @if (materials.length > 1) {
+              <div class="rs-catalog__chips" role="group" [attr.aria-label]="t('catalog.filter_label')">
+                <button type="button" class="rs-chip" [class.is-active]="material === 'all'" [attr.aria-pressed]="material === 'all'" (click)="material = 'all'">{{ t('catalog.filter_all') }}</button>
+                @for (m of materials; track m) {
+                  <button type="button" class="rs-chip" [class.is-active]="material === m" [attr.aria-pressed]="material === m" (click)="material = m">{{ materialLabel(m) }}</button>
+                }
+              </div>
+            }
+            <div class="rs-catalog__sort" role="group" [attr.aria-label]="t('catalog.sort_label')">
+              <button type="button" class="rs-chip" [class.is-active]="sort === 'order'" [attr.aria-pressed]="sort === 'order'" (click)="sort = 'order'">{{ t('catalog.sort_order') }}</button>
+              <button type="button" class="rs-chip" [class.is-active]="sort === 'asc'" [attr.aria-pressed]="sort === 'asc'" (click)="sort = 'asc'">{{ t('catalog.sort_price_asc') }}</button>
+              <button type="button" class="rs-chip" [class.is-active]="sort === 'desc'" [attr.aria-pressed]="sort === 'desc'" (click)="sort = 'desc'">{{ t('catalog.sort_price_desc') }}</button>
+            </div>
+          </div>
+        }
+
+        <ul class="rs-catalog__grid">
+          @for (c of visible; track c.id) {
+            <li class="rs-coffin">
+              <div class="rs-coffin__media">
+                @if (c.images.length) {
+                  <app-media-gallery [items]="media(c)" [firstOnly]="true" [alt]="modelLabel(c) + ' - ' + c.name[lang]" [lang]="lang"></app-media-gallery>
+                } @else {
+                  <app-media-placeholder [lang]="lang"></app-media-placeholder>
+                }
+              </div>
+              <div class="rs-coffin__body">
+                <p class="rs-coffin__model">{{ modelLabel(c) }}</p>
+                <h4 class="rs-coffin__name">{{ c.name[lang] }}</h4>
+                <p class="rs-coffin__material">{{ materialLabel(c.material) }}</p>
+                @if (c.price !== null) {
+                  <p class="rs-coffin__price">{{ price(c) }}</p>
+                } @else {
+                  <p class="rs-coffin__price rs-coffin__price--tbc">{{ t('catalog.price_tbc') }}</p>
+                }
+                <a class="rs-btn rs-btn--outline rs-coffin__call" [attr.href]="tel">
+                  <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ t('common.call') }}
+                </a>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  } @else {
+    <!-- "Prices to be added": deliberately conspicuous -->
+    <h3 class="rs-catalog__title">{{ f(title) }}</h3>
+    <div class="rs-catalog__soon" [id]="listId">
+      @if (devMode) {
+        <p class="rs-catalog__dev">⚠ TODO: ფასები</p>
+      }
+      <i class="fa-regular fa-clock rs-catalog__soon-icon" aria-hidden="true"></i>
+      <p class="rs-catalog__soon-title">{{ t('catalog.coming_soon') }}</p>
+      <p class="rs-catalog__soon-text">{{ t('catalog.call_for_price') }}</p>
+      <a class="rs-btn rs-btn--primary" [attr.href]="tel">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ t('common.call') }}
+      </a>
+    </div>
+  }
+</div>
