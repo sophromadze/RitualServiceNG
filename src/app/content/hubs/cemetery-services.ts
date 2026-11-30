@@ -1,0 +1,80 @@
+import { LocalizedHub } from '../types';
+
+/** /cemetery-services - new hub (RESTRUCTURE.md §4.0). The pages keep their /services/ URLs. */
+export const CEMETERY_HUB: LocalizedHub = {
+  ka: {
+    seo: {
+      title: 'სასაფლაოს მომსახურება - საფლავის მოპირკეთება, ქვები, წარწერები | რიტუალ სერვისი',
+      description: 'საფლავის მოპირკეთება, ამოჭრა, საფლავის ქვები და მონტაჟი, წარწერები, ქანდაკებები, QR კოდები და აქსესუარები.',
+      keywords: 'სასაფლაოს მომსახურება, საფლავის მოპირკეთება, სასაფლაოს მოპირკეთება, საფლავის ამოჭრა, სამარხის გაჭრა, საფლავის ქვები, ქვაზე ხატვა, წარწერები, ლითონის ასოები, ქანდაკებები, QR კოდი საფლავზე, სასაფლაოს აქსესუარები, mopirketeba, saflavis qvebi, qvaze xatva',
+    },
+    hero: { h1: 'სასაფლაოს მომსახურება - საფლავის მოპირკეთება და კეთილმოწყობა', image: '/images/sasaflao.webp' },
+    intro: [
+      'გთავაზობთ სასაფლაოს კეთილმოწყობისა და საფლავის მოპირკეთების სრულ მომსახურებას. ვასრულებთ სხვადასხვა სირთულის სამუშაოს - თქვენი სურვილის, ინდივიდუალური დიზაინისა და შერჩეული მასალის გათვალისწინებით.',
+      'თითოეულ სამუშაოს ვასრულებთ ხარისხიანად, ყურადღებითა და დეტალებისადმი პასუხისმგებლობით. ჩვენი მომსახურება აერთიანებს გამოცდილებას, ხარისხიან მასალებსა და შესრულების მაღალ სტანდარტს.',
+    ],
+    entries: [
+      { pageId: 'cemetery-decoration' },
+      { pageId: 'grave-preparation' },
+      { pageId: 'grave-stones' },
+      { pageId: 'metal-letters' },
+      { pageId: 'sculptures' },
+      { pageId: 'qr-codes' },
+      { pageId: 'cemetery-accessories' },
+      { pageId: 'lifting-machine', variant: 'small' },
+    ],
+    after: [
+      { type: 'link', pageId: 'services', text: 'სარიტუალო მომსახურება' },
+    ],
+  },
+  en: {
+    seo: {
+      title: 'Cemetery Services - Grave Cladding, Gravestones, Inscriptions | Ritual Service',
+      description: 'Grave cladding, grave digging, gravestones and installation, inscriptions, sculptures, QR codes and cemetery accessories.',
+      keywords: 'cemetery services, grave cladding, grave decoration, grave digging, gravestones, headstone installation, stone painting, grave inscriptions, metal letters, sculptures, QR code for gravestone, cemetery accessories, Tbilisi',
+    },
+    hero: { h1: 'Cemetery Services - Grave Cladding and Landscaping', image: '/images/sasaflao.webp' },
+    intro: [
+      'We offer a complete service for landscaping graves and grave cladding. We carry out work of any complexity - according to your wishes, an individual design and the material you choose.',
+      'Every job is done with quality, care and responsibility for the details. Our service combines experience, quality materials and a high standard of workmanship.',
+    ],
+    entries: [
+      { pageId: 'cemetery-decoration' },
+      { pageId: 'grave-preparation' },
+      { pageId: 'grave-stones' },
+      { pageId: 'metal-letters' },
+      { pageId: 'sculptures' },
+      { pageId: 'qr-codes' },
+      { pageId: 'cemetery-accessories' },
+      { pageId: 'lifting-machine', variant: 'small' },
+    ],
+    after: [
+      { type: 'link', pageId: 'services', text: 'Funeral services' },
+    ],
+  },
+  ru: {
+    seo: {
+      title: 'Услуги на кладбище - облицовка могил, надгробия, надписи | Ритуал Сервис',
+      description: 'Облицовка могил, копание могилы, надгробные камни и установка, надписи, скульптуры, QR-коды и кладбищенские аксессуары.',
+      keywords: 'услуги на кладбище, облицовка могил, благоустройство могил, копание могилы, надгробные камни, установка памятника, роспись на камне, надписи на надгробии, металлические буквы, скульптуры, QR-код на памятник, кладбищенские аксессуары, Тбилиси',
+    },
+    hero: { h1: 'Услуги на кладбище - облицовка и благоустройство могил', image: '/images/sasaflao.webp' },
+    intro: [
+      'Мы предлагаем полный комплекс услуг по благоустройству кладбища и облицовке могил. Выполняем работы любой сложности - с учетом ваших пожеланий, индивидуального дизайна и выбранного материала.',
+      'Каждую работу мы выполняем качественно, внимательно и ответственно к деталям. Наша работа объединяет опыт, качественные материалы и высокий стандарт исполнения.',
+    ],
+    entries: [
+      { pageId: 'cemetery-decoration' },
+      { pageId: 'grave-preparation' },
+      { pageId: 'grave-stones' },
+      { pageId: 'metal-letters' },
+      { pageId: 'sculptures' },
+      { pageId: 'qr-codes' },
+      { pageId: 'cemetery-accessories' },
+      { pageId: 'lifting-machine', variant: 'small' },
+    ],
+    after: [
+      { type: 'link', pageId: 'services', text: 'Ритуальные услуги' },
+    ],
+  },
+};

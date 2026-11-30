@@ -48,6 +48,9 @@ export const PAGE_PATHS: string[] = [
   '/products/shrouds',
   '/products/refrigeration',
   '/products/cemetery-accessories',
+  '/cemetery-services',
+  '/services/sculptures',
+  '/services/qr-codes',
 ];
 
 export interface ParsedUrl {

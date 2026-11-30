@@ -25,13 +25,7 @@ const COMPONENT: Record<PageKind, Type<unknown>> = {
 };
 
 /** Pages still rendered by their previous component (migrated in later phases). */
-const NOT_MIGRATED: Record<string, Route['data'] & { component: Type<unknown> }> = {
-  'cemetery-decoration': { component: ServiceDetailComponent, service: 'cemetery-decoration' },
-  'grave-preparation': { component: ServiceDetailComponent, service: 'grave-preparation' },
-  'grave-stones': { component: ServiceDetailComponent, service: 'grave-stones' },
-  'metal-letters': { component: ServiceDetailComponent, service: 'metal-letters' },
-  'cemetery-accessories': { component: ProductDetailComponent, product: 'cemetery_accessories' },
-};
+const NOT_MIGRATED: Record<string, Route['data'] & { component: Type<unknown> }> = {};
 
 /** Old pages kept alive until the redirect phase. */
 const OLD_PAGES: { path: string; component: Type<unknown>; data: Record<string, string> }[] = [

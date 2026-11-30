@@ -19,6 +19,9 @@
 /products/shrouds
 /products/refrigeration
 /products/cemetery-accessories
+/cemetery-services
+/services/sculptures
+/services/qr-codes
 /en
 /en/about
 /en/locations
@@ -40,6 +43,9 @@
 /en/products/shrouds
 /en/products/refrigeration
 /en/products/cemetery-accessories
+/en/cemetery-services
+/en/services/sculptures
+/en/services/qr-codes
 /ru
 /ru/about
 /ru/locations
@@ -61,6 +67,9 @@
 /ru/products/shrouds
 /ru/products/refrigeration
 /ru/products/cemetery-accessories
+/ru/cemetery-services
+/ru/services/sculptures
+/ru/services/qr-codes
 /404
 /en/404
 /ru/404

@@ -99,7 +99,8 @@ export class ContentPageComponent implements OnInit, AfterViewInit, OnDestroy {
     this.page = pageById(pageId);
     this.content = PAGE_CONTENT[pageId][lang];
     const [first, ...rest] = this.content.blocks;
-    if (first?.type === 'p' && !first.strong) {
+    // A paragraph that introduces a list (ends with ':') stays next to its list.
+    if (first?.type === 'p' && !first.strong && !first.text.trim().endsWith(':')) {
       this.lead = first.text;
       this.body = rest;
     } else {
