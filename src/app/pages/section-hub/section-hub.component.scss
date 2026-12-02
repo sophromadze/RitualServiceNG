@@ -11,7 +11,7 @@
     margin: 0 auto;
     padding: 0 var(--rs-gutter);
     display: grid;
-    gap: 56px;
+    gap: var(--rs-split-gap);
   }
 
   &__intro {
@@ -25,7 +25,7 @@
 .rs-hub-block {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 56px;
+  gap: var(--rs-split-gap);
   align-items: center;
   scroll-margin-top: calc(var(--rs-header-h) + 20px);
 
@@ -53,7 +53,7 @@
   &__points {
     display: grid;
     gap: 6px;
-    margin: 0 0 24px;
+    margin: 0 0 18px;
 
     li {
       position: relative;
@@ -69,7 +69,7 @@
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 14px;
 
     &--reverse &__media { order: 0; }
   }
@@ -79,9 +79,9 @@
 .rs-hub-small {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr) auto;
-  gap: 24px;
+  gap: 18px;
   align-items: center;
-  padding: 16px;
+  padding: 12px;
   background: var(--rs-surface);
   border: var(--rs-card-border);
   border-radius: var(--rs-card-radius);

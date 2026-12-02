@@ -6,7 +6,7 @@
 // ---- hero ----------------------------------------------------------------------------
 .hero-section {
   position: relative;
-  min-height: clamp(520px, 78vh, 760px);
+  min-height: var(--rs-hero-min-h);
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -43,7 +43,7 @@
   width: 100%;
   max-width: var(--rs-container);
   margin: 0 auto;
-  padding: 0 var(--rs-gutter) clamp(48px, 9vh, 96px);
+  padding: 0 var(--rs-gutter) var(--rs-hero-pad-b);
 }
 
 .hero-text {
@@ -59,7 +59,7 @@
   }
 
   h2 {
-    margin: 0 0 32px;
+    margin: 0 0 22px;
     font-family: var(--rs-font-body);
     font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
     font-weight: 400;
@@ -96,8 +96,6 @@
 }
 
 @media (max-width: 802px) {
-  .hero-section { min-height: min(78svh, 620px); }
-  .hero-content { padding-bottom: 40px; }
 }
 
 // ---- shared section pieces ----------------------------------------------------------
@@ -112,7 +110,7 @@
 .section-header,
 .why-rs-title {
   max-width: 760px;
-  margin: 0 auto 44px;
+  margin: 0 auto var(--rs-block-gap);
   text-align: center;
 
   h2 { margin: 0 0 14px; font-size: var(--rs-h2); }
@@ -131,13 +129,13 @@
   margin: 0 0 24px;
   color: var(--rs-text);
 
-  &--center { margin: 0 auto 40px; text-align: center; color: var(--rs-text-muted); }
+  &--center { margin: 0 auto var(--rs-block-gap); text-align: center; color: var(--rs-text-muted); }
 }
 
 .rs-home-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .rs-home-more {
-  margin-top: 40px;
+  margin-top: var(--rs-block-gap);
   text-align: center;
 }
 
@@ -146,10 +144,10 @@
   display: grid;
   // 10 cards: 5 x 2 on desktop
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--rs-space-4);
+  gap: var(--rs-grid-gap);
 
   // phones: two small cards per row instead of ten full-width ones
-  @media (max-width: 600px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 600px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .service-card {
@@ -186,13 +184,13 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  padding: 18px 20px 20px;
+  gap: 8px;
+  padding: var(--rs-card-pad-sm) var(--rs-card-pad) var(--rs-card-pad);
 
   h3 { margin: 0; font-size: 1.1rem; line-height: 1.4; color: inherit; overflow-wrap: break-word; hyphens: auto; }
 
   @media (max-width: 600px) {
-    padding: 12px 12px 14px;
+    padding: 10px 10px 12px;
     h3 { font-size: 0.95rem; }
   }
 
@@ -216,7 +214,7 @@
 .rs-home-coffins__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 56px;
+  gap: var(--rs-split-gap);
   align-items: center;
 }
 
@@ -230,14 +228,14 @@
 }
 
 @media (max-width: 860px) {
-  .rs-home-coffins__inner { grid-template-columns: 1fr; gap: 28px; }
+  .rs-home-coffins__inner { grid-template-columns: 1fr; gap: var(--rs-split-gap-sm); }
 }
 
 // ---- mourning halls ------------------------------------------------------------------------
 .rs-home-halls__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--rs-space-4);
+  gap: var(--rs-grid-gap);
 
   @media (max-width: 860px) { grid-template-columns: 1fr; }
 }
@@ -245,7 +243,7 @@
 .rs-home-hall {
   display: flex;
   flex-direction: column;
-  padding: 28px;
+  padding: var(--rs-card-pad);
   background: var(--rs-surface);
   border: var(--rs-card-border);
   border-radius: var(--rs-card-radius);
@@ -253,7 +251,7 @@
 
   &__icon { display: none; }
   &__title { margin: 0 0 8px; font-size: 1.15rem; }
-  &__address { margin: 0 0 18px; color: var(--rs-text-muted); }
+  &__address { margin: 0 0 12px; color: var(--rs-text-muted); }
 
   &__link {
     margin-top: auto;
@@ -276,7 +274,7 @@
   display: grid;
   // 7 tiles: one row on desktop
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--rs-space-3);
+  gap: var(--rs-grid-gap-sm);
 }
 
 .rs-home-tile {
@@ -300,7 +298,7 @@
   }
 
   &__label {
-    padding: 12px 14px 14px;
+    padding: 10px 12px 12px;
     font-size: 0.95rem;
     font-weight: 500;
     line-height: 1.4;
@@ -310,7 +308,7 @@
 // ---- what makes us different ----------------------------------------------------------------
 .diff-head {
   max-width: 760px;
-  margin: 0 auto 40px;
+  margin: 0 auto var(--rs-block-gap);
   text-align: center;
 
   h3 { margin: 0 0 16px; font-size: var(--rs-h2); }
@@ -321,13 +319,13 @@
 .diff-content {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--rs-space-4);
+  gap: var(--rs-grid-gap);
 
   @media (max-width: 860px) { grid-template-columns: 1fr; }
 }
 
 .diff-feature {
-  padding: 28px;
+  padding: var(--rs-card-pad);
   border-top: 1px solid var(--rs-border-strong);
 
   h3 { margin: 0 0 10px; font-size: 1.15rem; }
@@ -343,10 +341,10 @@
 .rs-description {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 56px;
+  gap: var(--rs-split-gap);
   align-items: center;
 
-  @media (max-width: 860px) { grid-template-columns: 1fr; gap: 28px; }
+  @media (max-width: 860px) { grid-template-columns: 1fr; gap: var(--rs-split-gap-sm); }
 }
 
 .rs-description-img {
@@ -359,17 +357,17 @@
 .rs-description-content {
   h3 { margin: 0 0 16px; font-size: var(--rs-h2); }
   .ornament { margin: 0 0 20px; }
-  p { max-width: var(--rs-measure); margin: 0 0 24px; color: var(--rs-text); }
+  p { max-width: var(--rs-measure); margin: 0 0 18px; color: var(--rs-text); }
 }
 
 // ---- why choose us ------------------------------------------------------------------------------
 .why-rs-content {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 36px 40px;
+  gap: 24px 28px;
 
   @media (max-width: 960px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (max-width: 600px) { grid-template-columns: 1fr; gap: 28px; }
+  @media (max-width: 600px) { grid-template-columns: 1fr; gap: 18px; }
 }
 
 .why-rs-feature p { margin: 0; color: var(--rs-text); }

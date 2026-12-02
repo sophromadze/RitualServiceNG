@@ -115,23 +115,53 @@ body {
   // so a variant must never set the derived value directly).
   --rs-gutter-lg: 24px;
   --rs-gutter-sm: 16px;
-  --rs-section-y-lg: 72px;
-  --rs-section-y-sm: 48px;
   --rs-gutter: var(--rs-gutter-lg);
-  --rs-section-y: var(--rs-section-y-lg);
   --rs-hdr-row1: 64px;            // desktop header: row 1 (brand, phone, language)
   --rs-hdr-row2: 48px;            // desktop header: row 2 (navigation)
   --rs-header-h: calc(var(--rs-hdr-row1) + var(--rs-hdr-row2));
   --rs-header-h-mobile: 60px;
   --rs-callbar-h: 56px;
 
-  // ---- spacing (kept from the previous token set) ----------------------------
+  // ---- spacing scale (shared by all designs) -----------------------------------
+  // Round 2: about 35-40 % tighter than round 1 (design 1 before -> now:
+  // sections 96 -> 60 px, cards 24-28 -> 18 px, grid gaps 24 -> 16 px,
+  // split layouts 56 -> 36 px, footer 64/40 -> 40/26 px; see DESIGN-PROPOSALS.md).
+  // Desktop (-lg) and phone (-sm) sources; the derived values switch at 802px.
   --rs-space-1: 4px;
   --rs-space-2: 8px;
-  --rs-space-3: 16px;
-  --rs-space-4: 24px;
-  --rs-space-5: 40px;
-  --rs-space-6: 60px;
+  --rs-space-3: 12px;
+  --rs-space-4: 16px;
+  --rs-space-5: 26px;
+  --rs-space-6: 38px;
+  --rs-section-y-lg: 60px;        // vertical padding of a page section
+  --rs-section-y-sm: 36px;
+  --rs-block-gap-lg: 28px;        // section heading -> its content
+  --rs-block-gap-sm: 20px;
+  --rs-grid-gap-lg: 16px;         // between cards
+  --rs-grid-gap-sm: 10px;
+  --rs-split-gap-lg: 36px;        // text | image layouts
+  --rs-split-gap-sm: 18px;
+  --rs-card-pad-lg: 18px;         // inside cards
+  --rs-card-pad-sm: 12px;
+  --rs-head-y-lg: 26px;           // compact inner-page header (top padding)
+  --rs-head-y-sm: 16px;
+  --rs-footer-y-lg: 40px;
+  --rs-footer-y-sm: 30px;
+  --rs-hero-min-h-lg: clamp(420px, 56vh, 520px);   // home hero
+  --rs-hero-min-h-sm: min(62svh, 480px);
+  --rs-hero-pad-b-lg: clamp(32px, 6vh, 60px);
+  --rs-hero-pad-b-sm: 28px;
+
+  --rs-section-y: var(--rs-section-y-lg);
+  --rs-block-gap: var(--rs-block-gap-lg);
+  --rs-grid-gap: var(--rs-grid-gap-lg);
+  --rs-split-gap: var(--rs-split-gap-lg);
+  --rs-card-pad: var(--rs-card-pad-lg);
+  --rs-head-y: var(--rs-head-y-lg);
+  --rs-footer-y: var(--rs-footer-y-lg);
+  --rs-hero-min-h: var(--rs-hero-min-h-lg);
+  --rs-hero-pad-b: var(--rs-hero-pad-b-lg);
+
   --rs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
   --rs-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
   --rs-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.14);
@@ -167,5 +197,13 @@ body {
     --rs-header-h: var(--rs-header-h-mobile);
     --rs-gutter: var(--rs-gutter-sm);
     --rs-section-y: var(--rs-section-y-sm);
+    --rs-block-gap: var(--rs-block-gap-sm);
+    --rs-grid-gap: var(--rs-grid-gap-sm);
+    --rs-split-gap: var(--rs-split-gap-sm);
+    --rs-card-pad: var(--rs-card-pad-sm);
+    --rs-head-y: var(--rs-head-y-sm);
+    --rs-footer-y: var(--rs-footer-y-sm);
+    --rs-hero-min-h: var(--rs-hero-min-h-sm);
+    --rs-hero-pad-b: var(--rs-hero-pad-b-sm);
   }
 }

@@ -7,7 +7,7 @@
   position: relative;
   background: var(--rs-head-bg);
   color: var(--rs-head-text);
-  padding: 40px 0 44px;
+  padding: var(--rs-head-y) 0 calc(var(--rs-head-y) + 2px);
 
   &__inner {
     position: relative;
@@ -16,11 +16,11 @@
     padding: 0 var(--rs-gutter);
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 48px;
+    gap: var(--rs-split-gap);
     align-items: center;
   }
 
-  &--no-media { padding: 28px 0 24px; }
+  &--no-media { padding: calc(var(--rs-head-y) * 0.7) 0 calc(var(--rs-head-y) * 0.55); }
   &--no-media &__inner { grid-template-columns: 1fr; }
 
   &__eyebrow {
@@ -54,7 +54,7 @@
 
   &__lead {
     max-width: var(--rs-measure);
-    margin: 0 0 24px;
+    margin: 0 0 18px;
     font-size: 1.05rem;
     line-height: 1.75;
     color: var(--rs-head-text);
@@ -70,7 +70,7 @@
   &__media {
     position: relative;
     aspect-ratio: 4 / 3;
-    max-height: 320px;
+    max-height: 280px;
     width: 100%;
     border-radius: var(--rs-media-radius);
     overflow: hidden;
@@ -81,11 +81,11 @@
   }
 
   @media (max-width: 802px) {
-    padding: 24px 0 0;
+    padding: var(--rs-head-y) 0 0;
 
-    &--no-media { padding: 20px 0 16px; }
+    &--no-media { padding: var(--rs-head-y) 0 10px; }
 
-    &__inner { grid-template-columns: 1fr; gap: 20px; }
+    &__inner { grid-template-columns: 1fr; gap: 14px; }
 
     // phone CTA lives in the sticky call bar on phones
     &__cta { display: none; }
