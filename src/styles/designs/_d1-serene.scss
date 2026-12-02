@@ -4,7 +4,8 @@
 @use 'design' as *;
 @use '../ornament' as *;
 
-@include design(1) {
+@include design-tokens(1) {
+
   // ---- tokens -----------------------------------------------------------------
   --rs-bg: #141517;
   --rs-surface: #1b1c1f;
@@ -56,6 +57,8 @@
   --rs-header-orn: #c4a46c;
   --rs-header-orn-opacity: 0.1;
 
+  // one serif file for all headings (see src/index.html)
+  --rs-font-heading: 'RS Serif Medium', Georgia, 'Times New Roman', serif;
   --rs-heading-weight: 500;
   --rs-heading-line: 1.3;
   --rs-eyebrow-tracking: 0.16em;
@@ -74,6 +77,9 @@
   --rs-hdr-row2: 46px;
 
   color-scheme: dark;
+}
+
+@include design(1) {
 
   // ---- header: shared layout (logo | phone + 24/7 | language, nav below);
   // a faint gold motif row behind the top row and a fading gold hairline

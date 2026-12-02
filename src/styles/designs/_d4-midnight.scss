@@ -19,7 +19,8 @@
     $inset calc(100% - #{$inset}), $inset calc(100% - #{$inset}),
     calc(100% - #{$inset}) calc(100% - #{$inset}), calc(100% - #{$inset}) calc(100% - #{$inset});
 }
-@include design(4) {
+@include design-tokens(4) {
+
   // ---- tokens -----------------------------------------------------------------
   --rs-bg: #0f1626;
   --rs-surface: #152036;
@@ -72,6 +73,8 @@
   --rs-header-orn-opacity: 0.09;
 
   --rs-font-body: var(--rs-font-sans);
+  // one serif file for all headings (see src/index.html)
+  --rs-font-heading: 'RS Serif Medium', Georgia, 'Times New Roman', serif;
   --rs-heading-weight: 500;
   --rs-heading-line: 1.28;
   --rs-heading-tracking: 0.005em;
@@ -91,6 +94,9 @@
   --rs-hdr-row2: 46px;
 
   color-scheme: dark;
+}
+
+@include design(4) {
 
   // ---- header: shared layout; a single gold hairline under it --------------------
   .site-header { border-bottom-color: rgba(201, 165, 92, 0.45); }

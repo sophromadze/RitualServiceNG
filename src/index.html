@@ -10,11 +10,13 @@
        instances of Noto Serif Georgian (400/500/600) and Noto Sans Georgian
        (400/600), subset per script (Georgian incl. Mtavruli / Latin / Cyrillic -
        the Cyrillic glyphs come from Noto Serif / Noto Sans). A face is downloaded
-       only when a page uses it. Courgette = the logo text. font-display: swap.
+       only when a page uses it; the aliases below keep every design to three
+       text files (<= ~120 kB incl. Courgette = the logo text). font-display: swap.
        Preloaded: the two faces design 1 shows above the fold. -->
   <link rel="preload" href="/fonts/rs-serif-500-geo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/rs-sans-400-geo.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    /* serif in three weights: the designs that set body text in serif (2, 3) */
     @font-face{font-family:'Noto Serif Georgian';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rs-serif-400-geo.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+205A,U+2D00-2D2F,U+2E31}
     @font-face{font-family:'Noto Serif Georgian';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rs-serif-400-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+20BE,U+2116,U+2122,U+2190-2193,U+2212}
     @font-face{font-family:'Noto Serif Georgian';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rs-serif-400-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
@@ -24,12 +26,20 @@
     @font-face{font-family:'Noto Serif Georgian';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/rs-serif-600-geo.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+205A,U+2D00-2D2F,U+2E31}
     @font-face{font-family:'Noto Serif Georgian';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/rs-serif-600-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+20BE,U+2116,U+2122,U+2190-2193,U+2212}
     @font-face{font-family:'Noto Serif Georgian';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/rs-serif-600-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
-    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rs-sans-400-geo.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+205A,U+2D00-2D2F,U+2E31}
-    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rs-sans-400-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+20BE,U+2116,U+2122,U+2190-2193,U+2212}
-    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rs-sans-400-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
-    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/rs-sans-600-geo.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+205A,U+2D00-2D2F,U+2E31}
-    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/rs-sans-600-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+20BE,U+2116,U+2122,U+2190-2193,U+2212}
-    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/rs-sans-600-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
+    /* one serif file for every heading weight: designs 1 + 4 (500) and 5 (600) */
+    @font-face{font-family:'RS Serif Medium';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/rs-serif-500-geo.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+205A,U+2D00-2D2F,U+2E31}
+    @font-face{font-family:'RS Serif Medium';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/rs-serif-500-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+20BE,U+2116,U+2122,U+2190-2193,U+2212}
+    @font-face{font-family:'RS Serif Medium';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/rs-serif-500-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
+    @font-face{font-family:'RS Serif Semibold';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/rs-serif-600-geo.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+205A,U+2D00-2D2F,U+2E31}
+    @font-face{font-family:'RS Serif Semibold';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/rs-serif-600-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+20BE,U+2116,U+2122,U+2190-2193,U+2212}
+    @font-face{font-family:'RS Serif Semibold';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/rs-serif-600-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
+    /* sans body/UI: 100-500 -> the 400 file, 550-900 -> the 600 file */
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:100 500;font-display:swap;src:url(/fonts/rs-sans-400-geo.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+205A,U+2D00-2D2F,U+2E31}
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:100 500;font-display:swap;src:url(/fonts/rs-sans-400-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+20BE,U+2116,U+2122,U+2190-2193,U+2212}
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:100 500;font-display:swap;src:url(/fonts/rs-sans-400-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:550 900;font-display:swap;src:url(/fonts/rs-sans-600-geo.woff2) format('woff2');unicode-range:U+0589,U+10A0-10FF,U+1C90-1CBF,U+205A,U+2D00-2D2F,U+2E31}
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:550 900;font-display:swap;src:url(/fonts/rs-sans-600-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2010-2027,U+2030-203A,U+20AC,U+20BE,U+2116,U+2122,U+2190-2193,U+2212}
+    @font-face{font-family:'Noto Sans Georgian';font-style:normal;font-weight:550 900;font-display:swap;src:url(/fonts/rs-sans-600-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491}
     @font-face{font-family:'Courgette';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/courgette-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   </style>
 

@@ -6,7 +6,8 @@
 @use 'design' as *;
 @use '../ornament' as *;
 
-@include design(2) {
+@include design-tokens(2) {
+
   // ---- tokens -----------------------------------------------------------------
   --rs-bg: #f6f1e7;
   --rs-surface: #fcf9f3;
@@ -56,7 +57,7 @@
   --rs-header-orn-opacity: 0.16;
 
   --rs-font-body: var(--rs-font-serif);
-  --rs-font-ui: var(--rs-font-sans);
+  --rs-font-ui: var(--rs-font-serif);    // serif only: no sans file is loaded
   --rs-heading-weight: 500;
   --rs-heading-line: 1.3;
   --rs-body-line: 1.8;
@@ -73,6 +74,9 @@
   --rs-section-y-lg: 96px;
   --rs-hdr-row1: 76px;
   --rs-hdr-row2: 46px;
+}
+
+@include design(2) {
 
   // ---- header: ivory, gold motif row, double gold rule at the bottom -------------
   .site-header { border-bottom: 0; box-shadow: 0 1px 0 #c9b48d, 0 4px 0 #fbf7ef, 0 5px 0 rgba(168, 132, 63, 0.55); }

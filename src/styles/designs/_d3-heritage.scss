@@ -6,7 +6,8 @@
 @use 'design' as *;
 @use '../ornament' as *;
 
-@include design(3) {
+@include design-tokens(3) {
+
   // ---- tokens -----------------------------------------------------------------
   --rs-bg: #f4eee4;
   --rs-surface: #fbf8f2;
@@ -60,7 +61,7 @@
   --rs-header-orn-opacity: 0.12;
 
   --rs-font-body: var(--rs-font-serif);
-  --rs-font-ui: var(--rs-font-sans);
+  --rs-font-ui: var(--rs-font-serif);    // serif only: no sans file is loaded
   --rs-heading-weight: 600;
   --rs-heading-transform: uppercase;     // Georgian -> Mtavruli capitals
   --rs-heading-tracking: 0.04em;
@@ -81,6 +82,9 @@
   --rs-section-y-lg: 96px;
   --rs-hdr-row1: 72px;
   --rs-hdr-row2: 48px;
+}
+
+@include design(3) {
 
   // h3 and smaller stay in normal case (Mtavruli is for titles only)
   h3, h4, h5, h6 { text-transform: none; letter-spacing: 0; }

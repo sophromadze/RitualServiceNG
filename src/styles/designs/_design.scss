@@ -13,5 +13,19 @@
   }
 }
 
+// The design's custom properties. The `> body` selector is on purpose:
+// Angular's critical-CSS inliner (Beasties) keeps a rule only if its selector
+// matches an element below <html>, so in the inlined CSS only the `body` part
+// survives. The base tokens are declared on `:root, body` (_tokens.scss), so
+// every derived value is recomputed on body and the first paint already has
+// the design's colours, fonts and header height. <html> gets the tokens once
+// the full stylesheet has loaded.
+@mixin design-tokens($n) {
+  html[data-design="#{$n}"]:not(#rs),
+  html[data-design="#{$n}"]:not(#rs) > body {
+    @content;
+  }
+}
+
 $bp-mobile: 802px;   // hamburger breakpoint (header.component.scss)
 $bp-wide: 1240px;    // from here a one-row header fits in every language

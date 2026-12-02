@@ -5,7 +5,11 @@
 // ONLY these custom properties (no hardcoded colours), so a variant is mostly
 // a token block plus a few layout overrides.
 
-:root {
+// Declared on body too: the critical-CSS inliner keeps the designs' token
+// blocks only for `body` (see designs/_design.scss), so derived values such as
+// --rs-header-h must be computed there from the design's own values.
+:root,
+body {
   // ---- palette ------------------------------------------------------------
   --rs-bg: #ffffff;
   --rs-surface: #ffffff;
@@ -68,6 +72,8 @@
 
   // ---- type ---------------------------------------------------------------
   // faces: src/index.html (Noto Serif Georgian 400/500/600, Noto Sans Georgian 400/600)
+  // Fallbacks are system fonts only: a second webfont in the stack would be
+  // downloaded too while the first one is still loading.
   --rs-font-sans: 'Noto Sans Georgian', 'Segoe UI', system-ui, sans-serif;
   --rs-font-serif: 'Noto Serif Georgian', Georgia, 'Times New Roman', serif;
   --rs-font-body: var(--rs-font-sans);
@@ -156,7 +162,8 @@
 
 // Desktop nav lives in row 2; below the hamburger breakpoint there is one row.
 @media (max-width: 802px) {
-  :root {
+  :root,
+  body {
     --rs-header-h: var(--rs-header-h-mobile);
     --rs-gutter: var(--rs-gutter-sm);
     --rs-section-y: var(--rs-section-y-sm);
