@@ -1,0 +1,222 @@
+// Design 2 - Ivory Heritage
+// The one lighter option of the classic family: warm ivory and stone, dark ink
+// text, antique gold and deep wine. Serif headings, the ornament in gold as the
+// header row and as section dividers. The home photo sits in a gold frame with
+// an ivory title plaque over its lower edge. Calm, light, still traditional.
+@use 'design' as *;
+@use '../ornament' as *;
+
+@include design(2) {
+  // ---- tokens -----------------------------------------------------------------
+  --rs-bg: #f6f1e7;
+  --rs-surface: #fcf9f3;
+  --rs-surface-2: #efe7d8;
+  --rs-surface-3: #e4d9c5;
+  --rs-text: #2b241f;
+  --rs-text-muted: #635749;
+  --rs-heading: #3a1d22;
+  --rs-accent: #6b2230;            // deep wine: buttons, links
+  --rs-accent-hover: #521824;
+  --rs-on-accent: #fcf9f3;
+  --rs-border: #e2d6bf;
+  --rs-border-strong: #c9b48d;
+  --rs-focus: #9c7a3c;
+  --rs-price: #6b2230;
+  --rs-branch-1: #5a6e8c;
+  --rs-branch-2: #8c3a46;
+  --rs-branch-3: #6b7a4f;
+
+  --rs-header-bg: #fbf7ef;
+  --rs-header-text: #2b241f;
+  --rs-header-muted: #635749;
+  --rs-header-border: #e2d6bf;
+  --rs-nav-active: #8a6a2f;
+  --rs-menu-bg: #fcf9f3;
+  --rs-menu-hover: #f3ecdf;
+  --rs-crumb-text: #635749;
+  --rs-footer-bg: #2b221d;
+  --rs-footer-text: #e6dccb;
+  --rs-footer-muted: #b9a990;
+  --rs-footer-heading: #f6eedf;
+  --rs-footer-border: rgba(196, 160, 96, 0.22);
+  --rs-hero-bg: #f6f1e7;
+  --rs-hero-text: #2b241f;
+  --rs-hero-muted: #4f453b;
+  --rs-head-bg: #f0e8da;
+  --rs-head-text: #3a1d22;
+  --rs-head-muted: #635749;
+  --rs-callbar-bg: #6b2230;
+  --rs-callbar-text: #fcf9f3;
+  --rs-cta-bg: #efe7d8;
+  --rs-cta-text: #2b241f;
+
+  --rs-ornament: #a8843f;          // antique gold
+  --rs-ornament-opacity: 1;
+  --rs-header-orn: #a8843f;
+  --rs-header-orn-opacity: 0.16;
+
+  --rs-font-body: var(--rs-font-serif);
+  --rs-font-ui: var(--rs-font-sans);
+  --rs-heading-weight: 500;
+  --rs-heading-line: 1.3;
+  --rs-body-line: 1.8;
+  --rs-eyebrow-tracking: 0.16em;
+  --rs-display: clamp(2rem, 1.3rem + 2.6vw, 3.3rem);
+
+  --rs-radius-sm: 2px;
+  --rs-radius-md: 2px;
+  --rs-radius-lg: 2px;
+  --rs-card-border: 1px solid #e2d6bf;
+  --rs-card-shadow: 0 1px 2px rgba(58, 29, 34, 0.04);
+  --rs-card-shadow-hover: 0 8px 24px rgba(58, 29, 34, 0.08);
+  --rs-media-filter: saturate(0.92);
+  --rs-section-y-lg: 96px;
+  --rs-hdr-row1: 76px;
+  --rs-hdr-row2: 46px;
+
+  // ---- header: ivory, gold motif row, double gold rule at the bottom -------------
+  .site-header { border-bottom: 0; box-shadow: 0 1px 0 #c9b48d, 0 4px 0 #fbf7ef, 0 5px 0 rgba(168, 132, 63, 0.55); }
+  .desktop-nav { border-top-color: #e8dcc6; }
+  .nav-link { padding: 0 18px; }
+  .nav-link::after { left: 18px; right: 18px; height: 2px; }
+  .rs-header-contact__phone { color: var(--rs-heading); }
+  .rs-header-call { border-color: var(--rs-accent); color: var(--rs-accent); }
+
+  // the double rule hangs 5px under the header
+  body { padding-top: calc(var(--rs-header-h) + 5px); }
+  .mobile-menu { top: calc(var(--rs-header-h) + 5px); height: calc(100dvh - var(--rs-header-h) - 5px); }
+
+  // ---- ornament: gold dividers --------------------------------------------------------
+  .rs-orn { display: block; }
+  .rs-hero__orn { width: 170px; margin: 2px 0 18px; }
+  .ornament { width: 210px; }
+
+  .section-header h2::after,
+  .why-rs-title h2::after,
+  .rs-home-title--center::after {
+    @include orn-divider(190px);
+    margin: 18px auto 0;
+  }
+
+  // ---- home hero: gold-framed photo + ivory title plaque -----------------------------
+  .hero-section {
+    display: block;
+    min-height: 0;
+    padding: 40px var(--rs-gutter) 0;
+    overflow: visible;
+    background: var(--rs-bg);
+    color: var(--rs-hero-text);
+  }
+
+  .hero-section::after { display: none; }
+
+  .hero-section picture {
+    position: relative;
+    inset: auto;
+    display: block;
+    max-width: 1240px;
+    aspect-ratio: 21 / 8;
+    margin: 0 auto;
+    outline: 1px solid #c9b48d;
+    outline-offset: 7px;
+  }
+
+  .hero-content { padding: 0 var(--rs-gutter); margin-top: -96px; }
+
+  .hero-text {
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px 48px 40px;
+    text-align: center;
+    background: var(--rs-surface);
+    border: 1px solid #c9b48d;
+    box-shadow: inset 0 0 0 5px var(--rs-surface), inset 0 0 0 6px #e2d6bf, 0 12px 32px rgba(58, 29, 34, 0.08);
+  }
+
+  .hero-text h1 { color: var(--rs-heading); font-weight: 500; }
+  .hero-brand { color: #8a6a2f; }
+  .hero-orn { display: block; width: 220px; margin: 0 auto 22px; }
+  .cta-buttons { justify-content: center; }
+
+  @media (max-width: #{$bp-mobile}) {
+    .hero-section { padding: 16px 0 0; }
+    .hero-section picture { aspect-ratio: 4 / 3; outline: 0; }
+    .hero-content { margin-top: -48px; padding: 0 12px; }
+    .hero-text { padding: 26px 18px 28px; }
+    .hero-orn { width: 170px; }
+  }
+
+  // ---- cards: ivory, a gold top rule --------------------------------------------------
+  .service-card,
+  .rs-teaser,
+  .rs-home-hall,
+  .rs-card,
+  .rs-coffin { border-top: 2px solid #c4a060; }
+
+  .card-content h3,
+  .rs-teaser__title,
+  .rs-coffin__name { font-family: var(--rs-font-heading); font-weight: 500; }
+
+  .rs-home-hall { text-align: center; align-items: center; }
+
+  .rs-home-coffins,
+  .rs-home-cemetery,
+  .rs-description-section,
+  .rs-related { background: var(--rs-surface-2); }
+
+  .diff-feature { border-top: 0; text-align: center; }
+  .diff-feature::before { @include orn-divider(96px); margin: 0 auto 16px; }
+
+  .checkmark { width: 7px; height: 7px; background: none; border: 1px solid #a8843f; transform: rotate(45deg) translateY(-0.2em); }
+
+  // ---- inner pages ----------------------------------------------------------------------
+  .rs-hero--compact { border-bottom: 1px solid var(--rs-border); }
+  .rs-hero__subtitle { color: var(--rs-accent); }
+
+  .rs-hero__media {
+    overflow: visible;
+    outline: 1px solid #c9b48d;
+    outline-offset: 6px;
+
+    picture { overflow: hidden; }
+  }
+
+  .rs-tabs { background: var(--rs-head-bg); }
+  .rs-tabs__item::after { background: #a8843f; }
+
+  .rs-highlight {
+    border-left: 0;
+    padding: 20px 0 0;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--rs-heading);
+  }
+
+  .rs-highlight::before { @include orn-divider(150px); margin: 0 auto 14px; }
+
+  .rs-list__item::before {
+    width: 6px;
+    height: 6px;
+    top: 0.75em;
+    background: none;
+    border: 1px solid #a8843f;
+    transform: rotate(45deg);
+  }
+
+  // ---- CTA + footer ------------------------------------------------------------------------
+  .contact-cta p { font-family: var(--rs-font-heading); font-size: 1.3rem; color: var(--rs-heading); }
+
+  .contact-cta::before {
+    @include orn-band(24px);
+    position: absolute;
+    top: 28px;
+    left: 0;
+    right: 0;
+    opacity: 0.22;
+  }
+
+  .site-footer::before { @include orn-band(16px, #c4a060); opacity: 0.55; }
+  .footer-section h4 { color: #c4a060; }
+  .rs-callbar { border-top: 2px solid #c4a060; }
+}

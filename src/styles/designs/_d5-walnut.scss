@@ -1,0 +1,258 @@
+// Design 5 - Walnut
+// Dark walnut browns (echoing the coffins), cream text, brass accents. The
+// ornament is a carved band that looks embossed: brass motifs with a metallic
+// gradient over a dark copy shifted 1px down (masks cannot take a drop shadow)
+// under the header; a strip + brass motif row on the hero edge, CTA and footer.
+// Warm, solid, crafted.
+@use 'design' as *;
+@use '../ornament' as *;
+
+$brass: linear-gradient(180deg, #e6c48c 0%, #c79a5b 45%, #8f6331 100%);
+
+@include design(5) {
+  // ---- tokens -----------------------------------------------------------------
+  --rs-bg: #2a1d16;
+  --rs-surface: #34251c;
+  --rs-surface-2: #2f2119;
+  --rs-surface-3: #3d2c21;
+  --rs-text: #ece2d2;
+  --rs-text-muted: #c2b19a;
+  --rs-heading: #f6ecdb;
+  --rs-accent: #c79a5b;
+  --rs-accent-hover: #d9b077;
+  --rs-on-accent: #22170f;
+  --rs-border: #4a3628;
+  --rs-border-strong: #6a4f3a;
+  --rs-focus: #d9b077;
+  --rs-price: #e2bd83;
+  --rs-branch-1: #93a9c4;
+  --rs-branch-2: #d09a8a;
+  --rs-branch-3: #a7bd8f;
+
+  --rs-header-bg: #21160f;
+  --rs-header-text: #f3e8d6;
+  --rs-header-muted: #c2b19a;
+  --rs-header-border: #3a2a1f;
+  --rs-header-row2-bg: #1b120c;
+  --rs-nav-active: #c79a5b;
+  --rs-menu-bg: #2f2119;
+  --rs-menu-text: #ece2d2;
+  --rs-menu-muted: #c2b19a;
+  --rs-menu-hover: #3a2a1f;
+  --rs-crumb-text: #c2b19a;
+  --rs-footer-bg: #1b120c;
+  --rs-footer-text: #ddd0bc;
+  --rs-footer-muted: #a8977f;
+  --rs-footer-heading: #f6ecdb;
+  --rs-footer-border: rgba(199, 154, 91, 0.2);
+  --rs-hero-bg: #1b120c;
+  --rs-hero-text: #f8eedc;
+  --rs-hero-muted: rgba(248, 238, 220, 0.86);
+  --rs-hero-overlay: linear-gradient(180deg, rgba(33, 22, 15, 0.45) 0%, rgba(33, 22, 15, 0.7) 50%, rgba(27, 18, 12, 0.94) 100%);
+  --rs-head-bg: #2f2119;
+  --rs-head-text: #f6ecdb;
+  --rs-head-muted: #c2b19a;
+  --rs-callbar-bg: #21160f;
+  --rs-callbar-text: #e2bd83;
+  --rs-cta-bg: #2f2119;
+  --rs-cta-text: #ece2d2;
+
+  --rs-ornament: #c79a5b;
+  --rs-ornament-opacity: 0.95;
+  --rs-header-orn: #c79a5b;
+  --rs-header-orn-opacity: 0.1;
+
+  --rs-font-body: var(--rs-font-sans);
+  --rs-heading-weight: 600;
+  --rs-heading-line: 1.28;
+  --rs-eyebrow-tracking: 0.14em;
+  --rs-display: clamp(2.1rem, 1.3rem + 3vw, 3.5rem);
+
+  --rs-radius-sm: 3px;
+  --rs-radius-md: 4px;
+  --rs-radius-lg: 6px;
+  --rs-card-border: 1px solid rgba(199, 154, 91, 0.3);
+  --rs-card-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.05), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --rs-card-shadow-hover: inset 0 1px 0 rgba(255, 236, 200, 0.07), 0 0 0 1px rgba(199, 154, 91, 0.6);
+  --rs-media-filter: sepia(0.08) saturate(0.95);
+  --rs-shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.5);
+  --rs-section-y-lg: 92px;
+  --rs-section-y-sm: 56px;
+  --rs-hdr-row1: 76px;
+  --rs-hdr-row2: 46px;
+
+  color-scheme: dark;
+
+  // ---- header: walnut, darker nav band, the carved band underneath ------------------
+  $band: 22px;
+  $band-motif: 16px;
+
+  .site-header { border-bottom: 0; }
+
+  @media (min-width: #{$bp-mobile + 1}) {
+    .desktop-nav {
+      position: relative;
+      border-top: 0;
+      background: var(--rs-header-row2-bg);
+    }
+
+    .desktop-nav::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -50vw;
+      right: -50vw;
+      background: var(--rs-header-row2-bg);
+      z-index: -1;
+    }
+  }
+
+  .nav-link { padding: 0 18px; font-weight: 500; letter-spacing: 0.02em; }
+  .nav-link::after { left: 18px; right: 18px; height: 2px; }
+  .brand-text { color: #f6ecdb; }
+
+  // the carved band: strip on the header, motifs on the navbar (both full width)
+  .site-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: $band;
+    background: linear-gradient(180deg, #3b2a1e, #2b1e15);
+    box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.08), 0 1px 0 rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .navbar::before,
+  .navbar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: $band;
+    pointer-events: none;
+  }
+
+  .navbar::before { top: calc(100% + 1px); @include orn-row($band-motif, rgba(0, 0, 0, 0.6)); }
+  .navbar::after { @include orn-row($band-motif, $brass); }
+
+  body { padding-top: calc(var(--rs-header-h) + #{$band}); }
+  .mobile-menu { top: calc(var(--rs-header-h) + #{$band}); height: calc(100dvh - var(--rs-header-h) - #{$band}); }
+
+  // ---- ornament ---------------------------------------------------------------------------
+  .rs-orn { display: block; }
+  .rs-hero__orn { width: 160px; }
+  .ornament { width: 200px; }
+
+  .section-header h2::after,
+  .why-rs-title h2::after,
+  .rs-home-title--center::after {
+    @include orn-divider(180px, null, $brass);
+    margin: 18px auto 0;
+  }
+
+  // ---- home hero: text bottom-left, carved band along the bottom edge ------------------------
+  .hero-section { min-height: clamp(560px, 80vh, 780px); }
+  .hero-text h1 { font-weight: 600; }
+  .hero-orn { display: block; width: 210px; margin: 0 0 24px; background: $brass; }
+  .hero-brand { color: #e2bd83; }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: $band;
+    background: linear-gradient(180deg, #3b2a1e, #2b1e15);
+    box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.1);
+  }
+
+  .hero-content::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    bottom: calc(-1 * #{$band});
+    height: $band;
+    @include orn-row($band-motif, $brass);
+  }
+
+  .hero-content { position: relative; margin-bottom: $band; }
+
+  // ---- cards: solid wood, brass hairline -----------------------------------------------------
+  .card-content h3,
+  .rs-teaser__title,
+  .rs-coffin__name { font-family: var(--rs-font-heading); font-weight: 600; }
+
+  .rs-home-hall { text-align: center; align-items: center; }
+
+  .rs-home-coffins,
+  .rs-home-cemetery,
+  .rs-description-section,
+  .rs-related { background: #241912; }
+
+  .diff-feature { border-top-color: rgba(199, 154, 91, 0.4); text-align: center; }
+  .checkmark { width: 16px; background: #c79a5b; }
+
+  // ---- inner pages -------------------------------------------------------------------------------
+  .rs-hero--compact { border-bottom: 1px solid var(--rs-border); background: linear-gradient(180deg, #34251c 0%, #2a1d16 100%); }
+  .rs-hero__subtitle { color: var(--rs-price); }
+
+  .rs-hero__media {
+    border: 1px solid rgba(199, 154, 91, 0.45);
+    box-shadow: 0 0 0 4px #2a1d16, 0 0 0 5px rgba(199, 154, 91, 0.3);
+  }
+
+  .rs-highlight { border-left-color: #c79a5b; color: #f0dfc0; }
+  .rs-coffin__price { font-family: var(--rs-font-heading); }
+
+  // ---- CTA + footer --------------------------------------------------------------------------------
+  .contact-cta { padding-top: calc(var(--rs-section-y) + #{$band}); }
+
+  .contact-cta::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: $band;
+    background: linear-gradient(180deg, #3b2a1e, #2b1e15);
+  }
+
+  .contact-cta::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: $band;
+    @include orn-row($band-motif, $brass);
+  }
+
+  .contact-cta p { font-family: var(--rs-font-heading); font-size: 1.3rem; color: var(--rs-heading); }
+
+  .site-footer { border-top: 0; }
+
+  // footer: the same carved band along the top edge (strip + motif row)
+  .site-footer { padding-top: $band; }
+
+  .site-footer::before,
+  .site-footer::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: $band;
+  }
+
+  .site-footer::before { background: linear-gradient(180deg, #3b2a1e, #2b1e15); box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.08); }
+  .site-footer::after { @include orn-row($band-motif, $brass); }
+
+  .footer-section h4 { color: #c79a5b; }
+  .rs-callbar { border-top: 1px solid rgba(199, 154, 91, 0.55); box-shadow: none; }
+}

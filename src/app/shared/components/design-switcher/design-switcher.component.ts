@@ -12,10 +12,10 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
  */
 export const DESIGNS = [
   { id: '1', name: 'Serene Dark' },
-  { id: '2', name: 'Ivory' },
+  { id: '2', name: 'Ivory Heritage' },
   { id: '3', name: 'Heritage' },
-  { id: '4', name: 'Editorial' },
-  { id: '5', name: 'Soft' },
+  { id: '4', name: 'Midnight & Gold' },
+  { id: '5', name: 'Walnut' },
 ] as const;
 
 const STORAGE_KEY = 'rs-design';
