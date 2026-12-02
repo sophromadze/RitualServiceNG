@@ -41,6 +41,8 @@ export const PAGES = [
   { slug: '404', path: '/404/' },
   // phones only: the open menu with the first group expanded
   { slug: 'mobile-menu', path: '/services/primary-ritual-service/', widths: [390], click: ['.mobile-menu-toggle', '.mobile-nav-toggle'], foldOnly: true },
+  // desktop: the first dropdown open (mega menu in design 3)
+  { slug: 'menu-desktop', path: '/services/primary-ritual-service/', widths: [1440], hover: '.nav-item.dropdown', foldOnly: true },
   // the header alone (plus the band some designs hang under it), 2x density
   { slug: 'header', path: '/services/primary-ritual-service/', header: true },
 ];
@@ -107,7 +109,8 @@ try {
           await Promise.race([settle, new Promise((r) => setTimeout(r, 4000))]);
         });
         for (const sel of p.click ?? []) await page.click(sel);
-        await page.waitForTimeout(250);
+        if (p.hover) await page.hover(p.hover);
+        await page.waitForTimeout(p.click || p.hover ? 500 : 250);
         const name = `${p.slug}-${width}`;
         // WebP stops at 16383px: very long phone pages (2x) are scaled down to fit
         const save = async (buf, kind) => {
@@ -135,7 +138,7 @@ try {
         await mkdir(join(OUT, design), { recursive: true });
         await page.goto(base + p.path, { waitUntil: 'load', timeout: 30000 });
         await page.evaluate(async (d) => { document.documentElement.dataset.design = d; await document.fonts.ready; }, design);
-        await page.waitForTimeout(300);
+        await page.waitForTimeout(600);
         // header + whatever hangs under it (bands), up to the breadcrumb
         const bottom = await page.evaluate(() => Math.ceil(document.querySelector('.breadcrumb-nav').getBoundingClientRect().top));
         const buf = await page.screenshot({ clip: { x: 0, y: 0, width, height: bottom + 8 } });

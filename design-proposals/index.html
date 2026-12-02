@@ -60,9 +60,10 @@
 </head>
 <body>
 <header class="top">
-  <h1>ritualservice.ge - five design proposals</h1>
-  <p class="sub">Same content, same pages, five visual directions. Pick a page and compare the designs side by side
-    (desktop 1440 x 900 or phone 390 x 844, above the fold or full page). "Header" shows each design's header at five widths. Click a screenshot to open it full size;
+  <h1>ritualservice.ge - design 1 and four variants of it</h1>
+  <p class="sub">Round 2: the client chose design 1 (Serene Dark). Designs 2-5 keep its palette, mood and ornament and change
+    structure, typography and components. Same content, same pages. Pick a page and compare the designs side by side
+    (desktop 1440 x 900 or phone 390 x 844, above the fold or full page). "Header" shows each design's header at five widths, "Mobile menu open" / "Desktop menu" the open menus. Click a screenshot to open it full size;
     the arrow keys switch between designs.</p>
 </header>
 
@@ -94,11 +95,11 @@
 
 <script>
   const DESIGNS = [
-    { id: '1', name: 'Serene Dark', text: 'Charcoal and warm muted gold, serif headings; the ornament as thin gold linework. Centred, symmetrical.', colors: ['#141517', '#1b1c1f', '#d8d3c9', '#c4a46c', '#f1ebe0'] },
-    { id: '2', name: 'Ivory Heritage', text: 'The light option: warm ivory and stone, ink text, antique gold and deep wine; framed home photo with an ivory plaque.', colors: ['#f6f1e7', '#efe7d8', '#2b241f', '#6b2230', '#a8843f'] },
-    { id: '3', name: 'Georgian Heritage', text: 'Deep wine and stone, Mtavruli serif titles; carved band under the header, framed plaque and cards.', colors: ['#4a1520', '#6e2233', '#f4eee4', '#ece4d6', '#a8844a'] },
-    { id: '4', name: 'Midnight & Gold', text: 'Midnight blue, antique gold, soft cream text; fine gold linework and corner ticks, left-aligned and quiet.', colors: ['#0f1626', '#152036', '#e2dccd', '#c9a55c', '#f3ead6'] },
-    { id: '5', name: 'Walnut', text: 'Walnut browns echoing the coffins, cream text, brass; an embossed carved band under the header, on the hero and footer.', colors: ['#2a1d16', '#34251c', '#ece2d2', '#c79a5b', '#21160f'] },
+    { id: '1', name: 'Serene Dark', text: 'The chosen design. Two-row header (logo | phone + 24/7 | language, nav centred), centred full-bleed hero, photo cards, full-width menu panel. Noto Serif Georgian Medium + Noto Sans Georgian.', colors: ['#141517', '#1b1c1f', '#d8d3c9', '#c4a46c', '#f1ebe0'] },
+    { id: '2', name: 'Compact Modern', text: 'One-row sticky header that shrinks on scroll, ornament band under it; split hero; services as horizontal rows; pill buttons, segmented tabs; bottom-sheet menu. Serif SemiBold headings + FiraGO.', colors: ['#141517', '#1b1c1f', '#d8d3c9', '#c4a46c', '#f1ebe0'] },
+    { id: '3', name: 'Mega Menu', text: 'Phone box right, dark nav band with full-width mega menus (photo thumbnails); left-aligned hero text; image tiles with overlaid titles; full-screen menu with thumbnail tiles. Noto Sans Georgian Condensed.', colors: ['#141517', '#1b1c1f', '#d8d3c9', '#c4a46c', '#f1ebe0'] },
+    { id: '4', name: 'Editorial', text: 'Utility bar with one row of motifs, nav right-aligned; large light serif headlines, stacked hero with a wide photo band; numbered sections, thin gold rules, services index, four-column footer; numbered full-screen menu.', colors: ['#141517', '#1b1c1f', '#d8d3c9', '#c4a46c', '#f1ebe0'] },
+    { id: '5', name: 'Framed Classic', text: 'Carved ornament band on top, framed nav with gold diamonds; hero photo in a double frame with a framed plaque; bordered cards with gold corner lines; CTA and footer framed by motif rows; side drawer. Serif only.', colors: ['#141517', '#1b1c1f', '#d8d3c9', '#c4a46c', '#f1ebe0'] },
   ];
   const PAGES = [
     { slug: 'home', name: 'Home' },
@@ -109,7 +110,8 @@
     { slug: 'mourning-hall', name: 'Mourning halls' },
     { slug: 'cemetery-services', name: 'Cemetery' },
     { slug: '404', name: '404' },
-    { slug: 'mobile-menu', name: 'Mobile menu', mobileOnly: true },
+    { slug: 'mobile-menu', name: 'Mobile menu open', mobileOnly: true },
+    { slug: 'menu-desktop', name: 'Desktop menu', desktopOnly: true },
     { slug: 'header', name: 'Header (5 widths)', header: true },
   ];
   const HEADER_WIDTHS = ['1920', '1440', '1024', '768', '390'];
@@ -132,14 +134,14 @@
 
   function src(design) {
     const page = PAGES.find((p) => p.slug === state.page);
-    const device = page.mobileOnly ? '390' : state.device;
-    const kind = page.mobileOnly ? 'fold' : state.kind;
+    const device = page.mobileOnly ? '390' : page.desktopOnly ? '1440' : state.device;
+    const kind = page.mobileOnly || page.desktopOnly ? 'fold' : state.kind;
     return `screenshots/${design}/${state.page}-${device}-${kind}.webp`;
   }
 
   function render() {
     const page = PAGES.find((p) => p.slug === state.page);
-    const mobile = page.mobileOnly || state.device === '390';
+    const mobile = page.mobileOnly || (!page.desktopOnly && state.device === '390');
     for (const b of document.querySelectorAll('.controls button')) {
       const key = b.parentElement.id === 'pages' ? 'page' : b.parentElement.id;
       b.setAttribute('aria-pressed', String(state[key] === b.dataset.value));
@@ -189,7 +191,7 @@
     const page = PAGES.find((p) => p.slug === state.page);
     lbImg.src = src(id); lbImg.alt = `${d.name} - ${page.name}`;
     document.getElementById('lb-title').textContent = `${d.id} ${d.name} - ${page.name}`;
-    lb.classList.toggle('mobile', page.mobileOnly || state.device === '390');
+    lb.classList.toggle('mobile', page.mobileOnly || (!page.desktopOnly && state.device === '390'));
     lb.classList.add('open'); lb.scrollTop = 0;
     document.getElementById('lb-close').focus();
   }
