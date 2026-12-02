@@ -41,6 +41,10 @@
   .swatches i { width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, 0.12); }
   .shot { display: block; width: 100%; border: 0; padding: 0; background: #eceae5; cursor: zoom-in; }
   .shot img { display: block; width: 100%; height: auto; }
+  .grid.headers { max-width: 1960px; }
+  .hdr { padding: 10px 16px 14px; border-bottom: 1px solid var(--line); }
+  .hdr figcaption { font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
+  .hdr img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
   .missing { padding: 40px 16px; text-align: center; color: var(--muted); font-size: 0.85rem; }
 
   .lightbox { position: fixed; inset: 0; z-index: 20; display: none; background: rgba(20, 20, 20, 0.92); overflow: auto; }
@@ -58,7 +62,7 @@
 <header class="top">
   <h1>ritualservice.ge - five design proposals</h1>
   <p class="sub">Same content, same pages, five visual directions. Pick a page and compare the designs side by side
-    (desktop 1440 x 900 or phone 390 x 844, above the fold or full page). Click a screenshot to open it full size;
+    (desktop 1440 x 900 or phone 390 x 844, above the fold or full page). "Header" shows each design's header at five widths. Click a screenshot to open it full size;
     the arrow keys switch between designs.</p>
 </header>
 
@@ -90,11 +94,11 @@
 
 <script>
   const DESIGNS = [
-    { id: '1', name: 'Serene Dark', text: 'Charcoal and warm muted gold, serif headings; the ornament as thin gold linework.', colors: ['#141517', '#1b1c1f', '#d8d3c9', '#c4a46c', '#f1ebe0'] },
-    { id: '2', name: 'Ivory', text: 'Warm off-white and stone, dark ink, muted bronze; whitespace and hairlines.', colors: ['#f8f5ef', '#f1ece3', '#2f2c27', '#7a5c37', '#a48b64'] },
-    { id: '3', name: 'Georgian Heritage', text: 'Deep wine and stone beige, Mtavruli serif titles; the ornament frames bands and cards.', colors: ['#4a1520', '#6e2233', '#f4eee4', '#ece4d6', '#a8844a'] },
-    { id: '4', name: 'Editorial', text: 'Muted full-width photography, big condensed type, black rules, one slate-green accent.', colors: ['#f7f6f3', '#111110', '#595853', '#2e5450', '#edebe6'] },
-    { id: '5', name: 'Soft Contemporary', text: 'Warm grey and sage, rounded cards, pill buttons; mobile-first, step by step.', colors: ['#f3f2ee', '#e9ece5', '#4a6652', '#27302b', '#8ea392'] },
+    { id: '1', name: 'Serene Dark', text: 'Charcoal and warm muted gold, serif headings; the ornament as thin gold linework. Centred, symmetrical.', colors: ['#141517', '#1b1c1f', '#d8d3c9', '#c4a46c', '#f1ebe0'] },
+    { id: '2', name: 'Ivory Heritage', text: 'The light option: warm ivory and stone, ink text, antique gold and deep wine; framed home photo with an ivory plaque.', colors: ['#f6f1e7', '#efe7d8', '#2b241f', '#6b2230', '#a8843f'] },
+    { id: '3', name: 'Georgian Heritage', text: 'Deep wine and stone, Mtavruli serif titles; carved band under the header, framed plaque and cards.', colors: ['#4a1520', '#6e2233', '#f4eee4', '#ece4d6', '#a8844a'] },
+    { id: '4', name: 'Midnight & Gold', text: 'Midnight blue, antique gold, soft cream text; fine gold linework and corner ticks, left-aligned and quiet.', colors: ['#0f1626', '#152036', '#e2dccd', '#c9a55c', '#f3ead6'] },
+    { id: '5', name: 'Walnut', text: 'Walnut browns echoing the coffins, cream text, brass; an embossed carved band under the header, on the hero and footer.', colors: ['#2a1d16', '#34251c', '#ece2d2', '#c79a5b', '#21160f'] },
   ];
   const PAGES = [
     { slug: 'home', name: 'Home' },
@@ -106,7 +110,9 @@
     { slug: 'cemetery-services', name: 'Cemetery' },
     { slug: '404', name: '404' },
     { slug: 'mobile-menu', name: 'Mobile menu', mobileOnly: true },
+    { slug: 'header', name: 'Header (5 widths)', header: true },
   ];
+  const HEADER_WIDTHS = ['1920', '1440', '1024', '768', '390'];
   const state = { page: 'home', device: '1440', kind: 'fold', layout: 'all', focus: '1' };
   const grid = document.getElementById('grid');
 
@@ -139,6 +145,7 @@
       b.setAttribute('aria-pressed', String(state[key] === b.dataset.value));
     }
     const shown = state.layout === 'all' ? DESIGNS : DESIGNS.filter((d) => 'd' + d.id === state.layout);
+    if (page.header) return renderHeaders(shown);
     grid.className = 'grid' + (mobile ? ' mobile' : '') + (state.layout === 'all' ? '' : ' single');
     grid.innerHTML = '';
     for (const d of shown) {
@@ -154,6 +161,21 @@
       btn.append(img);
       btn.addEventListener('click', () => openLightbox(d.id));
       card.append(btn);
+      grid.append(card);
+    }
+  }
+
+  // header strips: one design per row, every width under each other (2x density shots)
+  function renderHeaders(shown) {
+    grid.className = 'grid single headers';
+    grid.innerHTML = '';
+    for (const d of shown) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `<div class="meta"><h2><span class="n">${d.id}</span> ${d.name}</h2><p>${d.text}</p></div>` +
+        HEADER_WIDTHS.map((w) => `<figure class="hdr"><figcaption>${w} px</figcaption>
+          <img loading="lazy" src="screenshots/${d.id}/header-${w}.webp" alt="${d.name} header at ${w} px" style="max-width:${w}px"
+          onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'missing',textContent:'Screenshot missing - run npm run screenshots:designs'}))"></figure>`).join('');
       grid.append(card);
     }
   }

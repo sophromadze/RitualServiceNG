@@ -1,149 +1,140 @@
-# Design proposals - ritualservice.ge (2026-12-02)
+# Design proposals - ritualservice.ge
 
-Five visual directions for the same site: same content, texts, translations, URLs, SEO meta and structured data. Research behind them: `DESIGN-RESEARCH.md`. Side-by-side gallery for the client: `design-proposals/index.html`.
+Round 2 (2026-12-02, after client feedback round 1): designs **1 Serene Dark** and **3 Georgian Heritage** were the favourites and stay (with the header and ornament fixes below). The rejected designs 2, 4 and 5 were replaced by three new designs in the same dark, classic, ornament-led family: **2 Ivory Heritage**, **4 Midnight & Gold**, **5 Walnut**. All old code of the rejected designs (styles, tokens, fonts) is removed.
+
+Same content, texts, translations, URLs, SEO meta and structured data in all five. Research: `DESIGN-RESEARCH.md`. Side-by-side gallery for the client: `design-proposals/index.html`.
 
 ## How to view
 
 | What | How |
 |---|---|
-| Live, in the real app | `npm start`, then open `http://localhost:4200/?design=1` ... `?design=5`. The choice is remembered (localStorage); the small switcher at the bottom left changes it. Dev builds only. |
-| Gallery (static, to send) | `npm run build` then `npm run screenshots:designs`, then open `design-proposals/index.html` (works from disk). Zip the `design-proposals/` folder to send it. |
-| Production build | Always renders the design written in `src/index.html` (`<html data-design="1">`). No switcher, no query parameter (`isDevMode()` is false). |
+| Live, in the real app | `npm start`, then `http://localhost:4200/?design=1` ... `?design=5`. Remembered in localStorage; switcher at the bottom left. Dev builds only. |
+| Gallery (static, to send) | `npm run build`, `npm run screenshots:designs`, then open `design-proposals/index.html` (works from disk; zip the folder to send it). Pages, desktop 1440 / phone 390, above the fold / full page, plus **Header (5 widths)**: each header at 1920 / 1440 / 1024 / 768 / 390 at 2x pixel density. |
+| Production build | Always renders the design written in `src/index.html` (`<html data-design="1">`); no switcher, no query parameter. |
 
-Screenshot options: `--designs=2,4`, `--pages=home,coffins-georgian`, `--widths=390`, `--no-full`. First run on a new machine: `npx playwright install chromium`.
+Screenshot options: `--designs=2,4`, `--pages=home,header`, `--widths=390`, `--no-full`. First run on a new machine: `npx playwright install chromium`.
 
-## What every variant shares (functional requirements)
+## What every design shares
 
-- **Logo unchanged** (`logo2.webp` + "Ritual Service" in Courgette; footer `logo.webp`).
-- **The ornament** (`orn1.webp` carved band, `orn2.webp` flourish) is kept in every variant. Both files have an alpha channel and are used as CSS masks (`styles/_ornament.scss`), so each design paints them in its own colour and size: texture, band, divider, frame, watermark.
-- **Phone always reachable:** desktop header shows the phone and "24/7 მომსახურება" at every width; phones get a sticky call bar (number + 24/7) and a call button at the bottom of the mobile menu. The green floating button is gone.
-- **Coffin pages show coffins first:** compact header (H1, "სასახლე („კუბო") 600 ლარიდან", tabs), then the catalog grid (open, no toggle), the descriptive text below. The grid is above the fold at 1440 x 900 in all five designs and starts on the first screen at 390 x 844. The overview shows the two type cards right under the header. Same blocks, only their order changes; every text is still in the HTML (check:dist).
-- **Compact headers on every inner page** (text + a modest photo; on phones a short photo band). A big hero only on the home page.
-- **Typography:** body 17-18 px, line-height 1.75-1.8, text columns limited to ~70 characters (`--rs-measure`), headings balanced. All key text/background pairs >= 5.2:1 (WCAG AA) in every design (measured from the resolved tokens).
-- **Fonts with Georgian + Latin + Cyrillic**, self-hosted woff2, subset by script with `unicode-range`, `font-display: swap`. A face is downloaded only when the active design uses it.
-- **Motion:** only slow fades (hero 1.2 s, dropdowns 0.25 s); nothing with `prefers-reduced-motion`. No bounce, no parallax, no carousel.
-- **Breadcrumb:** a quiet line of small text (no red bar), hidden on home.
-- **Placeholders** (missing photos: Ukrainian coffins, coffin models, sculptures, QR codes, Digomi/Jikia halls): a framed panel with the ornament flourish and "ფოტო მალე დაემატება", in each design's colours.
-- **No emoji / clip-art:** the ✔️ ticks became thin CSS markers; the three clip-art icons of the home page (experience / trust / care) are kept in the markup but not shown.
-- **Performance:** no new runtime libraries (Playwright is a devDependency for screenshots only). The global stylesheet with all five designs is 59 kB raw / 10 kB gzip; after the choice the four unused designs go and it shrinks further. Images keep width/height and lazy loading; the coffin pages no longer download a header photo at all. Fonts per design on a Georgian page (woff2 file sizes, Georgian + the Latin subset used for digits/punctuation; the Courgette logo face, 24 kB, comes on top in all designs): 1 ~ 163 kB (serif + sans), 2 ~ 65 kB (only the sans the site uses today), 3 ~ 163 kB, 4 ~ 281 kB (condensed sans + serif + sans, the heaviest), 5 ~ 74 kB (FiraGO, 3 weights). `font-display: swap` everywhere; after the choice its main face should be preloaded to keep the swap invisible.
+**Header (identical layout in all five, round 2)**
+- Desktop, top row: logo left | phone (tel: link) + "24/7 მომსახურება" centred | language right. Second row: navigation, centred.
+- Focus order = DOM order: logo, phone, language, navigation (checked with the Tab key).
+- Phones/tablets (<= 802 px, the hamburger breakpoint): logo left, round call button + menu button right; the language selector moved into the mobile menu (below the call button).
+- Centring: the columns are `1fr auto 1fr`, so the phone is exactly centred and can never overlap the logo or the language. Only right at the breakpoint (803 to ~1000 px) the logo is wider than its half, and the phone block then sits a little right of centre with at least 31 px space to the logo (measured at 803 px, ka / en / ru: logo -> phone 32 / 57 / 31 px, phone -> language 171 / 196 / 170 px). Font sizes were not touched.
 
-## 1 - Serene Dark / Classic
+**Ornament (round 2 fix)**
+- The two raster assets were traced 1:1 to SVG (`public/images/ornament/orn1-row.svg`, `orn2-line.svg`; potrace on the original PNGs at 3x, then compared with the original: same shape, differences only in the anti-aliased edges). The motif was not redrawn; vector = sharp on retina. `orn1-row.svg` = one motif with 6 % transparent space left and right, so neighbouring motifs never touch. The source file itself has one motif in one row; the "two rows / cut motifs" came from the old CSS (a 2D texture tile repeated in both directions). That texture mixin is removed.
+- **Every band of motifs is exactly one row:** the mask is sized by the band height (`mask-size: auto <height>`), repeated only horizontally (`space no-repeat`), vertically centred. `space` shows whole motifs only and spreads the leftover width evenly between them, keeping the exact proportions (`round` would squash the motif). Nothing is cut at the top/bottom or at the edges, at any width.
+- Header: one row behind the top row (motif height = row height - 2 x 10 px: 56 px on desktop, 40 px on phones). Bands: design 3 under the header (18 px strip, 12 px motifs); design 5 under the header, on the hero edge, CTA and footer (22 px strip, 16 px motifs); footers and CTA bands of the other designs follow the same rule. Dividers use the flourish (`orn2-line.svg`) as single elements.
 
-**Concept.** The current dark header, grown into a whole calm night palette: charcoal surfaces, warm muted gold and an elegant Georgian serif. Quiet, traditional, expensive-feeling - the "natural evolution" of what the client already has.
+**Unchanged from round 1**
+- Coffin pages show coffins first (compact header with H1, "სასახლე („კუბო") 600 ლარიდან" and tabs, then the open catalog, the text below); grid above the fold at 1440 x 900 and starting on the first screen at 390 x 844 in all five designs. Compact headers on inner pages, big hero only on home. Sticky call bar on phones. Quiet breadcrumb. Placeholders with the ornament. No emoji in the design (the About page text itself contains four emoji; texts are frozen). Slow fades only, nothing with `prefers-reduced-motion`.
 
-| | |
-|---|---|
-| Palette | background `#141517`, surface `#1b1c1f`, text `#d8d3c9`, muted `#a49e93`, heading `#f1ebe0`, gold accent `#c4a46c` (hover `#d8bd8a`), footer `#0e0f10` |
-| Fonts | Noto Serif Georgian 500 (headings, Noto Serif for Cyrillic), Noto Sans Georgian (body, UI) |
-| Ornament | carved texture across the header (5 %), gold flourish under the hero title and under every section title, a gold carved band at the top of the footer, faint texture in the CTA band |
-| Layout | symmetrical two-row header (phone left, logo centred, language right; navigation centred below), centred hero, framed photos (gold hairline offset 8 px), centred section titles |
-| Pros | closest to today's site (easy for the client to accept); dark photos of the showroom look rich; strong night-time "we are here" feeling |
-| Cons | dark sites read heavier on long texts; less "fresh" than a light design; photos with daylight look a little out of place |
-| Inspired by | the current site; Marie Curie / Forest Lawn always-visible phone; competitors' dark look, done with restraint |
+**Fonts (round 2)**
+- One shared set of static, subset woff2 files (Georgian incl. Mtavruli / Latin / Cyrillic each): Noto Serif Georgian 400 / 500 / 600 (Cyrillic from Noto Serif) and Noto Sans Georgian 400 / 600 (Cyrillic from Noto Sans); 6-20 kB per file. Faces inline in `src/index.html`. FiraGO, the condensed width-axis font and the variable files are deleted.
+- Each design is limited to three text faces + the Courgette logo face: designs 1 and 4 use one serif file (500) for every heading weight (`'RS Serif Medium'` alias) + sans 400/600; design 5 the same with serif 600 (`'RS Serif Semibold'`); designs 2 and 3 set everything in serif (400/500/600) and load no sans at all. Font stacks fall back to system fonts only (a second webfont in a stack is downloaded too while the first one loads).
+- Measured payload per design: see "Check results".
 
-## 2 - Light Minimal / Ivory
+**Critical CSS fix (round 2)**
+Angular inlines "critical" CSS into each page and loads the full stylesheet asynchronously. Its inliner (Beasties) keeps a rule only if the selector matches an element below `<html>`, so the designs' token block (a rule on `<html>` only) was dropped: the first paint used the neutral base tokens - a short flash of light colours, a header-height jump and the wrong fonts on the dark designs (design 1 was already affected in round 1). The design tokens are now declared for `html[data-design]` **and** `html[data-design] > body`, the base tokens on `:root, body`, so the inlined CSS has everything needed. Verified with the full stylesheet blocked: background, header height (122 px), body padding and heading font are identical to the fully loaded page.
 
-**Concept.** Warm off-white and stone, ink-dark text, a single muted bronze. Almost no boxes: hairlines, whitespace and light type do the work. The quietest of the five; Scandinavian in its restraint.
+## 1 - Serene Dark / Classic (kept; header + ornament fixed)
+
+Charcoal, warm muted gold, an elegant Georgian serif; the ornament as gold linework. Round-2 changes: shared header layout (the logo moved from the centre to the left, the phone to the centre); the header texture is now one faint row of whole gold motifs; the CTA texture became one row; the footer band follows the one-row rule.
 
 | | |
 |---|---|
-| Palette | background `#f8f5ef`, surface `#fffdf9`, stone `#f1ece3`, text `#2f2c27`, muted `#675f55`, bronze accent `#7a5c37` (hover `#5f472a`), ornament `#a48b64`, footer `#efe9df` |
-| Fonts | Noto Sans Georgian 300/400 (light, large headings) and 400 (body); Noto Sans for Cyrillic |
-| Ornament | small bronze flourishes above section titles, under page titles and at the top of the footer - thin dividers only |
-| Layout | one-row header from 1240 px (logo / navigation / phone with "24/7" under it / language); split home hero (text on ivory left, photo right; photo on top on phones); cards without frames, separated by hairlines; generous spacing (112 px sections) |
-| Pros | very calm and modern; text is the easiest to read; photos of any quality sit well on ivory; ages well |
-| Cons | least "Georgian" in character (ornament is subtle); could feel too reserved for clients who expect a traditional look |
-| Inspired by | Skogskyrkogården, Fonus (restraint, one link per block), Poppy's ("you shouldn't feel rushed") |
+| Palette | background `#141517`, surface `#1b1c1f`, text `#d8d3c9`, muted `#a49e93`, heading `#f1ebe0`, gold `#c4a46c` (hover `#d8bd8a`), footer `#0e0f10` |
+| Fonts | headings Noto Serif Georgian 500; body + UI Noto Sans Georgian 400/600 |
+| Ornament | motif row in the header, gold flourish under the hero title and the section titles, one row in the CTA band and at the top of the footer |
+| Layout | centred hero and section titles, framed photos (gold hairline offset 8 px), fading gold hairline under the header |
+| Pros / cons | closest to today's site, rich at night; dark pages read heavier on long texts |
 
-## 3 - Georgian Heritage
+## 2 - Ivory Heritage (new)
 
-**Concept.** The ornament becomes the frame of the site: a carved gold band under a wine-coloured header, framed plaques and cards, Mtavruli capitals for titles. Cultural, Orthodox-traditional and dignified - the ornament frames content, it never sits on text.
+**Concept.** The one light option of the family: warm ivory and stone, dark ink text, antique gold and deep wine. Classic serif throughout; the ornament in gold as the header row and as section dividers. On the home page the photo sits in a gold frame with an ivory title plaque over its lower edge - light and calm, but traditional (not the minimal look of the rejected Ivory).
 
 | | |
 |---|---|
-| Palette | wine `#4a1520` (header), deep wine `#3c1019` (navigation band), accent `#6e2233`, heading `#4e1824`, stone `#f4eee4` / `#ece4d6`, ochre-gold ornament `#a8844a` / `#d4b27a`, text `#2e2622`, footer `#3a1219` |
-| Fonts | Noto Serif Georgian for titles in **Mtavruli** (`text-transform: uppercase` maps Georgian to Mtavruli; 0.04 em tracking) and for the body text; Noto Sans Georgian for buttons/labels; h3 and smaller stay in normal case |
-| Ornament | carved band (orn1) under the header and above the footer; texture in the header, inner-page headers and CTA band; large flourish under section titles; small flourish on hall cards and highlight lines; diamond list markers |
-| Layout | two-row header (wine + darker full-width navigation band in spaced capitals); home hero as a framed plaque over the photo; double-framed cards (border + inset hairline); framed inner-page photo |
-| Pros | most distinctive; immediately Georgian; strongest identity from the ornament; fits traditional families and the Orthodox context |
-| Cons | richest visual language, so it needs care to stay "not kitsch" when new elements are added; Latin/Cyrillic titles in capitals are less elegant than Mtavruli |
-| Inspired by | local register (hadesi.ge uses BPG Mtavruli faces; Orthodox rite pages on ritualebi.ge), done with modern spacing; St Christopher's calm section rhythm |
+| Palette | background `#f6f1e7`, surface `#fcf9f3`, stone `#efe7d8`, text `#2b241f`, muted `#635749`, heading `#3a1d22`, wine accent `#6b2230` (hover `#521824`), antique gold `#a8843f`, footer `#2b221d` |
+| Fonts | serif only: Noto Serif Georgian 400 (body, UI), 500 (headings), 600 (buttons, bold) |
+| Ornament | gold motif row in the header, gold flourishes under section titles / page titles / on the plaque, a row in the CTA band and on the footer |
+| Layout | ivory header with a double gold rule; framed photo + overlapping ivory plaque on home; cards with a gold top rule; diamond list markers; wine buttons and call bar |
+| Pros | the only light design: easiest on long reading and with daylight photos, still clearly traditional |
+| Cons | less dramatic than the dark designs; the plaque wants a good wide photo on home |
+| Inspired by | the client's preference for the classic/ornament direction + Poppy's / St Christopher's calm light pages |
 
-## 4 - Editorial / Photographic
+## 3 - Georgian Heritage (kept; header + ornament fixed)
 
-**Concept.** A magazine: large near-monochrome photography, big condensed headlines, a serif reading text, black rules and numbered sections. One accent only (deep slate green). Confident and contemporary while staying sober.
-
-| | |
-|---|---|
-| Palette | paper `#f7f6f3`, white `#ffffff`, ink `#111110`, grey text `#595853`, rule `#111110`, accent slate green `#2e5450` (hover `#1f3d3a`), stone `#edebe6`; photos at 15 % colour (`grayscale(0.85)`) |
-| Fonts | Noto Sans Georgian with the width axis at 72 %, 700 (headlines); Noto Serif Georgian 18 px (reading text); Noto Sans Georgian (UI, tracked capitals in the navigation) |
-| Ornament | a large faint carved watermark (orn1) behind the inner-page headers and in the CTA band; thin black flourish beside the section titles |
-| Layout | one-row header from 1360 px with a black rule and "24/7" badge next to the phone; full-height photographic home hero with the title bottom-left; numbered sections (01, 02 ...) under black rules with the intro text beside the title; tall photo cards with the title on the image; coffin photo bleeding to the page edge |
-| Pros | modern and premium; strong hierarchy; photography carries emotion; differs most from all local competitors |
-| Cons | depends on good photography (the current photos are uneven; greyscale hides it partly); black-and-white may feel cold to some families; condensed bold titles are assertive; heaviest fonts (~281 kB, three families - using the condensed sans for UI too would save ~70 kB) |
-| Inspired by | Mount Auburn Cemetery (landscape photo bands, big titles), Wild at Heart (editorial photo pairs) |
-
-## 5 - Soft Contemporary
-
-**Concept.** Warm grey and muted sage, rounded cards and pill buttons, a friendly modern sans. Designed from the phone up: the call button floats as a pill, the reasons on the home page read as numbered steps - "this is what happens now, we take care of it".
+Deep wine and stone, Mtavruli serif titles, the ornament as the frame of the site. Round-2 changes: shared header layout; header texture -> one row; the carved band under the header is now one clean row of ochre motifs on a dark-wine strip (18 px); the inner-page header texture was removed (its title flourish stays); CTA texture -> one row; buttons and labels now in serif too (no sans file is loaded).
 
 | | |
 |---|---|
-| Palette | background `#f3f2ee`, white cards `#ffffff`, sage tint `#e9ece5`, sage accent `#4a6652` (hover `#3a5241`), soft sage ornament `#8ea392`, text `#2b2f2c`, muted `#59605a`, footer `#27302b` |
-| Fonts | FiraGO 400 / 500 / 600 (Georgian, Latin, Cyrillic in one family) |
-| Ornament | small sage flourish above section titles, under page titles, at the top of the footer and inside placeholders |
-| Layout | white header, phone as a sage pill (one row from 1360 px with "24/7" inside the pill); inset rounded home hero; inner-page headers as rounded panels; tabs as pills; soft-shadow cards with inset rounded photos; numbered step cards; floating call pill on phones |
-| Pros | most approachable and easiest on phones; clear, guided feeling; modern without being trendy |
-| Cons | least traditional; rounded/pill language is common on the web, so less distinctive; must stay muted to not feel "app-like" |
-| Inspired by | Farewill and Parting (three-step clarity), Forest Lawn ("a death has occurred" path), Marie Curie (phone in the mobile header bar) |
+| Palette | wine `#4a1520`, nav band `#3c1019`, accent `#6e2233`, heading `#4e1824`, stone `#f4eee4` / `#ece4d6`, ochre `#a8844a` / `#d4b27a`, text `#2e2622`, footer `#3a1219` |
+| Fonts | Noto Serif Georgian 400/500/600; titles in Mtavruli (`text-transform: uppercase`), h3 and smaller in normal case |
+| Ornament | header motif row, carved band under the header, large flourish under section titles, framed hero plaque, double-framed cards, diamond list markers, footer band |
+| Pros / cons | the most Georgian and distinctive; the richest visual language, so it needs care to stay restrained |
+
+## 4 - Midnight & Gold (new)
+
+**Concept.** Deep midnight blue, antique gold and soft cream: quieter and cooler than design 1, and composed to the left instead of centred. The ornament as fine gold linework: a faint motif row in the header, hairline frames with small gold corner ticks, a gold flourish under left-aligned section titles, a thin gold rule beside the hero title.
+
+| | |
+|---|---|
+| Palette | background `#0f1626`, surface `#152036`, text `#e2dccd`, muted `#a9a594`, heading `#f3ead6`, gold `#c9a55c` (hover `#dcbc7b`), header `#0b1120`, footer `#0a0f1b` |
+| Fonts | headings Noto Serif Georgian 500; body + UI Noto Sans Georgian 400/600 |
+| Ornament | header motif row, flourishes under titles (left aligned), corner-tick frames on cards and on the inner-page photo, one faint row in the CTA band and on the footer |
+| Layout | photographic hero with the text on the left behind a vertical gold rule; left-aligned section titles; framed cards with corner ticks |
+| Pros | elegant, night-like calm; clearly different from the warm charcoal of design 1; gold reads very well on navy |
+| Cons | blue is less traditional for a Georgian funeral context than wine/brown; warm photos are slightly desaturated to sit on navy |
+| Inspired by | design 1's reception + classic gold-on-navy memorial printing; Mount Auburn's left-aligned calm |
+
+## 5 - Walnut (new)
+
+**Concept.** Dark walnut browns that echo the coffins, cream text and brass. The ornament is a carved band that looks embossed - brass motifs with a metallic gradient over a dark copy 1 px lower - under the header, along the bottom edge of the home photo, at the top of the CTA band and of the footer. Warm, solid, crafted.
+
+| | |
+|---|---|
+| Palette | background `#2a1d16`, surface `#34251c`, text `#ece2d2`, muted `#c2b19a`, heading `#f6ecdb`, brass `#c79a5b` (gradient `#e6c48c` -> `#8f6331`), header `#21160f`, nav band / footer `#1b120c` |
+| Fonts | headings Noto Serif Georgian 600; body + UI Noto Sans Georgian 400/600 |
+| Ornament | embossed carved bands (22 px strip, 16 px motifs), brass flourishes under titles, faint header motif row |
+| Layout | walnut header with a darker nav band and the carved band; photographic hero, text bottom-left; solid wood cards with brass hairlines and slightly rounded corners |
+| Pros | the warmest and most "material" design; ties the brand to craftsmanship and to the products |
+| Cons | brown can feel heavy on long pages; the embossed bands are the most decorative element of all five |
 
 ## Implementation notes
 
-**Files**
-
 | File | Role |
 |---|---|
-| `src/styles/_tokens.scss` | all CSS custom properties (neutral base) + the legacy `--rs-color-*` names mapped onto them |
-| `src/styles/_fonts.scss` | font faces of the proposals (the default Noto Sans Georgian / Courgette faces stay inline in `index.html`) |
-| `src/styles/_base.scss`, `_ornament.scss` | element styles, buttons, ornament mixins and the `.rs-orn` element |
-| `src/styles/designs/_dN-*.scss` | one file per proposal: tokens + layout overrides, all inside `html[data-design="N"]:not(#rs)` (`_design.scss` explains the ID weight) |
-| component `.scss` files | the shared base layout, tokens only |
-| `src/app/shared/components/design-switcher/` | dev-only switcher (`isDevMode()`), rendered from `app.component.html` |
-| `scripts/screenshot-designs.mjs` | screenshots for the gallery (`npm run screenshots:designs`) |
+| `src/index.html` | font faces (shared static set + per-design aliases), preloads of the default design's two main faces |
+| `src/styles/_tokens.scss` | all CSS custom properties (base), declared on `:root, body` |
+| `src/styles/_base.scss`, `_ornament.scss`, `_ornament-mixins.scss` | elements, buttons; ornament mixins (`orn-row`, `orn-band`, `orn-divider`) and the `.rs-orn` element |
+| `src/styles/designs/_dN-*.scss` | one file per design: `design-tokens(N)` (custom properties) + `design(N)` (overrides), scoped to `html[data-design="N"]` (`_design.scss` explains the selectors) |
+| `src/app/header/*` | the shared header (grid, ornament row, call button, language in the mobile menu) |
+| `public/images/ornament/*.svg` | the traced ornament |
+| `src/app/shared/components/design-switcher/` | dev-only switcher |
+| `scripts/screenshot-designs.mjs` | gallery screenshots incl. header strips |
 
-Shared template changes (all designs): header grid with the phone/24-7 block and mobile-menu call button; sticky call bar; compact page headers with an ornament slot; coffin pages products-first; catalog `collapsible` input (type pages: open, no button) and its title as `h2`; home: `<main>` inside `<main>` became `<section>`, ornament images became recolourable `.rs-orn` elements, emoji ticks became empty CSS markers; map pins read the same branch colour tokens as the branch list.
+**After the choice (follow-up step)**
+1. Delete the four other `src/styles/designs/_dN-*.scss` files and their `@use` lines in `src/styles.scss` (optionally fold the chosen file into `_tokens.scss` and the components, then drop `_design.scss`).
+2. Delete the design switcher and its `@if (devMode)` block + import in `app.component.*`; set `data-design` in `index.html` (or remove it after folding).
+3. In `index.html` keep only the font faces/aliases the chosen design uses, delete the other font files, and preload its two main Georgian faces (1 and 4: `rs-serif-500-geo` + `rs-sans-400-geo`, as now; 2 and 3: `rs-serif-400-geo` + `rs-serif-500-geo` / `-600-geo`; 5: `rs-serif-600-geo` + `rs-sans-400-geo`).
+4. Remove `playwright`, the screenshot script and `design-proposals/` if no longer wanted.
 
-**Removing the four unchosen designs (follow-up step)**
-1. Delete the four other `src/styles/designs/_dN-*.scss` files and their `@use` lines in `src/styles.scss` (optionally merge the chosen file into `_tokens.scss` / the components and drop `_design.scss`).
-2. Delete `src/app/shared/components/design-switcher/` and the `@if (devMode)` block + import in `app.component.*`.
-3. Set `data-design` in `src/index.html` to the chosen number (or remove it after merging).
-4. Delete the font files the chosen design does not use (and their faces in `_fonts.scss`), and preload its main Georgian face in `index.html` instead of / in addition to Noto Sans Georgian.
-5. Remove `playwright`, the screenshot script and `design-proposals/` if no longer wanted.
+## Check results (round 2, 2026-12-02)
 
-**Checks.** The variant system cannot change the checked HTML: designs are CSS only, selected by one attribute on `<html>`; templates, texts and JSON-LD are identical for all five, and the production build always prerenders `data-design="1"`. To prove it, the full build + all checks were run with each of the five designs written into `index.html` (results below).
+For each design N: `data-design="N"` written into `src/index.html`, `npm run build` (prebuild + prerender), all checks, font measurement; `index.html` restored to design 1 afterwards.
 
-## Check results (2026-12-02)
+| Design | build | verify:seo | check:urls | check:dist | generate-routes --check | HTML vs design 1 | fonts ka / en / ru |
+|---|---|---|---|---|---|---|---|
+| 1 Serene Dark | ok, 78 routes | pass | pass (218 URLs) | pass (75 pages + 3 x 404) | pass | - | 103 / 53 / 72 kB |
+| 2 Ivory Heritage | ok | pass | pass | pass | pass | identical, 78 of 78 | 113 / 56 / 76 kB |
+| 3 Georgian Heritage | ok | pass | pass | pass | pass | identical | 113 / 56 / 76 kB |
+| 4 Midnight & Gold | ok | pass | pass | pass | pass | identical | 103 / 53 / 72 kB |
+| 5 Walnut | ok | pass | pass | pass | pass | identical | 104 / 53 / 72 kB |
 
-For each design N: `data-design="N"` written into `src/index.html`, `npm run build` (prebuild + prerender), then all checks. `index.html` restored to design 1 afterwards.
-
-| Design | build | verify:seo | check:urls | check:dist | generate-routes --check | prerendered HTML vs design 1 |
-|---|---|---|---|---|---|---|
-| 1 | ok, 78 routes | pass | pass (218 URLs) | pass (75 pages + 3 x 404, 5,466 links, 780 texts) | pass | - |
-| 2 | ok | pass | pass | pass | pass | identical (78 of 78 pages) |
-| 3 | ok | pass | pass | pass | pass | identical |
-| 4 | ok | pass | pass | pass | pass | identical |
-| 5 | ok | pass | pass | pass | pass | identical |
-
-"Identical" = same bytes after removing the `data-design` attribute, the inlined critical CSS and Angular's hydration bookkeeping (`ng-state` / `ngh`), which also differ between two builds of the *same* design. The only build message is the known "ukrainian has no models yet" warning.
-
-Also checked with a Playwright script (all five designs, ka/en/ru):
-- header at 803 / 1024 / 1239 / 1240 / 1280 / 1359 / 1360 / 1440 / 1920 px: no overlap of logo, navigation, phone and language selector, navigation on one line, everything inside the header;
-- 11 pages (polish pages + Ukrainian coffins, about, locations) at 360 / 390 / 768 / 1024 / 1440 px: no horizontal overflow, no element sticking out of the viewport;
-- WCAG contrast of 22 text/background token pairs per design: minimum 5.2:1 (AA needs 4.5:1).
-
-## Known limitations / notes
-
-- The Georgian coffin page text says the models are "below, in the catalog" (`კატალოგში ... ქვემოთ`); the catalog is now above the text. The text was not changed (content freeze) - worth a one-word edit by the client later.
-- Photo quality is uneven (several are small or busy); designs 2 and 4 depend on photography the most. New photos of the halls and coffins would lift every design.
-- Hero photo on home is the same in all designs (`mainImage2.webp`); design 4 shows it in near-greyscale.
-- Mtavruli headings (design 3) rely on `text-transform: uppercase`, which current Chrome, Edge, Firefox and Safari map to Georgian Mtavruli; very old browsers would show normal Mkhedruli (still correct text).
+- "Identical" = same bytes after removing the `data-design` attribute, the inlined critical CSS and Angular's hydration bookkeeping (`ng-state` / `ngh`), which also differ between two builds of the same design. The only build message is the known "ukrainian has no models yet" warning.
+- Fonts = all woff2 files a visitor downloads on five pages (home, services, primary service, Georgian coffins, mourning halls) of a build of that design, incl. Courgette (24 kB), without the preload hints (they are set for the chosen design afterwards). Budget ~120 kB: met.
+- Layout (Playwright, all five designs, ka/en/ru): header at 803 / 1024 / 1239 / 1240 / 1280 / 1359 / 1360 / 1440 / 1920 px - logo, phone block, language and navigation never overlap, navigation on one line; 11 pages at 360 / 390 / 768 / 1024 / 1440 px - no horizontal overflow.
+- Contrast (22 text/background token pairs per design): minimum 5.7 / 4.7 / 5.5 / 6.6 / 5.8 : 1 for designs 1-5 (AA = 4.5). The 4.7 is design 2's antique-gold small labels on ivory.
+- First paint with only the inlined critical CSS = fully loaded page (design 1: background, 122 px header, padding, heading font).

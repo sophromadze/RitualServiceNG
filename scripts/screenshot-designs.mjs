@@ -12,6 +12,8 @@
  *   --no-full           skip the full-page shots (above-the-fold only)
  *
  * Output: design-proposals/screenshots/<design>/<page>-<width>-{fold,full}.webp
+ *         design-proposals/screenshots/<design>/header-<width>.webp  (header only,
+ *         1920/1440/1024/768/390, at 2x pixel density to judge the ornament on retina)
  *
  * How the design is chosen: the production build has no switcher (dev only),
  * so the script serves dist/ over HTTP and sets <html data-design="N"> in the
@@ -39,7 +41,10 @@ export const PAGES = [
   { slug: '404', path: '/404/' },
   // phones only: the open menu with the first group expanded
   { slug: 'mobile-menu', path: '/services/primary-ritual-service/', widths: [390], click: ['.mobile-menu-toggle', '.mobile-nav-toggle'], foldOnly: true },
+  // the header alone (plus the band some designs hang under it), 2x density
+  { slug: 'header', path: '/services/primary-ritual-service/', header: true },
 ];
+const HEADER_WIDTHS = [1920, 1440, 1024, 768, 390];
 const VIEWPORTS = {
   1440: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
   390: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
@@ -84,7 +89,7 @@ try {
       const dir = join(OUT, design);
       await mkdir(dir, { recursive: true });
       for (const p of pages) {
-        if (p.widths && !p.widths.includes(width)) continue;
+        if (p.header || (p.widths && !p.widths.includes(width))) continue;
         await page.goto(base + p.path, { waitUntil: 'load', timeout: 30000 });
         await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
         await page.evaluate((d) => { document.documentElement.dataset.design = d; }, design);
@@ -117,6 +122,30 @@ try {
       }
     }
     await context.close();
+  }
+
+  // header strips
+  if (pages.some((p) => p.header)) {
+    const p = pages.find((x) => x.header);
+    for (const width of HEADER_WIDTHS) {
+      const context = await browser.newContext({ viewport: { width, height: 700 }, deviceScaleFactor: 2, isMobile: width < 800, hasTouch: width < 800, reducedMotion: 'reduce' });
+      await context.route(BLOCK, (route) => route.abort());
+      const page = await context.newPage();
+      for (const design of designs) {
+        await mkdir(join(OUT, design), { recursive: true });
+        await page.goto(base + p.path, { waitUntil: 'load', timeout: 30000 });
+        await page.evaluate(async (d) => { document.documentElement.dataset.design = d; await document.fonts.ready; }, design);
+        await page.waitForTimeout(300);
+        // header + whatever hangs under it (bands), up to the breadcrumb
+        const bottom = await page.evaluate(() => Math.ceil(document.querySelector('.breadcrumb-nav').getBoundingClientRect().top));
+        const buf = await page.screenshot({ clip: { x: 0, y: 0, width, height: bottom + 8 } });
+        await sharp(buf).webp({ quality: 85 }).toFile(join(OUT, design, `header-${width}.webp`));
+        count++;
+        process.stdout.write(`
+${design} header-${width}                    `);
+      }
+      await context.close();
+    }
   }
 } finally {
   await browser.close();
