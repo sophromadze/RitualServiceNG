@@ -1,4 +1,4 @@
-# RESTRUCTURE-REPORT - ritualservice.ge (2026-11-30)
+# RESTRUCTURE-REPORT - ritualservice.ge (2026-11-30, Revision 2: 2026-12-02 - see §9)
 
 Branch `seo-fixes`, not pushed. One commit per phase (§11):
 
@@ -62,6 +62,8 @@ Trailing-slash URLs + serializer; self canonical; hreflang ka/en/ru/x-default; `
 ---
 
 ## 3. URL map (old -> new)
+
+> **Superseded by Revision 2 (§9 below):** the five 301s for embalming-dressing, shrouds, refrigeration, hearse and microbus were removed; those URLs are pages (200) again. Only `/products` still redirects.
 
 Every rule applies in ka (`/`), `/en/` and `/ru/`, with or without trailing slash, one hop, query string kept.
 
@@ -143,12 +145,11 @@ Verified with the Apache emulation in `check-urls.mjs`: all 60 URLs of the previ
 1. `npm ci && npm run build` (prebuild regenerates sitemap, route lists and the .htaccess redirect block).
 2. `npm run verify:seo && npm run check:urls && npm run check:dist` - all must pass.
 3. Upload `dist/ritual-service-ng/browser/` (including `.htaccess`).
-4. **Delete these stale prerender folders on the server** (the 301 rules fire before the file check anyway, but stale files must not linger):
-   `services/embalming-dressing/`, `services/hearse/`, `services/microbus/`, `products/shrouds/`, `products/refrigeration/` and the same five under `en/` and `ru/`.
-   **`/products`, `/en/products`, `/ru/products`: delete only `index.html` inside them, NOT the folders** - they still hold the live `coffins/` and `cemetery-accessories/` pages.
-   Easiest: upload to a fresh directory and switch, or delete the whole web root's page folders before uploading.
-5. Spot-check: `curl -I https://ritualservice.ge/services/hearse/` -> `301` to `/services/transportation/`; same for `/en/...` and without trailing slash; `/products/coffins/#ukrainian` opens the Ukrainian section.
-6. Search Console: submit `https://ritualservice.ge/sitemap.xml`; request indexing for `/services/primary-ritual-service/`, `/cemetery-services/`, `/products/coffins/`; watch the 6 redirected URLs (incl. `/products/`) drop out over the next weeks. Also `curl -I https://ritualservice.ge/products` -> `301` to `/products/coffins/` (same for `/products/`, `/en/products`, `/ru/products/`).
+4. **Delete these stale files on the server** (Revision 2: the five merged pages are pages again, so only `/products` is left):
+   **`/products/index.html`, `/en/products/index.html`, `/ru/products/index.html` - delete only the `index.html`, NOT the folders** (they hold the live `coffins/`, `coffins/georgian/`, `coffins/ukrainian/`, `shrouds/`, `refrigeration/` and `cemetery-accessories/` pages). The 301 rule fires before the file check anyway; the stale file just must not linger.
+   Easiest: upload to a fresh directory and switch.
+5. Spot-check: `curl -I https://ritualservice.ge/services/hearse/` -> `200` (Revision 2); `curl -I https://ritualservice.ge/products` -> `301` to `/products/coffins/`; `/products/coffins/ukrainian/` -> `200`.
+6. Search Console: submit `https://ritualservice.ge/sitemap.xml`; request indexing for `/services/primary-ritual-service/`, `/cemetery-services/`, `/products/coffins/`, `/products/coffins/georgian/`, `/products/coffins/ukrainian/`; watch `/products/` drop out over the next weeks. Also `curl -I https://ritualservice.ge/products` -> `301` to `/products/coffins/` (same for `/products/`, `/en/products`, `/ru/products/`).
 7. Rebuild every January (years are computed at build time) - as already noted in `DEPLOY_NOTES.md`.
 
 ---
@@ -186,3 +187,138 @@ Requested after the restructure; overrides §2 of RESTRUCTURE.md (a note was add
 - `verify:seo`, `check:dist` (54 pages, 3,027 internal links), `generate-routes --check`: pass; the only prebuild message is the intended "ukrainian has no models" warning.
 - `check:urls`: 204 URLs including 178 Search Console URLs, all end on a prerendered page.
 - All 72 URLs of the previous sitemaps (the original one and the restructure one) end on a live page: 54 directly, 18 with one 301 (the 5 merged pages + `/products` in 3 languages).
+
+---
+
+## 9. Revision 2 (2026-12-02)
+
+Overrides RESTRUCTURE.md and the sections above wherever they conflict (RESTRUCTURE.md §2 was rewritten to match). Nothing had been deployed, so none of the removed 301s ever reached Google.
+
+| Commit | Content |
+|---|---|
+| `b2f8269` | Restore the 5 merged pages; content rule on every pre-existing page |
+| `03a50e6` | Navigation: child items indented in the same dropdown |
+| `0f7026b` | Coffins split: overview + Georgian + Ukrainian pages, tab bar |
+| `33ea237` | Bug fix: doubled path `/services/services/...`, one link helper, check-dist crawl |
+| `4821167` | Every old URL reaches its page in one redirect (check-urls + .htaccess order) |
+| (this commit) | This report |
+
+Old content was recovered by building the pre-restructure commit `579064e` (the parent of the Phase 1 commit) in a separate, detached worktree outside the repo and reading the rendered pages and its `seo-baseline.json`. The branch was never checked out or reset. The deleted components were not revived: the pages use content files + `ContentPageComponent`.
+
+### 9.1 New URL map
+
+All URLs exist in ka (`/`), `/en/` and `/ru/`, trailing slash = canonical. 25 pages x 3 = **75 indexable URLs** (+3 localized 404 pages, 78 prerendered routes).
+
+| URL | Status | Breadcrumb parent |
+|---|---|---|
+| `/services/embalming-dressing/` | **200, restored** | Services › Primary funeral service |
+| `/products/shrouds/` | **200, restored** | Services › Primary funeral service |
+| `/products/refrigeration/` | **200, restored** | Services › Primary funeral service |
+| `/services/hearse/` | **200, restored** | Services › Transportation |
+| `/services/microbus/` | **200, restored** | Services › Memorial reception hall |
+| `/products/coffins/` | 200, overview (no catalog) | Home |
+| `/products/coffins/georgian/` | **200, new** (catalog, 17 models) | Coffins |
+| `/products/coffins/ukrainian/` | **200, new** | Coffins |
+| `/products/` | 301 -> `/products/coffins/` | - |
+| all other pages | 200, unchanged URLs | as in §8 |
+
+**Removed redirects** (from the generated `.htaccess` block and the Angular routes): `/services/embalming-dressing`, `/products/shrouds`, `/products/refrigeration` (all were -> primary-ritual-service), `/services/hearse` (-> transportation), `/services/microbus` (-> hall), in all three languages. The legacy Search Console rules point at the restored pages again, as before Revision 1: `services/dressing|embalming` -> `/services/embalming-dressing/`, `services/katafalka` and `products/hearse` -> `/services/hearse/`.
+
+**Server: files to delete** - only `/products/index.html`, `/en/products/index.html`, `/ru/products/index.html` (files, not the folders). See §7 step 4.
+
+The 15 restored URLs have exactly their pre-restructure `<title>` and meta description (compared with the `579064e` SEO baseline: 15 of 15 identical) and keywords. `lifting-machine` is also still identical to the old baseline.
+
+### 9.2 Navigation
+
+```
+სერვისები ▾ (-> /services)            სასახლეები ▾ (-> /products/coffins)   სასაფლაო ▾ (unchanged)
+  პირველადი სარიტუალო მომსახურება         ქართული სასახლეები                  ჩვენს შესახებ
+     └ ბალზამირება, გრიმი, ჩაცმა           უკრაინული სასახლეები                ფილიალები
+     └ სუდარები
+     └ სასახლე მაცივრები
+  გადასვენება
+     └ კატაფალკის მომსახურება
+  საქელეხო სივრცე
+     └ მარშუტკა
+  საპანაშვიდე დარბაზები
+  ჩასასვენებელი ლიფტი
+```
+- A child is any menu item whose `parentId` is another item of the same menu (`isNavChild`); it is listed right under its parent (order 1.1, 1.2 ...), indented (36px, dash marker), smaller and greyer. Same in the mobile menu. Label = link, chevron toggles, no "hub ->" items (unchanged from Revision 1).
+- en/ru labels of restored pages = the old header translations (en: Embalming, Makeup, Dressing / Shrouds / Refrigeration / Hearse Service / Microbus; ru: Бальзамирование, грим, одевание / Саваны / Холодильники / Услуги катафалка / Маршрутка). Coffins: Georgian Coffins / Ukrainian Coffins, Грузинские гробы / Украинские гробы.
+- Breadcrumbs and BreadcrumbList follow the tree (e.g. Home › სერვისები › პირველადი სარიტუალო მომსახურება › სუდარები; URL stays `/products/shrouds/`).
+- FuneralHome `hasOfferCatalog` now lists the restored services and both coffin pages.
+- **Header fit:** "სასახლეები" got a chevron. Re-measured in Georgian (longest): at 803px the desktop nav still fits on one line with 34px to spare, so the hamburger breakpoint (802/803px) is **unchanged**. Desktop dropdown has 10 items; fits at 768px viewport height.
+- Home "services" cards come from the menu, so they now include the restored pages again (as on the old home page).
+
+### 9.3 Coffins
+
+- **No Italian category anywhere.** No descriptive Italian copy was left in src after Revision 1; the restored pages are written so none comes back (the old coffins page's "ქართული, იტალიური და უკრაინული" block was dropped). Rendered HTML grep (`იტალიური სასახლ`, `Italian coffin`, `итальянск* гроб`): 0 hits. The model names "იტალიური წიფელი/წაბლი/MDF" (Italian beech ...) appear only on the three `/products/coffins/georgian/` pages, as Georgian catalog models.
+- `/products/coffins/`: client intro + the old page's general text (organised service, quality coffins for traditional and modern taste) + two large cards + the consultation/delivery line. No catalog, no ItemList.
+- `/products/coffins/georgian/`: section A verbatim (its H2 became the H1, the "კუბო ... ლარიდან" line the hero subtitle), the material list, the catalog with all 17 models and prices in the HTML, ItemList of 17 Product + Offer.
+- `/products/coffins/ukrainian/`: section B verbatim incl. the patriarch sentence (body text only), the "models and prices coming soon" block; no ItemList until models exist (automatic). No Georgian model on the page (checked).
+- Tab bar [ყველა სასახლე] [ქართული] [უკრაინული] above the hero on all three pages: plain links, prerendered, active tab has `is-active` + `aria-current="page"`. The `#georgian` / `#ukrainian` switcher, its IntersectionObserver and scroll offset were removed; home and the `/services` hub link to the new pages. No link to `#georgian`/`#ukrainian` or `/products` remains (dist grep: 0).
+- Images: `kuboebi-3.webp` overview, `kuboebi-2.webp` Georgian page. **The Ukrainian page shows the photo placeholder** - no existing photo is known to be a Ukrainian coffin. README explains where Ukrainian photos go.
+- Titles: overview "სასახლეები - ქართული და უკრაინული | რიტუალ სერვისი"; Georgian "ქართული სასახლეები (კუბო) 600 ლარიდან - ფასები | რიტუალ სერვისი" (price from `getFromPrice`); Ukrainian "უკრაინული სასახლეები - პრემიუმ კოლექცია | რიტუალ სერვისი"; en/ru equivalents.
+
+### 9.4 Keyword cannibalization
+
+Each keyword's main target is its own page again:
+
+| Page | Removed as a primary target | Now |
+|---|---|---|
+| primary-ritual-service | ბალზამირება, სუდარა, მაცივარი (title, keywords; en/ru too) | title "... - ყველაფერი ერთი ზარით"; the description still lists the package contents |
+| transportation | კატაფალკა, katafalka (title, description, keywords) | title "გადასვენება - თბილისი, რეგიონები და საზღვარგარეთ"; H1 keeps the client's "კატაფალკით ან კადილაკით" |
+| hall | მარშუტკა/მარშრუტკა (title, description, keywords) | title "საქელეხო სივრცე - დარბაზი ქელეხისთვის" |
+| coffins overview | Georgian/Ukrainian-specific terms | moved to the two type pages |
+
+`seo-baseline.json` was updated deliberately for: these three pages + coffins overview (changed), 5 restored + 2 coffin pages (new).
+
+### 9.5 Per-page content decisions (§3.6)
+
+Rule: client text first; every old section that adds information is kept; old text dropped only when it duplicates or contradicts the new text. Revision 1 had condensed the old text into paraphrased "details" paragraphs (some of them with statements that were not on the old pages, e.g. silk shrouds and three refrigerator types on primary-ritual-service); those paraphrases were removed and replaced with the old pages' real text. Clear typos in old text were fixed ("პროხესს", "დაგვიკავშორდით", "მიღევად", "რბილი ქსოვილზე"). en/ru: old translations restored, new parts translated.
+
+| Page | Kept from the old page | Updated / added (client) | Dropped, why |
+|---|---|---|---|
+| embalming-dressing | Title/description/keywords, H1, lead, "full preparation" list, contact line | List items merged with the client's lines (embalming as required; dressing and preparation; makeup = visual preparation); link "part of the primary service" | Old "ჩაცმა - ჩაცმა, მოწესრიგება" wording (duplicate of the client's line) |
+| shrouds | SEO, H1, both lead paragraphs, "symbol of faith" heading, 3 cards (traditional / minimalist / special), consultant + delivery lines | "სუდარა და ზეწარი" paragraph, link to primary service | - |
+| refrigeration | SEO, H1, lead, two types (American / standard), price/style note, delivery line | Client line (delivery to site + service), link | - |
+| hearse | SEO, H1, lead, "care and respect" list, contact line | Hearse or Cadillac; Tbilisi, any region, abroad; link to transportation | - |
+| microbus | SEO, H1, lead, 4-point list, contact line | Organised guest transport with the memorial hall; link to hall | - |
+| primary-ritual-service | (new page) | Client text; list items link to embalming-dressing / shrouds / refrigeration / coffins; teaser cards to the 3 child pages | Revision 1's copied embalming/shroud/fridge section (now on own pages) |
+| transportation | Old page: "throughout Georgia - Tbilisi -> regions -> Tbilisi" paragraph, 4 features (equipped vehicle, hygienic/safe, 24/7, respectful), "we understand your pain" line; old hero image `gadasveneba.webp` | Client text on top; hearse teaser card | Old hearse paragraph (lives on /services/hearse) |
+| hall | Old page: fully equipped hall paragraph, 4 features, advance booking line, "banquet hall" heading | Client text; "მარშრუტკის მომსახურება" item links to microbus; microbus teaser | "დარბაზი" -> "საქელეხო სივრცე" (contradiction); minibus paragraph (lives on /services/microbus) |
+| mourning-hall | Old "before the funeral the hall allows" list (rest, guests, panikhida, benches/lighting/ventilation), 24/7 + booking line | Plural "დარბაზები" | Old address line (duplicate of the locations block) |
+| lifting-machine | Unchanged (identical to the old page and baseline) | Spelling "ჩასასვენებელი" | - |
+| cemetery-decoration | "What our service includes" (4 cards: materials, individual approach, full scope incl. asphalting/borders, long-term result), why-us list (5), contact line | Client text on top | Old material enumeration (marble, granite, gabbro, labrador: duplicate of the client's list) |
+| grave-preparation | Old lead sentence (precision/experience), `samarxis-gachra-2.webp`, 4 service details (sizes, excavation, concrete, on time), contact | Client text on top | Revision 1's "traditional and religious rules" sentence (not on the old page) |
+| grave-stones | Upright and flat stones, sizes/designs; stone painting section (paragraph + 3-point list); why-us (5); contact | Client text on top | **Old stone list (marble, Kutaisi granite, basalt, gabbro/labrador)**: superseded by the client's new list (Ukrainian, Indian, Chinese granite, marble) - please confirm with the client that Kutaisi granite / basalt / gabbro gravestones are no longer offered |
+| metal-letters | Design list (languages/fonts, classic/modern, laser or mechanical engraving, dates/names/texts), materials list (3), contact | Client text on top | Old lead "aluminium and brass": brass contradicts the client's list (aluminium, metal, stainless steel) |
+| cemetery-accessories | Old lead, 4 cards (crosses marble/wood, flower structures, candle holders, marble accessories), why-us (4), closing sentence, contact | Client text on top | - |
+| coffins (3 pages) | Old general text + consultation/delivery line (overview) | Client sections A/B on the type pages | Old "Georgian, Italian and Ukrainian" block: Italian is not a category; Georgian materials "beech, chestnut, oak, walnut, pine" superseded by the client's material list (no oak); Ukrainian "pine only" contradicted by "walnut, chestnut, premium mixed" |
+| home | Old service cards for the restored pages are back (cards come from the menu) | Coffin buttons -> type pages | - |
+| about, locations | Not touched by Revision 1 (rendered ka text identical to the pre-restructure pages) | - | - |
+
+Years: no old "20 / 22 / 2004" text was restored; all year texts still come from config (15 / 2011).
+
+### 9.6 Bug: doubled path
+
+Cause: Angular `redirectTo` values were relative (`'services/primary-ritual-service'`); the router resolved them against the matched segments, so `/services/embalming-dressing/` led to `/services/services/primary-ritual-service/` (404) on the dev server and in client-side navigation. On the prerendered site the Apache 301 fired first, which is why the dist checks did not see it. A search of all templates, content files and components found no other relative link.
+
+Fix: `redirectRoutes(lang)` builds absolute, language-prefixed targets; `pageHref(lang, page)` (`shared/site.ts`) is the single helper for every internal page link (header, footer, breadcrumb, home, hubs, content pages, hall locations, 404 page). Verified in the browser: `/products`, `/en/products`, `/ru/products` -> coffins overview in one step; the restored URLs open their own pages.
+
+### 9.7 Checks
+
+- `ng build`: 78 prerendered routes, no errors; only the intended "ukrainian has no models yet" prebuild warning.
+- `verify:seo`: pass (78 pages, 75 sitemap URLs); Product JSON-LD only in the coffin type page ItemList.
+- `check:dist` (extended): 75 pages + the three 404 pages crawled, 5,466 internal links, all absolute and pointing at content pages (relative links, redirects and 404 targets fail); Angular redirect routes absolute and landing on a page; `pageHref` for every page; **756 content texts** (every text block of every content page present in its HTML - this catches template errors during prerender, which only log and still write the page); Georgian page has all 17 models and prices, Ukrainian page no Georgian model, overview no catalog, tab bar on all three. Negative test: an injected relative link on `/404/`, a link to `/en/404/` and a removed text were all reported.
+- `check:urls` (extended): fails on redirect **chains** and always checks the two previous sitemaps (`scripts/old-sitemaps/`). 218 unique URLs incl. 178 Search Console URLs and 114 old-sitemap URLs: all end on a page, directly or with exactly one 301. This exposed 22 Search Console URLs that needed two hops (`/ka/` prefix, missing slash, `.../funeral-planning` suffix); the `.htaccess` rules were reordered so the specific rules accept those variants and the generic ones emit the final slash URL.
+- `generate-routes --check`: pass (25 pages x 3, 1 redirect x 3).
+- Visual (dev server, 375 / 768 / 1024 / 1440): dropdown with indented children (desktop + mobile), coffin tabs, cards; no horizontal overflow and no broken image on 17 changed pages at all four widths.
+
+### 9.8 Not restored / open
+
+- **Grave-stone and inscription materials:** old lists that conflict with the client's new lists were dropped (Kutaisi granite, basalt, gabbro/labrador gravestones; brass letters). Client confirmation recommended.
+- **Ukrainian coffins:** still no models, prices or photos (page shows the placeholder hero and the "coming soon" block).
+- **Coffin photos:** which existing photos (`kuboebi*.webp`) show Georgian coffins is assumed, not confirmed; `kuboebi-2.webp` is used for the Georgian page.
+- `transport.webp` (used in Revision 1's hearse paragraph) is no longer shown on any page; the file is kept.
+- `RESTRUCTURE.md` and `gsc-pages.csv` are untracked in git (as before); RESTRUCTURE.md §2 was updated but not committed.
