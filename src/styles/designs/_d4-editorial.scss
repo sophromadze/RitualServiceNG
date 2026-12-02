@@ -179,7 +179,12 @@
   .hero-section .btn-primary:hover { background: #e9e7e1; border-color: #e9e7e1; color: #111110; }
 
   // ---- services: tall photo cards with the title on the image ------------------------------------
-  .services-grid { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .services-grid {
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+
+    @media (max-width: 600px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
   .service-card { position: relative; background: #111110; }
   .service-card picture { aspect-ratio: 3 / 4; }

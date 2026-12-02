@@ -45,6 +45,13 @@ npm run check:urls     # .htaccess redirects + Search Console URLs
 npm run check:dist     # every page x language, coffin catalog, internal links, route lists
 ```
 
+### Design proposals (temporary)
+
+Five visual directions live side by side until one is chosen - see `DESIGN-PROPOSALS.md`.
+Dev server: `http://localhost:4200/?design=1` ... `?design=5` (dev builds only; remembered in
+localStorage). Gallery: `npm run build && npm run screenshots:designs`, then open
+`design-proposals/index.html`.
+
 ## Development server
 
 To start a local development server, run:
