@@ -144,7 +144,8 @@
 // ---- services ---------------------------------------------------------------------------
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  // 10 cards: 5 x 2 on desktop
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--rs-space-4);
 }
 
@@ -265,7 +266,8 @@
 
 .rs-home-cemetery__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  // 7 tiles: one row on desktop
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: var(--rs-space-3);
 }
 

@@ -52,7 +52,7 @@
 // Decorative ornament elements placed in templates (always aria-hidden, no
 // text). Hidden by default; each variant decides which ones to show.
 .rs-orn {
-  display: none;
   @include orn-divider();
+  display: none;
   margin-inline: auto;
 }

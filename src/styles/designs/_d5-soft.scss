@@ -1,1 +1,338 @@
-// placeholder
+// Design 5 - Soft Contemporary
+// Warm grey and muted sage, FiraGO sans, restrained rounded cards, pill
+// buttons; very mobile-first. Clear "what happens now" feel: the reasons on
+// home read as numbered steps, the phone is a pill in the header and a
+// floating pill on phones. The ornament is small and soft, in sage.
+// (Farewill / Parting three steps, Marie Curie mobile phone bar.)
+@use 'design' as *;
+@use '../ornament' as *;
+
+@include design(5) {
+  // ---- tokens -----------------------------------------------------------------
+  --rs-bg: #f3f2ee;
+  --rs-surface: #ffffff;
+  --rs-surface-2: #e9ece5;
+  --rs-surface-3: #dde2d8;
+  --rs-text: #2b2f2c;
+  --rs-text-muted: #59605a;
+  --rs-heading: #1f2622;
+  --rs-accent: #4a6652;
+  --rs-accent-hover: #3a5241;
+  --rs-on-accent: #ffffff;
+  --rs-border: #dfe2da;
+  --rs-border-strong: #c3c9be;
+  --rs-focus: #4a6652;
+  --rs-price: #1f2622;
+  --rs-branch-1: #5c7591;
+  --rs-branch-2: #9a6262;
+  --rs-branch-3: #4a6652;
+
+  --rs-header-bg: #ffffff;
+  --rs-header-text: #1f2622;
+  --rs-header-muted: #59605a;
+  --rs-header-border: #e5e7e1;
+  --rs-nav-active: #4a6652;
+  --rs-menu-bg: #ffffff;
+  --rs-menu-hover: #f1f3ee;
+  --rs-footer-bg: #27302b;
+  --rs-footer-text: #d5dcd4;
+  --rs-footer-muted: #a9b4aa;
+  --rs-footer-heading: #ffffff;
+  --rs-footer-border: rgba(255, 255, 255, 0.12);
+  --rs-hero-bg: #27302b;
+  --rs-hero-text: #ffffff;
+  --rs-hero-muted: rgba(255, 255, 255, 0.88);
+  --rs-hero-overlay: linear-gradient(90deg, rgba(31, 38, 34, 0.82) 0%, rgba(31, 38, 34, 0.55) 45%, rgba(31, 38, 34, 0.1) 100%);
+  --rs-head-bg: #e9ece5;
+  --rs-head-text: #1f2622;
+  --rs-head-muted: #59605a;
+  --rs-callbar-bg: #4a6652;
+  --rs-callbar-text: #ffffff;
+  --rs-cta-bg: #e9ece5;
+
+  --rs-ornament: #8ea392;
+  --rs-ornament-opacity: 1;
+
+  --rs-font-body: 'FiraGO', 'Noto Sans Georgian', sans-serif;
+  --rs-heading-weight: 600;
+  --rs-heading-line: 1.3;
+  --rs-eyebrow-transform: none;
+  --rs-eyebrow-tracking: 0.01em;
+  --rs-eyebrow-size: 0.85rem;
+  --rs-display: clamp(2rem, 1.3rem + 2.4vw, 3.2rem);
+
+  --rs-radius-sm: 10px;
+  --rs-radius-md: 16px;
+  --rs-radius-lg: 24px;
+  --rs-btn-radius: 999px;
+  --rs-card-radius: 20px;
+  --rs-media-radius: 20px;
+  --rs-card-border: 0;
+  --rs-card-shadow: 0 1px 2px rgba(31, 38, 34, 0.05), 0 6px 20px rgba(31, 38, 34, 0.06);
+  --rs-card-shadow-hover: 0 2px 4px rgba(31, 38, 34, 0.06), 0 12px 32px rgba(31, 38, 34, 0.1);
+  --rs-shadow-lg: 0 16px 40px rgba(31, 38, 34, 0.14);
+  --rs-callbar-h: 72px;
+  --rs-hdr-row1: 64px;
+  --rs-hdr-row2: 48px;
+
+  // ---- header: white, phone as a pill ---------------------------------------------------
+  .rs-header-contact__phone {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--rs-accent);
+    color: #fff;
+    font-size: 1rem;
+
+    i { color: #fff; }
+    &:hover { background: var(--rs-accent-hover); color: #fff; }
+  }
+
+  .nav-link::after { height: 2px; border-radius: 2px; bottom: 6px; }
+  .language-dropdown .dropdown-button { border-radius: 999px; }
+  .dropdown-menu { padding: 10px; }
+  .dropdown-item { border-radius: 10px; }
+
+  @media (min-width: 1360px) {
+    --rs-hdr-row1: 76px;
+    --rs-hdr-row2: 0px;
+
+    .navbar-container {
+      grid-template-columns: auto 1fr auto auto;
+      grid-template-areas: 'brand nav contact lang';
+      column-gap: 28px;
+    }
+
+    .desktop-nav { grid-row: 1; justify-content: center; }
+    .nav-link { padding: 0 10px; }
+
+    // one row: "24/7" moves into the phone pill
+    .rs-header-contact__hours { display: none; }
+    .rs-header-contact__phone::after { content: '24/7'; margin-left: 4px; font-size: 0.75rem; font-weight: 500; opacity: 0.85; }
+  }
+
+  // ---- ornament: small, soft, above titles ---------------------------------------------------
+  .rs-orn { display: block; }
+  .hero-orn { width: 150px; height: 14px; margin: 0 0 22px; background: rgba(255, 255, 255, 0.7); }
+  .rs-hero__orn { width: 110px; height: 10px; margin: 2px 0 18px; }
+  .ornament { width: 130px; height: 12px; }
+
+  .section-header h2::before,
+  .why-rs-title h2::before,
+  .rs-home-title--center::before {
+    @include orn-divider(110px, 10px);
+    margin: 0 auto 18px;
+  }
+
+  // ---- home hero: an inset rounded panel ------------------------------------------------------
+  .hero-section {
+    margin: 16px var(--rs-gutter) 0;
+    border-radius: 28px;
+    min-height: clamp(520px, 74vh, 720px);
+    align-items: center;
+  }
+
+  .hero-brand {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+
+  .hero-text h1 { font-weight: 600; }
+  .hero-section .btn-primary { background: #fff; border-color: #fff; color: var(--rs-accent-hover); }
+  .hero-section .btn-primary:hover { background: #eef1ec; border-color: #eef1ec; color: var(--rs-accent-hover); }
+
+  @media (max-width: #{$bp-mobile}) {
+    .hero-section { margin: 10px 10px 0; border-radius: 22px; min-height: min(72svh, 600px); align-items: flex-end; }
+    .hero-section { --rs-hero-overlay: linear-gradient(180deg, rgba(31, 38, 34, 0.15) 0%, rgba(31, 38, 34, 0.85) 70%); }
+  }
+
+  // ---- home cards ------------------------------------------------------------------------------
+  .service-card picture { margin: 8px 8px 0; border-radius: 14px; }
+  .card-content h3 { font-weight: 500; }
+
+  .card-content .btn {
+    display: inline-flex;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--rs-surface-2);
+    color: var(--rs-accent-hover);
+    font-size: 0.85rem;
+  }
+
+  .service-card:hover .card-content .btn { background: var(--rs-accent); color: #fff; }
+
+  .rs-home-coffins,
+  .rs-home-cemetery,
+  .rs-description-section { background: transparent; }
+
+  .rs-home-coffins .container,
+  .rs-description-section .container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    background: var(--rs-surface-2);
+    border-radius: 28px;
+  }
+
+  .rs-home-coffins__inner { padding-left: 40px; padding-right: 40px; }
+  .rs-description { padding: 0 40px; }
+
+  @media (max-width: 860px) {
+    .rs-home-coffins__inner,
+    .rs-description { padding-left: 20px; padding-right: 20px; }
+  }
+
+  .rs-home-hall__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: var(--rs-surface-2);
+    color: var(--rs-accent);
+  }
+
+  .rs-home-tile { box-shadow: var(--rs-card-shadow); }
+  .rs-home-tile__media { margin: 6px 6px 0; border-radius: 14px; overflow: hidden; }
+
+  .diff-feature {
+    border-top: 0;
+    border-radius: 20px;
+    background: var(--rs-surface);
+    box-shadow: var(--rs-card-shadow);
+  }
+
+  // the reasons as numbered steps
+  .why-rs-content { counter-reset: rs-step; }
+
+  .why-rs-feature {
+    counter-increment: rs-step;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--rs-surface);
+    box-shadow: var(--rs-card-shadow);
+  }
+
+  .checkmark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--rs-surface-2);
+    transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &::before {
+      content: counter(rs-step);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--rs-accent);
+    }
+  }
+
+  .feature-header { align-items: center; }
+
+  // ---- inner pages: header as a rounded panel ----------------------------------------------------
+  .rs-hero--compact {
+    background: transparent;
+    padding: 16px 0 0;
+  }
+
+  .rs-hero--compact .rs-hero__inner {
+    max-width: calc(var(--rs-container) - 0px);
+    padding: 36px 40px;
+    background: var(--rs-head-bg);
+    border-radius: 28px;
+    margin: 0 auto;
+    width: calc(100% - 2 * var(--rs-gutter));
+  }
+
+  .rs-hero--no-media .rs-hero__inner { padding: 28px 40px; }
+
+  .rs-hero__eyebrow {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    justify-self: start;
+  }
+
+  .rs-hero__text { display: flex; flex-direction: column; align-items: flex-start; }
+  .rs-hero__subtitle { color: var(--rs-accent-hover); }
+
+  @media (max-width: #{$bp-mobile}) {
+    .rs-hero--compact { padding-top: 10px; }
+    .rs-hero--compact .rs-hero__inner { width: calc(100% - 20px); padding: 22px 18px 18px; border-radius: 22px; }
+    .rs-hero__media { margin: 0; width: 100%; border-radius: 16px; }
+  }
+
+  .rs-tabs { background: transparent; border-bottom: 0; padding-top: 14px; }
+  .rs-tabs__inner { gap: 8px; }
+
+  .rs-tabs__item {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--rs-surface);
+    box-shadow: var(--rs-card-shadow);
+    color: var(--rs-text);
+
+    &::after { display: none; }
+    &.is-active { background: var(--rs-accent); color: #fff; }
+  }
+
+  .rs-chip { border-radius: 999px; }
+  .rs-coffin__media { margin: 8px 8px 0; border-radius: 14px; overflow: hidden; }
+
+  .rs-highlight {
+    border-left: 0;
+    padding: 22px 26px;
+    border-radius: 20px;
+    background: var(--rs-surface-2);
+    font-family: var(--rs-font-body);
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+
+  .rs-list__item::before { width: 8px; height: 8px; border-radius: 50%; top: 0.65em; background: var(--rs-ornament); }
+
+  .rs-related { background: transparent; }
+
+  .rs-hub-block__media { border-radius: 24px; }
+
+  // ---- CTA, footer, call pill ------------------------------------------------------------------------
+  .contact-cta { background: transparent; }
+
+  .contact-cta .container {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    background: var(--rs-cta-bg);
+    border-radius: 28px;
+    max-width: calc(var(--rs-container) - 2 * var(--rs-gutter));
+  }
+
+  .site-footer { margin-top: 24px; border-radius: 28px 28px 0 0; }
+
+  .site-footer::before {
+    @include orn-divider(120px, 11px, #8ea392);
+    margin: 0 auto;
+    position: relative;
+    top: 36px;
+  }
+
+  // phones: a floating pill instead of a full-width bar
+  .rs-callbar {
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    height: 54px;
+    padding-bottom: 0;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(31, 38, 34, 0.28);
+  }
+
+  .scroll-to-top-button { border-radius: 50%; }
+}

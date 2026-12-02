@@ -1,0 +1,17 @@
+// Shared helper for the design proposals.
+//
+// `@include design(N) { ... }` scopes everything to <html data-design="N">.
+// `:not(#rs)` adds ID weight on purpose: Angular scopes nested component
+// selectors (`.a .b` -> `.a[_ngcontent] .b[_ngcontent]`), so a plain
+// `html[data-design] .a .b` override could lose. With the ID weight a
+// variant always wins, while still being 100% scoped and easy to delete.
+// Inside a variant: prefer tokens for colours; use selectors for layout.
+
+@mixin design($n) {
+  html[data-design="#{$n}"]:not(#rs) {
+    @content;
+  }
+}
+
+$bp-mobile: 802px;   // hamburger breakpoint (header.component.scss)
+$bp-wide: 1240px;    // from here a one-row header fits in every language

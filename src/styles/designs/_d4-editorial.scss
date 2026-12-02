@@ -1,1 +1,319 @@
-// placeholder
+// Design 4 - Editorial / Photographic
+// Large muted (near-monochrome) photography, big condensed headings, a
+// serif reading text, black rules and numbered sections - a magazine rhythm.
+// One accent: deep slate green. The ornament appears as a large faint
+// watermark and as a thin black flourish under section titles.
+// (Mount Auburn, Wild at Heart.)
+@use 'design' as *;
+@use '../ornament' as *;
+
+@include design(4) {
+  // ---- tokens -----------------------------------------------------------------
+  --rs-bg: #f7f6f3;
+  --rs-surface: #ffffff;
+  --rs-surface-2: #edebe6;
+  --rs-surface-3: #e2dfd8;
+  --rs-text: #1f1f1d;
+  --rs-text-muted: #595853;
+  --rs-heading: #111110;
+  --rs-accent: #2e5450;
+  --rs-accent-hover: #1f3d3a;
+  --rs-on-accent: #ffffff;
+  --rs-link: #2e5450;
+  --rs-border: #dcd9d2;
+  --rs-border-strong: #111110;
+  --rs-focus: #2e5450;
+  --rs-price: #111110;
+
+  --rs-header-bg: #f7f6f3;
+  --rs-header-text: #111110;
+  --rs-header-muted: #595853;
+  --rs-header-border: #111110;
+  --rs-nav-active: #111110;
+  --rs-menu-bg: #ffffff;
+  --rs-menu-hover: #f1efea;
+  --rs-footer-bg: #111110;
+  --rs-footer-text: #d9d7d1;
+  --rs-footer-muted: #9d9a92;
+  --rs-footer-heading: #ffffff;
+  --rs-footer-border: rgba(255, 255, 255, 0.14);
+  --rs-hero-bg: #111110;
+  --rs-hero-text: #ffffff;
+  --rs-hero-muted: rgba(255, 255, 255, 0.85);
+  --rs-hero-overlay: linear-gradient(180deg, rgba(17, 17, 16, 0.1) 30%, rgba(17, 17, 16, 0.78) 100%);
+  --rs-head-bg: #f7f6f3;
+  --rs-head-text: #111110;
+  --rs-head-muted: #595853;
+  --rs-callbar-bg: #111110;
+  --rs-callbar-text: #ffffff;
+  --rs-cta-bg: #111110;
+  --rs-cta-text: #f1efea;
+
+  --rs-ornament: #111110;
+  --rs-ornament-opacity: 0.9;
+
+  --rs-font-body: 'Noto Serif Georgian', Georgia, serif;
+  --rs-font-heading: 'Noto Sans Georgian Wide', 'Noto Sans Georgian', 'Noto Sans RS', sans-serif;
+  --rs-font-ui: 'Noto Sans Georgian', 'Noto Sans RS', sans-serif;
+  --rs-heading-weight: 700;
+  --rs-heading-stretch: 72%;
+  --rs-heading-line: 1.12;
+  --rs-heading-tracking: -0.005em;
+  --rs-body-size: 1.125rem;          // 18px serif reading text
+  --rs-body-line: 1.75;
+  --rs-h1: clamp(2rem, 1.2rem + 3vw, 3.6rem);
+  --rs-h2: clamp(1.7rem, 1.1rem + 2vw, 2.9rem);
+  --rs-h3: 1.3rem;
+  --rs-display: clamp(2.8rem, 1.4rem + 5.2vw, 6rem);
+  --rs-eyebrow-tracking: 0.14em;
+
+  --rs-radius-sm: 0;
+  --rs-radius-md: 0;
+  --rs-radius-lg: 0;
+  --rs-card-border: 0;
+  --rs-media-filter: grayscale(0.85) contrast(1.04);
+  --rs-section-y-lg: 112px;
+  --rs-section-y-sm: 64px;
+  --rs-hdr-row1: 60px;
+  --rs-hdr-row2: 48px;
+
+  // ---- header: one row, black rule, tracked capitals ---------------------------------
+  .site-header { border-bottom: 1px solid #111110; }
+
+  .nav-link {
+    padding: 0 11px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .nav-link::after { height: 2px; bottom: 0; left: 11px; right: 11px; }
+  .rs-header-contact__phone i { color: var(--rs-accent); }
+
+  // one row only where it really fits with the tracked capitals
+  @media (min-width: 1360px) {
+    --rs-hdr-row1: 76px;
+    --rs-hdr-row2: 0px;
+
+    .navbar-container {
+      grid-template-columns: auto 1fr auto auto;
+      grid-template-areas: 'brand nav contact lang';
+      column-gap: 32px;
+    }
+
+    .desktop-nav { grid-row: 1; justify-content: center; }
+    .rs-header-contact__hours { display: none; }
+
+    .rs-header-contact__phone::after {
+      content: '24/7';
+      margin-left: 6px;
+      padding: 2px 6px;
+      border: 1px solid currentColor;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+    }
+  }
+
+  // ---- numbered sections on the home page -----------------------------------------------
+  .main-content { counter-reset: rs-sec; }
+
+  .section-header,
+  .rs-home-title,
+  .diff-head h3,
+  .rs-description-content h3,
+  .why-rs-title h2 { counter-increment: rs-sec; }
+
+  .section-header h2::before,
+  .rs-home-title::before,
+  .diff-head h3::before,
+  .rs-description-content h3::before,
+  .why-rs-title h2::before {
+    content: counter(rs-sec, decimal-leading-zero);
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--rs-font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-stretch: 100%;
+    letter-spacing: 0.14em;
+    color: var(--rs-accent);
+  }
+
+  // section headers: left aligned under a black rule, text beside the title
+  .section-header,
+  .why-rs-title,
+  .diff-head {
+    max-width: none;
+    margin: 0 0 56px;
+    padding-top: 24px;
+    border-top: 1px solid #111110;
+    text-align: left;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 16px 56px;
+    align-items: end;
+
+    @media (max-width: 860px) { grid-template-columns: 1fr; }
+  }
+
+  .rs-home-title--center,
+  .rs-home-text--center { text-align: left; margin-left: 0; }
+
+  .rs-home-halls .container,
+  .rs-home-cemetery .container { border-top: 1px solid #111110; padding-top: 24px; }
+
+  .rs-orn { display: block; }
+  .ornament { width: 180px; height: 16px; margin: 0; }
+  .diff-head .ornament { align-self: center; }
+  .hero-orn { display: none; }
+  .rs-hero__orn { width: 150px; height: 14px; }
+
+  // ---- hero: full-bleed photograph, big type bottom-left --------------------------------------
+  .hero-section { min-height: clamp(600px, calc(100vh - var(--rs-header-h)), 900px); }
+  .hero-text { max-width: 980px; }
+  .hero-text h1 { margin-bottom: 20px; }
+  .hero-brand { color: #fff; }
+
+  .hero-section .btn-primary { background: #fff; border-color: #fff; color: #111110; }
+  .hero-section .btn-primary:hover { background: #e9e7e1; border-color: #e9e7e1; color: #111110; }
+
+  // ---- services: tall photo cards with the title on the image ------------------------------------
+  .services-grid { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+
+  .service-card { position: relative; background: #111110; }
+  .service-card picture { aspect-ratio: 3 / 4; }
+
+  .card-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    background: linear-gradient(180deg, transparent 40%, rgba(17, 17, 16, 0.85));
+  }
+
+  .card-content { color: #fff; padding: 18px; }
+  .card-content h3 { font-family: var(--rs-font-heading); font-stretch: 80%; font-size: 1.2rem; font-weight: 600; color: #fff; }
+  .card-content .btn { color: rgba(255, 255, 255, 0.85); }
+  .service-card:hover .card-content .btn { color: #fff; }
+
+  // ---- coffins: photo bleeding to the left edge --------------------------------------------------
+  .rs-home-coffins { background: var(--rs-surface-2); padding: 0; }
+
+  .rs-home-coffins__inner {
+    max-width: none;
+    padding: 0;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 0;
+  }
+
+  .rs-home-coffins__media { aspect-ratio: auto; min-height: 520px; height: 100%; }
+  .rs-home-coffins__body { padding: 80px max(var(--rs-gutter), calc((100vw - var(--rs-container)) / 2 + var(--rs-gutter))) 80px 64px; }
+
+  @media (max-width: 860px) {
+    .rs-home-coffins__inner { grid-template-columns: 1fr; }
+    .rs-home-coffins__media { min-height: 0; aspect-ratio: 4 / 3; }
+    .rs-home-coffins__body { padding: 32px var(--rs-gutter) 56px; }
+  }
+
+  // ---- cards elsewhere: no boxes, photo + rule ---------------------------------------------------
+  .rs-home-hall,
+  .rs-card,
+  .rs-related__item,
+  .rs-link-card,
+  .rs-hub-small,
+  .rs-hub-link {
+    background: transparent;
+    border: 0;
+    border-top: 2px solid #111110;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .rs-home-hall__title,
+  .rs-card__title { font-size: 1.5rem; }
+
+  .rs-home-tile,
+  .rs-teaser,
+  .rs-coffin { background: transparent; border-bottom: 1px solid var(--rs-border); }
+
+  .rs-home-tile__label,
+  .rs-teaser__body,
+  .rs-coffin__body { padding-left: 0; padding-right: 0; }
+
+  .rs-home-cemetery,
+  .rs-description-section,
+  .rs-related { background: var(--rs-bg); }
+
+  .diff-feature { border-top: 2px solid #111110; padding: 22px 0 0; }
+  .diff-feature h3 { font-size: 1.5rem; }
+
+  .checkmark { width: 22px; height: 2px; background: #111110; }
+
+  // ---- inner pages: big title, watermark ornament, photo with a black rule ---------------------------
+  .rs-hero--compact { border-bottom: 1px solid #111110; overflow: hidden; }
+
+  .rs-hero--compact::before {
+    content: '';
+    position: absolute;
+    left: -40px;
+    bottom: -38px;
+    width: 720px;
+    height: 140px;
+    background: #111110;
+    opacity: 0.04;
+    @include orn-mask('orn1', contain, no-repeat, center);
+  }
+
+  .rs-hero__title { font-size: var(--rs-h1); max-width: 22em; }
+  .rs-hero__media { aspect-ratio: 4 / 3; max-height: 340px; }
+
+  .rs-tabs { border-bottom: 1px solid #111110; }
+  .rs-tabs__item { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+  .rs-tabs__item::after { background: #111110; height: 3px; }
+
+  .rs-highlight {
+    border-left: 0;
+    padding: 28px 0 0;
+    border-top: 2px solid #111110;
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-stretch: 80%;
+    line-height: 1.3;
+  }
+
+  .rs-list__item::before { background: #111110; width: 14px; }
+  .rs-coffin__price { font-family: var(--rs-font-heading); font-stretch: 80%; font-size: 1.6rem; }
+  .rs-chip.is-active { background: #111110; border-color: #111110; color: #fff; }
+
+  // ---- CTA + footer ------------------------------------------------------------------------------------
+  .contact-cta { text-align: left; }
+  .contact-cta p {
+    max-width: 30ch;
+    margin: 0 0 32px;
+    font-family: var(--rs-font-heading);
+    font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem);
+    font-weight: 600;
+    font-stretch: 75%;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .contact-cta .cta-buttons { justify-content: flex-start; }
+  .contact-cta .btn-primary { background: #fff; border-color: #fff; color: #111110; }
+  .contact-cta .btn-primary:hover { background: #e9e7e1; border-color: #e9e7e1; color: #111110; }
+
+  .contact-cta::after {
+    content: '';
+    position: absolute;
+    right: -80px;
+    bottom: 24px;
+    width: 720px;
+    height: 140px;
+    background: #fff;
+    opacity: 0.06;
+    @include orn-mask('orn1', contain, no-repeat, center);
+  }
+
+  .footer-section h4 { color: #fff; }
+}
