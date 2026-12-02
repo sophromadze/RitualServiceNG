@@ -291,8 +291,8 @@ Rule: client text first; every old section that adds information is kept; old te
 | lifting-machine | Unchanged (identical to the old page and baseline) | Spelling "ჩასასვენებელი" | - |
 | cemetery-decoration | "What our service includes" (4 cards: materials, individual approach, full scope incl. asphalting/borders, long-term result), why-us list (5), contact line | Client text on top | Old material enumeration (marble, granite, gabbro, labrador: duplicate of the client's list) |
 | grave-preparation | Old lead sentence (precision/experience), `samarxis-gachra-2.webp`, 4 service details (sizes, excavation, concrete, on time), contact | Client text on top | Revision 1's "traditional and religious rules" sentence (not on the old page) |
-| grave-stones | Upright and flat stones, sizes/designs; stone painting section (paragraph + 3-point list); why-us (5); contact | Client text on top | **Old stone list (marble, Kutaisi granite, basalt, gabbro/labrador)**: superseded by the client's new list (Ukrainian, Indian, Chinese granite, marble) - please confirm with the client that Kutaisi granite / basalt / gabbro gravestones are no longer offered |
-| metal-letters | Design list (languages/fonts, classic/modern, laser or mechanical engraving, dates/names/texts), materials list (3), contact | Client text on top | Old lead "aluminium and brass": brass contradicts the client's list (aluminium, metal, stainless steel) |
+| grave-stones | Upright and flat stones, sizes/designs; stone painting section (paragraph + 3-point list); why-us (5); contact. **Client-confirmed (2026-12-02):** old materials restored in the same list as the new ones, with their old descriptions: marble, Kursebi granite (old text said "Kutaisi granite", renamed: ka "კურსების გრანიტი", en "Kursebi granite", ru "курсебский гранит"), basalt, gabbro and labradorite; also added to keywords | Client text on top (Ukrainian, Indian, Chinese granite, marble) | - |
+| metal-letters | Design list (languages/fonts, classic/modern, laser or mechanical engraving, dates/names/texts), materials list (3), contact. **Client-confirmed (2026-12-02):** brass letters restored as a 4th type next to the client's list (ka "ლატუნის წარწერები", en "Brass inscriptions", ru "Латунные надписи"), also in keywords | Client text on top (aluminium, metal, stainless steel) | Old lead sentence (its content is now in the list) |
 | cemetery-accessories | Old lead, 4 cards (crosses marble/wood, flower structures, candle holders, marble accessories), why-us (4), closing sentence, contact | Client text on top | - |
 | coffins (3 pages) | Old general text + consultation/delivery line (overview) | Client sections A/B on the type pages | Old "Georgian, Italian and Ukrainian" block: Italian is not a category; Georgian materials "beech, chestnut, oak, walnut, pine" superseded by the client's material list (no oak); Ukrainian "pine only" contradicted by "walnut, chestnut, premium mixed" |
 | home | Old service cards for the restored pages are back (cards come from the menu) | Coffin buttons -> type pages | - |
@@ -317,7 +317,7 @@ Fix: `redirectRoutes(lang)` builds absolute, language-prefixed targets; `pageHre
 
 ### 9.8 Not restored / open
 
-- **Grave-stone and inscription materials:** old lists that conflict with the client's new lists were dropped (Kutaisi granite, basalt, gabbro/labrador gravestones; brass letters). Client confirmation recommended.
+- ~~Grave-stone and inscription materials~~ - resolved: the client confirmed the old materials; restored (see §9.5).
 - **Ukrainian coffins:** still no models, prices or photos (page shows the placeholder hero and the "coming soon" block).
 - **Coffin photos:** which existing photos (`kuboebi*.webp`) show Georgian coffins is assumed, not confirmed; `kuboebi-2.webp` is used for the Georgian page.
 - `transport.webp` (used in Revision 1's hearse paragraph) is no longer shown on any page; the file is kept.

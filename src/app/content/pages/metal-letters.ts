@@ -6,7 +6,7 @@ export const METAL_LETTERS: LocalizedPage = {
     seo: {
       title: 'საფლავის წარწერები - ალუმინის, ლითონის, უჟანგავი ფოლადის | რიტუალ სერვისი',
       description: 'საფლავის ქვაზე დასამონტაჟებელი ალუმინის, ლითონის და უჟანგავი ფოლადის წარწერები.',
-      keywords: 'საფლავის წარწერები, წარწერები, ლითონის ასოები, ლითონის წარწერები, ალუმინის წარწერები, უჟანგავი ფოლადის წარწერები, ნერჟავეიკა, ლითონის ასოებით წარწერა, litonis asoebi, litonis warwerebi',
+      keywords: 'საფლავის წარწერები, წარწერები, ლითონის ასოები, ლითონის წარწერები, ალუმინის წარწერები, უჟანგავი ფოლადის წარწერები, ლატუნის წარწერები, ნერჟავეიკა, ლითონის ასოებით წარწერა, litonis asoebi, litonis warwerebi',
     },
     hero: {
       h1: 'საფლავის ქვაზე დასამონტაჟებელი წარწერები',
@@ -16,7 +16,7 @@ export const METAL_LETTERS: LocalizedPage = {
     blocks: [
       { type: 'p', text: 'გთავაზობთ საფლავის ქვაზე დასამონტაჟებელ წარწერებს სხვადასხვა მასალისგან, ხარისხიანი დამუშავებითა და დიზაინის ფართო არჩევანით.' },
       { type: 'h2', text: 'წარწერების სახეობები' },
-      { type: 'list', items: ['ალუმინის წარწერები', 'ლითონის წარწერები', 'უჟანგავი ფოლადის (ნერჟავეიკის) წარწერები'] },
+      { type: 'list', items: ['ალუმინის წარწერები', 'ლითონის წარწერები', 'უჟანგავი ფოლადის (ნერჟავეიკის) წარწერები', 'ლატუნის წარწერები'] },
       { type: 'p', text: 'წარწერას შეარჩევთ საფლავის ქვის დიზაინისა და თქვენი ინდივიდუალური მოთხოვნების გათვალისწინებით.' },
       { type: 'h2', text: 'წარწერის დიზაინი' },
       {
@@ -42,7 +42,7 @@ export const METAL_LETTERS: LocalizedPage = {
     seo: {
       title: 'Grave Inscriptions - Aluminium, Metal, Stainless Steel | Ritual Service',
       description: 'Inscriptions in aluminium, metal and stainless steel for mounting on gravestones.',
-      keywords: 'grave inscriptions, gravestone inscriptions, metal letters, metal inscriptions, aluminium letters, stainless steel letters, headstone lettering',
+      keywords: 'grave inscriptions, gravestone inscriptions, metal letters, metal inscriptions, aluminium letters, stainless steel letters, brass letters, headstone lettering',
     },
     hero: {
       h1: 'Inscriptions for Mounting on Gravestones',
@@ -52,7 +52,7 @@ export const METAL_LETTERS: LocalizedPage = {
     blocks: [
       { type: 'p', text: 'We offer inscriptions for mounting on gravestones in different materials, with quality finishing and a wide choice of designs.' },
       { type: 'h2', text: 'Types of inscriptions' },
-      { type: 'list', items: ['Aluminium inscriptions', 'Metal inscriptions', 'Stainless steel inscriptions'] },
+      { type: 'list', items: ['Aluminium inscriptions', 'Metal inscriptions', 'Stainless steel inscriptions', 'Brass inscriptions'] },
       { type: 'p', text: 'You choose the inscription to suit the design of the gravestone and your individual requirements.' },
       { type: 'h2', text: 'Inscription design' },
       {
@@ -78,7 +78,7 @@ export const METAL_LETTERS: LocalizedPage = {
     seo: {
       title: 'Надписи на надгробие - алюминий, металл, нержавеющая сталь | Ритуал Сервис',
       description: 'Надписи из алюминия, металла и нержавеющей стали для установки на надгробный камень.',
-      keywords: 'надписи на надгробие, надписи на памятник, металлические буквы, металлические надписи, алюминиевые буквы, буквы из нержавейки, надписи металлическими буквами',
+      keywords: 'надписи на надгробие, надписи на памятник, металлические буквы, металлические надписи, алюминиевые буквы, буквы из нержавейки, латунные буквы, надписи металлическими буквами',
     },
     hero: {
       h1: 'Надписи для установки на надгробный камень',
@@ -88,7 +88,7 @@ export const METAL_LETTERS: LocalizedPage = {
     blocks: [
       { type: 'p', text: 'Мы предлагаем надписи для установки на надгробный камень из разных материалов, с качественной обработкой и широким выбором дизайна.' },
       { type: 'h2', text: 'Виды надписей' },
-      { type: 'list', items: ['Алюминиевые надписи', 'Металлические надписи', 'Надписи из нержавеющей стали (нержавейки)'] },
+      { type: 'list', items: ['Алюминиевые надписи', 'Металлические надписи', 'Надписи из нержавеющей стали (нержавейки)', 'Латунные надписи'] },
       { type: 'p', text: 'Надпись подбирается с учетом дизайна надгробного камня и ваших индивидуальных пожеланий.' },
       { type: 'h2', text: 'Дизайн надписи' },
       {
