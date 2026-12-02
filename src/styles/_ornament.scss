@@ -1,0 +1,58 @@
+// The Georgian ornament (chukurtma) - the site's identity element.
+//
+// Two existing raster assets carry the motif, both with an alpha channel:
+//   /images/orn1.webp  512x100  dense carved band (was the header background)
+//   /images/orn2.webp  500x46   thin linear flourish (was a section divider)
+// They are used as CSS masks, so every variant can paint them in its own
+// colour (`--rs-ornament`) instead of the fixed grey-brown of the files.
+
+@mixin orn-mask($file: 'orn2', $size: contain, $repeat: no-repeat, $position: center) {
+  -webkit-mask-image: url('/images/#{$file}.webp');
+  mask-image: url('/images/#{$file}.webp');
+  -webkit-mask-size: $size;
+  mask-size: $size;
+  -webkit-mask-repeat: $repeat;
+  mask-repeat: $repeat;
+  -webkit-mask-position: $position;
+  mask-position: $position;
+}
+
+// Thin flourish divider (orn2). Use on ::before/::after or an empty element.
+@mixin orn-divider($width: 180px, $height: 17px, $color: var(--rs-ornament)) {
+  content: '';
+  display: block;
+  width: $width;
+  max-width: 100%;
+  height: $height;
+  background: $color;
+  opacity: var(--rs-ornament-opacity);
+  @include orn-mask('orn2');
+}
+
+// Repeating carved band (orn1), e.g. a strip under the header or a frame edge.
+@mixin orn-band($height: 22px, $tile: 113px, $color: var(--rs-ornament)) {
+  content: '';
+  display: block;
+  height: $height;
+  background: $color;
+  @include orn-mask('orn1', $tile $height, repeat-x, center);
+}
+
+// Full-surface texture (orn1 tiled), for a dark band behind text.
+@mixin orn-texture($tile-w: 300px, $tile-h: 59px, $color: var(--rs-ornament), $opacity: var(--rs-ornament-texture-opacity)) {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: $color;
+  opacity: $opacity;
+  @include orn-mask('orn1', $tile-w $tile-h, repeat, 0 0);
+}
+
+// Decorative ornament elements placed in templates (always aria-hidden, no
+// text). Hidden by default; each variant decides which ones to show.
+.rs-orn {
+  display: none;
+  @include orn-divider();
+  margin-inline: auto;
+}

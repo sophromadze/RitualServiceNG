@@ -5,7 +5,7 @@ import { filter, Subscription } from 'rxjs';
 import { LanguageService } from '../services/language.service';
 import { LanguageSelectorComponent } from '../shared/components/language-selector/language-selector.component';
 import { BreadcrumbComponent } from '../shared/components/breadcrumb/breadcrumb.component';
-import { Lang, pageHref, parseUrl } from '../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref, parseUrl } from '../shared/site';
 import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, isNavChild, navItems, pageById, pageByPath } from '../data/site-structure';
 
 interface NavEntry {
@@ -27,7 +27,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
   @Input() currentLanguage: string = 'ka';
   @Output() languageChange = new EventEmitter<string>();
 
+  readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   isMenuOpen = false;
+  /** Home page: the breadcrumb bar is hidden (the hero replaces it). */
+  isHome = false;
   /** open desktop dropdown */
   openDropdown: DropdownSection | null = null;
   /** open mobile group */
@@ -50,6 +53,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    this.isHome = parseUrl(this.router.url).path === '';
     if (isPlatformBrowser(this.platformId)) {
       this.outsideClick = (event: Event) => {
         const target = event.target as HTMLElement;
@@ -63,6 +67,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.routeSubscription = this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
+      this.isHome = parseUrl(this.router.url).path === '';
       this.openDropdown = null;
       this.isMenuOpen = false;
       this.openMobile = null;

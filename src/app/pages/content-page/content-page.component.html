@@ -1,3 +1,44 @@
+<!-- Compact page header (inner pages never get a big hero) -->
+<section class="rs-hero rs-hero--compact" [class.rs-hero--no-media]="productFirst">
+  <div class="rs-hero__inner">
+    <div class="rs-hero__text">
+      <p class="rs-hero__eyebrow">{{ t('home.funeral_bureau') }}</p>
+      <h1 class="rs-hero__title">{{ f(content.hero.h1) }}</h1>
+      <span class="rs-orn rs-hero__orn" aria-hidden="true"></span>
+      @if (content.hero.subtitle) {
+        <p class="rs-hero__subtitle">{{ f(content.hero.subtitle) }}</p>
+      }
+      @if (lead) {
+        <p class="rs-hero__lead">{{ f(lead) }}</p>
+      }
+      @if (!productFirst) {
+        <div class="rs-hero__cta">
+          <a class="rs-btn rs-btn--gold" [attr.href]="phone.tel">
+            <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> {{ phone.display }}
+          </a>
+        </div>
+      }
+    </div>
+    @if (!productFirst) {
+      <div class="rs-hero__media">
+        @if (content.hero.image; as src) {
+          <picture>
+            @if (img.srcset(src, 'avif'); as avif) {
+              <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.heroColumn">
+              <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.heroColumn">
+            }
+            <img [src]="src" [alt]="f(content.hero.imageAlt)"
+                 [attr.width]="img.width(src) || 1200" [attr.height]="img.height(src) || 800"
+                 fetchpriority="high" loading="eager" decoding="async">
+          </picture>
+        } @else {
+          <app-media-placeholder [lang]="lang"></app-media-placeholder>
+        }
+      </div>
+    }
+  </div>
+</section>
+
 @if (coffinTabs.length) {
   <!-- Coffin pages: tabs are plain links to prerendered pages (crawlable). -->
   <nav class="rs-tabs" [attr.aria-label]="label(coffinTabs[0].page)">
@@ -10,44 +51,8 @@
   </nav>
 }
 
-<!-- Hero -->
-<section class="rs-hero">
-  <div class="rs-hero__inner">
-    <div class="rs-hero__text">
-      <p class="rs-hero__eyebrow">{{ t('home.funeral_bureau') }}</p>
-      <h1 class="rs-hero__title">{{ f(content.hero.h1) }}</h1>
-      @if (content.hero.subtitle) {
-        <p class="rs-hero__subtitle">{{ f(content.hero.subtitle) }}</p>
-      }
-      @if (lead) {
-        <p class="rs-hero__lead">{{ f(lead) }}</p>
-      }
-      <div class="rs-hero__cta">
-        <a class="rs-btn rs-btn--gold" [attr.href]="phone.tel">
-          <i class="fa-solid fa-phone-volume" aria-hidden="true"></i> {{ phone.display }}
-        </a>
-      </div>
-    </div>
-    <div class="rs-hero__media">
-      @if (content.hero.image; as src) {
-        <picture>
-          @if (img.srcset(src, 'avif'); as avif) {
-            <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.heroColumn">
-            <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.heroColumn">
-          }
-          <img [src]="src" [alt]="f(content.hero.imageAlt)"
-               [attr.width]="img.width(src) || 1200" [attr.height]="img.height(src) || 800"
-               fetchpriority="high" loading="eager" decoding="async">
-        </picture>
-      } @else {
-        <app-media-placeholder [lang]="lang" [dark]="true"></app-media-placeholder>
-      }
-    </div>
-  </div>
-</section>
-
 <!-- Content blocks -->
-<section class="rs-section rs-page-body">
+<section class="rs-section rs-page-body" [class.rs-page-body--product]="productFirst">
   <div class="rs-container rs-content">
     <ng-container *ngTemplateOutlet="blocksTpl; context: { $implicit: body }"></ng-container>
   </div>
@@ -156,7 +161,7 @@
         </picture>
       }
       @case ('catalog') {
-        <app-coffin-catalog [group]="b.group" [title]="b.title" [lang]="lang"></app-coffin-catalog>
+        <app-coffin-catalog [group]="b.group" [title]="b.title" [lang]="lang" [collapsible]="!productFirst"></app-coffin-catalog>
       }
       @case ('locations') {
         <app-hall-locations [lang]="lang"></app-hall-locations>

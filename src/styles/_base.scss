@@ -1,0 +1,223 @@
+// Base element styles, layout helpers and buttons - all driven by tokens.
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--rs-bg);
+}
+
+body {
+  font-family: var(--rs-font-body);
+  font-size: var(--rs-body-size);
+  line-height: var(--rs-body-line);
+  color: var(--rs-text);
+  background: var(--rs-bg);
+  overflow-x: hidden;
+  padding-top: var(--rs-header-h);
+  -webkit-font-smoothing: antialiased;
+}
+
+// room for the sticky call bar on phones
+@media (max-width: 802px) {
+  body { padding-bottom: var(--rs-callbar-h); }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--rs-font-heading);
+  font-weight: var(--rs-heading-weight);
+  font-stretch: var(--rs-heading-stretch);
+  line-height: var(--rs-heading-line);
+  letter-spacing: var(--rs-heading-tracking);
+  text-transform: var(--rs-heading-transform);
+  color: var(--rs-heading);
+  margin: 0 0 0.6em;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--rs-h1); }
+h2 { font-size: var(--rs-h2); }
+h3 { font-size: var(--rs-h3); }
+h4 { font-size: 1.05rem; }
+h5, h6 { font-size: 1rem; }
+
+p {
+  margin: 0 0 1em;
+  color: inherit;
+}
+
+a {
+  color: var(--rs-link);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover { color: var(--rs-link-hover); }
+}
+
+ul, ol { list-style: none; }
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+strong { font-weight: 600; }
+
+:focus-visible {
+  outline: 2px solid var(--rs-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--rs-accent);
+  color: var(--rs-on-accent);
+}
+
+// Motion: only slow, subtle fades; nothing at all with reduced motion.
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// ---- layout ------------------------------------------------------------------
+.container,
+.rs-container {
+  max-width: var(--rs-container);
+  margin: 0 auto;
+  padding: 0 var(--rs-gutter);
+}
+
+.rs-section { padding: var(--rs-section-y) 0; }
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content { flex: 1; }
+
+// small label above a heading
+.rs-eyebrow {
+  display: block;
+  font-family: var(--rs-font-ui);
+  font-size: var(--rs-eyebrow-size);
+  font-weight: 600;
+  letter-spacing: var(--rs-eyebrow-tracking);
+  text-transform: var(--rs-eyebrow-transform);
+  color: var(--rs-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+// ---- buttons ---------------------------------------------------------------------
+%rs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: var(--rs-btn-radius);
+  border: 1px solid transparent;
+  font-family: var(--rs-font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+
+  @media (max-width: 480px) { padding: 12px 20px; }
+}
+
+%rs-btn-solid {
+  background: var(--rs-accent);
+  color: var(--rs-on-accent);
+  border-color: var(--rs-accent);
+
+  &:hover { background: var(--rs-accent-hover); border-color: var(--rs-accent-hover); color: var(--rs-on-accent); }
+}
+
+%rs-btn-outline {
+  background: transparent;
+  color: var(--rs-accent);
+  border-color: currentColor;
+
+  &:hover { background: var(--rs-accent); border-color: var(--rs-accent); color: var(--rs-on-accent); }
+}
+
+.rs-btn { @extend %rs-btn; }
+.rs-btn--primary,
+.rs-btn--gold { @extend %rs-btn-solid; }
+.rs-btn--outline { @extend %rs-btn-outline; }
+
+// light outline for dark backgrounds
+.rs-btn--outline-gold {
+  background: transparent;
+  color: var(--rs-hero-text);
+  border-color: currentColor;
+
+  &:hover { background: var(--rs-hero-text); color: var(--rs-hero-bg); }
+}
+
+// Pre-redesign button classes (home, 404, CTA) - same look as rs-btn.
+.btn { @extend %rs-btn; }
+.btn-primary,
+.btn-accent { @extend %rs-btn-solid; }
+.btn-secondary,
+.btn-outline { @extend %rs-btn-outline; }
+
+.phone-link {
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+// ---- legacy utilities (still referenced by about / locations) -------------------
+.grid { display: grid; gap: 24px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+}

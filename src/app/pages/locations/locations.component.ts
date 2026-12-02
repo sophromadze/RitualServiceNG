@@ -170,7 +170,9 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       await new Promise(resolve => setTimeout(resolve, 500));
       let locationItems = document.querySelectorAll('.location-list .location-item');
       
-      const pinColors = ["#5184ed", "#d14646", "#35b34a"];
+      // Same colours as the branch list (CSS tokens --rs-branch-1..3 of the active design).
+      const rootStyle = getComputedStyle(document.documentElement);
+      const pinColors = [1, 2, 3].map((n) => rootStyle.getPropertyValue(`--rs-branch-${n}`).trim() || '#6b5a3a');
       
       for (let i = 0; i < locationItems.length; i++) {
         const item = locationItems[i] as HTMLElement;

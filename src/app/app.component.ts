@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID, isDevMode } from '@angular/core';
 import { CommonModule, ViewportScroller, isPlatformBrowser } from '@angular/common';
 import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -10,17 +10,20 @@ import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { FloatingActionButtonsComponent } from './shared/components/floating-action-buttons/floating-action-buttons.component';
 import { ScrollToTopComponent } from './shared/components/scroll-to-top/scroll-to-top.component';
+import { DesignSwitcherComponent } from './shared/components/design-switcher/design-switcher.component';
 import { Lang, localizedPath, parseUrl } from './shared/site';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, HeaderComponent, FooterComponent, FloatingActionButtonsComponent, ScrollToTopComponent],
+  imports: [CommonModule, RouterOutlet, HeaderComponent, FooterComponent, FloatingActionButtonsComponent, ScrollToTopComponent, DesignSwitcherComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit, OnDestroy {
   currentLanguage: string;
+  /** Design proposal switcher - dev builds only (`?design=1..5`). */
+  readonly devMode = isDevMode();
   private subscriptions = new Subscription();
   private readonly isBrowser: boolean;
 

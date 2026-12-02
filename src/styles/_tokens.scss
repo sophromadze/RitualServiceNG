@@ -1,0 +1,159 @@
+// Design tokens shared by every variant.
+//
+// Base values below are a neutral light theme. Each design proposal overrides
+// them in `designs/_dN-*.scss` under `html[data-design="N"]`. Components use
+// ONLY these custom properties (no hardcoded colours), so a variant is mostly
+// a token block plus a few layout overrides.
+
+:root {
+  // ---- palette ------------------------------------------------------------
+  --rs-bg: #ffffff;
+  --rs-surface: #ffffff;
+  --rs-surface-2: #f5f4f1;        // alternate section background
+  --rs-surface-3: #ebe9e4;        // chips, subtle fills
+  --rs-text: #2d2b28;
+  --rs-text-muted: #5f5b55;
+  --rs-heading: #1d1b19;
+  --rs-accent: #6b5a3a;
+  --rs-accent-hover: #54462d;
+  --rs-on-accent: #ffffff;
+  --rs-link: var(--rs-accent);
+  --rs-link-hover: var(--rs-accent-hover);
+  --rs-border: #e2dfd9;
+  --rs-border-strong: #c8c3ba;
+  --rs-focus: #b08d57;
+  --rs-price: var(--rs-heading);
+  // branch colours (locations list + map pins): muted, distinguishable
+  --rs-branch-1: #4f6d8f;
+  --rs-branch-2: #8f4f4f;
+  --rs-branch-3: #5b7a5a;
+
+  // chrome
+  --rs-header-bg: #ffffff;
+  --rs-header-text: var(--rs-heading);
+  --rs-header-muted: var(--rs-text-muted);
+  --rs-header-border: var(--rs-border);
+  --rs-header-row2-bg: transparent;
+  --rs-nav-active: var(--rs-accent);
+  --rs-menu-bg: var(--rs-surface);
+  --rs-menu-text: var(--rs-text);
+  --rs-menu-muted: var(--rs-text-muted);
+  --rs-menu-hover: var(--rs-surface-2);
+  --rs-crumb-bg: transparent;
+  --rs-crumb-text: var(--rs-text-muted);
+  --rs-footer-bg: #1f1e1c;
+  --rs-footer-text: #d9d5ce;
+  --rs-footer-muted: #a9a49b;
+  --rs-footer-heading: #ffffff;
+  --rs-footer-border: rgba(255, 255, 255, 0.12);
+  --rs-hero-bg: #1f1e1c;            // home hero fallback colour
+  --rs-hero-text: #ffffff;
+  --rs-hero-muted: rgba(255, 255, 255, 0.82);
+  --rs-hero-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6));
+  --rs-head-bg: var(--rs-surface-2);   // compact inner-page header
+  --rs-head-text: var(--rs-heading);
+  --rs-head-muted: var(--rs-text-muted);
+  --rs-callbar-bg: var(--rs-accent);
+  --rs-callbar-text: var(--rs-on-accent);
+  --rs-cta-bg: var(--rs-surface-2);
+  --rs-cta-text: var(--rs-text);
+
+  // the Georgian ornament (chukurtma): colour + strength, see _ornament.scss
+  --rs-ornament: #8a7a5c;
+  --rs-ornament-opacity: 1;
+  --rs-ornament-texture-opacity: 0.08;
+
+  // ---- type ---------------------------------------------------------------
+  --rs-font-body: 'Noto Sans Georgian', 'Noto Sans RS', 'Segoe UI', system-ui, sans-serif;
+  --rs-font-heading: var(--rs-font-body);
+  --rs-font-display: var(--rs-font-heading);
+  --rs-font-ui: var(--rs-font-body);
+  --rs-font-brand: 'Courgette', serif;
+  --rs-body-size: 1.0625rem;      // 17px
+  --rs-body-line: 1.75;
+  --rs-heading-weight: 600;
+  --rs-heading-line: 1.3;
+  --rs-heading-transform: none;
+  --rs-heading-tracking: 0;
+  --rs-heading-stretch: 100%;
+  --rs-h1: clamp(1.6rem, 1.15rem + 1.6vw, 2.4rem);
+  --rs-h2: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+  --rs-h3: 1.2rem;
+  --rs-display: clamp(2rem, 1.2rem + 3vw, 3.4rem);   // home hero title
+  --rs-eyebrow-size: 0.8125rem;
+  --rs-eyebrow-tracking: 0.08em;
+  --rs-eyebrow-transform: uppercase;
+  --rs-measure: 70ch;             // ~60-80 characters per line
+
+  // ---- shape ----------------------------------------------------------------
+  --rs-radius-sm: 4px;
+  --rs-radius-md: 8px;
+  --rs-radius-lg: 12px;
+  --rs-btn-radius: var(--rs-radius-sm);
+  --rs-card-radius: var(--rs-radius-md);
+  --rs-card-border: 1px solid var(--rs-border);
+  --rs-card-shadow: none;
+  --rs-card-shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.08);
+  --rs-media-radius: var(--rs-card-radius);
+  --rs-media-filter: none;        // e.g. grayscale for the editorial variant
+
+  // ---- layout ---------------------------------------------------------------
+  --rs-container: 1200px;
+  --rs-container-wide: 1280px;
+  // Variants set the -lg / -sm sources (html[data-design] outranks :root,
+  // so a variant must never set the derived value directly).
+  --rs-gutter-lg: 24px;
+  --rs-gutter-sm: 16px;
+  --rs-section-y-lg: 72px;
+  --rs-section-y-sm: 48px;
+  --rs-gutter: var(--rs-gutter-lg);
+  --rs-section-y: var(--rs-section-y-lg);
+  --rs-hdr-row1: 64px;            // desktop header: row 1 (brand, phone, language)
+  --rs-hdr-row2: 48px;            // desktop header: row 2 (navigation)
+  --rs-header-h: calc(var(--rs-hdr-row1) + var(--rs-hdr-row2));
+  --rs-header-h-mobile: 60px;
+  --rs-callbar-h: 56px;
+
+  // ---- spacing (kept from the previous token set) ----------------------------
+  --rs-space-1: 4px;
+  --rs-space-2: 8px;
+  --rs-space-3: 16px;
+  --rs-space-4: 24px;
+  --rs-space-5: 40px;
+  --rs-space-6: 60px;
+  --rs-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --rs-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --rs-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.14);
+
+  // ---- legacy names (pre-redesign components still read these) --------------
+  --rs-color-primary: var(--rs-accent);
+  --rs-color-primary-dark: var(--rs-accent-hover);
+  --rs-color-accent: var(--rs-accent);
+  --rs-color-accent-dark: var(--rs-accent-hover);
+  --rs-color-gold: var(--rs-accent);
+  --rs-color-gold-light: var(--rs-accent-hover);
+  --rs-color-brown: var(--rs-accent);
+  --rs-color-header-bg: var(--rs-header-bg);
+  --rs-color-hero-bg: var(--rs-hero-bg);
+  --rs-color-text: var(--rs-text);
+  --rs-color-text-strong: var(--rs-heading);
+  --rs-color-text-muted: var(--rs-text-muted);
+  --rs-color-text-on-dark: var(--rs-hero-text);
+  --rs-color-white: #ffffff;
+  --rs-color-surface: var(--rs-surface);
+  --rs-color-surface-alt: var(--rs-surface-2);
+  --rs-color-surface-alt-2: var(--rs-surface-3);
+  --rs-color-border: var(--rs-border);
+  --rs-color-overlay: rgba(0, 0, 0, 0.5);
+  --rs-color-overlay-strong: rgba(0, 0, 0, 0.92);
+  --rs-color-danger: #b3261e;
+}
+
+// Desktop nav lives in row 2; below the hamburger breakpoint there is one row.
+@media (max-width: 802px) {
+  :root {
+    --rs-header-h: var(--rs-header-h-mobile);
+    --rs-gutter: var(--rs-gutter-sm);
+    --rs-section-y: var(--rs-section-y-sm);
+  }
+}

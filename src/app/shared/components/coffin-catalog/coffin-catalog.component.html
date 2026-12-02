@@ -1,12 +1,14 @@
 <div class="rs-catalog" [class.rs-catalog--open]="open">
   @if (models.length) {
     <div class="rs-catalog__head">
-      <h3 class="rs-catalog__title">{{ f(title) }}</h3>
+      <h2 class="rs-catalog__title">{{ f(title) }}</h2>
+      @if (collapsible) {
       <button type="button" class="rs-btn rs-btn--primary rs-catalog__toggle"
               [attr.aria-expanded]="open" [attr.aria-controls]="listId" (click)="toggle()">
         {{ open ? t('catalog.close') : t('catalog.open') }}
         <i class="fa-solid fa-chevron-down rs-catalog__chevron" aria-hidden="true"></i>
       </button>
+      }
     </div>
 
     @if (devMode && missingPrices) {
@@ -64,7 +66,7 @@
     </div>
   } @else {
     <!-- "Prices to be added": deliberately conspicuous -->
-    <h3 class="rs-catalog__title">{{ f(title) }}</h3>
+    <h2 class="rs-catalog__title">{{ f(title) }}</h2>
     <div class="rs-catalog__soon" [id]="listId">
       @if (devMode) {
         <p class="rs-catalog__dev">⚠ TODO: ფასები</p>

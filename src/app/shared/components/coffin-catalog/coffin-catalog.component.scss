@@ -1,31 +1,28 @@
-:host { display: block; margin: var(--rs-space-4) 0; }
+// Coffin catalog - base layout (tokens only). On the coffin type pages it is
+// open by default (no toggle); the collapse wrapper stays in the markup.
+
+:host { display: block; margin: 0 0 var(--rs-space-5); }
 
 .rs-catalog {
-  background: var(--rs-color-surface);
-  border-radius: var(--rs-radius-lg);
-  box-shadow: var(--rs-shadow-md);
-  padding: var(--rs-space-4);
-
-  @media (max-width: 600px) { padding: var(--rs-space-3); }
-
   &__head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--rs-space-3);
+    margin-bottom: var(--rs-space-3);
   }
 
   &__title {
-    font-size: 1.35rem;
     margin: 0;
-    color: var(--rs-color-text-strong);
+    font-size: var(--rs-h3);
+    color: var(--rs-heading);
   }
 
   &__chevron { transition: transform 0.25s ease; }
   &--open &__chevron { transform: rotate(180deg); }
 
-  // Collapsed = 0fr, still in the DOM.
+  // Collapsed = 0fr, still in the DOM (SEO: every model + price in the HTML).
   &__collapse {
     display: grid;
     grid-template-rows: 0fr;
@@ -37,133 +34,162 @@
     overflow: hidden;
     min-height: 0;
   }
-  &--open &__inner { padding-top: var(--rs-space-4); }
 
   &__tools {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--rs-space-2);
-    margin-bottom: var(--rs-space-3);
+    align-items: center;
+    gap: 10px 24px;
+    margin-bottom: var(--rs-space-4);
   }
 
-  &__chips, &__sort {
+  &__chips,
+  &__sort {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--rs-space-2);
+    gap: 8px;
   }
 
   &__grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--rs-space-3);
+    gap: var(--rs-space-4);
 
     @media (max-width: 1100px) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    @media (max-width: 800px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    @media (max-width: 600px) { gap: var(--rs-space-2); }
-    @media (max-width: 300px) { grid-template-columns: 1fr; }
+    @media (max-width: 820px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rs-space-3); }
   }
 
   &__dev {
     display: inline-block;
-    margin: var(--rs-space-2) 0;
-    padding: 2px 10px;
-    border-radius: var(--rs-radius-sm);
+    margin: 0 0 var(--rs-space-3);
+    padding: 4px 10px;
     background: var(--rs-color-danger);
-    color: var(--rs-color-white);
+    color: #fff;
+    font-size: 0.85rem;
     font-weight: 700;
+    border-radius: var(--rs-radius-sm);
   }
 
+  // "models and prices coming soon" - deliberately conspicuous, calm
   &__soon {
     margin-top: var(--rs-space-3);
     padding: var(--rs-space-5) var(--rs-space-4);
-    border: 3px dashed var(--rs-color-gold);
-    border-radius: var(--rs-radius-lg);
-    background: var(--rs-color-surface-alt);
+    border: 1px dashed var(--rs-accent);
+    border-radius: var(--rs-card-radius);
+    background: var(--rs-surface);
     text-align: center;
   }
 
-  &__soon-icon { font-size: 2.4rem; color: var(--rs-color-brown); margin-bottom: var(--rs-space-2); }
-  &__soon-title { font-size: 1.3rem; font-weight: 700; color: var(--rs-color-text-strong); margin-bottom: var(--rs-space-2); }
-  &__soon-text { color: var(--rs-color-text); margin-bottom: var(--rs-space-3); }
+  &__soon-icon { font-size: 2rem; color: var(--rs-accent); margin-bottom: var(--rs-space-3); }
+  &__soon-title { font-size: 1.2rem; font-weight: 600; color: var(--rs-heading); margin-bottom: var(--rs-space-2); }
+  &__soon-text { color: var(--rs-text); margin-bottom: var(--rs-space-4); }
+}
+
+// Phones: filter + sort as one scrollable line each, so the grid starts high.
+@media (max-width: 600px) {
+  .rs-catalog__tools { gap: 8px; margin-bottom: var(--rs-space-3); }
+
+  .rs-catalog__chips,
+  .rs-catalog__sort {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: calc(100% + 2 * var(--rs-gutter));
+    margin: 0 calc(-1 * var(--rs-gutter));
+    padding: 2px var(--rs-gutter);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .rs-chip { flex: none; }
 }
 
 .rs-chip {
-  min-height: 38px;
+  min-height: 36px;
   padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--rs-color-border);
-  background: var(--rs-color-surface-alt);
-  color: var(--rs-color-text);
-  font: inherit;
-  font-size: 0.95rem;
+  border: 1px solid var(--rs-border);
+  border-radius: var(--rs-btn-radius);
+  background: var(--rs-surface);
+  color: var(--rs-text);
+  font-family: var(--rs-font-ui);
+  font-size: 0.9rem;
+  white-space: nowrap;
   cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+  &:hover { border-color: var(--rs-accent); }
 
   &.is-active {
-    background: var(--rs-color-primary);
-    border-color: var(--rs-color-primary);
-    color: var(--rs-color-white);
+    background: var(--rs-accent);
+    border-color: var(--rs-accent);
+    color: var(--rs-on-accent);
   }
 }
 
 .rs-coffin {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--rs-color-border);
-  border-radius: var(--rs-radius-md);
+  background: var(--rs-surface);
+  border: var(--rs-card-border);
+  border-radius: var(--rs-card-radius);
+  box-shadow: var(--rs-card-shadow);
   overflow: hidden;
-  background: var(--rs-color-surface);
 
   &__media {
     aspect-ratio: 4 / 3;
-    border-radius: 0;
+    background: var(--rs-surface-2);
   }
 
   &__body {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 12px;
-    flex: 1;
-
-    @media (max-width: 600px) { padding: 8px; }
+    padding: 16px 18px 18px;
   }
 
   &__model {
     margin: 0;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--rs-color-accent);
+    font-family: var(--rs-font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rs-text-muted);
   }
 
-  &__name { margin: 0; font-size: 1.05rem; color: var(--rs-color-text-strong); }
-  &__material { margin: 0; font-size: 0.9rem; color: var(--rs-color-text-muted); }
+  &__name { margin: 0; font-size: 1.05rem; line-height: 1.35; color: var(--rs-heading); }
+  &__material { margin: 0; font-size: 0.9rem; color: var(--rs-text-muted); }
 
   &__price {
-    margin: 6px 0 10px;
+    margin: 10px 0 14px;
+    font-family: var(--rs-font-ui);
     font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--rs-color-primary);
+    font-weight: 600;
+    color: var(--rs-price);
 
     &--tbc {
       align-self: flex-start;
-      font-size: 0.9rem;
       padding: 2px 10px;
-      border: 2px dashed var(--rs-color-gold);
-      border-radius: var(--rs-radius-sm);
-      color: var(--rs-color-brown);
+      border: 1px dashed var(--rs-accent);
+      border-radius: var(--rs-btn-radius);
+      font-size: 0.9rem;
+      color: var(--rs-text-muted);
     }
   }
 
   &__call {
     margin-top: auto;
-    padding: 8px 12px;
+    min-height: 42px;
+    padding: 8px 16px;
     font-size: 0.95rem;
-
-    @media (max-width: 600px) { padding: 6px 8px; font-size: 0.85rem; }
   }
+}
+
+@media (max-width: 480px) {
+  .rs-coffin__body { padding: 12px; }
+  .rs-coffin__name { font-size: 0.95rem; }
+  .rs-coffin__price { font-size: 1.1rem; margin: 6px 0 10px; }
+  .rs-coffin__call { padding: 8px 10px; font-size: 0.875rem; gap: 6px; }
 }

@@ -31,6 +31,8 @@ export class CoffinCatalogComponent implements OnChanges {
   @Input({ required: true }) group!: CoffinGroupId;
   @Input() title = '';
   @Input() lang: Lang = 'ka';
+  /** false = always open, no toggle button (the coffin type pages). */
+  @Input() collapsible = true;
 
   readonly tel = `tel:${SITE.contact.phone.tel}`;
   readonly devMode = isDevMode();
@@ -47,6 +49,7 @@ export class CoffinCatalogComponent implements OnChanges {
   }
 
   ngOnChanges(): void {
+    if (!this.collapsible) this.open = true;
     this.models = coffinsOf(this.group);
     // chips only for materials that exist in the data
     this.materials = [...new Set(this.models.map((c) => c.material))];

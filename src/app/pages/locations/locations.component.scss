@@ -31,17 +31,17 @@
 }
 
 .mapDesc {
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  background: var(--rs-surface);
   padding: 2rem;
   border-radius: 15px;
-  border-left: 5px solid #5184ed;
+  border-left: 5px solid var(--rs-branch-1);
   position: relative;
   overflow: hidden;
 
   @media (max-width: 768px) {
     padding: 1rem;
     border-radius: 10px;
-    border-left: 3px solid #5184ed;
+    border-left: 3px solid var(--rs-branch-1);
   }
 
   .desc-header {
@@ -57,7 +57,7 @@
     
     i {
       font-size: 2rem;
-      color: #5184ed;
+      color: var(--rs-branch-1);
 
       @media (max-width: 768px) {
         font-size: 1.5rem;
@@ -67,7 +67,7 @@
     // page H1 (was an h3 - same look)
     h1, h3 {
       margin: 0;
-      color: #2c3e50;
+      color: var(--rs-heading);
       font-size: 1.5rem;
       font-weight: 700;
 
@@ -81,7 +81,7 @@
   p {
     margin: 0 0 1.5rem 0;
     line-height: 1.8;
-    color: #2c3e50;
+    color: var(--rs-heading);
     font-size: 1.1rem;
     font-weight: 400;
     position: relative;
@@ -98,12 +98,12 @@
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    color: #5184ed;
+    color: var(--rs-branch-1);
     text-decoration: none;
     font-weight: 600;
     font-size: 1.1rem;
     padding: 0.8rem 1.2rem;
-    background: linear-gradient(135deg, rgba(81, 132, 237, 0.1), rgba(81, 132, 237, 0.05));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--rs-branch-1) 10%, transparent), color-mix(in srgb, var(--rs-branch-1) 5%, transparent));
     border-radius: 10px;
     position: relative;
     z-index: 1;
@@ -111,9 +111,9 @@
     cursor: pointer;
 
     &:hover {
-      color: #2c5aa0;
-      background: linear-gradient(135deg, rgba(81, 132, 237, 0.15), rgba(81, 132, 237, 0.1));
-      box-shadow: 0 5px 15px rgba(81, 132, 237, 0.2);
+      color: var(--rs-branch-1);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--rs-branch-1) 15%, transparent), color-mix(in srgb, var(--rs-branch-1) 10%, transparent));
+      box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-1) 20%, transparent);
       transform: translateY(-2px);
     }
 
@@ -125,7 +125,7 @@
       
       &:hover {
         transform: none;
-        box-shadow: 0 2px 8px rgba(81, 132, 237, 0.15);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--rs-branch-1) 15%, transparent);
       }
     }
 
@@ -145,13 +145,13 @@
 
 .location-item {
   padding: 0.5rem;
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-  border: 2px solid #e9ecef;
+  background: var(--rs-surface);
+  border: 2px solid var(--rs-surface-3);
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--rs-heading);
   position: relative;
   overflow: hidden;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
@@ -172,15 +172,15 @@
   }
 
   &:hover {
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-color: #5184ed;
-    box-shadow: 0 5px 15px rgba(81, 132, 237, 0.15);
+    background: var(--rs-surface-2);
+    border-color: var(--rs-branch-1);
+    box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-1) 15%, transparent);
   }
 
   @media (max-width: 768px) {
     padding: 1rem;
     border-radius: 8px;
-    border: 1px solid #e9ecef;
+    border: 1px solid var(--rs-surface-3);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     
     // Disable hover effects on mobile
@@ -189,8 +189,8 @@
     }
     
     &:hover {
-      background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-      border-color: #e9ecef;
+      background: var(--rs-surface);
+      border-color: var(--rs-surface-3);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
   }
@@ -235,7 +235,7 @@
   .location-icon {
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, #5184ed, #2c5aa0);
+    background: var(--rs-branch-1);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -285,109 +285,109 @@
 
   // Different colors for each location
   &:nth-child(2) {
-    border-left: 4px solid #5184ed;
+    border-left: 4px solid var(--rs-branch-1);
     
     @media (max-width: 768px) {
-      border-left: 3px solid #5184ed;
+      border-left: 3px solid var(--rs-branch-1);
     }
     
     .location-icon {
-      background: linear-gradient(135deg, #5184ed, #2c5aa0);
-      box-shadow: 0 5px 15px rgba(81, 132, 237, 0.3);
+      background: var(--rs-branch-1);
+      box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-1) 30%, transparent);
 
       @media (max-width: 768px) {
-        box-shadow: 0 2px 8px rgba(81, 132, 237, 0.2);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--rs-branch-1) 20%, transparent);
       }
     }
     
     &:hover {
-      border-color: #5184ed;
-      box-shadow: 0 15px 35px rgba(81, 132, 237, 0.25);
+      border-color: var(--rs-branch-1);
+      box-shadow: 0 15px 35px color-mix(in srgb, var(--rs-branch-1) 25%, transparent);
       
       .location-icon {
-        box-shadow: 0 5px 15px rgba(81, 132, 237, 0.3) !important;
+        box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-1) 30%, transparent) !important;
       }
     }
     
     &.active {
-      background: linear-gradient(135deg, #5184ed 0%, #2c5aa0 100%) !important;
-      border-color: #5184ed;
-      box-shadow: 0 15px 35px rgba(81, 132, 237, 0.4);
+      background: var(--rs-branch-1) !important;
+      border-color: var(--rs-branch-1);
+      box-shadow: 0 15px 35px color-mix(in srgb, var(--rs-branch-1) 40%, transparent);
 
       @media (max-width: 768px) {
-        box-shadow: 0 5px 15px rgba(81, 132, 237, 0.3);
+        box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-1) 30%, transparent);
       }
     }
   }
 
   &:nth-child(3) {
-    border-left: 4px solid #d14646;
+    border-left: 4px solid var(--rs-branch-2);
     
     @media (max-width: 768px) {
-      border-left: 3px solid #d14646;
+      border-left: 3px solid var(--rs-branch-2);
     }
     
     .location-icon {
-      background: linear-gradient(135deg, #d14646, #b71c1c);
-      box-shadow: 0 5px 15px rgba(209, 70, 70, 0.3);
+      background: var(--rs-branch-2);
+      box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-2) 30%, transparent);
 
       @media (max-width: 768px) {
-        box-shadow: 0 2px 8px rgba(209, 70, 70, 0.2);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--rs-branch-2) 20%, transparent);
       }
     }
     
     &:hover {
-      border-color: #d14646;
-      box-shadow: 0 5px 15px rgba(209, 70, 70, 0.15);
+      border-color: var(--rs-branch-2);
+      box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-2) 15%, transparent);
       
       .location-icon {
-        box-shadow: 0 5px 15px rgba(209, 70, 70, 0.3) !important;
+        box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-2) 30%, transparent) !important;
       }
     }
     
     &.active {
-      background: linear-gradient(135deg, #d14646 0%, #b71c1c 100%) !important;
-      border-color: #d14646;
-      box-shadow: 0 15px 35px rgba(209, 70, 70, 0.4);
+      background: var(--rs-branch-2) !important;
+      border-color: var(--rs-branch-2);
+      box-shadow: 0 15px 35px color-mix(in srgb, var(--rs-branch-2) 40%, transparent);
 
       @media (max-width: 768px) {
-        box-shadow: 0 5px 15px rgba(209, 70, 70, 0.3);
+        box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-2) 30%, transparent);
       }
     }
   }
 
   &:nth-child(4) {
-    border-left: 4px solid #35b34a;
+    border-left: 4px solid var(--rs-branch-3);
     
     @media (max-width: 768px) {
-      border-left: 3px solid #35b34a;
+      border-left: 3px solid var(--rs-branch-3);
     }
     
     .location-icon {
-      background: linear-gradient(135deg, #35b34a, #2e7d32);
-      box-shadow: 0 5px 15px rgba(53, 179, 74, 0.3);
+      background: var(--rs-branch-3);
+      box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-3) 30%, transparent);
 
       @media (max-width: 768px) {
-        box-shadow: 0 2px 8px rgba(53, 179, 74, 0.2);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--rs-branch-3) 20%, transparent);
       }
     }
     
     &:hover {
-      border-color: #35b34a;
-      box-shadow: 0 5px 15px rgba(53, 179, 74, 0.15);
+      border-color: var(--rs-branch-3);
+      box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-3) 15%, transparent);
       
       .location-icon {
-        box-shadow: 0 5px 15px rgba(53, 179, 74, 0.3) !important;
+        box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-3) 30%, transparent) !important;
       }
     }
     
     &.active {
-      background: linear-gradient(135deg, #35b34a 0%, #2e7d32 100%) !important;
-      border-color: #35b34a;
-      box-shadow: 0 15px 35px rgba(53, 179, 74, 0.4);
+      background: var(--rs-branch-3) !important;
+      border-color: var(--rs-branch-3);
+      box-shadow: 0 15px 35px color-mix(in srgb, var(--rs-branch-3) 40%, transparent);
 
       @media (max-width: 768px) {
-        box-shadow: 0 5px 15px rgba(53, 179, 74, 0.3);
+        box-shadow: 0 5px 15px color-mix(in srgb, var(--rs-branch-3) 30%, transparent);
       }
     }
   }
@@ -398,9 +398,9 @@
   height: 600px;
   border-radius: 15px;
   overflow: hidden;
-  border: 3px solid #ffffff;
+  border: 3px solid var(--rs-surface);
   position: relative;
-  background: #f8f9fa;
+  background: var(--rs-surface-2);
   min-height: 400px;
 
   @media (max-width: 768px) {
@@ -410,15 +410,15 @@
     width: 100%;
     flex: none;
     margin-top: 0.5rem;
-    border: 2px solid #ffffff;
+    border: 2px solid var(--rs-surface);
     min-height: 300px;
   }
 }
 
 // Custom map control styles
 .custom-map-control {
-  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important;
-  border: 2px solid #ffffff !important;
+  background: var(--rs-surface) !important;
+  border: 2px solid var(--rs-surface) !important;
   border-radius: 12px !important;
   box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
   cursor: pointer !important;
@@ -443,7 +443,7 @@
   }
 
   i {
-    color: #5184ed !important;
+    color: var(--rs-branch-1) !important;
     font-size: 20px !important;
     position: relative;
     z-index: 1;
@@ -587,8 +587,8 @@
     display: block !important;
     visibility: visible !important;
     opacity: 1 !important;
-    background: #f8f9fa !important;
-    border: 2px solid #e9ecef !important;
+    background: var(--rs-surface-2) !important;
+    border: 2px solid var(--rs-surface-3) !important;
   }
 }
 
@@ -598,9 +598,9 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  background: var(--rs-surface-2);
   border-radius: 15px;
-  color: #5184ed;
+  color: var(--rs-branch-1);
   font-weight: 600;
   font-size: 1.1rem;
 

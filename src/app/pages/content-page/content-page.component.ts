@@ -43,6 +43,12 @@ export class ContentPageComponent implements OnInit, OnDestroy {
   body: Block[] = [];
   related: PageNode[] = [];
   relatedTitleKey = 'related.services';
+  /**
+   * Coffin pages (overview + type pages): the products come first - the
+   * catalog, or the two type cards - right under a compact header without
+   * a photo; the descriptive text follows below. Same blocks, other order.
+   */
+  productFirst = false;
   /** Coffin pages: tab bar [all][Georgian][Ukrainian] - real links, prerendered. */
   coffinTabs: { page: PageNode; label: string; active: boolean }[] = [];
 
@@ -66,9 +72,14 @@ export class ContentPageComponent implements OnInit, OnDestroy {
     this.lang = lang;
     this.page = pageById(pageId);
     this.content = PAGE_CONTENT[pageId][lang];
+    this.productFirst = this.page.section === 'coffins';
     const [first, ...rest] = this.content.blocks;
+    if (this.productFirst) {
+      const isProduct = (b: Block) => b.type === 'catalog' || (b.type === 'pages' && !!b.large);
+      this.lead = null;
+      this.body = [...this.content.blocks.filter(isProduct), ...this.content.blocks.filter((b) => !isProduct(b))];
     // A paragraph that introduces a list (ends with ':') stays next to its list.
-    if (first?.type === 'p' && !first.strong && !first.text.trim().endsWith(':')) {
+    } else if (first?.type === 'p' && !first.strong && !first.text.trim().endsWith(':')) {
       this.lead = first.text;
       this.body = rest;
     } else {
@@ -99,7 +110,8 @@ export class ContentPageComponent implements OnInit, OnDestroy {
     }, this.lang);
     const crumbs = ancestry(this.page.id).map((p) => ({ name: p.id === 'home' ? this.t('nav.home') : p.navLabel[this.lang], path: p.path }));
     this.seo.setJsonLd(pageJsonLd(this.seo, this.lang, this.page, this.content, crumbs, (s) => this.f(s)));
-    this.seo.setLcpPreload(hero.image ?? null, IMG.sizes.heroColumn);
+    // no header photo on the coffin pages -> nothing to preload there
+    this.seo.setLcpPreload(this.productFirst ? null : hero.image ?? null, IMG.sizes.heroColumn);
   }
 
   // ---- template helpers -------------------------------------------------------

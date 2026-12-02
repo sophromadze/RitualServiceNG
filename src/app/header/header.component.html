@@ -1,5 +1,6 @@
 <header class="site-header">
   <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <!-- One grid; each design proposal places the areas (brand / nav / contact / lang / toggle). -->
     <div class="navbar-container">
       <!-- Brand Logo -->
       <div class="navbar-brand">
@@ -15,63 +16,72 @@
         </a>
       </div>
 
-      <!-- Right side elements -->
-      <div class="navbar-right">
-        <!-- Mobile Menu Toggle -->
-        <button class="mobile-menu-toggle"
-                type="button"
-                [class.active]="isMenuOpen"
-                (click)="toggleMobileMenu()"
-                [attr.aria-expanded]="isMenuOpen"
-                aria-controls="mobile-menu"
-                aria-label="Toggle navigation menu">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-
-        <!-- Desktop Navigation -->
-        <div class="navbar-nav desktop-nav">
-          @for (e of entries; track e.page.id) {
-            @if (e.section; as section) {
-              <!-- Label = link to the hub; the submenu opens on hover and on keyboard focus. -->
-              <div class="nav-item dropdown"
-                   (mouseenter)="openDropdown = section"
-                   (mouseleave)="openDropdown = null"
-                   (focusin)="openDropdown = section"
-                   (focusout)="onFocusOut($event, section)"
-                   (keydown.escape)="openDropdown = null">
-                <a [routerLink]="href(e.page)"
-                   class="nav-link dropdown-toggle"
-                   [class.active]="openDropdown === section"
-                   [class.active-border]="isActive(e)"
-                   aria-haspopup="true"
-                   [attr.aria-expanded]="openDropdown === section"
-                   [attr.aria-controls]="'nav-sub-' + section"
-                   (click)="closeAll()">
-                  {{ label(e.page) }}
-                  <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-                </a>
-                <div class="dropdown-menu" [id]="'nav-sub-' + section" [class.show]="openDropdown === section">
-                  @for (item of e.items; track item.page.id) {
-                    <a [routerLink]="href(item.page)" class="dropdown-item" [class.dropdown-item--child]="item.child" (click)="closeAll()">{{ label(item.page) }}</a>
-                  }
-                </div>
+      <!-- Desktop Navigation -->
+      <div class="navbar-nav desktop-nav">
+        @for (e of entries; track e.page.id) {
+          @if (e.section; as section) {
+            <!-- Label = link to the hub; the submenu opens on hover and on keyboard focus. -->
+            <div class="nav-item dropdown"
+                 (mouseenter)="openDropdown = section"
+                 (mouseleave)="openDropdown = null"
+                 (focusin)="openDropdown = section"
+                 (focusout)="onFocusOut($event, section)"
+                 (keydown.escape)="openDropdown = null">
+              <a [routerLink]="href(e.page)"
+                 class="nav-link dropdown-toggle"
+                 [class.active]="openDropdown === section"
+                 [class.active-border]="isActive(e)"
+                 aria-haspopup="true"
+                 [attr.aria-expanded]="openDropdown === section"
+                 [attr.aria-controls]="'nav-sub-' + section"
+                 (click)="closeAll()">
+                {{ label(e.page) }}
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+              </a>
+              <div class="dropdown-menu" [id]="'nav-sub-' + section" [class.show]="openDropdown === section">
+                @for (item of e.items; track item.page.id) {
+                  <a [routerLink]="href(item.page)" class="dropdown-item" [class.dropdown-item--child]="item.child" (click)="closeAll()">{{ label(item.page) }}</a>
+                }
               </div>
-            } @else {
-              <a [routerLink]="href(e.page)" class="nav-link" [class.active-border]="isActive(e)">{{ label(e.page) }}</a>
-            }
+            </div>
+          } @else {
+            <a [routerLink]="href(e.page)" class="nav-link" [class.active-border]="isActive(e)">{{ label(e.page) }}</a>
           }
-        </div>
-
-        <!-- Language Selector -->
-        <div class="navbar-language">
-          <app-language-selector
-            [currentLanguage]="currentLanguage"
-            (languageChange)="onLanguageChange($event)">
-          </app-language-selector>
-        </div>
+        }
       </div>
+
+      <!-- Phone + 24/7: always visible on desktop -->
+      <div class="rs-header-contact">
+        <span class="rs-header-contact__hours">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          {{ translate('contact.24_7_service') }}
+        </span>
+        <a class="rs-header-contact__phone" [attr.href]="phone.tel" data-link-location="header">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          {{ phone.display }}
+        </a>
+      </div>
+
+      <!-- Language Selector -->
+      <div class="navbar-language">
+        <app-language-selector
+          [currentLanguage]="currentLanguage"
+          (languageChange)="onLanguageChange($event)">
+        </app-language-selector>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-toggle"
+              type="button"
+              [class.active]="isMenuOpen"
+              (click)="toggleMobileMenu()"
+              [attr.aria-expanded]="isMenuOpen"
+              aria-controls="mobile-menu"
+              aria-label="Toggle navigation menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
     </div>
 
     <!-- Mobile Menu: one collapsible group per dropdown section -->
@@ -100,11 +110,17 @@
           <a [routerLink]="href(e.page)" class="mobile-nav-link main-link" [class.active-border]="isActive(e)" (click)="closeAll()">{{ label(e.page) }}</a>
         }
       }
+      <div class="rs-mobile-contact">
+        <a class="rs-btn rs-btn--primary" [attr.href]="phone.tel" data-link-location="mobile-menu">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ phone.display }}
+        </a>
+        <span class="rs-mobile-contact__hours">{{ translate('contact.24_7_service') }}</span>
+      </div>
     </div>
   </nav>
 </header>
 
-<!-- Breadcrumb -->
-<nav class="breadcrumb-nav" aria-label="Breadcrumb">
+<!-- Breadcrumb (hidden on the home page, which has the big hero instead) -->
+<div class="breadcrumb-nav" [class.is-home]="isHome">
   <app-breadcrumb [currentLanguage]="currentLanguage"></app-breadcrumb>
-</nav>
+</div>

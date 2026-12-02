@@ -1,97 +1,103 @@
-// Shared hero (content pages + hubs). Same look as the previous service-page
-// hero: dark band, text left, image right; tokens only.
+// Compact page header for every inner page (content pages + hubs).
+// Big heroes exist only on the home page. Text left, a modest photo right;
+// on phones the photo becomes a short band under the text.
+// `rs-hero--no-media`: coffin pages - only H1 + price line, products follow.
 
 .rs-hero {
-  background: var(--rs-color-hero-bg);
-  color: var(--rs-color-white);
-  padding: var(--rs-space-5) 0;
+  position: relative;
+  background: var(--rs-head-bg);
+  color: var(--rs-head-text);
+  padding: 40px 0 44px;
 
   &__inner {
+    position: relative;
     max-width: var(--rs-container);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 var(--rs-gutter);
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--rs-space-6);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px;
     align-items: center;
-
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-      gap: 30px;
-      text-align: center;
-      padding: 0 15px;
-    }
   }
 
-  &--wide &__inner { grid-template-columns: 1fr; text-align: center; }
+  &--no-media { padding: 28px 0 24px; }
+  &--no-media &__inner { grid-template-columns: 1fr; }
 
   &__eyebrow {
-    font-family: var(--rs-font-heading);
-    font-size: 1.5rem;
-    font-weight: 500;
-    line-height: 1.2;
     margin: 0 0 10px;
-    opacity: 0.9;
-    color: var(--rs-color-text-on-dark);
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-
-    @media (max-width: 768px) { font-size: 1.2rem; margin-bottom: 8px; }
+    font-family: var(--rs-font-ui);
+    font-size: var(--rs-eyebrow-size);
+    font-weight: 600;
+    letter-spacing: var(--rs-eyebrow-tracking);
+    text-transform: var(--rs-eyebrow-transform);
+    color: var(--rs-head-muted);
   }
 
   &__title {
-    font-size: 2.6rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    line-height: 1.2;
-    color: var(--rs-color-white);
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-
-    @media (max-width: 768px) { font-size: 1.8rem; margin-bottom: 15px; }
-    @media (max-width: 480px) { font-size: 1.55rem; }
+    margin: 0 0 14px;
+    font-size: var(--rs-h1);
+    color: var(--rs-head-text);
+    max-width: 26em;
   }
+
+  &__orn { margin: 0 0 16px; }
 
   &__subtitle {
-    font-size: 1.25rem;
+    margin: 0 0 14px;
+    font-family: var(--rs-font-ui);
+    font-size: 1.15rem;
     font-weight: 600;
-    color: var(--rs-color-gold);
-    margin-bottom: var(--rs-space-3);
+    color: var(--rs-accent);
   }
 
-  &__lead {
-    font-size: 1.15rem;
-    line-height: 1.6;
-    margin-bottom: 30px;
-    color: var(--rs-color-text-on-dark);
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  &--no-media &__subtitle { margin-bottom: 0; }
 
-    @media (max-width: 768px) { font-size: 1rem; margin-bottom: 20px; }
+  &__lead {
+    max-width: var(--rs-measure);
+    margin: 0 0 24px;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--rs-head-text);
+    opacity: 0.92;
   }
 
   &__cta {
     display: flex;
-    gap: var(--rs-space-3);
     flex-wrap: wrap;
-
-    @media (max-width: 768px) { justify-content: center; }
+    gap: 12px;
   }
 
   &__media {
     position: relative;
-    aspect-ratio: 3 / 2;
-    max-height: 400px;
+    aspect-ratio: 4 / 3;
+    max-height: 320px;
     width: 100%;
-    border-radius: var(--rs-radius-md);
+    border-radius: var(--rs-media-radius);
     overflow: hidden;
-    box-shadow: var(--rs-shadow-lg);
+    background: var(--rs-surface-2);
 
-    picture, img {
-      display: block;
-      width: 100%;
-      height: 100%;
+    picture, img { display: block; width: 100%; height: 100%; }
+    img { object-fit: cover; filter: var(--rs-media-filter); }
+  }
+
+  @media (max-width: 802px) {
+    padding: 24px 0 0;
+
+    &--no-media { padding: 20px 0 16px; }
+
+    &__inner { grid-template-columns: 1fr; gap: 20px; }
+
+    // phone CTA lives in the sticky call bar on phones
+    &__cta { display: none; }
+
+    &__lead { margin-bottom: 0; font-size: 1rem; }
+
+    &__media {
+      aspect-ratio: 16 / 7;
+      max-height: none;
+      margin: 0 calc(-1 * var(--rs-gutter));
+      width: calc(100% + 2 * var(--rs-gutter));
+      border-radius: 0;
     }
-
-    img { object-fit: cover; }
-
-    @media (max-width: 768px) { max-height: 300px; }
   }
 }

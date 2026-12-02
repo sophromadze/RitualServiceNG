@@ -1,81 +1,47 @@
-.floating-action-buttons {
-  position: fixed;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1000;
-  
-  @media (max-width: 768px) {
-    top: 65%;
-  }
-}
+// Sticky, unobtrusive call bar - phones only. Height = --rs-callbar-h
+// (the body reserves that space at the bottom, see styles/_base.scss).
 
-.call-button {
-  width: 50px;
-  height: 50px;
-  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-  border: none;
-  border-radius: 8px 0 0 8px;
-  cursor: pointer;
-  display: flex;
+.rs-callbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1040;
+  height: calc(var(--rs-callbar-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: none;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  color: white;
-  text-decoration: none; // now an <a href="tel:"> instead of a <button>
+  gap: 10px;
+  background: var(--rs-callbar-bg);
+  color: var(--rs-callbar-text);
+  font-family: var(--rs-font-ui);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.08);
 
-  &:hover {
-    background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    transform: scale(1.05);
-  }
-  
-  &:active {
-    transform: scale(0.95);
-  }
-  
-  @media (max-width: 768px) {
-    width: 45px;
-    height: 45px;
-    border-radius: 6px 0 0 6px;
-  }
-  
-  @media (max-width: 480px) {
-    width: 40px;
-    height: 40px;
-    border-radius: 5px 0 0 5px;
-  }
+  &:hover,
+  &:active { color: var(--rs-callbar-text); }
+
+  @media (max-width: 802px) { display: flex; }
 }
 
-.action-icon {
-  width: 24px;
-  height: 24px;
-  
-  @media (max-width: 768px) {
-    width: 22px;
-    height: 22px;
-  }
-  
-  @media (max-width: 480px) {
-    width: 20px;
-    height: 20px;
-  }
+.rs-callbar__icon {
+  width: 18px;
+  height: 18px;
 }
 
-// Add a subtle pulse animation for the call button to draw attention
-.call-button {
-  animation: pulse 2s infinite;
+.rs-callbar__hours {
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.85;
 }
 
-@keyframes pulse {
-  0% {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 0 rgba(40, 167, 69, 0.7);
-  }
-  70% {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 10px rgba(40, 167, 69, 0);
-  }
-  100% {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 0 rgba(40, 167, 69, 0);
-  }
-} 
+@media print {
+  .rs-callbar { display: none !important; }
+}

@@ -1,5 +1,5 @@
 <!-- Hero Section with Keywords -->
-<main class="hero-section">
+<section class="hero-section">
   <!-- LCP Image - Critical for performance -->
   <picture>
     <source type="image/avif" [attr.srcset]="img.srcset(heroImage, 'avif')" [attr.sizes]="img.sizes.fullWidth">
@@ -18,6 +18,7 @@
     <div class="hero-text">
       <div class="hero-brand">Ritual Service - {{translate('home.funeral_bureau')}}</div>
       <h1>{{translate('home.funeral_bureau_tbilisi')}}</h1>
+      <span class="rs-orn hero-orn" aria-hidden="true"></span>
       <h2>{{translate('home.subtitle')}}</h2>
       <div class="cta-buttons">
         <a class="btn btn-primary" [attr.href]="phone.tel">
@@ -26,7 +27,7 @@
       </div>
     </div>
   </div>
-</main>
+</section>
 
 <!-- Services (data/site-structure.ts) -->
 <section id="services-section" class="services-section">
@@ -139,7 +140,7 @@
     <div class="diff-container">
       <div class="diff-head">
         <h3>{{translate('what_makes_us.title')}} - {{translate('home.funeral_bureau_tbilisi')}}</h3>
-        <img src="/images/orn2.webp" alt="საორნამენტო ელემენტი" class="ornament" width="500" height="46" loading="lazy" decoding="async">
+        <span class="rs-orn ornament" aria-hidden="true"></span>
       </div>
       <div class="diff-content">
         <div class="diff-feature">
@@ -169,7 +170,7 @@
       <div class="rs-description-img"></div>
       <div class="rs-description-content">
         <h3>{{translate('ritual_service.title')}} - {{translate('home.funeral_bureau_tbilisi')}}</h3>
-        <img src="/images/orn2.webp" alt="საორნამენტო ელემენტი" class="ornament" width="500" height="46" loading="lazy" decoding="async">
+        <span class="rs-orn ornament" aria-hidden="true"></span>
         <p>{{translate('ritual_service.description')}}</p>
         <a class="btn btn-primary" [routerLink]="href(servicesHub)">
           <i class="fa-solid fa-arrow-right"></i>
@@ -192,42 +193,42 @@
       <div class="why-rs-content">
         <div class="why-rs-feature">
           <div class="feature-header">
-            <span class="checkmark">✔️</span>
+            <span class="checkmark" aria-hidden="true"></span>
             <h3>{{translate('why_choose_ritual.full_service.title')}}</h3>
           </div>
           <p>{{translate('why_choose_ritual.full_service.desc')}}</p>
         </div>
         <div class="why-rs-feature">
           <div class="feature-header">
-            <span class="checkmark">✔️</span>
+            <span class="checkmark" aria-hidden="true"></span>
             <h3>{{translate('why_choose_ritual.peaceful_environment.title')}}</h3>
           </div>
           <p>{{translate('why_choose_ritual.peaceful_environment.desc')}} - {{translate('home.funeral_bureau')}}</p>
         </div>
         <div class="why-rs-feature">
           <div class="feature-header">
-            <span class="checkmark">✔️</span>
+            <span class="checkmark" aria-hidden="true"></span>
             <h3>{{translate('why_choose_ritual.compassion_support.title')}}</h3>
           </div>
           <p>{{translate('why_choose_ritual.compassion_support.desc')}}</p>
         </div>
         <div class="why-rs-feature">
           <div class="feature-header">
-            <span class="checkmark">✔️</span>
+            <span class="checkmark" aria-hidden="true"></span>
             <h3>{{translate('why_choose_ritual.experience_trust.title')}}</h3>
           </div>
           <p>{{translate('why_choose_ritual.experience_trust.desc')}}</p>
         </div>
         <div class="why-rs-feature">
           <div class="feature-header">
-            <span class="checkmark">✔️</span>
+            <span class="checkmark" aria-hidden="true"></span>
             <h3>{{translate('why_choose_ritual.years_experience.title')}}</h3>
           </div>
           <p>{{translate('why_choose_ritual.years_experience.desc')}} - {{translate('home.funeral_bureau_tbilisi')}}</p>
         </div>
         <div class="why-rs-feature">
           <div class="feature-header">
-            <span class="checkmark">✔️</span>
+            <span class="checkmark" aria-hidden="true"></span>
             <h3>{{translate('why_choose_ritual.support_24_7.title')}}</h3>
           </div>
           <p>{{translate('why_choose_ritual.support_24_7.desc')}}</p>
