@@ -270,3 +270,91 @@
 
   &__note { margin: 0; color: var(--rs-color-text-muted); }
 }
+
+// Links inside list items / cards (to detail pages)
+.rs-list__link, .rs-card__link {
+  color: var(--rs-color-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--rs-color-border);
+  text-underline-offset: 3px;
+
+  &:hover { color: var(--rs-color-accent); text-decoration-color: currentColor; }
+  strong { color: inherit; }
+  i { font-size: 0.8em; margin-left: 4px; }
+}
+
+.rs-content__image img {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--rs-radius-lg);
+  box-shadow: var(--rs-shadow-md);
+  margin: 0 0 var(--rs-space-4);
+}
+
+// Teaser cards to detail pages
+.rs-teasers {
+  margin: var(--rs-space-4) 0;
+
+  &__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--rs-space-3);
+  }
+
+  &--large &__grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+}
+
+.rs-teaser {
+  display: flex;
+  flex-direction: column;
+  background: var(--rs-color-surface);
+  border-radius: var(--rs-radius-lg);
+  box-shadow: var(--rs-shadow-md);
+  overflow: hidden;
+
+  &__media {
+    display: block;
+
+    img, app-media-placeholder {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rs-space-2);
+    padding: var(--rs-space-3);
+    flex: 1;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.15rem;
+
+    a { color: var(--rs-color-text-strong); }
+    a:hover { color: var(--rs-color-accent); }
+  }
+
+  &__text { margin: 0; color: var(--rs-color-text); line-height: 1.6; flex: 1; }
+
+  &__more {
+    align-self: flex-start;
+    color: var(--rs-color-primary);
+    font-weight: 600;
+
+    &:hover { color: var(--rs-color-accent); }
+    i { font-size: 0.8em; margin-left: 4px; }
+  }
+}
+
+.rs-teasers--large .rs-teaser__title { font-size: 1.4rem; }

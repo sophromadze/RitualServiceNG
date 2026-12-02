@@ -8,16 +8,36 @@
     "description": "პირველადი სარიტუალო მომსახურება, სასახლეები, გადასვენება კატაფალკით, საპანაშვიდე დარბაზები და საქელეხო სივრცე თბილისში. 24/7."
   },
   "/services/primary-ritual-service": {
-    "title": "პირველადი სარიტუალო მომსახურება - ბალზამირება, მაცივარი, სუდარა | რიტუალ სერვისი",
+    "title": "პირველადი სარიტუალო მომსახურება - ყველაფერი ერთი ზარით | რიტუალ სერვისი",
     "description": "სასახლის მიტანა, სარიტუალო მაცივარი, ბალზამირება, ჩაცმა, გრიმი, სუდარა და ხის ჯვრები - ყველაფერი ერთი ზარით. 24/7."
   },
+  "/services/embalming-dressing": {
+    "title": "ბალზამირება, გრიმი, ჩაცმა - რიტუალ სერვისი",
+    "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ პროფესიონალურ მოსამზადებელ მომსახურებას დაკრძალვამდე."
+  },
+  "/products/shrouds": {
+    "title": "სუდარები - რიტუალ სერვისი",
+    "description": "ბუნებრივი მასალების სუდარები"
+  },
+  "/products/refrigeration": {
+    "title": "სასახლე კუბო მაცივრები - რიტუალ სერვისი",
+    "description": "სასახლე-მაცივრები და სტაციონარული მაცივრები"
+  },
   "/services/transportation": {
-    "title": "გადასვენება კატაფალკით ან კადილაკით - თბილისი და რეგიონები | რიტუალ სერვისი",
-    "description": "გარდაცვლილის გადასვენება კატაფალკით ან კადილაკით თბილისსა და საქართველოს ნებისმიერ რეგიონში. 24/7."
+    "title": "გადასვენება - თბილისი, რეგიონები და საზღვარგარეთ | რიტუალ სერვისი",
+    "description": "გარდაცვლილის გადასვენება თბილისში, საქართველოს ნებისმიერ რეგიონსა და საზღვარგარეთ - სპეციალიზებული ავტომობილით. 24/7."
+  },
+  "/services/hearse": {
+    "title": "კატაფალკის მომსახურება - რიტუალ სერვისი",
+    "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ კატაფალკის მომსახურებას, რომელიც უზრუნველყოფს მიცვალებულის ღირსეულ და უსაფრთხო გადაყვანას დაკრძალვამდე."
   },
   "/services/hall": {
-    "title": "საქელეხო სივრცე (დარბაზი ქელეხისთვის) და მარშრუტკა | რიტუალ სერვისი",
-    "description": "კეთილმოწყობილი საქელეხო სივრცე და სტუმრების ტრანსპორტირება მარშრუტკით."
+    "title": "საქელეხო სივრცე - დარბაზი ქელეხისთვის | რიტუალ სერვისი",
+    "description": "სრულად აღჭურვილი საქელეხო სივრცე (საბანკეტო დარბაზი) სტუმრების მისაღებად დაკრძალვის შემდეგ. წინასწარი დაჯავშნით."
+  },
+  "/services/microbus": {
+    "title": "მარშუტკა - რიტუალ სერვისი",
+    "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ მარშუტკის მომსახურების სერვისს. სტუმრების უსაფრთხო და კომფორტული გადაყვანა."
   },
   "/services/mourning-hall": {
     "title": "საპანაშვიდე დარბაზები თბილისში - გლდანი, დიღომი, ჯიქია | რიტუალ სერვისი",
@@ -30,10 +50,6 @@
   "/products/coffins": {
     "title": "სასახლეები (კუბო) 600 ლარიდან - ქართული და უკრაინული | რიტუალ სერვისი",
     "description": "ქართული სასახლეები წიფლის, წაბლის, კაკლისა და MDF-ისგან 600 ლარიდან და უკრაინული პრემიუმ სასახლეები. მიტანა თბილისსა და რეგიონებში."
-  },
-  "/products/cemetery-accessories": {
-    "title": "სასაფლაოს აქსესუარები - სასანთლეები, საყვავილეები, ჯვრები | რიტუალ სერვისი",
-    "description": "სასანთლეები, საყვავილეები, ჯვრები და ხელოვნური ყვავილები სხვადასხვა დიზაინით."
   },
   "/cemetery-services": {
     "title": "სასაფლაოს მომსახურება - საფლავის მოპირკეთება, ქვები, წარწერები | რიტუალ სერვისი",
@@ -63,6 +79,10 @@
     "title": "QR კოდი საფლავის ქვაზე | რიტუალ სერვისი",
     "description": "ინდივიდუალური QR კოდი საფლავის ქვაზე - ფოტოები, ვიდეოები და მოგონებები ერთი დასკანერებით."
   },
+  "/products/cemetery-accessories": {
+    "title": "სასაფლაოს აქსესუარები - სასანთლეები, საყვავილეები, ჯვრები | რიტუალ სერვისი",
+    "description": "სასანთლეები, საყვავილეები, ჯვრები და ხელოვნური ყვავილები სხვადასხვა დიზაინით."
+  },
   "/about": {
     "title": "დამკრძალავი ბიურო თბილისში - Ritual Service | damkrdzalavi biuro tbilisshi | hermesi ritualebi",
     "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
@@ -80,16 +100,36 @@
     "description": "Primary funeral service, coffins, hearse transportation, mourning halls and a memorial reception hall in Tbilisi. 24/7."
   },
   "/en/services/primary-ritual-service": {
-    "title": "Primary Funeral Service - Embalming, Refrigeration, Shroud | Ritual Service",
+    "title": "Primary Funeral Service - Everything With One Call | Ritual Service",
     "description": "Coffin delivery, funeral refrigerator, embalming, dressing, makeup, shroud and wooden crosses - everything with one call. 24/7."
   },
+  "/en/services/embalming-dressing": {
+    "title": "Embalming, Makeup, Dressing - Ritual Service",
+    "description": "Funeral Bureau Ritual Service offers professional preparatory services before burial."
+  },
+  "/en/products/shrouds": {
+    "title": "Shrouds - Ritual Service",
+    "description": "Natural material shrouds"
+  },
+  "/en/products/refrigeration": {
+    "title": "Refrigeration - Ritual Service",
+    "description": "Coffin-refrigerators and stationary refrigerators"
+  },
   "/en/services/transportation": {
-    "title": "Transportation by Hearse or Cadillac - Tbilisi and Regions | Ritual Service",
-    "description": "Transportation of the deceased by hearse or Cadillac in Tbilisi and to any region of Georgia. 24/7."
+    "title": "Transportation of the Deceased - Tbilisi, Regions and Abroad | Ritual Service",
+    "description": "Transportation of the deceased in Tbilisi, to any region of Georgia and abroad in a specialised vehicle. 24/7."
+  },
+  "/en/services/hearse": {
+    "title": "Hearse Service - Ritual Service",
+    "description": "Funeral Bureau Ritual Service offers hearse service that ensures dignified and safe transportation of the deceased before burial."
   },
   "/en/services/hall": {
-    "title": "Memorial Reception Hall and Minibus for Guests | Ritual Service",
-    "description": "A well-appointed memorial reception hall and transportation of guests by minibus."
+    "title": "Memorial Reception Hall - Hall for the Funeral Meal | Ritual Service",
+    "description": "A fully equipped memorial reception hall (banquet hall) to receive guests after the funeral. Advance booking required."
+  },
+  "/en/services/microbus": {
+    "title": "Minibus - Ritual Service",
+    "description": "Funeral Bureau Ritual Service offers minibus service. Safe and comfortable transportation of guests."
   },
   "/en/services/mourning-hall": {
     "title": "Mourning Halls in Tbilisi - Gldani, Digomi, Jikia | Ritual Service",
@@ -102,10 +142,6 @@
   "/en/products/coffins": {
     "title": "Coffins from 600 GEL - Georgian and Ukrainian | Ritual Service",
     "description": "Georgian coffins in beech, chestnut, walnut and MDF from 600 GEL and premium Ukrainian coffins. Delivery in Tbilisi and the regions."
-  },
-  "/en/products/cemetery-accessories": {
-    "title": "Cemetery Accessories - Candle Holders, Flower Vases, Crosses | Ritual Service",
-    "description": "Candle holders, flower vases, crosses and artificial flowers in a variety of designs."
   },
   "/en/cemetery-services": {
     "title": "Cemetery Services - Grave Cladding, Gravestones, Inscriptions | Ritual Service",
@@ -135,6 +171,10 @@
     "title": "QR Code for a Gravestone | Ritual Service",
     "description": "A personal QR code on the gravestone - photos, videos and memories with a single scan."
   },
+  "/en/products/cemetery-accessories": {
+    "title": "Cemetery Accessories - Candle Holders, Flower Vases, Crosses | Ritual Service",
+    "description": "Candle holders, flower vases, crosses and artificial flowers in a variety of designs."
+  },
   "/en/about": {
     "title": "About Us - Ritual Service, Funeral Home in Tbilisi",
     "description": "Ritual Service funeral home in Tbilisi: a full range of funeral services 24/7, mourning halls at three locations, coffins and cemetery services."
@@ -152,16 +192,36 @@
     "description": "Первичные ритуальные услуги, гробы, перевозка на катафалке, траурные залы и зал для поминок в Тбилиси. 24/7."
   },
   "/ru/services/primary-ritual-service": {
-    "title": "Первичные ритуальные услуги - бальзамирование, холодильник, саван | Ритуал Сервис",
+    "title": "Первичные ритуальные услуги - всё одним звонком | Ритуал Сервис",
     "description": "Доставка гроба, ритуальный холодильник, бальзамирование, одевание, грим, саван и деревянные кресты - всё одним звонком. 24/7."
   },
+  "/ru/services/embalming-dressing": {
+    "title": "Бальзамирование, макияж, одевание - Ритуал Сервис",
+    "description": "Похоронное бюро Ритуал Сервис предлагает профессиональные подготовительные услуги перед захоронением."
+  },
+  "/ru/products/shrouds": {
+    "title": "Саваны - Ритуал Сервис",
+    "description": "Саваны из натуральных материалов"
+  },
+  "/ru/products/refrigeration": {
+    "title": "Холодильники - Ритуал Сервис",
+    "description": "Гробы-холодильники и стационарные холодильники"
+  },
   "/ru/services/transportation": {
-    "title": "Перевозка на катафалке или кадиллаке - Тбилиси и регионы | Ритуал Сервис",
-    "description": "Перевозка усопшего на катафалке или кадиллаке по Тбилиси и в любой регион Грузии. 24/7."
+    "title": "Перевозка усопшего - Тбилиси, регионы и за границу | Ритуал Сервис",
+    "description": "Перевозка усопшего по Тбилиси, в любой регион Грузии и за границу специализированным транспортом. 24/7."
+  },
+  "/ru/services/hearse": {
+    "title": "Услуги катафалка - Ритуал Сервис",
+    "description": "Похоронное бюро Ритуал Сервис предлагает услуги катафалка, которые обеспечивают достойную и безопасную перевозку усопшего перед захоронением."
   },
   "/ru/services/hall": {
-    "title": "Зал для поминок и маршрутка для гостей | Ритуал Сервис",
-    "description": "Благоустроенный зал для поминок и перевозка гостей на маршрутке."
+    "title": "Зал для поминок - банкетный зал | Ритуал Сервис",
+    "description": "Полностью оборудованный зал для поминок (банкетный зал) для приема гостей после похорон. По предварительной записи."
+  },
+  "/ru/services/microbus": {
+    "title": "Маршрутка - Ритуал Сервис",
+    "description": "Похоронное бюро Ритуал Сервис предлагает услуги маршрутки. Безопасная и комфортная перевозка гостей."
   },
   "/ru/services/mourning-hall": {
     "title": "Траурные залы в Тбилиси - Глдани, Дигоми, Джикия | Ритуал Сервис",
@@ -174,10 +234,6 @@
   "/ru/products/coffins": {
     "title": "Гробы от 600 лари - грузинские и украинские | Ритуал Сервис",
     "description": "Грузинские гробы из бука, каштана, ореха и МДФ от 600 лари и украинские гробы премиум-класса. Доставка по Тбилиси и регионам."
-  },
-  "/ru/products/cemetery-accessories": {
-    "title": "Кладбищенские аксессуары - подсвечники, вазы, кресты | Ритуал Сервис",
-    "description": "Подсвечники, вазы для цветов, кресты и искусственные цветы разного дизайна."
   },
   "/ru/cemetery-services": {
     "title": "Услуги на кладбище - облицовка могил, надгробия, надписи | Ритуал Сервис",
@@ -206,6 +262,10 @@
   "/ru/services/qr-codes": {
     "title": "QR-код на надгробный камень | Ритуал Сервис",
     "description": "Индивидуальный QR-код на надгробии - фотографии, видео и воспоминания одним сканированием."
+  },
+  "/ru/products/cemetery-accessories": {
+    "title": "Кладбищенские аксессуары - подсвечники, вазы, кресты | Ритуал Сервис",
+    "description": "Подсвечники, вазы для цветов, кресты и искусственные цветы разного дизайна."
   },
   "/ru/about": {
     "title": "О нас - Ритуал Сервис, похоронное бюро в Тбилиси",

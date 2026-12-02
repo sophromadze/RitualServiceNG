@@ -2,14 +2,16 @@ import { LocalizedPage } from '../types';
 
 /**
  * /services/hall - "საქელეხო სივრცე" (memorial reception hall), formerly
- * "დარბაზი" (RESTRUCTURE.md §3.5). Also takes over /services/microbus (301).
+ * "დარბაზი" (RESTRUCTURE.md §3.5) + the old hall page's text (Revision 2).
+ * Parent of /services/microbus (own page again): links to it and does not
+ * target the minibus keywords.
  */
 export const HALL: LocalizedPage = {
   ka: {
     seo: {
-      title: 'საქელეხო სივრცე (დარბაზი ქელეხისთვის) და მარშრუტკა | რიტუალ სერვისი',
-      description: 'კეთილმოწყობილი საქელეხო სივრცე და სტუმრების ტრანსპორტირება მარშრუტკით.',
-      keywords: 'საქელეხო სივრცე, ქელეხი, დარბაზი ქელეხისთვის, საბანკეტო დარბაზი, დარბაზი, მარშუტკა, მარშრუტკა, სტუმრების ტრანსპორტირება, sakelexo sivrce, darbazi, sabanketo darbazi, marshutka',
+      title: 'საქელეხო სივრცე - დარბაზი ქელეხისთვის | რიტუალ სერვისი',
+      description: 'სრულად აღჭურვილი საქელეხო სივრცე (საბანკეტო დარბაზი) სტუმრების მისაღებად დაკრძალვის შემდეგ. წინასწარი დაჯავშნით.',
+      keywords: 'საქელეხო სივრცე, ქელეხი, დარბაზი ქელეხისთვის, საბანკეტო დარბაზი, დარბაზი, sakelexo sivrce, darbazi, sabanketo darbazi, hall service',
     },
     hero: {
       h1: 'საქელეხო სივრცე და სტუმრების ტრანსპორტირება',
@@ -22,38 +24,34 @@ export const HALL: LocalizedPage = {
       {
         type: 'list', items: [
           { title: 'საქელეხო სივრცე', text: 'კეთილმოწყობილი გარემო სტუმრების მისაღებად და საქელეხო სუფრის ორგანიზებისთვის.' },
-          { title: 'მარშრუტკის მომსახურება', text: 'სტუმრების ორგანიზებული ტრანსპორტირება სასურველი მიმართულებით.' },
+          { pageId: 'microbus', title: 'მარშრუტკის მომსახურება', text: 'სტუმრების ორგანიზებული ტრანსპორტირება სასურველი მიმართულებით.' },
         ],
       },
       { type: 'p', text: 'ჩვენ ვიზრუნებთ როგორც სივრცეზე, ისე სტუმრების გადაადგილებაზე, რომ ოჯახს საორგანიზაციო საზრუნავი შევუმსუბუქოთ.' },
       { type: 'highlight', text: 'საქელეხო სივრცე და ტრანსპორტირება ერთ მომსახურებაში - ყველაფერი თქვენი კომფორტისთვის.' },
+      { type: 'h2', text: 'საქელეხო სივრცე (საბანკეტო დარბაზი)' },
+      { type: 'p', text: 'გთავაზობთ სრულად აღჭურვილ საქელეხო სივრცეს, სადაც შეგიძლიათ შეხვდეთ და მიიღოთ სტუმრები დაკრძალვის შემდეგ მშვიდ, მოწესრიგებულ და სოლიდურ გარემოში.' },
       {
-        type: 'legacy', title: 'დეტალურად მომსახურების შესახებ', items: [
-          {
-            title: 'საქელეხო სივრცე (საბანკეტო დარბაზი)',
-            image: '/images/sabanketo-darbazi.webp',
-            imageAlt: 'საბანკეტო დარბაზი ქელეხისთვის',
-            paragraphs: [
-              'სივრცე სრულად არის აღჭურვილი, რომ დაკრძალვის შემდეგ სტუმრები მშვიდ, მოწესრიგებულ და ღირსეულ გარემოში მიიღოთ. სივრცე წინასწარ უნდა დაჯავშნოთ - დაგვიკავშირდით: {PHONE}.',
-            ],
-          },
-          {
-            title: 'მარშრუტკა სტუმრებისთვის',
-            image: '/images/marshutka.webp',
-            imageAlt: 'მარშრუტკა სტუმრების გადასაყვანად',
-            paragraphs: [
-              'დაკრძალვის დღეს სტუმრებს კომფორტული და თანამედროვე მარშრუტკით გადავიყვანთ - უსაფრთხოდ, დროულად და ნებისმიერ მანძილზე, თბილისსა და რეგიონებში.',
-            ],
-          },
+        type: 'list', items: [
+          'კომფორტული სივრცე',
+          'ყველა საჭირო ინფრასტრუქტურით უზრუნველყოფილი',
+          'მოსახერხებელი მდებარეობა',
+          '24/7 წვდომა და მომსახურება',
         ],
       },
+      {
+        type: 'pages', items: [
+          { pageId: 'microbus', text: 'კომფორტული და თანამედროვე მარშუტკა სტუმრების გადასაყვანად დაკრძალვის დღეს - თბილისსა და რეგიონებში.' },
+        ],
+      },
+      { type: 'contact', text: 'ჩვენი საქელეხო სივრცე შექმნილია იმისთვის, რომ ამ მძიმე წუთებში ყველა სერვისი ერთ სივრცეში მიიღოთ. წინასწარ დაჯავშნა აუცილებელია - დაგვიკავშირდით ნომერზე' },
     ],
   },
   en: {
     seo: {
-      title: 'Memorial Reception Hall and Minibus for Guests | Ritual Service',
-      description: 'A well-appointed memorial reception hall and transportation of guests by minibus.',
-      keywords: 'memorial reception hall, funeral reception, memorial meal hall, banquet hall, hall, minibus, guest transportation, Tbilisi',
+      title: 'Memorial Reception Hall - Hall for the Funeral Meal | Ritual Service',
+      description: 'A fully equipped memorial reception hall (banquet hall) to receive guests after the funeral. Advance booking required.',
+      keywords: 'memorial reception hall, funeral reception, memorial meal hall, banquet hall, hall, Tbilisi',
     },
     hero: {
       h1: 'Memorial Reception Hall and Guest Transportation',
@@ -66,38 +64,34 @@ export const HALL: LocalizedPage = {
       {
         type: 'list', items: [
           { title: 'Memorial reception hall', text: 'a well-appointed space to receive guests and hold the memorial meal.' },
-          { title: 'Minibus service', text: 'organised transportation of guests to the destination of your choice.' },
+          { pageId: 'microbus', title: 'Minibus service', text: 'organised transportation of guests to the destination of your choice.' },
         ],
       },
       { type: 'p', text: 'We take care of both the venue and your guests\' transport, to ease the family\'s organisational burden.' },
       { type: 'highlight', text: 'Memorial reception hall and transportation in one service - everything for your comfort.' },
+      { type: 'h2', text: 'Memorial reception hall (banquet hall)' },
+      { type: 'p', text: 'We offer a fully equipped memorial reception hall where you can meet and receive guests after the funeral in a peaceful, orderly and dignified environment.' },
       {
-        type: 'legacy', title: 'More about the service', items: [
-          {
-            title: 'Memorial reception hall (banquet hall)',
-            image: '/images/sabanketo-darbazi.webp',
-            imageAlt: 'Banquet hall for the memorial meal',
-            paragraphs: [
-              'The hall is fully equipped so that after the funeral you can receive guests in a calm, orderly and dignified setting. Advance booking is required - please call {PHONE}.',
-            ],
-          },
-          {
-            title: 'Minibus for guests',
-            image: '/images/marshutka.webp',
-            imageAlt: 'Minibus for guests',
-            paragraphs: [
-              'On the day of the funeral we take your guests in a comfortable, modern minibus - safely, on time and over any distance, in Tbilisi and the regions.',
-            ],
-          },
+        type: 'list', items: [
+          'Comfortable space',
+          'Equipped with all necessary infrastructure',
+          'Convenient location',
+          '24/7 access and service',
         ],
       },
+      {
+        type: 'pages', items: [
+          { pageId: 'microbus', text: 'A comfortable, modern minibus for your guests on the day of the funeral - in Tbilisi and the regions.' },
+        ],
+      },
+      { type: 'contact', text: 'Our hall is designed so that in these difficult moments you can receive all services in one space. Advance booking is required - contact us at' },
     ],
   },
   ru: {
     seo: {
-      title: 'Зал для поминок и маршрутка для гостей | Ритуал Сервис',
-      description: 'Благоустроенный зал для поминок и перевозка гостей на маршрутке.',
-      keywords: 'зал для поминок, поминки, поминальный обед, банкетный зал, зал, маршрутка, перевозка гостей, Тбилиси',
+      title: 'Зал для поминок - банкетный зал | Ритуал Сервис',
+      description: 'Полностью оборудованный зал для поминок (банкетный зал) для приема гостей после похорон. По предварительной записи.',
+      keywords: 'зал для поминок, поминки, поминальный обед, банкетный зал, зал, Тбилиси',
     },
     hero: {
       h1: 'Зал для поминок и перевозка гостей',
@@ -110,31 +104,27 @@ export const HALL: LocalizedPage = {
       {
         type: 'list', items: [
           { title: 'Зал для поминок', text: 'благоустроенное помещение для приема гостей и организации поминального стола.' },
-          { title: 'Маршрутка', text: 'организованная перевозка гостей в нужном направлении.' },
+          { pageId: 'microbus', title: 'Маршрутка', text: 'организованная перевозка гостей в нужном направлении.' },
         ],
       },
       { type: 'p', text: 'Мы позаботимся и о помещении, и о передвижении гостей, чтобы облегчить семье организационные хлопоты.' },
       { type: 'highlight', text: 'Зал для поминок и перевозка гостей в одной услуге - всё для вашего удобства.' },
+      { type: 'h2', text: 'Зал для поминок (банкетный зал)' },
+      { type: 'p', text: 'Мы предлагаем полностью оборудованный зал для поминок, где вы можете встретить и принять гостей после похорон в спокойной, упорядоченной и достойной обстановке.' },
       {
-        type: 'legacy', title: 'Подробнее об услуге', items: [
-          {
-            title: 'Зал для поминок (банкетный зал)',
-            image: '/images/sabanketo-darbazi.webp',
-            imageAlt: 'Банкетный зал для поминок',
-            paragraphs: [
-              'Зал полностью оборудован, чтобы после похорон вы могли принять гостей в спокойной, упорядоченной и достойной обстановке. Зал необходимо бронировать заранее - звоните: {PHONE}.',
-            ],
-          },
-          {
-            title: 'Маршрутка для гостей',
-            image: '/images/marshutka.webp',
-            imageAlt: 'Маршрутка для перевозки гостей',
-            paragraphs: [
-              'В день похорон мы перевезем гостей на комфортной современной маршрутке - безопасно, вовремя и на любое расстояние, по Тбилиси и регионам.',
-            ],
-          },
+        type: 'list', items: [
+          'Комфортное пространство',
+          'Обеспечено всей необходимой инфраструктурой',
+          'Удобное расположение',
+          '24/7 доступ и обслуживание',
         ],
       },
+      {
+        type: 'pages', items: [
+          { pageId: 'microbus', text: 'Комфортная современная маршрутка для гостей в день похорон - по Тбилиси и регионам.' },
+        ],
+      },
+      { type: 'contact', text: 'Наш зал создан для того, чтобы в эти тяжелые моменты вы могли получить все услуги в одном пространстве. Предварительное бронирование обязательно - свяжитесь с нами по номеру' },
     ],
   },
 };

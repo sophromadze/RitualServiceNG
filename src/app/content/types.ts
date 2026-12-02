@@ -10,6 +10,14 @@ import { CoffinGroupId } from '../data/coffins';
 export interface ListItem {
   title?: string;
   text?: string;
+  /** The title links to this page (site-structure id). */
+  pageId?: string;
+}
+
+/** Teaser card pointing at another page: its image + navigation label + short text. */
+export interface PageTeaser {
+  pageId: string;
+  text: string;
 }
 
 export type Block =
@@ -39,7 +47,11 @@ export type Block =
   /** Paragraph ending with the phone link. */
   | { type: 'contact'; text: string }
   /** Small inline link card to another page (e.g. "Cemetery services ->"). */
-  | { type: 'link'; pageId: string; text: string; fragment?: string };
+  | { type: 'link'; pageId: string; text: string; fragment?: string }
+  /** Teaser cards linking to detail pages (image, label, short text, "learn more"). */
+  | { type: 'pages'; title?: string; items: PageTeaser[]; large?: boolean }
+  /** Standalone content image. */
+  | { type: 'image'; src: string; alt: string };
 
 export interface PageContent {
   seo: { title: string; description: string; keywords: string };

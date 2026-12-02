@@ -139,6 +139,10 @@ export class ContentPageComponent implements OnInit, AfterViewInit, OnDestroy {
     return localizedPath(this.lang, pageById(pageId).path);
   }
 
+  pageOf(pageId: string): PageNode {
+    return pageById(pageId);
+  }
+
   label(p: PageNode): string {
     return p.navLabel[this.lang];
   }

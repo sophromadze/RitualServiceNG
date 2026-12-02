@@ -18,17 +18,24 @@ export const METAL_LETTERS: LocalizedPage = {
       { type: 'h2', text: 'წარწერების სახეობები' },
       { type: 'list', items: ['ალუმინის წარწერები', 'ლითონის წარწერები', 'უჟანგავი ფოლადის (ნერჟავეიკის) წარწერები'] },
       { type: 'p', text: 'წარწერას შეარჩევთ საფლავის ქვის დიზაინისა და თქვენი ინდივიდუალური მოთხოვნების გათვალისწინებით.' },
+      { type: 'h2', text: 'წარწერის დიზაინი' },
       {
-        type: 'legacy', title: 'დეტალურად მომსახურების შესახებ', items: [
-          {
-            title: 'წარწერის დიზაინი და მასალა',
-            paragraphs: [
-              'წარწერა შესაძლებელია სხვადასხვა სტილითა და შრიფტით - ქართულ, რუსულ, ინგლისურ ან სხვა ენაზე: სახელები, დაბადებისა და გარდაცვალების თარიღები, ციტატები, ლოცვები ან პერსონალური ტექსტი. გთავაზობთ კლასიკურ და თანამედროვე დიზაინებს.',
-              'ლითონის ასოები მზადდება გამძლე, ამინდისადმი მედეგი მასალისგან. შრიფტს, ზომასა და განლაგებას სპეციალისტთან ერთად შეარჩევთ - ქვის ზომის, ფორმისა და სტილის მიხედვით.',
-            ],
-          },
+        type: 'list', items: [
+          'წარწერები სხვადასხვა სტილში და შრიფტით - ქართულ, რუსულ, ინგლისურ ან სხვა ენაზე',
+          'კლასიკური და თანამედროვე დიზაინები',
+          'ლაზერული ან მექანიკური წარწერა პირდაპირ ქვის ზედაპირზე',
+          'დაბადებისა და გარდაცვალების თარიღები, სახელები, ციტატები, ლოცვები ან პერსონალური ტექსტები',
         ],
       },
+      { type: 'h2', text: 'მასალები და დამზადების მეთოდები' },
+      {
+        type: 'list', items: [
+          'ასოები მზადდება გამძლე, ამინდისადმი მედეგი მასალებით',
+          'თითოეული წარწერა ინდივიდუალურად იგეგმება - მორგებული ქვის ზომაზე, ფორმასა და სტილზე',
+          'შერჩევა ხდება პროფესიონალის დახმარებით - სწორი შრიფტის, ზომისა და განლაგების მიხედვით',
+        ],
+      },
+      { type: 'contact', text: 'დეტალური ინფორმაციის მისაღებად დაგვიკავშირდით ნომერზე' },
     ],
   },
   en: {
@@ -47,17 +54,24 @@ export const METAL_LETTERS: LocalizedPage = {
       { type: 'h2', text: 'Types of inscriptions' },
       { type: 'list', items: ['Aluminium inscriptions', 'Metal inscriptions', 'Stainless steel inscriptions'] },
       { type: 'p', text: 'You choose the inscription to suit the design of the gravestone and your individual requirements.' },
+      { type: 'h2', text: 'Inscription design' },
       {
-        type: 'legacy', title: 'More about the service', items: [
-          {
-            title: 'Design and material of the inscription',
-            paragraphs: [
-              'Inscriptions are available in different styles and fonts - in Georgian, Russian, English or another language: names, dates of birth and death, quotations, prayers or a personal text. We offer classic and modern designs.',
-              'The metal letters are made of durable, weather-resistant material. You choose the font, size and layout together with our specialist - according to the size, shape and style of the stone.',
-            ],
-          },
+        type: 'list', items: [
+          'Inscriptions in various styles and fonts - Georgian, Russian, English or other languages',
+          'Classical and modern designs',
+          'Laser or mechanical engraving directly on the stone surface',
+          'Birth and death dates, names, quotes, prayers or personal texts',
         ],
       },
+      { type: 'h2', text: 'Materials and manufacturing methods' },
+      {
+        type: 'list', items: [
+          'Letters are made from durable, weather-resistant materials',
+          'Each inscription is planned individually - adapted to the size, shape and style of the stone',
+          'Selection is made with the help of a professional - according to the right font, size and arrangement',
+        ],
+      },
+      { type: 'contact', text: 'Contact us for detailed information' },
     ],
   },
   ru: {
@@ -76,17 +90,24 @@ export const METAL_LETTERS: LocalizedPage = {
       { type: 'h2', text: 'Виды надписей' },
       { type: 'list', items: ['Алюминиевые надписи', 'Металлические надписи', 'Надписи из нержавеющей стали (нержавейки)'] },
       { type: 'p', text: 'Надпись подбирается с учетом дизайна надгробного камня и ваших индивидуальных пожеланий.' },
+      { type: 'h2', text: 'Дизайн надписи' },
       {
-        type: 'legacy', title: 'Подробнее об услуге', items: [
-          {
-            title: 'Дизайн и материал надписи',
-            paragraphs: [
-              'Надписи выполняются в разных стилях и шрифтах - на грузинском, русском, английском или другом языке: имена, даты рождения и смерти, цитаты, молитвы или личный текст. Предлагаем классические и современные варианты.',
-              'Металлические буквы изготавливаются из прочного, устойчивого к погоде материала. Шрифт, размер и расположение вы выбираете вместе со специалистом - в зависимости от размера, формы и стиля камня.',
-            ],
-          },
+        type: 'list', items: [
+          'Надписи в различных стилях и шрифтах - на грузинском, русском, английском или других языках',
+          'Классические и современные дизайны',
+          'Лазерная или механическая гравировка непосредственно на поверхности камня',
+          'Даты рождения и смерти, имена, цитаты, молитвы или личные тексты',
         ],
       },
+      { type: 'h2', text: 'Материалы и методы изготовления' },
+      {
+        type: 'list', items: [
+          'Буквы изготавливаются из прочных, устойчивых к погодным условиям материалов',
+          'Каждая надпись продумывается индивидуально - адаптируется к размеру, форме и стилю камня',
+          'Выбор производится с помощью профессионала - согласно правильному шрифту, размеру и расположению',
+        ],
+      },
+      { type: 'contact', text: 'Свяжитесь с нами для получения подробной информации' },
     ],
   },
 };

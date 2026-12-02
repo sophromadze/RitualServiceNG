@@ -59,12 +59,13 @@ RewriteRule ^funeral-planning/?$ / [L,R=301]
 RewriteRule ^(.+?)/(?:(?:en|ru)/)?funeral-planning/?$ /$1/ [L,R=301]
 
 # Old service/product slugs -> current pages (same language). Targets point
-# straight at the final page (no redirect chains after the 2026-11 restructure).
-RewriteRule ^((?:en|ru)/)?services/(?:dressing|embalming)(?:/.*)?$ /$1services/primary-ritual-service/ [L,R=301]
+# straight at the final page (no redirect chains; Revision 2 restored the
+# embalming-dressing and hearse pages as targets).
+RewriteRule ^((?:en|ru)/)?services/(?:dressing|embalming)(?:/.*)?$ /$1services/embalming-dressing/ [L,R=301]
 RewriteRule ^((?:en|ru)/)?services/grave-decoration(?:/.*)?$ /$1services/cemetery-decoration/ [L,R=301]
 RewriteRule ^((?:en|ru)/)?services/banquet-hall(?:/.*)?$ /$1services/hall/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?services/katafalka(?:/.*)?$ /$1services/transportation/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?products/hearse(?:/.*)?$ /$1services/transportation/ [L,R=301]
+RewriteRule ^((?:en|ru)/)?services/katafalka(?:/.*)?$ /$1services/hearse/ [L,R=301]
+RewriteRule ^((?:en|ru)/)?products/hearse(?:/.*)?$ /$1services/hearse/ [L,R=301]
 RewriteRule ^((?:en|ru)/)?services/(?:qvaze-xatva|stone-engraving)(?:/.*)?$ /$1services/grave-stones/ [L,R=301]
 # OWNER REVIEW: no exact equivalent page exists for these two.
 RewriteRule ^((?:en|ru)/)?services/colored-photo(?:/.*)?$ /$1services/grave-stones/ [L,R=301]
@@ -73,11 +74,6 @@ RewriteRule ^((?:en|ru)/)?services/agent-service(?:/.*)?$ /$1services/ [L,R=301]
 # BEGIN generated redirects (scripts/generate-routes.mjs, REDIRECTS in site-structure.ts)
 # Pages whose topic moved into another page (2026-11 restructure). One hop,
 # same language, trailing slash = canonical form. Query string is kept.
-RewriteRule ^((?:en|ru)/)?services/embalming-dressing/?$ /$1services/primary-ritual-service/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?products/shrouds/?$ /$1services/primary-ritual-service/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?products/refrigeration/?$ /$1services/primary-ritual-service/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?services/hearse/?$ /$1services/transportation/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?services/microbus/?$ /$1services/hall/ [L,R=301]
 RewriteRule ^((?:en|ru)/)?products/?$ /$1products/coffins/ [L,R=301]
 # END generated redirects
 

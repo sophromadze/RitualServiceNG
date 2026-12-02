@@ -1,20 +1,21 @@
 import { LocalizedPage } from '../types';
 
 /**
- * /services/transportation (RESTRUCTURE.md §3.4). Also takes over the old
- * /services/hearse page (301) - its keywords and text are kept here.
+ * /services/transportation (RESTRUCTURE.md §3.4) + the old transportation
+ * page's text (Revision 2). Parent of /services/hearse (own page again): links
+ * to it and does not target the hearse keywords.
  */
 export const TRANSPORTATION: LocalizedPage = {
   ka: {
     seo: {
-      title: 'გადასვენება კატაფალკით ან კადილაკით - თბილისი და რეგიონები | რიტუალ სერვისი',
-      description: 'გარდაცვლილის გადასვენება კატაფალკით ან კადილაკით თბილისსა და საქართველოს ნებისმიერ რეგიონში. 24/7.',
-      keywords: 'გადასვენება, კატაფალკა, კატაფალკის მომსახურება, კადილაკი, გადასვენება კადილაკით, მიცვალებულის გადასვენება, რაიონში გადასვენება, საზღვარგარეთ გადასვენება, gadasveneba, katafalka, katafalkis momsaxureba',
+      title: 'გადასვენება - თბილისი, რეგიონები და საზღვარგარეთ | რიტუალ სერვისი',
+      description: 'გარდაცვლილის გადასვენება თბილისში, საქართველოს ნებისმიერ რეგიონსა და საზღვარგარეთ - სპეციალიზებული ავტომობილით. 24/7.',
+      keywords: 'გადასვენება, მიცვალებულის გადასვენება, გარდაცვლილის გადასვენება, გადასვენება კადილაკით, რაიონში გადასვენება, საზღვარგარეთ გადასვენება, gadasveneba, transportation service',
     },
     hero: {
       h1: 'გადასვენების მომსახურება - კატაფალკით ან კადილაკით',
-      image: '/images/katafalka.webp',
-      imageAlt: 'გადასვენება კატაფალკით ან კადილაკით',
+      image: '/images/gadasveneba.webp',
+      imageAlt: 'გადასვენება',
     },
     blocks: [
       { type: 'p', text: 'გთავაზობთ გარდაცვლილის გადასვენებას სპეციალიზებული სატრანსპორტო საშუალებით - კატაფალკით ან კადილაკით.' },
@@ -30,39 +31,35 @@ export const TRANSPORTATION: LocalizedPage = {
       },
       { type: 'p', text: 'ჩვენი პრიორიტეტია პასუხისმგებლიანი და დროული მომსახურება, რომ ოჯახს ამ რთულ დღეებში დამატებით არაფერზე მოუწიოს ზრუნვა.' },
       { type: 'highlight', text: 'კატაფალკით ან კადილაკით გადასვენება - თბილისსა და საქართველოს ნებისმიერ წერტილში.' },
+      { type: 'h2', text: 'გადასვენება საქართველოს მასშტაბით' },
+      { type: 'p', text: 'გთავაზობთ მიცვალებულის გადასვენებას საქართველოს მასშტაბით - თბილისიდან რეგიონებში, რეგიონებიდან თბილისში, ან სხვა საჭირო მისამართებზე.' },
       {
-        type: 'legacy', title: 'დეტალურად მომსახურების შესახებ', items: [
-          {
-            title: 'კატაფალკის მომსახურება',
-            image: '/images/transport.webp',
-            imageAlt: 'კატაფალკის მომსახურება',
-            paragraphs: [
-              'კატაფალკის მომსახურება უზრუნველყოფს მიცვალებულის ღირსეულ და უსაფრთხო გადასვენებას დაკრძალვამდე. გადასვენება ხდება სპეციალურად აღჭურვილი ავტომობილით, სიფრთხილითა და პატივისცემით თითოეული შემთხვევის მიმართ.',
-            ],
-          },
-          {
-            title: 'რაიონში და საზღვარგარეთ გადასვენება',
-            image: '/images/gadasveneba.webp',
-            imageAlt: 'რაიონში და საზღვარგარეთ გადასვენება',
-            paragraphs: [
-              'გარდაცვლილს გადავასვენებთ თბილისიდან რეგიონებში, რეგიონებიდან თბილისში, ასევე სხვა ქვეყანაში. ვზრუნავთ ჰიგიენურ და უსაფრთხო პირობებზე, გამოძახება კი შესაძლებელია 24/7.',
-              'ოჯახის ტკივილი გვესმის, ამიტომ გადასვენების პროცესს სრული პასუხისმგებლობით ვუდგებით.',
-            ],
-          },
+        type: 'list', items: [
+          'სპეციალურად აღჭურვილი ავტომობილი',
+          'ჰიგიენური და უსაფრთხო პირობები',
+          '24/7 გამოძახება',
+          'სანდო და პატივისცემით შესრულებული მომსახურება',
         ],
       },
+      { type: 'p', text: 'თქვენი ოჯახის ტკივილი გვესმის - გადასვენების პროცესს სრული პასუხისმგებლობით ვუდგებით.' },
+      {
+        type: 'pages', items: [
+          { pageId: 'hearse', text: 'მიცვალებულის ღირსეული და უსაფრთხო გადაყვანა დაკრძალვამდე - კატაფალკით ან კადილაკით.' },
+        ],
+      },
+      { type: 'contact', text: 'დაგვიკავშირდით ნებისმიერ დროს - ჩვენ მზად ვართ დაგეხმაროთ.' },
     ],
   },
   en: {
     seo: {
-      title: 'Transportation by Hearse or Cadillac - Tbilisi and Regions | Ritual Service',
-      description: 'Transportation of the deceased by hearse or Cadillac in Tbilisi and to any region of Georgia. 24/7.',
-      keywords: 'transportation of the deceased, hearse, hearse service, Cadillac hearse, funeral transport, regional transportation, international repatriation of the deceased, Tbilisi',
+      title: 'Transportation of the Deceased - Tbilisi, Regions and Abroad | Ritual Service',
+      description: 'Transportation of the deceased in Tbilisi, to any region of Georgia and abroad in a specialised vehicle. 24/7.',
+      keywords: 'transportation of the deceased, funeral transport, transportation by Cadillac, regional transportation, international repatriation of the deceased, Tbilisi',
     },
     hero: {
       h1: 'Transportation of the Deceased - by Hearse or Cadillac',
-      image: '/images/katafalka.webp',
-      imageAlt: 'Transportation by hearse or Cadillac',
+      image: '/images/gadasveneba.webp',
+      imageAlt: 'Transportation of the deceased',
     },
     blocks: [
       { type: 'p', text: 'We transport the deceased in a specialised vehicle - a hearse or a Cadillac.' },
@@ -78,39 +75,35 @@ export const TRANSPORTATION: LocalizedPage = {
       },
       { type: 'p', text: 'Our priority is a responsible and timely service, so that the family has nothing else to worry about in these difficult days.' },
       { type: 'highlight', text: 'Transportation by hearse or Cadillac - in Tbilisi and anywhere in Georgia.' },
+      { type: 'h2', text: 'Transportation throughout Georgia' },
+      { type: 'p', text: 'We offer transportation of the deceased throughout Georgia - from Tbilisi to the regions, from the regions to Tbilisi, or to any other address required.' },
       {
-        type: 'legacy', title: 'More about the service', items: [
-          {
-            title: 'Hearse service',
-            image: '/images/transport.webp',
-            imageAlt: 'Hearse service',
-            paragraphs: [
-              'Our hearse service ensures dignified and safe transportation of the deceased before the funeral, in a specially equipped vehicle and with care and respect in every case.',
-            ],
-          },
-          {
-            title: 'Regional and international transportation',
-            image: '/images/gadasveneba.webp',
-            imageAlt: 'Regional and international transportation',
-            paragraphs: [
-              'We transport the deceased from Tbilisi to the regions, from the regions to Tbilisi and to other countries, in hygienic and safe conditions; you can call us 24/7.',
-              'We understand the family\'s grief and approach every transfer with full responsibility.',
-            ],
-          },
+        type: 'list', items: [
+          'Specially equipped vehicle',
+          'Hygienic and safe conditions',
+          '24/7 call service',
+          'Reliable and respectfully performed service',
         ],
       },
+      { type: 'p', text: 'We understand your family\'s pain - we approach the transportation process with full responsibility.' },
+      {
+        type: 'pages', items: [
+          { pageId: 'hearse', text: 'Dignified and safe transportation of the deceased before the funeral - by hearse or Cadillac.' },
+        ],
+      },
+      { type: 'contact', text: 'Contact us anytime - we are ready to help you.' },
     ],
   },
   ru: {
     seo: {
-      title: 'Перевозка на катафалке или кадиллаке - Тбилиси и регионы | Ритуал Сервис',
-      description: 'Перевозка усопшего на катафалке или кадиллаке по Тбилиси и в любой регион Грузии. 24/7.',
-      keywords: 'перевозка покойного, перевозка усопшего, катафалк, услуги катафалка, кадиллак, перевозка по региону, международная перевозка, перевозка за границу, Тбилиси',
+      title: 'Перевозка усопшего - Тбилиси, регионы и за границу | Ритуал Сервис',
+      description: 'Перевозка усопшего по Тбилиси, в любой регион Грузии и за границу специализированным транспортом. 24/7.',
+      keywords: 'перевозка покойного, перевозка усопшего, перевозка на кадиллаке, перевозка по региону, международная перевозка, перевозка за границу, Тбилиси',
     },
     hero: {
       h1: 'Перевозка усопшего - на катафалке или кадиллаке',
-      image: '/images/katafalka.webp',
-      imageAlt: 'Перевозка на катафалке или кадиллаке',
+      image: '/images/gadasveneba.webp',
+      imageAlt: 'Перевозка усопшего',
     },
     blocks: [
       { type: 'p', text: 'Мы предлагаем перевозку усопшего специализированным транспортом - катафалком или кадиллаком.' },
@@ -126,27 +119,23 @@ export const TRANSPORTATION: LocalizedPage = {
       },
       { type: 'p', text: 'Наш приоритет - ответственное и своевременное обслуживание, чтобы семье в эти тяжелые дни не пришлось ни о чем беспокоиться.' },
       { type: 'highlight', text: 'Перевозка на катафалке или кадиллаке - по Тбилиси и в любую точку Грузии.' },
+      { type: 'h2', text: 'Перевозка по всей Грузии' },
+      { type: 'p', text: 'Мы предлагаем перевозку усопшего по всей Грузии - из Тбилиси в регионы, из регионов в Тбилиси или по другим необходимым адресам.' },
       {
-        type: 'legacy', title: 'Подробнее об услуге', items: [
-          {
-            title: 'Услуги катафалка',
-            image: '/images/transport.webp',
-            imageAlt: 'Услуги катафалка',
-            paragraphs: [
-              'Услуги катафалка обеспечивают достойную и безопасную перевозку усопшего перед похоронами - в специально оборудованном автомобиле, с осторожностью и уважением в каждом случае.',
-            ],
-          },
-          {
-            title: 'Перевозка по регионам и за границу',
-            image: '/images/gadasveneba.webp',
-            imageAlt: 'Перевозка по регионам и за границу',
-            paragraphs: [
-              'Мы перевозим усопшего из Тбилиси в регионы, из регионов в Тбилиси, а также в другие страны, соблюдая гигиенические условия и безопасность; вызов возможен 24/7.',
-              'Мы понимаем боль семьи и подходим к перевозке с полной ответственностью.',
-            ],
-          },
+        type: 'list', items: [
+          'Специально оборудованный автомобиль',
+          'Гигиеничные и безопасные условия',
+          'Вызов 24/7',
+          'Надежное и уважительно выполненное обслуживание',
         ],
       },
+      { type: 'p', text: 'Мы понимаем боль вашей семьи - мы подходим к процессу перевозки с полной ответственностью.' },
+      {
+        type: 'pages', items: [
+          { pageId: 'hearse', text: 'Достойная и безопасная перевозка усопшего перед похоронами - на катафалке или кадиллаке.' },
+        ],
+      },
+      { type: 'contact', text: 'Свяжитесь с нами в любое время - мы готовы помочь вам.' },
     ],
   },
 };

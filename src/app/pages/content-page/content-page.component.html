@@ -56,7 +56,14 @@
             <li class="rs-list__item">
               <i class="fa-solid fa-check rs-list__icon" aria-hidden="true"></i>
               <span>
-                @if (item.title) { <strong>{{ f(item.title) }}</strong>@if (item.text) { - } }
+                @if (item.title) {
+                  @if (item.pageId) {
+                    <a class="rs-list__link" [routerLink]="href(item.pageId)"><strong>{{ f(item.title) }}</strong></a>
+                  } @else {
+                    <strong>{{ f(item.title) }}</strong>
+                  }
+                  @if (item.text) { - }
+                }
                 @if (item.text) { {{ f(item.text) }} }
               </span>
             </li>
@@ -67,7 +74,15 @@
         <ul class="rs-cards">
           @for (item of b.items; track $index) {
             <li class="rs-card">
-              @if (item.title) { <h3 class="rs-card__title">{{ f(item.title) }}</h3> }
+              @if (item.title) {
+                <h3 class="rs-card__title">
+                  @if (item.pageId) {
+                    <a class="rs-card__link" [routerLink]="href(item.pageId)">{{ f(item.title) }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                  } @else {
+                    {{ f(item.title) }}
+                  }
+                </h3>
+              }
               @if (item.text) { <p class="rs-card__text">{{ f(item.text) }}</p> }
             </li>
           }
@@ -84,6 +99,49 @@
           <span>{{ f(b.text) }}</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
+      }
+      @case ('pages') {
+        <section class="rs-teasers" [class.rs-teasers--large]="b.large">
+          @if (b.title) { <h2 class="rs-content__h2">{{ f(b.title) }}</h2> }
+          <ul class="rs-teasers__grid">
+            @for (teaser of b.items; track teaser.pageId) {
+              @let target = pageOf(teaser.pageId);
+              <li class="rs-teaser">
+                <a class="rs-teaser__media" [routerLink]="href(teaser.pageId)" tabindex="-1" aria-hidden="true">
+                  @if (target.image; as src) {
+                    <picture>
+                      @if (img.srcset(src, 'avif'); as avif) {
+                        <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
+                        <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
+                      }
+                      <img [src]="src" [alt]="label(target)"
+                           [attr.width]="img.width(src) || 640" [attr.height]="img.height(src) || 427"
+                           loading="lazy" decoding="async">
+                    </picture>
+                  } @else {
+                    <app-media-placeholder [lang]="lang"></app-media-placeholder>
+                  }
+                </a>
+                <div class="rs-teaser__body">
+                  <h3 class="rs-teaser__title"><a [routerLink]="href(teaser.pageId)">{{ label(target) }}</a></h3>
+                  <p class="rs-teaser__text">{{ f(teaser.text) }}</p>
+                  <a class="rs-teaser__more" [routerLink]="href(teaser.pageId)">{{ t('common.learn_more') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+      @case ('image') {
+        <picture class="rs-content__image">
+          @if (img.srcset(b.src, 'avif'); as avif) {
+            <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
+            <source type="image/webp" [attr.srcset]="img.srcset(b.src, 'webp')" [attr.sizes]="img.sizes.card">
+          }
+          <img [src]="b.src" [alt]="f(b.alt)"
+               [attr.width]="img.width(b.src) || 640" [attr.height]="img.height(b.src) || 427"
+               loading="lazy" decoding="async">
+        </picture>
       }
       @case ('switcher') {
         <nav class="rs-switcher" [attr.aria-label]="f(content.hero.h1)">

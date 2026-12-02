@@ -46,6 +46,8 @@ export interface PageNode {
 }
 
 const RESTRUCTURE_DATE = '2026-11-30';
+/** Revision 2: restored pages, old content merged back, coffins split. */
+const REVISION2_DATE = '2026-12-02';
 
 export const PAGES: PageNode[] = [
   {
@@ -60,25 +62,56 @@ export const PAGES: PageNode[] = [
   },
   {
     id: 'primary-ritual-service', kind: 'content', section: 'services', path: '/services/primary-ritual-service',
-    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/balzamireba.webp',
+    parentId: 'services', inNav: false, lastmod: REVISION2_DATE, image: '/images/balzamireba.webp',
     nav: [{ section: 'services', order: 1 }],
     navLabel: { ka: 'პირველადი სარიტუალო მომსახურება', en: 'Primary Funeral Service', ru: 'Первичные ритуальные услуги' },
   },
   {
+    id: 'embalming-dressing', kind: 'content', section: 'services', path: '/services/embalming-dressing',
+    parentId: 'primary-ritual-service', inNav: false, lastmod: REVISION2_DATE, image: '/images/balzamireba.webp',
+    nav: [{ section: 'services', order: 1.1 }],
+    navLabel: { ka: 'ბალზამირება, გრიმი, ჩაცმა', en: 'Embalming, Makeup, Dressing', ru: 'Бальзамирование, грим, одевание' },
+  },
+  {
+    // URL kept under /products/ (rankings); menu + breadcrumb: primary service.
+    id: 'shrouds', kind: 'content', section: 'services', path: '/products/shrouds',
+    parentId: 'primary-ritual-service', inNav: false, lastmod: REVISION2_DATE, image: '/images/sudarebi.webp',
+    nav: [{ section: 'services', order: 1.2 }],
+    navLabel: { ka: 'სუდარები', en: 'Shrouds', ru: 'Саваны' },
+  },
+  {
+    id: 'refrigeration', kind: 'content', section: 'services', path: '/products/refrigeration',
+    parentId: 'primary-ritual-service', inNav: false, lastmod: REVISION2_DATE, image: '/images/kubo-macivrebi.webp',
+    nav: [{ section: 'services', order: 1.3 }],
+    navLabel: { ka: 'სასახლე მაცივრები', en: 'Refrigeration', ru: 'Холодильники' },
+  },
+  {
     id: 'transportation', kind: 'content', section: 'services', path: '/services/transportation',
-    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/katafalka.webp',
+    parentId: 'services', inNav: false, lastmod: REVISION2_DATE, image: '/images/gadasveneba.webp',
     nav: [{ section: 'services', order: 2 }],
     navLabel: { ka: 'გადასვენება', en: 'Transportation', ru: 'Перевозка' },
   },
   {
+    id: 'hearse', kind: 'content', section: 'services', path: '/services/hearse',
+    parentId: 'transportation', inNav: false, lastmod: REVISION2_DATE, image: '/images/katafalka.webp',
+    nav: [{ section: 'services', order: 2.1 }],
+    navLabel: { ka: 'კატაფალკის მომსახურება', en: 'Hearse Service', ru: 'Услуги катафалка' },
+  },
+  {
     id: 'hall', kind: 'content', section: 'services', path: '/services/hall',
-    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sabanketo-darbazi.webp',
+    parentId: 'services', inNav: false, lastmod: REVISION2_DATE, image: '/images/sabanketo-darbazi.webp',
     nav: [{ section: 'services', order: 3 }],
     navLabel: { ka: 'საქელეხო სივრცე', en: 'Memorial Reception Hall', ru: 'Зал для поминок' },
   },
   {
+    id: 'microbus', kind: 'content', section: 'services', path: '/services/microbus',
+    parentId: 'hall', inNav: false, lastmod: REVISION2_DATE, image: '/images/marshutka.webp',
+    nav: [{ section: 'services', order: 3.1 }],
+    navLabel: { ka: 'მარშუტკა', en: 'Microbus', ru: 'Маршрутка' },
+  },
+  {
     id: 'mourning-hall', kind: 'content', section: 'services', path: '/services/mourning-hall',
-    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sapanashvide-darbazi.webp',
+    parentId: 'services', inNav: false, lastmod: REVISION2_DATE, image: '/images/sapanashvide-darbazi.webp',
     nav: [{ section: 'services', order: 4 }],
     navLabel: { ka: 'საპანაშვიდე დარბაზები', en: 'Mourning Halls', ru: 'Траурные залы' },
   },
@@ -104,25 +137,25 @@ export const PAGES: PageNode[] = [
   },
   {
     id: 'cemetery-decoration', kind: 'content', section: 'cemetery', path: '/services/cemetery-decoration',
-    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sasaflao.webp',
+    parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/sasaflao.webp',
     nav: [{ section: 'cemetery', order: 1 }],
     navLabel: { ka: 'საფლავის მოპირკეთება', en: 'Grave Cladding', ru: 'Облицовка могил' },
   },
   {
     id: 'grave-preparation', kind: 'content', section: 'cemetery', path: '/services/grave-preparation',
-    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/samarxis-gachra.webp',
+    parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/samarxis-gachra.webp',
     nav: [{ section: 'cemetery', order: 2 }],
     navLabel: { ka: 'საფლავის ამოჭრა', en: 'Grave Digging', ru: 'Копание могилы' },
   },
   {
     id: 'grave-stones', kind: 'content', section: 'cemetery', path: '/services/grave-stones',
-    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/qvaze-xatva.webp',
+    parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/qvaze-xatva.webp',
     nav: [{ section: 'cemetery', order: 3 }],
     navLabel: { ka: 'საფლავის ქვები და მონტაჟი', en: 'Gravestones and Installation', ru: 'Надгробные камни и установка' },
   },
   {
     id: 'metal-letters', kind: 'content', section: 'cemetery', path: '/services/metal-letters',
-    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/litonis-warwerebi.webp',
+    parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/litonis-warwerebi.webp',
     nav: [{ section: 'cemetery', order: 4 }],
     navLabel: { ka: 'წარწერები', en: 'Inscriptions', ru: 'Надписи' },
   },
@@ -142,7 +175,7 @@ export const PAGES: PageNode[] = [
   {
     // URL kept under /products/ (rankings); menu + breadcrumb: cemetery.
     id: 'cemetery-accessories', kind: 'content', section: 'cemetery', path: '/products/cemetery-accessories',
-    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/sasaflaos-aqsesuarebi.webp',
+    parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/sasaflaos-aqsesuarebi.webp',
     nav: [{ section: 'cemetery', order: 7 }],
     navLabel: { ka: 'სასაფლაოს აქსესუარები', en: 'Cemetery Accessories', ru: 'Кладбищенские аксессуары' },
   },
@@ -172,12 +205,9 @@ export const TOP_NAV: string[] = ['services', 'coffins', 'cemetery-services', 'a
  * (.htaccess, generated) and redirectTo in the Angular router.
  */
 export const REDIRECTS: { from: string; to: string }[] = [
-  { from: '/services/embalming-dressing', to: '/services/primary-ritual-service' },
-  { from: '/products/shrouds', to: '/services/primary-ritual-service' },
-  { from: '/products/refrigeration', to: '/services/primary-ritual-service' },
-  { from: '/services/hearse', to: '/services/transportation' },
-  { from: '/services/microbus', to: '/services/hall' },
   // The products hub was dropped (coffins became a top-level link).
+  // (Revision 1 also redirected embalming-dressing, shrouds, refrigeration,
+  // hearse and microbus; Revision 2 restored them as pages.)
   { from: '/products', to: '/products/coffins' },
 ];
 

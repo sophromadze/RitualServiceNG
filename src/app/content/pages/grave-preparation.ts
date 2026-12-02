@@ -16,19 +16,18 @@ export const GRAVE_PREPARATION: LocalizedPage = {
     blocks: [
       { type: 'p', text: 'გთავაზობთ საფლავის ამოჭრისა და დაკრძალვისთვის საჭირო სამუშაოების სრულ მომსახურებას.' },
       { type: 'p', text: 'ჩვენი გამოცდილი გუნდი საფლავს დაკრძალვისთვის დროულად და პასუხისმგებლობით მოამზადებს.' },
+      { type: 'p', text: 'სამარხის მომზადება ითხოვს სიზუსტეს, გამოცდილებას და მაღალი პასუხისმგებლობის განცდას - და სწორედ ამას გთავაზობთ ჩვენ.' },
+      { type: 'image', src: '/images/samarxis-gachra-2.webp', alt: 'სამარხის გაჭრა' },
+      { type: 'h2', text: 'მომსახურების დეტალები' },
       {
-        type: 'legacy', title: 'მომსახურების დეტალები', items: [
-          {
-            title: 'რას მოიცავს სამარხის გაჭრა',
-            image: '/images/samarxis-gachra-2.webp',
-            imageAlt: 'სამარხის გაჭრა',
-            paragraphs: [
-              'სამარხს საჭირო ზომის მიხედვით ვჭრით - ერთადგილიანს, ორადგილიანს ან ოჯახურს. მიწას სწორად ვთხრით, გადაგვაქვს და ვასწორებთ, საჭიროების შემთხვევაში კი ვაწყობთ მდგრად კონსტრუქციას (ბეტონის გადახურვას ან კედლებს).',
-              'დაკრძალვის დღეს ყველაფერი დროულად, დათქმულ დრომდე იქნება მზად - ტრადიციული და რელიგიური წესების გათვალისწინებით.',
-            ],
-          },
+        type: 'list', items: [
+          'სამარხის გაჭრა საჭირო ზომების მიხედვით (ერთადგილიანი, ორადგილიანი, ოჯახური საფლავები)',
+          'მიწის სწორად გათხრა, გადატანა და მოსწორება',
+          'საჭიროების შემთხვევაში მდგრადი კონსტრუქციის მოწყობა (ბეტონის გადახურვა ან კედლები)',
+          'დაკრძალვის დღეს დროული მზადყოფნა - ყველაფერი განსაზღვრულ დრომდე იქნება მოწესრიგებული',
         ],
       },
+      { type: 'contact', text: 'დეტალური ინფორმაციის მისაღებად დაგვიკავშირდით ნომერზე' },
     ],
   },
   en: {
@@ -45,19 +44,18 @@ export const GRAVE_PREPARATION: LocalizedPage = {
     blocks: [
       { type: 'p', text: 'We offer a complete service for digging the grave and all the work needed before the funeral.' },
       { type: 'p', text: 'Our experienced team prepares the grave for the funeral on time and with responsibility.' },
+      { type: 'p', text: 'Preparing a grave requires precision, experience and a strong sense of responsibility - and that is exactly what we offer.' },
+      { type: 'image', src: '/images/samarxis-gachra-2.webp', alt: 'Grave digging' },
+      { type: 'h2', text: 'Service Details' },
       {
-        type: 'legacy', title: 'Service details', items: [
-          {
-            title: 'What grave digging includes',
-            image: '/images/samarxis-gachra-2.webp',
-            imageAlt: 'Grave digging',
-            paragraphs: [
-              'We dig the grave to the required size - single, double or family. The soil is dug, removed and levelled properly and, when needed, we build a solid structure (a concrete cover or walls).',
-              'On the day of the funeral everything is ready on time - with respect for traditional and religious customs.',
-            ],
-          },
+        type: 'list', items: [
+          'Grave digging according to required dimensions (single, double, family graves)',
+          'Proper excavation, transportation and leveling of soil',
+          'Installation of durable construction when necessary (concrete covering or walls)',
+          'Timely readiness on the day of burial - everything will be arranged before the specified time',
         ],
       },
+      { type: 'contact', text: 'Contact us for detailed information' },
     ],
   },
   ru: {
@@ -74,19 +72,18 @@ export const GRAVE_PREPARATION: LocalizedPage = {
     blocks: [
       { type: 'p', text: 'Мы предлагаем полный комплекс работ по копанию могилы и подготовке к захоронению.' },
       { type: 'p', text: 'Наша опытная команда своевременно и ответственно подготовит могилу к похоронам.' },
+      { type: 'p', text: 'Подготовка могилы требует точности, опыта и высокого чувства ответственности - и именно это мы предлагаем.' },
+      { type: 'image', src: '/images/samarxis-gachra-2.webp', alt: 'Копание могилы' },
+      { type: 'h2', text: 'Детали обслуживания' },
       {
-        type: 'legacy', title: 'Подробности услуги', items: [
-          {
-            title: 'Что входит в копание могилы',
-            image: '/images/samarxis-gachra-2.webp',
-            imageAlt: 'Копание могилы',
-            paragraphs: [
-              'Копаем могилу нужного размера - одиночную, двойную или семейную. Правильно выкапываем, вывозим и выравниваем грунт, а при необходимости устраиваем прочную конструкцию (бетонное перекрытие или стенки).',
-              'В день похорон всё будет готово вовремя - с соблюдением традиционных и религиозных обычаев.',
-            ],
-          },
+        type: 'list', items: [
+          'Копание могилы согласно требуемым размерам (одиночные, двойные, семейные могилы)',
+          'Правильная выемка, транспортировка и выравнивание грунта',
+          'Установка прочной конструкции при необходимости (бетонное покрытие или стены)',
+          'Своевременная готовность в день похорон - все будет устроено до указанного времени',
         ],
       },
+      { type: 'contact', text: 'Свяжитесь с нами для получения подробной информации' },
     ],
   },
 };

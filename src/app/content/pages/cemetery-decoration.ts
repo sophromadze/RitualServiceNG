@@ -21,17 +21,26 @@ export const CEMETERY_DECORATION: LocalizedPage = {
       { type: 'p', text: 'გთავაზობთ საფლავის სრულ და ხარისხიან მოპირკეთებას სხვადასხვა სახის ბუნებრივი ქვით:' },
       { type: 'list', items: ['ბაზალტი', 'კურსების გრანიტი', 'გაბრო', 'მარმარილო', 'ლაბრადორიტი (ლაბრადორი)'] },
       { type: 'p', text: 'ჩვენი პროფესიონალი ხელოსნები სამუშაოს ასრულებენ თბილისის ნებისმიერ სასაფლაოზე. ვმუშაობთ ხარისხიანად, პასუხისმგებლობით და თქვენი სურვილის გათვალისწინებით - ინდივიდუალური მიდგომით და სასურველი დიზაინის შერჩევით.' },
+      { type: 'h2', text: 'რას მოიცავს ჩვენი მომსახურება?' },
       {
-        type: 'legacy', title: 'დეტალურად მომსახურების შესახებ', items: [
-          {
-            title: 'სამუშაოს სრული სპექტრი',
-            paragraphs: [
-              'ვასრულებთ საფლავის მოასფალტებას, ბორდიურების დაყენებას, საფლავის საფარის მოწყობას, ქვის დამუშავებასა და პროფესიონალურ მოპირკეთებას.',
-              'ჩვენი სპეციალისტები დაგეხმარებიან დიზაინის არჩევაში - როგორც ტრადიციულ, ისე თანამედროვე სტილში. გამოყენებული მასალები და ტექნოლოგიები უზრუნველყოფს, რომ საფლავმა წლების განმავლობაში შეინარჩუნოს იერსახე და ამინდის ზემოქმედებას გაუძლოს.',
-            ],
-          },
+        type: 'cards', items: [
+          { title: 'მოპირკეთება მაღალი ხარისხის მასალებით', text: 'თითოეული მასალა გამოირჩევა სიმტკიცით, გამძლეობით და უნიკალური იერით, რაც საშუალებას გაძლევთ აირჩიოთ ის, რაც თქვენს მოთხოვნებსა და ბიუჯეტს საუკეთესოდ შეესაბამება.' },
+          { title: 'სრულად ინდივიდუალური მიდგომა', text: 'ჩვენი სპეციალისტები დაგეხმარებიან დიზაინის არჩევაში და მოგიწოდებენ საუკეთესო გადაწყვეტილებებს, რომლებიც შეესაბამება როგორც ტრადიციულ, ისე თანამედროვე სტილს.' },
+          { title: 'სამუშაოს სრული სპექტრი', text: 'საფლავის მოასფალტება, ბორდიურების დაყენება, საფლავის საფარის მოწყობა, ქვის დამუშავება და პროფესიონალური მოპირკეთება.' },
+          { title: 'გრძელვადიანი შედეგი', text: 'ჩვენ მიერ გამოყენებული მასალები და ტექნოლოგიები უზრუნველყოფს, რომ საფლავმა წლების განმავლობაში არ დაკარგოს იერსახე და ფუნქციურობა და გაუძლოს ამინდსა და სხვა ზემოქმედებას.' },
         ],
       },
+      { type: 'h2', text: 'რატომ უნდა აგვირჩიოთ ჩვენ?' },
+      {
+        type: 'list', items: [
+          'მაღალი პროფესიონალიზმი და გამოცდილება',
+          'ხელმისაწვდომი ფასები და გამჭვირვალე ფასდაკლების სისტემა',
+          'სრული პასუხისმგებლობა და სანდოობა',
+          'მომსახურება მთელ საქართველოში',
+          'დროული შესრულება და ხარისხზე კონტროლი',
+        ],
+      },
+      { type: 'contact', text: 'ჩვენი გუნდი მზად არის უპასუხოს ყველა თქვენს კითხვას და დაგეხმაროთ საფლავის მოპირკეთების ნებისმიერ ეტაპზე. დაგვიკავშირდით ნომერზე' },
     ],
   },
   en: {
@@ -49,17 +58,26 @@ export const CEMETERY_DECORATION: LocalizedPage = {
       { type: 'p', text: 'We offer complete, high-quality grave cladding with various kinds of natural stone:' },
       { type: 'list', items: ['Basalt', 'Kursebi granite', 'Gabbro', 'Marble', 'Labradorite'] },
       { type: 'p', text: 'Our professional craftsmen work at any cemetery in Tbilisi. We work carefully and responsibly and follow your wishes - with an individual approach and the design of your choice.' },
+      { type: 'h2', text: 'What does our service include?' },
       {
-        type: 'legacy', title: 'More about the service', items: [
-          {
-            title: 'The full range of work',
-            paragraphs: [
-              'We asphalt the grave area, install kerbs, lay the grave cover, process the stone and carry out professional cladding.',
-              'Our specialists will help you choose a design - traditional or modern. The materials and techniques we use keep the grave looking good for years and withstand the weather.',
-            ],
-          },
+        type: 'cards', items: [
+          { title: 'Cladding with high-quality materials', text: 'Each material is distinguished by its strength, durability and unique appearance, which allows you to choose what best suits your requirements and budget.' },
+          { title: 'Fully individual approach', text: 'Our specialists will help you choose the design and offer the best solutions that suit both traditional and modern styles.' },
+          { title: 'Full spectrum of work', text: 'Grave asphalting, border installation, grave covering arrangement, stone processing and professional cladding.' },
+          { title: 'Long-term result', text: 'The materials and technologies we use ensure that the grave keeps its appearance and functionality for years, resisting weather and other influences.' },
         ],
       },
+      { type: 'h2', text: 'Why should you choose us?' },
+      {
+        type: 'list', items: [
+          'High professionalism and experience',
+          'Affordable prices and transparent discount system',
+          'Full responsibility and reliability',
+          'Service throughout Georgia',
+          'Timely completion and quality control',
+        ],
+      },
+      { type: 'contact', text: 'Our team is ready to answer all your questions and help you at any stage of grave cladding. Contact us at' },
     ],
   },
   ru: {
@@ -77,17 +95,26 @@ export const CEMETERY_DECORATION: LocalizedPage = {
       { type: 'p', text: 'Мы предлагаем полную и качественную облицовку могил различными видами натурального камня:' },
       { type: 'list', items: ['Базальт', 'Курсебский гранит', 'Габбро', 'Мрамор', 'Лабрадорит'] },
       { type: 'p', text: 'Наши профессиональные мастера работают на любом кладбище Тбилиси. Мы работаем качественно, ответственно и с учетом ваших пожеланий - с индивидуальным подходом и выбором желаемого дизайна.' },
+      { type: 'h2', text: 'Что включает наша услуга?' },
       {
-        type: 'legacy', title: 'Подробнее об услуге', items: [
-          {
-            title: 'Полный спектр работ',
-            paragraphs: [
-              'Выполняем асфальтирование могилы, установку бордюров, обустройство покрытия могилы, обработку камня и профессиональную облицовку.',
-              'Наши специалисты помогут выбрать дизайн - как традиционный, так и современный. Используемые материалы и технологии позволяют могиле годами сохранять внешний вид и противостоять погодным условиям.',
-            ],
-          },
+        type: 'cards', items: [
+          { title: 'Облицовка высококачественными материалами', text: 'Каждый материал отличается прочностью, долговечностью и уникальным внешним видом, что позволяет выбрать то, что лучше всего подходит вашим требованиям и бюджету.' },
+          { title: 'Полностью индивидуальный подход', text: 'Наши специалисты помогут вам выбрать дизайн и предложат лучшие решения, которые подходят как традиционному, так и современному стилю.' },
+          { title: 'Полный спектр работ', text: 'Асфальтирование могилы, установка бордюров, обустройство покрытия могилы, обработка камня и профессиональная облицовка.' },
+          { title: 'Долгосрочный результат', text: 'Используемые нами материалы и технологии обеспечивают, чтобы могила на протяжении многих лет не теряла внешний вид и функциональность, противостоя погоде и другим воздействиям.' },
         ],
       },
+      { type: 'h2', text: 'Почему стоит выбрать нас?' },
+      {
+        type: 'list', items: [
+          'Высокий профессионализм и опыт',
+          'Доступные цены и прозрачная система скидок',
+          'Полная ответственность и надежность',
+          'Обслуживание по всей Грузии',
+          'Своевременное выполнение и контроль качества',
+        ],
+      },
+      { type: 'contact', text: 'Наша команда готова ответить на все ваши вопросы и помочь на любом этапе облицовки могилы. Свяжитесь с нами по номеру' },
     ],
   },
 };

@@ -14,6 +14,11 @@ import { METAL_LETTERS } from './pages/metal-letters';
 import { SCULPTURES } from './pages/sculptures';
 import { QR_CODES } from './pages/qr-codes';
 import { CEMETERY_ACCESSORIES } from './pages/cemetery-accessories';
+import { EMBALMING_DRESSING } from './pages/embalming-dressing';
+import { SHROUDS } from './pages/shrouds';
+import { REFRIGERATION } from './pages/refrigeration';
+import { HEARSE } from './pages/hearse';
+import { MICROBUS } from './pages/microbus';
 
 /**
  * Content of every page, keyed by the page id from data/site-structure.ts.
@@ -21,6 +26,11 @@ import { CEMETERY_ACCESSORIES } from './pages/cemetery-accessories';
  */
 export const PAGE_CONTENT: Record<string, LocalizedPage> = {
   'primary-ritual-service': PRIMARY_RITUAL_SERVICE,
+  'embalming-dressing': EMBALMING_DRESSING,
+  shrouds: SHROUDS,
+  refrigeration: REFRIGERATION,
+  hearse: HEARSE,
+  microbus: MICROBUS,
   coffins: COFFINS_PAGE,
   transportation: TRANSPORTATION,
   hall: HALL,
