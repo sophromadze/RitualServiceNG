@@ -2,6 +2,8 @@ import { LocalizedHub, LocalizedPage } from './types';
 import { SERVICES_HUB } from './hubs/services';
 import { PRIMARY_RITUAL_SERVICE } from './pages/primary-ritual-service';
 import { COFFINS_PAGE } from './pages/coffins';
+import { COFFINS_GEORGIAN } from './pages/coffins-georgian';
+import { COFFINS_UKRAINIAN } from './pages/coffins-ukrainian';
 import { TRANSPORTATION } from './pages/transportation';
 import { HALL } from './pages/hall';
 import { MOURNING_HALL } from './pages/mourning-hall';
@@ -32,6 +34,8 @@ export const PAGE_CONTENT: Record<string, LocalizedPage> = {
   hearse: HEARSE,
   microbus: MICROBUS,
   coffins: COFFINS_PAGE,
+  'coffins-georgian': COFFINS_GEORGIAN,
+  'coffins-ukrainian': COFFINS_UKRAINIAN,
   transportation: TRANSPORTATION,
   hall: HALL,
   'mourning-hall': MOURNING_HALL,

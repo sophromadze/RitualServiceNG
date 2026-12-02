@@ -2,7 +2,7 @@ import { BreadcrumbItem, FUNERAL_HOME_ID, SeoService } from '../../services/seo.
 import { Lang, SITE } from '../../data/site-config';
 import { PageNode } from '../../data/site-structure';
 import { PageContent } from '../../content/types';
-import { COFFINS, MATERIAL_LABEL, modelNumber } from '../../data/coffins';
+import { MATERIAL_LABEL, coffinsOf, modelNumber } from '../../data/coffins';
 import { HALL_MEDIA } from '../../data/halls';
 import { LOCATIONS } from '../../data/locations';
 import { absoluteUrl } from '../../shared/site';
@@ -10,8 +10,10 @@ import { absoluteUrl } from '../../shared/site';
 /**
  * JSON-LD of a content page:
  *  - Service (every /services/* page) + BreadcrumbList (every page)
- *  - ItemList of Product + Offer for the coffin catalog (real prices only,
- *    no ratings/reviews; models without a price get no Offer)
+ *  - ItemList of Product + Offer for the coffin catalog on the page (the
+ *    group of its `catalog` block: /products/coffins/georgian, /ukrainian
+ *    once it has models; real prices only, no ratings/reviews; models without
+ *    a price get no Offer)
  *  - VideoObject for hall videos (only when a video with uploadDate exists)
  * The site-wide FuneralHome block is added by the home/locations pages.
  */
@@ -27,8 +29,9 @@ export function pageJsonLd(
   }
   blocks.push(seo.breadcrumbSchema(lang, crumbs));
 
-  if (page.id === 'coffins') {
-    const items = COFFINS.filter((c) => c.active);
+  const catalog = content.blocks.find((b) => b.type === 'catalog');
+  if (catalog?.type === 'catalog') {
+    const items = coffinsOf(catalog.group);
     if (items.length) {
       blocks.push({
         '@context': 'https://schema.org',
@@ -44,7 +47,7 @@ export function pageJsonLd(
             sku: c.id,
             material: MATERIAL_LABEL[c.material][lang],
             brand: { '@type': 'Brand', name: SITE.brand[lang] },
-            url: `${absoluteUrl(lang, page.path)}#${c.group}`,
+            url: absoluteUrl(lang, page.path),
           };
           if (c.images.length) product['image'] = c.images.map((src) => `${SITE.domain}${src}`);
           if (c.price !== null) {

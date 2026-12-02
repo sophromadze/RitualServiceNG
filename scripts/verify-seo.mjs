@@ -177,9 +177,9 @@ for (const route of routes) {
     try { data = JSON.parse(raw); } catch (e) { fail(route, `invalid JSON-LD: ${e.message}`); continue; }
     const s = JSON.stringify(data);
     if (/"aggregateRating"|"review"|"Review"/.test(s)) fail(route, 'JSON-LD contains rating/review');
-    // Product only as priced catalog items on the coffins page (ItemList of Product + Offer)
+    // Product only as priced catalog items on the coffin type pages (ItemList of Product + Offer)
     if (/"@type":"Product"/.test(s)) {
-      if (path !== '/products/coffins' || data['@type'] !== 'ItemList') fail(route, 'JSON-LD Product outside the coffins ItemList');
+      if (!/^\/products\/coffins\/(georgian|ukrainian)$/.test(path) || data['@type'] !== 'ItemList') fail(route, 'JSON-LD Product outside a coffin type page ItemList');
       for (const el of data.itemListElement || []) {
         const o = el.item?.offers;
         if (o && (typeof o.price !== 'number' || o.priceCurrency !== 'GEL')) fail(route, `Product ${el.item.sku}: invalid Offer`);

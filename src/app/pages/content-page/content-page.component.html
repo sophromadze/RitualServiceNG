@@ -1,3 +1,15 @@
+@if (coffinTabs.length) {
+  <!-- Coffin pages: tabs are plain links to prerendered pages (crawlable). -->
+  <nav class="rs-tabs" [attr.aria-label]="label(coffinTabs[0].page)">
+    <div class="rs-tabs__inner">
+      @for (tab of coffinTabs; track tab.page.id) {
+        <a class="rs-tabs__item" [class.is-active]="tab.active" [routerLink]="href(tab.page.id)"
+           [attr.aria-current]="tab.active ? 'page' : null">{{ tab.label }}</a>
+      }
+    </div>
+  </nav>
+}
+
 <!-- Hero -->
 <section class="rs-hero">
   <div class="rs-hero__inner">
@@ -95,7 +107,7 @@
         <p class="rs-content__p rs-content__contact">{{ f(b.text) }} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
       }
       @case ('link') {
-        <a class="rs-link-card" [routerLink]="href(b.pageId)" [fragment]="b.fragment">
+        <a class="rs-link-card" [routerLink]="href(b.pageId)">
           <span>{{ f(b.text) }}</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
@@ -143,49 +155,11 @@
                loading="lazy" decoding="async">
         </picture>
       }
-      @case ('switcher') {
-        <nav class="rs-switcher" [attr.aria-label]="f(content.hero.h1)">
-          @for (s of b.items; track s.fragment) {
-            <a class="rs-switcher__item" [routerLink]="href(page.id)" [fragment]="s.fragment" [attr.data-target]="s.fragment">{{ f(s.label) }}</a>
-          }
-        </nav>
-      }
       @case ('catalog') {
         <app-coffin-catalog [group]="b.group" [title]="b.title" [lang]="lang"></app-coffin-catalog>
       }
       @case ('locations') {
         <app-hall-locations [lang]="lang"></app-hall-locations>
-      }
-      @case ('section') {
-        <section class="rs-anchor-section" [id]="b.id">
-          <ng-container *ngTemplateOutlet="blocksTpl; context: { $implicit: b.blocks }"></ng-container>
-        </section>
-      }
-      @case ('legacy') {
-        <section class="rs-legacy">
-          <h2 class="rs-content__h2">{{ f(b.title) }}</h2>
-          @for (item of b.items; track $index) {
-            <article class="rs-legacy__item">
-              @if (item.image; as src) {
-                <picture class="rs-legacy__media">
-                  @if (img.srcset(src, 'avif'); as avif) {
-                    <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
-                    <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
-                  }
-                  <img [src]="src" [alt]="f(item.imageAlt || item.title)"
-                       [attr.width]="img.width(src) || 640" [attr.height]="img.height(src) || 427"
-                       loading="lazy" decoding="async">
-                </picture>
-              }
-              <div class="rs-legacy__text">
-                <h3 class="rs-content__h3">{{ f(item.title) }}</h3>
-                @for (para of item.paragraphs; track $index) {
-                  <p class="rs-content__p">{{ f(para) }}</p>
-                }
-              </div>
-            </article>
-          }
-        </section>
       }
     }
   }

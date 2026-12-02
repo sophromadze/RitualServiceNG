@@ -25,6 +25,8 @@ Texts may use `{PHONE}`, `{YEARS}`, `{YEARS_RU}`, `{FOUNDING_YEAR}`, `{BRAND}`, 
 2. In `src/app/data/coffins.ts` fill `images: ['/images/coffins/georgian/g01-1.webp']` for that model.
 3. Nothing else: the placeholder is replaced and the JSON-LD gets `image`. Ukrainian models: add entries with ids `u01`, `u02` ... to the `UKRAINIAN` array (ids never change).
 
+Each group has its own page: Georgian models on `/products/coffins/georgian/`, Ukrainian models on `/products/coffins/ukrainian/` (its ItemList JSON-LD appears as soon as the first model exists). `/products/coffins/` is an overview without a catalog. Keep each group's photos in its own folder - nothing is mixed between the two pages. The Ukrainian page's hero photo is a placeholder until a photo is set as `image` of `coffins-ukrainian` in `src/app/data/site-structure.ts` and `hero.image` in `src/app/content/pages/coffins-ukrainian.ts`.
+
 A model with `price: null` shows "price to be confirmed" and gets no Offer in JSON-LD; the build prints a warning for missing prices / empty groups.
 
 ### Mourning-hall photos and videos

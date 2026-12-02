@@ -7,8 +7,9 @@
  *  1. every page of site-structure.ts x ka/en/ru exists as <path>/index.html with
  *     the expected H1, <title>, meta description (from the content files),
  *     self canonical and hreflang ka/en/ru/x-default
- *  2. /products/coffins: all Georgian models and prices are in the HTML
- *     (catalog collapsed, but present)
+ *  2. coffins: /products/coffins/georgian has all Georgian models and prices
+ *     in the HTML (catalog collapsed, but present); /ukrainian has no Georgian
+ *     model; the overview has no catalog; all three carry the tab bar
  *  3. crawl: every internal <a href> on every page points directly at a
  *     prerendered page (no redirect, no 404); no link to a redirected URL
  *  4. prerender-routes.txt, routes.txt and sitemap.xml list the same pages;
@@ -88,21 +89,35 @@ for (const page of M.PAGES) {
   }
 }
 
-// ---- 2. coffins catalog in the HTML ------------------------------------------------------
+// ---- 2. coffins: catalog on the type pages, nothing mixed -----------------------------------
+const bodyOf = (url) => { const h = pages.get(url) || ''; return h.slice(h.indexOf('<body')); };
+const count = (body, re) => (body.match(re) || []).length;
+const georgian = M.coffinsOf('georgian');
+const ukrainian = M.coffinsOf('ukrainian');
 for (const lang of LANGS) {
-  const url = rel(lang, '/products/coffins');
-  const html = pages.get(url) || '';
-  const body = html.slice(html.indexOf('<body'));
-  const cards = (body.match(/class="rs-coffin"/g) || []).length;
-  const models = M.coffinsOf('georgian');
-  if (cards !== models.length) fail(url, `${cards} catalog cards, expected ${models.length}`);
-  for (const c of models) {
-    const price = lang === 'en' ? `${c.price} GEL` : `${c.price} ₾`;
-    if (c.price !== null && !body.includes(price)) fail(url, `price ${price} (${c.id}) missing`);
-    if (!body.includes(c.name[lang])) fail(url, `model name ${c.name[lang]} (${c.id}) missing`);
+  const priceOf = (c) => (lang === 'en' ? `${c.price} GEL` : `${c.price} ₾`);
+  // Georgian page: every Georgian model, name and price in the HTML (catalog collapsed, but present)
+  const gUrl = rel(lang, '/products/coffins/georgian');
+  const g = bodyOf(gUrl);
+  if (count(g, /class="rs-coffin"/g) !== georgian.length) fail(gUrl, `${count(g, /class="rs-coffin"/g)} catalog cards, expected ${georgian.length}`);
+  for (const c of georgian) {
+    if (c.price !== null && !g.includes(priceOf(c))) fail(gUrl, `price ${priceOf(c)} (${c.id}) missing`);
+    if (!g.includes(c.name[lang])) fail(gUrl, `model name ${c.name[lang]} (${c.id}) missing`);
   }
-  if (!/rs-catalog__collapse/.test(body)) fail(url, 'catalog markup missing');
-  if (!/id="georgian"/.test(body) || !/id="ukrainian"/.test(body)) fail(url, 'section anchors missing');
+  if (!/rs-catalog__collapse/.test(g)) fail(gUrl, 'catalog markup missing');
+  // Ukrainian page: only Ukrainian models, never a Georgian one
+  const uUrl = rel(lang, '/products/coffins/ukrainian');
+  const u = bodyOf(uUrl);
+  if (count(u, /class="rs-coffin"/g) !== ukrainian.length) fail(uUrl, `${count(u, /class="rs-coffin"/g)} catalog cards, expected ${ukrainian.length}`);
+  for (const c of georgian) if (u.includes(`>${c.name[lang]}<`)) fail(uUrl, `contains Georgian model ${c.id}`);
+  // Overview: no catalog; all three pages carry the tab bar with real links
+  const oUrl = rel(lang, '/products/coffins');
+  if (count(bodyOf(oUrl), /class="rs-coffin"/g)) fail(oUrl, 'overview must not contain catalog cards');
+  for (const url of [oUrl, gUrl, uUrl]) {
+    const tabs = [...bodyOf(url).matchAll(/class="rs-tabs__item[^"]*"[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    if (tabs.join('|') !== [oUrl, gUrl, uUrl].join('|')) fail(url, `coffin tabs ${tabs.join(', ')}`);
+    if (!new RegExp(`rs-tabs__item is-active"[^>]*href="${url}"`).test(bodyOf(url))) fail(url, 'active tab not marked');
+  }
 }
 
 // ---- 3. internal link crawl -------------------------------------------------------------

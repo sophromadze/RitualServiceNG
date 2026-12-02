@@ -12,9 +12,9 @@ import { Lang } from './site-config';
  * ('' for ka, '/en', '/ru'), so one language-neutral `path` per page.
  */
 
-export type SectionId = 'services' | 'products' | 'cemetery' | 'general';
+export type SectionId = 'services' | 'coffins' | 'cemetery' | 'general';
 /** Sections that have a dropdown menu in the header (and a hub page). */
-export type DropdownSection = 'services' | 'cemetery';
+export type DropdownSection = 'services' | 'coffins' | 'cemetery';
 export type PageKind = 'home' | 'hub' | 'content' | 'about' | 'locations';
 
 export interface NavPlacement {
@@ -123,11 +123,25 @@ export const PAGES: PageNode[] = [
     navLabel: { ka: 'ჩასასვენებელი ლიფტი', en: 'Lifting Machine', ru: 'Подъемная машина' },
   },
 
-  // ---- Coffins (top-level link; /products itself redirects here) -------------
+  // ---- Coffins (dropdown; /products itself redirects to the overview) --------
   {
-    id: 'coffins', kind: 'content', section: 'products', path: '/products/coffins',
-    parentId: 'home', inNav: true, lastmod: RESTRUCTURE_DATE, image: '/images/kuboebi-2.webp',
+    id: 'coffins', kind: 'content', section: 'coffins', path: '/products/coffins',
+    parentId: 'home', inNav: true, lastmod: REVISION2_DATE, image: '/images/kuboebi-3.webp',
     navLabel: { ka: 'სასახლეები', en: 'Coffins', ru: 'Гробы' },
+  },
+  {
+    // No Italian category: "იტალიური ..." are names of Georgian models.
+    id: 'coffins-georgian', kind: 'content', section: 'coffins', path: '/products/coffins/georgian',
+    parentId: 'coffins', inNav: false, lastmod: REVISION2_DATE, image: '/images/kuboebi-2.webp',
+    nav: [{ section: 'coffins', order: 1 }],
+    navLabel: { ka: 'ქართული სასახლეები', en: 'Georgian Coffins', ru: 'Грузинские гробы' },
+  },
+  {
+    // No photo yet (placeholder) - Ukrainian photos go to public/images/coffins/ukrainian/.
+    id: 'coffins-ukrainian', kind: 'content', section: 'coffins', path: '/products/coffins/ukrainian',
+    parentId: 'coffins', inNav: false, lastmod: REVISION2_DATE,
+    nav: [{ section: 'coffins', order: 2 }],
+    navLabel: { ka: 'უკრაინული სასახლეები', en: 'Ukrainian Coffins', ru: 'Украинские гробы' },
   },
 
   // ---- Cemetery services (URLs stay under /services/ to keep rankings) -------
@@ -195,6 +209,7 @@ export const PAGES: PageNode[] = [
 /** Hub page id of each dropdown section. */
 export const SECTION_HUB: Record<DropdownSection, string> = {
   services: 'services',
+  coffins: 'coffins',
   cemetery: 'cemetery-services',
 };
 

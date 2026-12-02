@@ -48,8 +48,16 @@
     "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ ჩასასვენებელ ლიფტს ჩვენ გთავაზობთ მიცვალებულის ჩასასვენებელი ლიფტის მომსახურებას, რომელიც უზრუნველყოფს კუბოს უსაფრთხო, მოწესრიგებულ და ღირსეულ დაშვებას სამარხში."
   },
   "/products/coffins": {
-    "title": "სასახლეები (კუბო) 600 ლარიდან - ქართული და უკრაინული | რიტუალ სერვისი",
-    "description": "ქართული სასახლეები წიფლის, წაბლის, კაკლისა და MDF-ისგან 600 ლარიდან და უკრაინული პრემიუმ სასახლეები. მიტანა თბილისსა და რეგიონებში."
+    "title": "სასახლეები - ქართული და უკრაინული | რიტუალ სერვისი",
+    "description": "ქართული სასახლეები 600 ლარიდან და უკრაინული პრემიუმ სასახლეები. კონსულტაცია და მიტანა თბილისსა და რეგიონებში."
+  },
+  "/products/coffins/georgian": {
+    "title": "ქართული სასახლეები (კუბო) 600 ლარიდან - ფასები | რიტუალ სერვისი",
+    "description": "ქართული სასახლეები წიფლის, წაბლის, კაკლის, ფიჭვისა და MDF-ისგან 600 ლარიდან. მოდელები და ფასები, მიტანა თბილისსა და რეგიონებში."
+  },
+  "/products/coffins/ukrainian": {
+    "title": "უკრაინული სასახლეები - პრემიუმ კოლექცია | რიტუალ სერვისი",
+    "description": "უკრაინული წარმოების პრემიუმ სასახლეები კაკლისა და წაბლისგან, პრემიუმ შერეული მასალის მოდელები. კონსულტაცია და მიტანა თბილისსა და რეგიონებში."
   },
   "/cemetery-services": {
     "title": "სასაფლაოს მომსახურება - საფლავის მოპირკეთება, ქვები, წარწერები | რიტუალ სერვისი",
@@ -140,8 +148,16 @@
     "description": "Funeral Bureau Ritual Service offers a lifting machine service. We offer the deceased lifting machine service, which ensures safe, orderly and dignified lowering of the coffin into the grave."
   },
   "/en/products/coffins": {
-    "title": "Coffins from 600 GEL - Georgian and Ukrainian | Ritual Service",
-    "description": "Georgian coffins in beech, chestnut, walnut and MDF from 600 GEL and premium Ukrainian coffins. Delivery in Tbilisi and the regions."
+    "title": "Coffins - Georgian and Ukrainian | Ritual Service",
+    "description": "Georgian coffins from 600 GEL and premium Ukrainian coffins. Advice and delivery in Tbilisi and the regions."
+  },
+  "/en/products/coffins/georgian": {
+    "title": "Georgian Coffins from 600 GEL - Prices | Ritual Service",
+    "description": "Georgian coffins in beech, chestnut, walnut, pine and MDF from 600 GEL. Models and prices, delivery in Tbilisi and the regions."
+  },
+  "/en/products/coffins/ukrainian": {
+    "title": "Ukrainian Coffins - Premium Collection | Ritual Service",
+    "description": "Premium Ukrainian made coffins in walnut and chestnut and premium mixed-material models. Advice and delivery in Tbilisi and the regions."
   },
   "/en/cemetery-services": {
     "title": "Cemetery Services - Grave Cladding, Gravestones, Inscriptions | Ritual Service",
@@ -232,8 +248,16 @@
     "description": "Похоронное бюро Ритуал Сервис предлагает услуги подъемной машины. Мы предлагаем услуги подъемной машины для умершего, которая обеспечивает безопасное, упорядоченное и достойное опускание гроба в могилу."
   },
   "/ru/products/coffins": {
-    "title": "Гробы от 600 лари - грузинские и украинские | Ритуал Сервис",
-    "description": "Грузинские гробы из бука, каштана, ореха и МДФ от 600 лари и украинские гробы премиум-класса. Доставка по Тбилиси и регионам."
+    "title": "Гробы - грузинские и украинские | Ритуал Сервис",
+    "description": "Грузинские гробы от 600 лари и украинские гробы премиум-класса. Консультация и доставка по Тбилиси и регионам."
+  },
+  "/ru/products/coffins/georgian": {
+    "title": "Грузинские гробы от 600 лари - цены | Ритуал Сервис",
+    "description": "Грузинские гробы из бука, каштана, ореха, сосны и МДФ от 600 лари. Модели и цены, доставка по Тбилиси и регионам."
+  },
+  "/ru/products/coffins/ukrainian": {
+    "title": "Украинские гробы - премиальная коллекция | Ритуал Сервис",
+    "description": "Гробы украинского производства премиум-класса из ореха и каштана, премиальные модели из смешанных материалов. Консультация и доставка по Тбилиси и регионам."
   },
   "/ru/cemetery-services": {
     "title": "Услуги на кладбище - облицовка могил, надгробия, надписи | Ритуал Сервис",

@@ -75,8 +75,8 @@
             }
             <div class="rs-hub-block__actions">
               @if (b.entry.buttons?.length) {
-                @for (btn of b.entry.buttons; track btn.fragment) {
-                  <a class="rs-btn rs-btn--primary" [routerLink]="href(b.page.id)" [fragment]="btn.fragment">{{ f(btn.label) }}</a>
+                @for (btn of b.entry.buttons; track btn.pageId) {
+                  <a class="rs-btn rs-btn--primary" [routerLink]="href(btn.pageId)">{{ f(btn.label) }}</a>
                 }
               } @else {
                 <a class="rs-btn rs-btn--primary" [routerLink]="href(b.page.id)">
@@ -96,7 +96,7 @@
           <p class="rs-hub__intro">{{ f(a.text) }} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
         }
         @case ('link') {
-          <a class="rs-hub-link" [routerLink]="href(a.pageId)" [fragment]="a.fragment">
+          <a class="rs-hub-link" [routerLink]="href(a.pageId)">
             <span>{{ f(a.text) }}</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         }

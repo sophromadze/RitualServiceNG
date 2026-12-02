@@ -11,6 +11,8 @@
 /services/mourning-hall
 /services/lifting-machine
 /products/coffins
+/products/coffins/georgian
+/products/coffins/ukrainian
 /cemetery-services
 /services/cemetery-decoration
 /services/grave-preparation
@@ -34,6 +36,8 @@
 /en/services/mourning-hall
 /en/services/lifting-machine
 /en/products/coffins
+/en/products/coffins/georgian
+/en/products/coffins/ukrainian
 /en/cemetery-services
 /en/services/cemetery-decoration
 /en/services/grave-preparation
@@ -57,6 +61,8 @@
 /ru/services/mourning-hall
 /ru/services/lifting-machine
 /ru/products/coffins
+/ru/products/coffins/georgian
+/ru/products/coffins/ukrainian
 /ru/cemetery-services
 /ru/services/cemetery-decoration
 /ru/services/grave-preparation

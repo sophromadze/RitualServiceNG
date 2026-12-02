@@ -55,7 +55,7 @@
     margin: var(--rs-space-4) 0 var(--rs-space-2);
   }
 
-  > :first-child, .rs-anchor-section > :first-child { margin-top: 0; }
+  > :first-child { margin-top: 0; }
 }
 
 .rs-list {
@@ -136,23 +136,26 @@
   &:hover { background: var(--rs-color-primary); color: var(--rs-color-white); }
 }
 
-// Sticky anchor switcher (coffins page)
-.rs-switcher {
-  position: sticky;
-  top: var(--rs-header-h);
-  z-index: 20;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--rs-space-2);
-  padding: 12px 0;
-  margin: var(--rs-space-3) 0 var(--rs-space-4);
-  background: var(--rs-color-surface-alt);
+// Coffin tab bar (all / Georgian / Ukrainian): real links between three pages
+.rs-tabs {
+  background: var(--rs-color-surface);
+  border-bottom: 1px solid var(--rs-color-border);
+
+  &__inner {
+    max-width: var(--rs-container);
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    gap: var(--rs-space-2);
+
+    @media (max-width: 768px) { padding: 10px 12px; }
+  }
 
   &__item {
     flex: 1 1 0;
     min-width: 0;
     text-align: center;
-    padding: 12px 18px;
+    padding: 10px 16px;
     border-radius: 999px;
     border: 2px solid var(--rs-color-primary);
     background: var(--rs-color-surface);
@@ -160,57 +163,13 @@
     font-weight: 700;
     transition: background 0.2s ease, color 0.2s ease;
 
-    @media (max-width: 600px) { padding: 10px 8px; font-size: 0.9rem; }
+    @media (max-width: 600px) { padding: 8px 6px; font-size: 0.85rem; }
 
     &:hover, &.is-active {
       background: var(--rs-color-primary);
       color: var(--rs-color-white);
     }
   }
-}
-
-.rs-anchor-section {
-  // header + sticky switcher
-  scroll-margin-top: calc(var(--rs-header-h) + 80px);
-  padding-top: var(--rs-space-3);
-
-  & + .rs-anchor-section {
-    margin-top: var(--rs-space-5);
-    border-top: 1px solid var(--rs-color-border);
-    padding-top: var(--rs-space-5);
-  }
-}
-
-// Text carried over from merged pages
-.rs-legacy {
-  margin-top: var(--rs-space-5);
-
-  &__item {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: var(--rs-space-4);
-    align-items: start;
-    margin-bottom: var(--rs-space-4);
-    background: var(--rs-color-surface);
-    border-radius: var(--rs-radius-lg);
-    padding: var(--rs-space-3);
-    box-shadow: var(--rs-shadow-md);
-
-    &:not(:has(.rs-legacy__media)) { grid-template-columns: 1fr; }
-
-    @media (max-width: 768px) { grid-template-columns: 1fr; }
-  }
-
-  &__media img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
-    border-radius: var(--rs-radius-md);
-  }
-
-  &__text .rs-content__h3 { margin-top: 0; }
-  &__text .rs-content__p:last-child { margin-bottom: 0; }
 }
 
 // Related pages

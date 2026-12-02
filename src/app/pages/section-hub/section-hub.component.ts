@@ -77,7 +77,7 @@ export class SectionHubComponent implements OnInit, OnDestroy {
   private resolve(entry: HubEntry): HubBlock {
     const page = pageById(entry.pageId);
     const content = PAGE_CONTENT[entry.pageId]?.[this.lang];
-    const blocks = content ? flatten(content.blocks) : [];
+    const blocks = content ? content.blocks : [];
     const firstP = blocks.find((b): b is Extract<Block, { type: 'p' }> => b.type === 'p');
     const list = blocks.find((b) => b.type === 'list' || b.type === 'cards') as Extract<Block, { type: 'list' | 'cards' }> | undefined;
     const points = (list?.items ?? [])
@@ -104,8 +104,4 @@ export class SectionHubComponent implements OnInit, OnDestroy {
   href(pageId: string): string {
     return localizedPath(this.lang, pageById(pageId).path);
   }
-}
-
-function flatten(blocks: Block[]): Block[] {
-  return blocks.flatMap((b) => (b.type === 'section' ? flatten(b.blocks) : [b]));
 }

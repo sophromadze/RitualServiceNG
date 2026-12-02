@@ -36,12 +36,10 @@ export class AppComponent implements OnInit, OnDestroy {
   ) {
     this.isBrowser = isPlatformBrowser(platformId);
     if (this.isBrowser) {
-      // Anchor links (#georgian, #ukrainian ...) land below the fixed header
-      // and the sticky section switcher.
+      // Anchor links (e.g. #hall-gldani) land below the fixed header.
       viewportScroller.setOffset(() => {
         const header = document.querySelector('.site-header') as HTMLElement | null;
-        const switcher = document.querySelector('.rs-switcher') as HTMLElement | null;
-        return [0, (header?.offsetHeight ?? 0) + (switcher?.offsetHeight ?? 0) + 12];
+        return [0, (header?.offsetHeight ?? 0) + 12];
       });
     }
     // Language is derived from the URL inside LanguageService, synchronously,

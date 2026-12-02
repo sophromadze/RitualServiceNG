@@ -112,6 +112,9 @@ export class LanguageService {
 
       // Call to Actions
       'common.learn_more': 'გაიგე მეტი',
+      'coffins.tab_all': 'ყველა სასახლე',
+      'coffins.tab_georgian': 'ქართული',
+      'coffins.tab_ukrainian': 'უკრაინული',
       'common.call': 'დარეკვა',
       'common.scroll_to_top': 'ზევით ასვლა',
 
@@ -347,6 +350,9 @@ export class LanguageService {
 
       // Call to Actions
       'common.learn_more': 'Learn More',
+      'coffins.tab_all': 'All coffins',
+      'coffins.tab_georgian': 'Georgian',
+      'coffins.tab_ukrainian': 'Ukrainian',
       'common.call': 'Call',
       'common.scroll_to_top': 'Scroll to Top',
 
@@ -583,6 +589,9 @@ export class LanguageService {
 
       // Call to Actions
       'common.learn_more': 'Узнать больше',
+      'coffins.tab_all': 'Все гробы',
+      'coffins.tab_georgian': 'Грузинские',
+      'coffins.tab_ukrainian': 'Украинские',
       'common.call': 'Позвонить',
       'common.scroll_to_top': 'Прокрутить вверх',
 

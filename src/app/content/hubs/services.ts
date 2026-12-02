@@ -18,8 +18,8 @@ export const SERVICES_HUB: LocalizedHub = {
         pageId: 'coffins', variant: 'coffins',
         text: 'ქართული და უკრაინული წარმოების სასახლეები[[ - ქართული სასახლეების ფასი იწყება {FROM_PRICE} ლარიდან]].',
         buttons: [
-          { label: 'ქართული სასახლეები', fragment: 'georgian' },
-          { label: 'უკრაინული სასახლეები', fragment: 'ukrainian' },
+          { label: 'ქართული სასახლეები', pageId: 'coffins-georgian' },
+          { label: 'უკრაინული სასახლეები', pageId: 'coffins-ukrainian' },
         ],
       },
       { pageId: 'transportation' },
@@ -47,8 +47,8 @@ export const SERVICES_HUB: LocalizedHub = {
         pageId: 'coffins', variant: 'coffins',
         text: 'Georgian and Ukrainian coffins[[ - Georgian coffins start at {FROM_PRICE} GEL]].',
         buttons: [
-          { label: 'Georgian coffins', fragment: 'georgian' },
-          { label: 'Ukrainian coffins', fragment: 'ukrainian' },
+          { label: 'Georgian coffins', pageId: 'coffins-georgian' },
+          { label: 'Ukrainian coffins', pageId: 'coffins-ukrainian' },
         ],
       },
       { pageId: 'transportation' },
@@ -76,8 +76,8 @@ export const SERVICES_HUB: LocalizedHub = {
         pageId: 'coffins', variant: 'coffins',
         text: 'Гробы грузинского и украинского производства[[ - цены на грузинские гробы от {FROM_PRICE} лари]].',
         buttons: [
-          { label: 'Грузинские гробы', fragment: 'georgian' },
-          { label: 'Украинские гробы', fragment: 'ukrainian' },
+          { label: 'Грузинские гробы', pageId: 'coffins-georgian' },
+          { label: 'Украинские гробы', pageId: 'coffins-ukrainian' },
         ],
       },
       { pageId: 'transportation' },

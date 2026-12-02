@@ -35,19 +35,10 @@ export type Block =
   | { type: 'catalog'; group: CoffinGroupId; title: string }
   /** Mourning-hall branches with galleries (HallLocationsComponent). */
   | { type: 'locations' }
-  /** Sticky anchor switcher (coffins page). */
-  | { type: 'switcher'; items: { label: string; fragment: string }[] }
-  /** Anchored section (e.g. #georgian). Rendered fully in the HTML, never hidden. */
-  | { type: 'section'; id: string; blocks: Block[] }
-  /**
-   * Text carried over from pages that were merged into this one ("details about
-   * each service"); keeps the old pages' search terms on the new page.
-   */
-  | { type: 'legacy'; title: string; items: { title: string; image?: string; imageAlt?: string; paragraphs: string[] }[] }
   /** Paragraph ending with the phone link. */
   | { type: 'contact'; text: string }
   /** Small inline link card to another page (e.g. "Cemetery services ->"). */
-  | { type: 'link'; pageId: string; text: string; fragment?: string }
+  | { type: 'link'; pageId: string; text: string }
   /** Teaser cards linking to detail pages (image, label, short text, "learn more"). */
   | { type: 'pages'; title?: string; items: PageTeaser[]; large?: boolean }
   /** Standalone content image. */
@@ -73,8 +64,8 @@ export interface HubEntry {
   variant?: 'default' | 'small' | 'coffins';
   /** Override for the summary text */
   text?: string;
-  /** Extra buttons (coffins: Georgian / Ukrainian) */
-  buttons?: { label: string; fragment: string }[];
+  /** Extra buttons to other pages (coffins: Georgian / Ukrainian) */
+  buttons?: { label: string; pageId: string }[];
 }
 
 export interface HubContent {

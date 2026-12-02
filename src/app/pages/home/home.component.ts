@@ -54,6 +54,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   readonly cemeteryHub = pageById('cemetery-services');
   readonly fullLabel = fullLabel;
   readonly coffins = pageById('coffins');
+  readonly coffinsGeorgian = pageById('coffins-georgian');
+  readonly coffinsUkrainian = pageById('coffins-ukrainian');
   readonly mourningHall = pageById('mourning-hall');
   readonly coffinsImage = '/images/kuboebi-2.webp';
   readonly locations = LOCATIONS;

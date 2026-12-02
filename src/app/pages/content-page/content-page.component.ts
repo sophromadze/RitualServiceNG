@@ -1,5 +1,5 @@
-import { AfterViewInit, Component, ElementRef, Inject, NgZone, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
-import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { SeoService } from '../../services/seo.service';
@@ -30,7 +30,7 @@ import { pageJsonLd } from './page-json-ld';
   templateUrl: './content-page.component.html',
   styleUrl: './content-page.component.scss',
 })
-export class ContentPageComponent implements OnInit, AfterViewInit, OnDestroy {
+export class ContentPageComponent implements OnInit, OnDestroy {
   readonly img = IMG;
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly locations = LOCATIONS;
@@ -43,25 +43,16 @@ export class ContentPageComponent implements OnInit, AfterViewInit, OnDestroy {
   body: Block[] = [];
   related: PageNode[] = [];
   relatedTitleKey = 'related.services';
+  /** Coffin pages: tab bar [all][Georgian][Ukrainian] - real links, prerendered. */
+  coffinTabs: { page: PageNode; label: string; active: boolean }[] = [];
 
   private sub = new Subscription();
-  private observer?: IntersectionObserver;
-  private readonly isBrowser: boolean;
 
   constructor(
     private route: ActivatedRoute,
     private seo: SeoService,
     private languageService: LanguageService,
-    private host: ElementRef<HTMLElement>,
-    private zone: NgZone,
-    @Inject(PLATFORM_ID) platformId: object,
-  ) {
-    this.isBrowser = isPlatformBrowser(platformId);
-  }
-
-  ngAfterViewInit(): void {
-    this.watchSections();
-  }
+  ) {}
 
   ngOnInit(): void {
     this.sub.add(this.route.data.subscribe((data) => this.load(data['pageId'], data['lang'] ?? 'ka')));
@@ -69,29 +60,6 @@ export class ContentPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.sub.unsubscribe();
-    this.observer?.disconnect();
-  }
-
-  /**
-   * Highlights the switcher item of the section in view (browser only; the
-   * class is set on the DOM directly, so the prerendered markup is untouched).
-   */
-  private watchSections(): void {
-    if (!this.isBrowser || typeof IntersectionObserver === 'undefined') return;
-    this.observer?.disconnect();
-    const root = this.host.nativeElement;
-    const links = Array.from(root.querySelectorAll<HTMLElement>('.rs-switcher__item'));
-    const sections = Array.from(root.querySelectorAll<HTMLElement>('.rs-anchor-section'));
-    if (!links.length || !sections.length) return;
-    this.zone.runOutsideAngular(() => {
-      this.observer = new IntersectionObserver((entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (!visible) return;
-        const id = (visible.target as HTMLElement).id;
-        links.forEach((l) => l.classList.toggle('is-active', l.dataset['target'] === id));
-      }, { rootMargin: '-30% 0px -60% 0px' });
-      sections.forEach((s) => this.observer!.observe(s));
-    });
   }
 
   private load(pageId: string, lang: Lang): void {
@@ -108,7 +76,15 @@ export class ContentPageComponent implements OnInit, AfterViewInit, OnDestroy {
       this.body = this.content.blocks;
     }
     const section = this.page.nav?.[0]?.section;
-    this.related = section ? navItems(section).filter((p) => p.id !== pageId) : [];
+    // Coffin pages link to each other through the tab bar instead.
+    this.related = section && section !== 'coffins' ? navItems(section).filter((p) => p.id !== pageId) : [];
+    this.coffinTabs = this.page.section === 'coffins'
+      ? [pageById('coffins'), ...navItems('coffins')].map((p) => ({
+          page: p,
+          label: p.id === 'coffins' ? this.t('coffins.tab_all') : this.t(`coffins.tab_${p.id.replace('coffins-', '')}`),
+          active: p.id === pageId,
+        }))
+      : [];
     this.relatedTitleKey = section === 'cemetery' ? 'related.cemetery' : 'related.services';
     this.applySeo();
   }
