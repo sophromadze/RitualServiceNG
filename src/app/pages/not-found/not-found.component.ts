@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LanguageService } from '../../services/language.service';
 import { SeoService } from '../../services/seo.service';
-import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
 import { pageById } from '../../data/site-structure';
 
 // Georgian 404 keeps the site default <title> (unchanged); en/ru get their own.
@@ -57,8 +57,8 @@ export class NotFoundComponent implements OnInit {
   constructor(private languageService: LanguageService, private seoService: SeoService, private pageTitle: Title) {
     this.lang = this.languageService.getCurrentLanguage() as Lang;
     this.t = COPY[this.lang] ?? COPY.ka;
-    this.homeLink = localizedPath(this.lang, '');
-    this.links = LINKS.map((id) => pageById(id)).map((p) => ({ url: localizedPath(this.lang, p.path), label: p.navLabel[this.lang] }));
+    this.homeLink = pageHref(this.lang, 'home');
+    this.links = LINKS.map((id) => pageById(id)).map((p) => ({ url: pageHref(this.lang, p), label: p.navLabel[this.lang] }));
   }
 
   ngOnInit(): void {

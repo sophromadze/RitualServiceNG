@@ -6,7 +6,7 @@ import { LanguageService } from '../../services/language.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { MediaPlaceholderComponent } from '../../shared/components/media-placeholder/media-placeholder.component';
 import { IMG } from '../../shared/responsive-image';
-import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
 import { PageNode, ancestry, pageById } from '../../data/site-structure';
 import { HUB_CONTENT, PAGE_CONTENT } from '../../content/registry';
 import { Block, HubContent, HubEntry } from '../../content/types';
@@ -102,6 +102,6 @@ export class SectionHubComponent implements OnInit, OnDestroy {
   }
 
   href(pageId: string): string {
-    return localizedPath(this.lang, pageById(pageId).path);
+    return pageHref(this.lang, pageId);
   }
 }

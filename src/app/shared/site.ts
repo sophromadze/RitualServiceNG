@@ -5,7 +5,7 @@
  */
 import { DEFAULT_LANG, LANGS, Lang, SITE, ruYears } from '../data/site-config';
 import { CITY, LOCATIONS, LocationId } from '../data/locations';
-import { PAGE_PATHS as STRUCTURE_PATHS } from '../data/site-structure';
+import { PAGE_PATHS as STRUCTURE_PATHS, PageNode, pageById } from '../data/site-structure';
 
 export { DEFAULT_LANG, LANGS, ruYears };
 export type { Lang };
@@ -54,6 +54,16 @@ export function parseUrl(url: string): ParsedUrl {
 export function localizedPath(lang: Lang, path: string): string {
   const prefix = lang === DEFAULT_LANG ? '' : `/${lang}`;
   return `${prefix}${path}/`;
+}
+
+/**
+ * THE helper for every internal page link (routerLink / href): absolute,
+ * language-aware, trailing slash. ('ru', 'hearse') -> '/ru/services/hearse/'.
+ * Never build page links by hand - a relative link ('services/x') resolves
+ * against the current URL and produces /services/services/x.
+ */
+export function pageHref(lang: Lang, page: PageNode | string): string {
+  return localizedPath(lang, (typeof page === 'string' ? pageById(page) : page).path);
 }
 
 /** Absolute canonical URL, always with trailing slash. */

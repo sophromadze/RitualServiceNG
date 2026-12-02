@@ -4,7 +4,7 @@ import { LanguageService } from '../../../services/language.service';
 import { LOCATIONS, Location, directionsUrl } from '../../../data/locations';
 import { HALL_MEDIA } from '../../../data/halls';
 import { Lang, SITE } from '../../../data/site-config';
-import { localizedPath } from '../../site';
+import { pageHref } from '../../site';
 import { MediaGalleryComponent } from '../media-gallery/media-gallery.component';
 
 /** Mourning-hall branches (Gldani, Digomi, Jikia) with gallery, directions and call buttons. */
@@ -67,7 +67,7 @@ export class HallLocationsComponent {
   constructor(private languageService: LanguageService) {}
 
   get locationsHref(): string {
-    return localizedPath(this.lang, '/locations');
+    return pageHref(this.lang, 'locations');
   }
 
   directions(l: Location): string {

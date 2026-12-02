@@ -4,7 +4,7 @@ import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { LanguageService } from '../../../services/language.service';
-import { Lang, localizedPath, parseUrl } from '../../site';
+import { Lang, pageHref, parseUrl } from '../../site';
 import { SITE } from '../../../data/site-config';
 import { ancestry, pageByPath } from '../../../data/site-structure';
 
@@ -42,7 +42,7 @@ export class BreadcrumbComponent implements OnInit, OnDestroy {
     const { lang, path } = parseUrl(this.router.url);
     const page = pageByPath(path);
     this.breadcrumbs = page
-      ? ancestry(page.id).filter((p) => p.id !== 'home').map((p) => ({ label: p.navLabel[lang], url: localizedPath(lang, p.path) }))
+      ? ancestry(page.id).filter((p) => p.id !== 'home').map((p) => ({ label: p.navLabel[lang], url: pageHref(lang, p) }))
       : [];
   }
 
@@ -55,7 +55,7 @@ export class BreadcrumbComponent implements OnInit, OnDestroy {
   }
 
   getHomeLink(): string {
-    return localizedPath(this.currentLanguage as Lang, '');
+    return pageHref(this.currentLanguage as Lang, 'home');
   }
 
   onHomeClick(event: Event): void {

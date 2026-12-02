@@ -227,6 +227,17 @@ export const REDIRECTS: { from: string; to: string }[] = [
   { from: '/products', to: '/products/coffins' },
 ];
 
+/**
+ * Angular redirect routes of one language. redirectTo MUST be absolute
+ * ('/en/products/coffins/'): a relative redirectTo is resolved against the
+ * matched segments and produced /services/services/... (Revision 2 bug).
+ * Checked by scripts/check-dist.mjs.
+ */
+export function redirectRoutes(lang: Lang): { path: string; redirectTo: string; pathMatch: 'full' }[] {
+  const prefix = lang === 'ka' ? '' : `/${lang}`;
+  return REDIRECTS.map((r) => ({ path: r.from.replace(/^\//, ''), redirectTo: `${prefix}${r.to}/`, pathMatch: 'full' as const }));
+}
+
 // ---- helpers ------------------------------------------------------------------
 
 const BY_ID = new Map(PAGES.map((p) => [p.id, p]));

@@ -5,7 +5,7 @@ import { filter, Subscription } from 'rxjs';
 import { LanguageService } from '../services/language.service';
 import { LanguageSelectorComponent } from '../shared/components/language-selector/language-selector.component';
 import { BreadcrumbComponent } from '../shared/components/breadcrumb/breadcrumb.component';
-import { Lang, localizedPath, parseUrl } from '../shared/site';
+import { Lang, pageHref, parseUrl } from '../shared/site';
 import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, isNavChild, navItems, pageById, pageByPath } from '../data/site-structure';
 
 interface NavEntry {
@@ -87,11 +87,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   href(p: PageNode): string {
-    return localizedPath(this.lang, p.path);
+    return pageHref(this.lang, p);
   }
 
   homeHref(): string {
-    return localizedPath(this.lang, '');
+    return pageHref(this.lang, 'home');
   }
 
   onLanguageChange(language: string): void {

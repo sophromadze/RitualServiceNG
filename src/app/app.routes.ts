@@ -7,7 +7,7 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { ContentPageComponent } from './pages/content-page/content-page.component';
 import { SectionHubComponent } from './pages/section-hub/section-hub.component';
 import { Lang, LANGS } from './data/site-config';
-import { PAGES, PageKind, PageNode, REDIRECTS } from './data/site-structure';
+import { PAGES, PageKind, PageNode, redirectRoutes } from './data/site-structure';
 
 /**
  * Routes are generated from data/site-structure.ts: every page in every
@@ -48,9 +48,9 @@ function pageRoute(page: PageNode, lang: Lang): Route {
 function languageRoutes(lang: Lang): Routes {
   return [
     ...PAGES.map((p) => pageRoute(p, lang)),
-    // Merged pages: same redirects as the 301s in .htaccess (internal navigation).
-    // Not prerendered (they are not in site-structure PAGES).
-    ...REDIRECTS.map((r) => ({ path: r.from.replace(/^\//, ''), redirectTo: r.to.replace(/^\//, ''), pathMatch: 'full' as const })),
+    // Same redirects as the 301s in .htaccess (client-side navigation), with an
+    // absolute, language-aware redirectTo. Not prerendered (not in PAGES).
+    ...redirectRoutes(lang),
     // Prerendered localized 404 pages (/en/404/, /ru/404/); /404/ is below.
     ...(lang === 'ka' ? [] : [{ path: '404', component: NotFoundComponent }]),
   ];
@@ -61,7 +61,7 @@ export const routes: Routes = [
   { path: '', children: languageRoutes('ka') },
 
   // Legacy /ka route - redirect to root for Georgian
-  { path: 'ka', redirectTo: '', pathMatch: 'full' },
+  { path: 'ka', redirectTo: '/', pathMatch: 'full' },
 
   ...LANGS.filter((l) => l !== 'ka').map((lang) => ({ path: lang, children: languageRoutes(lang) })),
 

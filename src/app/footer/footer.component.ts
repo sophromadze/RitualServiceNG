@@ -2,7 +2,7 @@ import { Component, Input, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { LanguageService } from '../services/language.service';
-import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../shared/site';
 import { SITE } from '../data/site-config';
 import { LOCATIONS } from '../data/locations';
 import { PageNode, TOP_NAV, pageById } from '../data/site-structure';
@@ -38,15 +38,15 @@ export class FooterComponent {
   }
 
   href(p: PageNode): string {
-    return localizedPath(this.lang, p.path);
+    return pageHref(this.lang, p);
   }
 
   homeHref(): string {
-    return localizedPath(this.lang, '');
+    return pageHref(this.lang, 'home');
   }
 
   locationsHref(): string {
-    return localizedPath(this.lang, '/locations');
+    return pageHref(this.lang, 'locations');
   }
 
   onHomeClick(): void {

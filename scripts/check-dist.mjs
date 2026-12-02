@@ -10,8 +10,11 @@
  *  2. coffins: /products/coffins/georgian has all Georgian models and prices
  *     in the HTML (catalog collapsed, but present); /ukrainian has no Georgian
  *     model; the overview has no catalog; all three carry the tab bar
- *  3. crawl: every internal <a href> on every page points directly at a
- *     prerendered page (no redirect, no 404); no link to a redirected URL
+ *  3. crawl: every internal <a href> on every prerendered page, including the
+ *     three 404 pages, is absolute (no relative link - those produced
+ *     /services/services/...) and points directly at a prerendered content
+ *     page (no redirect, no 404 page); Angular redirect routes are absolute
+ *     and land on a page; every text block of every content page is in its HTML
  *  4. prerender-routes.txt, routes.txt and sitemap.xml list the same pages;
  *     no redirected URL in any of them
  *  5. no em/en dash in Georgian content texts (content files, ka)
@@ -33,6 +36,7 @@ const entry = `
   export { PAGE_CONTENT, HUB_CONTENT } from './src/app/content/registry';
   export { fill } from './src/app/content/placeholders';
   export { COFFINS, coffinsOf, getFromPrice } from './src/app/data/coffins';
+  export { pageHref } from './src/app/shared/site';
 `;
 const out = await build({
   stdin: { contents: entry, resolveDir: ROOT, loader: 'ts' },
@@ -122,24 +126,69 @@ for (const lang of LANGS) {
 
 // ---- 3. internal link crawl -------------------------------------------------------------
 const redirected = new Set(M.REDIRECTS.flatMap((r) => LANGS.map((l) => rel(l, r.from))));
-const valid = new Set([...pages.keys(), '/404/', '/en/404/', '/ru/404/']);
+const valid = new Set(pages.keys()); // link targets: real pages only (not the 404 pages)
 let linkCount = 0;
 const crawl = new Map([...pages]);
 for (const p of ['/404/', '/en/404/', '/ru/404/']) crawl.set(p, readFileSync(fileOf(p), 'utf8'));
 for (const [url, html] of crawl) {
   const body = html.slice(html.indexOf('<body'));
-  for (const m of body.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+  for (const m of body.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) {
     let href = decode(m[1]);
     if (/^(tel:|mailto:|#)/.test(href)) continue;
     if (/^https?:\/\//.test(href)) {
       if (!href.startsWith(ORIGIN)) continue;
       href = href.slice(ORIGIN.length);
     }
+    if (!href.startsWith('/') || href.startsWith('//')) { linkCount++; fail(url, `relative link "${href}" (use pageHref())`); continue; }
     const path = href.split(/[?#]/)[0];
     if (/\.[a-z0-9]+$/i.test(path)) continue; // files
     linkCount++;
     if (redirected.has(path) || redirected.has(`${path}/`)) fail(url, `links to redirected URL ${href}`);
     else if (!valid.has(path)) fail(url, `link to non-page URL ${href}`);
+  }
+}
+
+// Angular redirect routes (client-side navigation): absolute, one hop to a page.
+for (const lang of LANGS) {
+  for (const r of M.redirectRoutes(lang)) {
+    if (!r.redirectTo.startsWith('/')) fail(`redirectTo ${lang} ${r.path}`, `relative target "${r.redirectTo}"`);
+    else if (!valid.has(r.redirectTo)) fail(`redirectTo ${lang} ${r.path}`, `target ${r.redirectTo} is not a page`);
+  }
+}
+// Every page link the app builds goes through pageHref(): absolute + language prefix.
+for (const page of M.PAGES) {
+  for (const lang of LANGS) {
+    const href = M.pageHref(lang, page.id);
+    if (href !== rel(lang, page.path) || !valid.has(href)) fail(`pageHref ${lang} ${page.id}`, href);
+  }
+}
+
+// Content completeness: every text block of a content page is in its prerendered HTML
+// (a template error during prerender drops content silently).
+const textsOf = (blocks) => blocks.flatMap((b) => {
+  switch (b.type) {
+    case 'p': case 'h2': case 'h3': case 'highlight': case 'contact': case 'link': return [b.text];
+    case 'list': case 'cards': return b.items.flatMap((i) => (typeof i === 'string' ? [i] : [i.title, i.text].filter(Boolean)));
+    case 'pages': return [b.title, ...b.items.map((i) => i.text)].filter(Boolean);
+    default: return [];
+  }
+});
+const norm = (s) => s.replace(/\s+/g, ' ').trim();
+let textCount = 0;
+for (const page of M.PAGES) {
+  const content = M.PAGE_CONTENT[page.id];
+  if (!content) continue;
+  for (const lang of LANGS) {
+    const url = rel(lang, page.path);
+    const html = pages.get(url);
+    if (!html) continue;
+    const text = norm(strip(html.slice(html.indexOf('<body'))));
+    for (const t of textsOf(content[lang].blocks)) {
+      const want = norm(M.fill(t, lang));
+      if (!want) continue;
+      textCount++;
+      if (!text.includes(want)) fail(url, `text missing from HTML: "${want.slice(0, 60)}..."`);
+    }
   }
 }
 
@@ -166,7 +215,7 @@ if (dash) fail('content (ka)', `em/en dash: ${dash[0]}`);
 if (process.argv.includes('--table')) {
   for (const [u, h, t] of table) console.log(`${u}\n   H1: ${h}\n   title: ${t}`);
 }
-console.log(`\nChecked ${table.length} pages (${M.PAGES.length} x ${LANGS.length}), ${linkCount} internal links, coffins catalog, route lists.`);
+console.log(`\nChecked ${table.length} pages (${M.PAGES.length} x ${LANGS.length}) + 3 404 pages: ${linkCount} internal links, redirect routes, ${textCount} content texts, coffins, route lists.`);
 if (failures) {
   console.error(`${failures} problem(s).`);
   process.exit(1);

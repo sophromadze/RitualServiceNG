@@ -7,7 +7,7 @@ import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { IMG } from '../../shared/responsive-image';
-import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
 import { PageNode, fullLabel, navItems, pageById } from '../../data/site-structure';
 import { LOCATIONS } from '../../data/locations';
 import { MediaPlaceholderComponent } from '../../shared/components/media-placeholder/media-placeholder.component';
@@ -163,6 +163,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   href(p: PageNode): string {
-    return localizedPath(this.lang, p.path);
+    return pageHref(this.lang, p);
   }
 }

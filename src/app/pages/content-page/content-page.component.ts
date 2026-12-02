@@ -9,7 +9,7 @@ import { MediaPlaceholderComponent } from '../../shared/components/media-placeho
 import { CoffinCatalogComponent } from '../../shared/components/coffin-catalog/coffin-catalog.component';
 import { HallLocationsComponent } from '../../shared/components/hall-locations/hall-locations.component';
 import { IMG } from '../../shared/responsive-image';
-import { Lang, PHONE_DISPLAY, PHONE_TEL, localizedPath } from '../../shared/site';
+import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
 import { SITE } from '../../data/site-config';
 import { LOCATIONS } from '../../data/locations';
 import { PageNode, ancestry, navItems, pageById } from '../../data/site-structure';
@@ -112,7 +112,7 @@ export class ContentPageComponent implements OnInit, OnDestroy {
   }
 
   href(pageId: string): string {
-    return localizedPath(this.lang, pageById(pageId).path);
+    return pageHref(this.lang, pageId);
   }
 
   pageOf(pageId: string): PageNode {
