@@ -6,13 +6,13 @@ import { LanguageService } from '../services/language.service';
 import { LanguageSelectorComponent } from '../shared/components/language-selector/language-selector.component';
 import { BreadcrumbComponent } from '../shared/components/breadcrumb/breadcrumb.component';
 import { Lang, localizedPath, parseUrl } from '../shared/site';
-import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, navItems, pageById, pageByPath } from '../data/site-structure';
+import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, isNavChild, navItems, pageById, pageByPath } from '../data/site-structure';
 
 interface NavEntry {
   page: PageNode;
   /** dropdown section, if the entry has a menu */
   section?: DropdownSection;
-  items: PageNode[];
+  items: { page: PageNode; child: boolean }[];
 }
 
 /** Navigation is built from data/site-structure.ts (TOP_NAV + nav placements). */
@@ -36,7 +36,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   readonly entries: NavEntry[] = TOP_NAV.map((id) => {
     const page = pageById(id);
     const section = (Object.keys(SECTION_HUB) as DropdownSection[]).find((s) => SECTION_HUB[s] === id);
-    return { page, section, items: section ? navItems(section) : [] };
+    const items = section ? navItems(section).map((p) => ({ page: p, child: isNavChild(p, section) })) : [];
+    return { page, section, items };
   });
 
   private routeSubscription = new Subscription();

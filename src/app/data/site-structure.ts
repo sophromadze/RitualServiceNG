@@ -19,6 +19,7 @@ export type PageKind = 'home' | 'hub' | 'content' | 'about' | 'locations';
 
 export interface NavPlacement {
   section: DropdownSection;
+  /** Menu position; a child uses its parent's number + a fraction (1.1, 1.2 ...) so it sorts right under it. */
   order: number;
 }
 
@@ -230,6 +231,17 @@ export function navItems(section: DropdownSection): PageNode[] {
   return PAGES
     .filter((p) => p.nav?.some((n) => n.section === section))
     .sort((a, b) => order(a, section) - order(b, section));
+}
+
+/**
+ * True when the page is a child of another item of the same menu (e.g.
+ * "ბალზამირება" under "პირველადი სარიტუალო მომსახურება"): shown indented
+ * directly under its parent, in the same dropdown (no nested flyouts).
+ */
+export function isNavChild(p: PageNode, section: DropdownSection): boolean {
+  if (!p.parentId || p.parentId === SECTION_HUB[section]) return false;
+  const parent = BY_ID.get(p.parentId);
+  return !!parent?.nav?.some((n) => n.section === section);
 }
 
 function order(p: PageNode, section: string): number {

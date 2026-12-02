@@ -225,6 +225,26 @@
   background-color: #f8f9fa;
 }
 
+/* Child items (e.g. embalming under primary service): same dropdown, directly
+   under the parent, indented, slightly smaller and lighter. No nested flyouts. */
+.dropdown-item.dropdown-item--child {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 36px;
+  font-size: 0.9em;
+  color: #5f6b76;
+  position: relative;
+}
+
+.dropdown-item.dropdown-item--child::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  width: 8px;
+  border-top: 1px solid #adb5bd;
+}
+
 /* First dropdown-item border radius */
 .dropdown-item:first-of-type {
   border-top-left-radius: 16px;
@@ -400,6 +420,13 @@
 .mobile-nav-link:hover {
   color: #2c3e50;
   background-color: #e9ecef;
+}
+
+.mobile-nav-link.mobile-nav-link--child {
+  padding-left: 36px;
+  font-size: 13px;
+  color: #5f6b76;
+  white-space: normal;
 }
 
 .mobile-nav-link.main-link {

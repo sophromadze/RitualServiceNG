@@ -53,8 +53,8 @@
                   <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                 </a>
                 <div class="dropdown-menu" [id]="'nav-sub-' + section" [class.show]="openDropdown === section">
-                  @for (item of e.items; track item.id) {
-                    <a [routerLink]="href(item)" class="dropdown-item" (click)="closeAll()">{{ label(item) }}</a>
+                  @for (item of e.items; track item.page.id) {
+                    <a [routerLink]="href(item.page)" class="dropdown-item" [class.dropdown-item--child]="item.child" (click)="closeAll()">{{ label(item.page) }}</a>
                   }
                 </div>
               </div>
@@ -91,8 +91,8 @@
               </button>
             </div>
             <div class="mobile-dropdown" [id]="'mobile-sub-' + section" [class.open]="openMobile === section">
-              @for (item of e.items; track item.id) {
-                <a [routerLink]="href(item)" class="mobile-nav-link" (click)="closeAll()">{{ label(item) }}</a>
+              @for (item of e.items; track item.page.id) {
+                <a [routerLink]="href(item.page)" class="mobile-nav-link" [class.mobile-nav-link--child]="item.child" (click)="closeAll()">{{ label(item.page) }}</a>
               }
             </div>
           </div>
