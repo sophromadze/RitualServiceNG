@@ -18,7 +18,8 @@
     "check:urls": "node scripts/check-urls.mjs",
     "check:dist": "node scripts/check-dist.mjs",
     "check:routes": "node scripts/generate-routes.mjs --check",
-    "images:generate": "node scripts/generate-images.mjs"
+    "images:generate": "node scripts/generate-images.mjs",
+    "screenshots:designs": "node scripts/screenshot-designs.mjs"
   },
   "private": true,
   "dependencies": {
@@ -51,6 +52,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "playwright": "^1.65.2",
     "sharp": "^0.33.5",
     "typescript": "~5.7.2"
   }
