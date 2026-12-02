@@ -376,6 +376,12 @@
   color: var(--rs-menu-muted);
 }
 
+// ---- hooks for the design variants (hidden in the base layout) ----------------------------
+// .rs-thumb: menu thumbnail (mega-menu designs set background-image: var(--rs-thumb))
+// .rs-menu-backdrop: dims the page behind drawer / sheet menus
+.rs-thumb,
+.rs-menu-backdrop { display: none; }
+
 // ---- breadcrumb bar (subtle; hidden on home) ------------------------------------------
 .breadcrumb-nav {
   background: var(--rs-crumb-bg);

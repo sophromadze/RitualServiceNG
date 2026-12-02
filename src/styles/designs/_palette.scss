@@ -1,0 +1,79 @@
+// Design 1's palette (Serene Dark), shared by all five designs since round 2:
+// the client chose design 1, and the variants 2-5 change structure,
+// typography and component styling only. Variants may use tints/shades of
+// these colours (listed per design in DESIGN-PROPOSALS.md), never new hues.
+//
+// Core colours
+//   charcoal  #141517 (bg)  #1b1c1f (surface)  #18191c (surface-2)  #26282c (surface-3)
+//             #0e0f10 (deepest: footer / hero)  #232528 (hover)  #2c2e33 / #4a4c52 (lines)
+//   gold      #c4a46c (accent)  #d8bd8a (hover/focus)  #e3c78f (price)
+//   cream     #f1ebe0 (headings)  #d8d3c9 (text)  #a49e93 (muted)  #f4eee3 (hero text)
+
+$charcoal: #141517;
+$charcoal-deep: #0e0f10;
+$gold: #c4a46c;
+$gold-light: #d8bd8a;
+$cream: #f1ebe0;
+
+// gold with alpha, for hairlines and frames (a tint of the accent)
+@function gold($a) { @return rgba(196, 164, 108, $a); }
+@function charcoal($a) { @return rgba(14, 15, 16, $a); }
+
+@mixin serene-palette {
+  --rs-bg: #141517;
+  --rs-surface: #1b1c1f;
+  --rs-surface-2: #18191c;
+  --rs-surface-3: #26282c;
+  --rs-text: #d8d3c9;
+  --rs-text-muted: #a49e93;
+  --rs-heading: #f1ebe0;
+  --rs-accent: #c4a46c;
+  --rs-accent-hover: #d8bd8a;
+  --rs-on-accent: #141517;
+  --rs-border: #2c2e33;
+  --rs-border-strong: #4a4c52;
+  --rs-focus: #d8bd8a;
+  --rs-price: #e3c78f;
+  --rs-branch-1: #8fa6c0;
+  --rs-branch-2: #c09090;
+  --rs-branch-3: #9bb59a;
+
+  --rs-header-bg: #141517;
+  --rs-header-text: #ece6da;
+  --rs-header-muted: #a49e93;
+  --rs-header-border: #2a2b2f;
+  --rs-nav-active: #c4a46c;
+  --rs-menu-bg: #1b1c1f;
+  --rs-menu-text: #d8d3c9;
+  --rs-menu-muted: #a49e93;
+  --rs-menu-hover: #232528;
+  --rs-crumb-text: #a49e93;
+  --rs-footer-bg: #0e0f10;
+  --rs-footer-text: #c9c3b8;
+  --rs-footer-muted: #918b81;
+  --rs-footer-heading: #efe8dc;
+  --rs-footer-border: rgba(196, 164, 108, 0.16);
+  --rs-hero-bg: #0e0f10;
+  --rs-hero-text: #f4eee3;
+  --rs-hero-muted: rgba(244, 238, 227, 0.82);
+  --rs-hero-overlay: linear-gradient(180deg, rgba(14, 15, 16, 0.55) 0%, rgba(14, 15, 16, 0.72) 55%, rgba(14, 15, 16, 0.9) 100%);
+  --rs-head-bg: #18191c;
+  --rs-head-text: #f1ebe0;
+  --rs-head-muted: #a49e93;
+  --rs-callbar-bg: #1b1c1f;
+  --rs-callbar-text: #e3c78f;
+  --rs-cta-bg: #18191c;
+  --rs-cta-text: #d8d3c9;
+
+  --rs-ornament: #c4a46c;
+  --rs-ornament-opacity: 0.9;
+  --rs-header-orn: #c4a46c;
+  --rs-header-orn-opacity: 0.1;
+
+  --rs-card-border: 1px solid #2c2e33;
+  --rs-card-shadow-hover: 0 0 0 1px rgba(196, 164, 108, 0.45);
+  --rs-media-filter: saturate(0.85);
+  --rs-shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}

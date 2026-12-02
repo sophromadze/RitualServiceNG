@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, Inject, NgZone, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
@@ -6,6 +6,7 @@ import { LanguageService } from '../services/language.service';
 import { LanguageSelectorComponent } from '../shared/components/language-selector/language-selector.component';
 import { BreadcrumbComponent } from '../shared/components/breadcrumb/breadcrumb.component';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref, parseUrl } from '../shared/site';
+import { IMAGE_MANIFEST } from '../shared/image-manifest';
 import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, isNavChild, navItems, pageById, pageByPath } from '../data/site-structure';
 
 interface NavEntry {
@@ -35,6 +36,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   openDropdown: DropdownSection | null = null;
   /** open mobile group */
   openMobile: DropdownSection | null = null;
+  /** Page scrolled down a little: designs with a shrinking header use `.is-scrolled`. */
+  scrolled = false;
 
   readonly entries: NavEntry[] = TOP_NAV.map((id) => {
     const page = pageById(id);
@@ -45,10 +48,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private routeSubscription = new Subscription();
   private outsideClick?: (e: Event) => void;
+  private onScroll?: () => void;
 
   constructor(
     private router: Router,
     private languageService: LanguageService,
+    private zone: NgZone,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -62,6 +67,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
         }
       };
       document.addEventListener('click', this.outsideClick);
+
+      // passive and outside Angular: change detection runs only when the state flips
+      this.onScroll = () => {
+        const s = window.scrollY > 24;
+        if (s !== this.scrolled) this.zone.run(() => (this.scrolled = s));
+      };
+      this.zone.runOutsideAngular(() => window.addEventListener('scroll', this.onScroll!, { passive: true }));
+      this.onScroll();
     }
 
     this.routeSubscription = this.router.events.pipe(
@@ -77,6 +90,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.routeSubscription.unsubscribe();
     if (this.outsideClick) document.removeEventListener('click', this.outsideClick);
+    if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
   }
 
   get lang(): Lang {
@@ -93,6 +107,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   href(p: PageNode): string {
     return pageHref(this.lang, p);
+  }
+
+  /** CSS value for a menu thumbnail: the smallest generated WebP, or none. */
+  thumb(p: PageNode): string | null {
+    if (!p.image) return null;
+    const e = IMAGE_MANIFEST[p.image];
+    return `url(${e ? `/images/r/${e.name}-${e.widths[0]}.webp` : p.image})`;
   }
 
   homeHref(): string {

@@ -1,4 +1,4 @@
-<header class="site-header">
+<header class="site-header" [class.is-scrolled]="scrolled">
   <nav class="navbar" role="navigation" aria-label="Main navigation">
     <!-- One grid. Desktop: logo | phone + 24/7 (centred) | language, navigation below.
          Phones: logo | call | menu. DOM order = focus order: logo, phone, language, nav. -->
@@ -61,7 +61,8 @@
               </a>
               <div class="dropdown-menu" [id]="'nav-sub-' + section" [class.show]="openDropdown === section">
                 @for (item of e.items; track item.page.id) {
-                  <a [routerLink]="href(item.page)" class="dropdown-item" [class.dropdown-item--child]="item.child" (click)="closeAll()">{{ label(item.page) }}</a>
+                  <!-- .rs-thumb: small photo, shown only by designs with a mega menu (CSS var, loads nothing elsewhere) -->
+                  <a [routerLink]="href(item.page)" class="dropdown-item" [class.dropdown-item--child]="item.child" (click)="closeAll()"><span class="rs-thumb" aria-hidden="true" [style.--rs-thumb]="thumb(item.page)"></span><span class="dropdown-item__label">{{ label(item.page) }}</span></a>
                 }
               </div>
             </div>
@@ -91,6 +92,9 @@
       </button>
     </div>
 
+    <!-- Backdrop behind drawer / sheet style menus (designs decide whether it shows) -->
+    <div class="rs-menu-backdrop" [class.open]="isMenuOpen" (click)="closeAll()" aria-hidden="true"></div>
+
     <!-- Mobile Menu: one collapsible group per dropdown section -->
     <div class="mobile-menu" id="mobile-menu" [class.open]="isMenuOpen">
       @for (e of entries; track e.page.id) {
@@ -109,7 +113,7 @@
             </div>
             <div class="mobile-dropdown" [id]="'mobile-sub-' + section" [class.open]="openMobile === section">
               @for (item of e.items; track item.page.id) {
-                <a [routerLink]="href(item.page)" class="mobile-nav-link" [class.mobile-nav-link--child]="item.child" (click)="closeAll()">{{ label(item.page) }}</a>
+                <a [routerLink]="href(item.page)" class="mobile-nav-link" [class.mobile-nav-link--child]="item.child" (click)="closeAll()"><span class="rs-thumb" aria-hidden="true" [style.--rs-thumb]="thumb(item.page)"></span><span class="mobile-nav-link__label">{{ label(item.page) }}</span></a>
               }
             </div>
           </div>
