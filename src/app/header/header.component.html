@@ -1,6 +1,7 @@
 <header class="site-header">
   <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <!-- One grid; each design proposal places the areas (brand / nav / contact / lang / toggle). -->
+    <!-- One grid. Desktop: logo | phone + 24/7 (centred) | language, navigation below.
+         Phones: logo | call | menu. DOM order = focus order: logo, phone, language, nav. -->
     <div class="navbar-container">
       <!-- Brand Logo -->
       <div class="navbar-brand">
@@ -16,7 +17,27 @@
         </a>
       </div>
 
-      <!-- Desktop Navigation -->
+      <!-- Phone + 24/7: centred in the top row on desktop -->
+      <div class="rs-header-contact">
+        <span class="rs-header-contact__hours">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          {{ translate('contact.24_7_service') }}
+        </span>
+        <a class="rs-header-contact__phone" [attr.href]="phone.tel" data-link-location="header">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          {{ phone.display }}
+        </a>
+      </div>
+
+      <!-- Language Selector (desktop; on phones it is in the menu) -->
+      <div class="navbar-language">
+        <app-language-selector
+          [currentLanguage]="currentLanguage"
+          (languageChange)="onLanguageChange($event)">
+        </app-language-selector>
+      </div>
+
+      <!-- Desktop Navigation (second row) -->
       <div class="navbar-nav desktop-nav">
         @for (e of entries; track e.page.id) {
           @if (e.section; as section) {
@@ -50,25 +71,11 @@
         }
       </div>
 
-      <!-- Phone + 24/7: always visible on desktop -->
-      <div class="rs-header-contact">
-        <span class="rs-header-contact__hours">
-          <i class="fa-regular fa-clock" aria-hidden="true"></i>
-          {{ translate('contact.24_7_service') }}
-        </span>
-        <a class="rs-header-contact__phone" [attr.href]="phone.tel" data-link-location="header">
-          <i class="fa-solid fa-phone" aria-hidden="true"></i>
-          {{ phone.display }}
-        </a>
-      </div>
-
-      <!-- Language Selector -->
-      <div class="navbar-language">
-        <app-language-selector
-          [currentLanguage]="currentLanguage"
-          (languageChange)="onLanguageChange($event)">
-        </app-language-selector>
-      </div>
+      <!-- Phones: call button next to the menu button -->
+      <a class="rs-header-call" [attr.href]="phone.tel" data-link-location="header-mobile"
+         [attr.aria-label]="translate('common.call') + ' ' + phone.display">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+      </a>
 
       <!-- Mobile Menu Toggle -->
       <button class="mobile-menu-toggle"
@@ -115,6 +122,12 @@
           <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ phone.display }}
         </a>
         <span class="rs-mobile-contact__hours">{{ translate('contact.24_7_service') }}</span>
+      </div>
+      <div class="rs-mobile-lang">
+        <app-language-selector
+          [currentLanguage]="currentLanguage"
+          (languageChange)="onLanguageChange($event)">
+        </app-language-selector>
       </div>
     </div>
   </nav>

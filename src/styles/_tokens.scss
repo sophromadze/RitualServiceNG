@@ -61,11 +61,17 @@
   // the Georgian ornament (chukurtma): colour + strength, see _ornament.scss
   --rs-ornament: #8a7a5c;
   --rs-ornament-opacity: 1;
-  --rs-ornament-texture-opacity: 0.08;
+  // header: one row of motifs behind the top row (header.component.scss)
+  --rs-header-orn: var(--rs-ornament);
+  --rs-header-orn-opacity: 0.12;
+  --rs-header-orn-pad: 10px;          // space above/below the motif row
 
   // ---- type ---------------------------------------------------------------
-  --rs-font-body: 'Noto Sans Georgian', 'Noto Sans RS', 'Segoe UI', system-ui, sans-serif;
-  --rs-font-heading: var(--rs-font-body);
+  // faces: src/index.html (Noto Serif Georgian 400/500/600, Noto Sans Georgian 400/600)
+  --rs-font-sans: 'Noto Sans Georgian', 'Segoe UI', system-ui, sans-serif;
+  --rs-font-serif: 'Noto Serif Georgian', Georgia, 'Times New Roman', serif;
+  --rs-font-body: var(--rs-font-sans);
+  --rs-font-heading: var(--rs-font-serif);
   --rs-font-display: var(--rs-font-heading);
   --rs-font-ui: var(--rs-font-body);
   --rs-font-brand: 'Courgette', serif;
@@ -75,7 +81,6 @@
   --rs-heading-line: 1.3;
   --rs-heading-transform: none;
   --rs-heading-tracking: 0;
-  --rs-heading-stretch: 100%;
   --rs-h1: clamp(1.6rem, 1.15rem + 1.6vw, 2.4rem);
   --rs-h2: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
   --rs-h3: 1.2rem;

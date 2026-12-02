@@ -1,9 +1,11 @@
-// Header - base layout for every design proposal (tokens only).
+// Header - the same layout in every design (tokens only):
 // Desktop (>= 803px): two rows in one grid
-//   row 1: brand | contact (24/7 + phone) | language
-//   row 2: navigation
-// Variants re-place the grid areas (e.g. one row on wide screens) in
-// src/styles/designs/_dN-*.scss. Mobile (<= 802px): brand | language | menu.
+//   row 1: logo (left) | phone + 24/7 (centred) | language (right)
+//   row 2: navigation, centred
+// Phones (<= 802px): logo | call button | menu button.
+// The ornament is ONE row of whole motifs behind row 1 (::before), sized by
+// the row height; designs only set its colour/opacity (--rs-header-orn*).
+@use '../../styles/ornament-mixins' as *;
 
 .site-header {
   position: fixed;
@@ -12,6 +14,23 @@
   background: var(--rs-header-bg);
   color: var(--rs-header-text);
   border-bottom: 1px solid var(--rs-header-border);
+
+  // one row of motifs, vertically centred in the top row, never cut
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--rs-hdr-row1);
+    opacity: var(--rs-header-orn-opacity);
+    pointer-events: none;
+    @include orn-row(calc(var(--rs-hdr-row1) - 2 * var(--rs-header-orn-pad)), var(--rs-header-orn));
+  }
+
+  @media (max-width: 802px) {
+    &::before { height: var(--rs-header-h); @include orn-row(calc(var(--rs-header-h) - 2 * var(--rs-header-orn-pad)), var(--rs-header-orn)); }
+  }
 }
 
 .navbar {
@@ -26,17 +45,19 @@
   margin: 0 auto;
   padding: 0 var(--rs-gutter);
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
+  // equal side columns keep the phone exactly centred; 1fr never shrinks
+  // below its content, so the three items cannot overlap
+  grid-template-columns: 1fr auto 1fr;
   grid-template-rows: var(--rs-hdr-row1) var(--rs-hdr-row2);
   grid-template-areas:
-    'brand contact contact lang'
-    'nav   nav     nav     nav';
+    'brand contact lang'
+    'nav   nav     nav';
   align-items: center;
   column-gap: 24px;
 }
 
 // ---- brand (logo unchanged) ------------------------------------------------------
-.navbar-brand { grid-area: brand; min-width: 0; }
+.navbar-brand { grid-area: brand; justify-self: start; }
 
 .brand-link {
   display: inline-flex;
@@ -66,9 +87,14 @@
 .desktop-nav {
   grid-area: nav;
   display: flex;
+  justify-content: center;
   align-items: stretch;
   gap: 4px;
   height: 100%;
+  border-top: 1px solid var(--rs-header-border);
+  // the divider line spans the full container width
+  margin: 0 calc(-1 * var(--rs-gutter));
+  padding: 0 var(--rs-gutter);
 }
 
 .nav-item { position: relative; display: flex; }
@@ -163,7 +189,7 @@
 // ---- contact (phone + 24/7) --------------------------------------------------------
 .rs-header-contact {
   grid-area: contact;
-  justify-self: end;
+  justify-self: center;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -195,8 +221,25 @@
 
 .navbar-language {
   grid-area: lang;
+  justify-self: end;
   display: flex;
   align-items: center;
+}
+
+// phones only: round call button beside the menu button
+.rs-header-call {
+  grid-area: call;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--rs-nav-active);
+  color: var(--rs-nav-active);
+  font-size: 1rem;
+
+  &:hover { background: var(--rs-nav-active); color: var(--rs-header-bg); }
 }
 
 // ---- mobile ----------------------------------------------------------------------
@@ -322,6 +365,12 @@
   .rs-btn { width: 100%; }
 }
 
+.rs-mobile-lang {
+  display: flex;
+  justify-content: center;
+  padding: 16px var(--rs-gutter) 0;
+}
+
 .rs-mobile-contact__hours {
   font-size: 0.9rem;
   color: var(--rs-menu-muted);
@@ -345,14 +394,16 @@
   .navbar-container {
     grid-template-columns: 1fr auto auto;
     grid-template-rows: var(--rs-header-h);
-    grid-template-areas: 'brand lang toggle';
+    grid-template-areas: 'brand call toggle';
     column-gap: 8px;
   }
 
   .desktop-nav,
-  .rs-header-contact { display: none; }
+  .rs-header-contact,
+  .navbar-language { display: none; }
 
-  .mobile-menu-toggle { display: flex; }
+  .mobile-menu-toggle,
+  .rs-header-call { display: flex; }
 
   .brand-logo { width: 34px; height: 34px; }
   .brand-text { font-size: 1.1rem; }

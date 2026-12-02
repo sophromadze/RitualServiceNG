@@ -56,11 +56,11 @@
 
   --rs-ornament: #a8844a;
   --rs-ornament-opacity: 1;
-  --rs-ornament-texture-opacity: 0.1;
+  --rs-header-orn: #d4b27a;
+  --rs-header-orn-opacity: 0.12;
 
-  --rs-font-body: 'Noto Serif Georgian', Georgia, serif;
-  --rs-font-heading: 'Noto Serif Georgian', Georgia, serif;
-  --rs-font-ui: 'Noto Sans Georgian', 'Noto Sans RS', sans-serif;
+  --rs-font-body: var(--rs-font-serif);
+  --rs-font-ui: var(--rs-font-sans);
   --rs-heading-weight: 600;
   --rs-heading-transform: uppercase;     // Georgian -> Mtavruli capitals
   --rs-heading-tracking: 0.04em;
@@ -85,29 +85,43 @@
   // h3 and smaller stay in normal case (Mtavruli is for titles only)
   h3, h4, h5, h6 { text-transform: none; letter-spacing: 0; }
 
-  // ---- header: wine band with carved texture, darker nav band, ochre band below ---
+  // ---- header: wine band with a gold motif row, darker nav band, and the
+  // carved band below it: a dark strip with ONE row of ochre motifs ----------
+  $band: 18px;        // strip height
+  $band-motif: 12px;  // motif height inside the strip (3px air above/below)
+
   .site-header { border-bottom: 0; }
-  .site-header::before { @include orn-texture(300px, 59px, #d4b27a, 0.08); }
 
   .site-header::after {
-    @include orn-band(14px, 72px, #a8844a);
+    content: '';
     position: absolute;
     left: 0;
     right: 0;
     top: 100%;
-    background-color: #a8844a;
-    box-shadow: none;
+    height: $band;
+    background: #3c1019;
+    box-shadow: 0 1px 0 rgba(168, 132, 74, 0.6);
+  }
+
+  .navbar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: $band;
+    pointer-events: none;
+    @include orn-row($band-motif, #c9a45f);
   }
 
   // the band hangs under the fixed header: keep content clear of it
-  body { padding-top: calc(var(--rs-header-h) + 14px); }
-  .mobile-menu { top: calc(var(--rs-header-h) + 14px); height: calc(100dvh - var(--rs-header-h) - 14px); }
+  body { padding-top: calc(var(--rs-header-h) + #{$band}); }
+  .mobile-menu { top: calc(var(--rs-header-h) + #{$band}); height: calc(100dvh - var(--rs-header-h) - #{$band}); }
 
   @media (min-width: #{$bp-mobile + 1}) {
     .desktop-nav {
       position: relative;
-      justify-content: center;
-      margin: 0 calc(-1 * var(--rs-gutter));
+      border-top: 0;
       background: var(--rs-header-row2-bg);
     }
 
@@ -221,7 +235,6 @@
 
   // ---- inner pages ----------------------------------------------------------------------------
   .rs-hero--compact { border-bottom: 1px solid var(--rs-border); }
-  .rs-hero--compact::before { @include orn-texture(300px, 59px, #a8844a, 0.045); }
   .rs-hero__orn { width: 200px; height: 18px; }
   .rs-hero__subtitle { color: var(--rs-accent); }
 
@@ -258,12 +271,19 @@
   .rs-catalog__title { text-align: left; }
 
   // ---- CTA + footer -------------------------------------------------------------------------------
-  .contact-cta::before { @include orn-texture(300px, 59px, #d4b27a, 0.07); }
+  .contact-cta::before {
+    @include orn-band(26px, #d4b27a);
+    position: absolute;
+    top: 28px;
+    left: 0;
+    right: 0;
+    opacity: 0.18;
+  }
   .contact-cta .btn-primary { background: #d4b27a; border-color: #d4b27a; color: #3a1219; }
   .contact-cta .btn-primary:hover { background: #e2c48f; border-color: #e2c48f; color: #3a1219; }
 
   .site-footer::before {
-    @include orn-band(14px, 72px, #a8844a);
+    @include orn-band(14px, #a8844a);
   }
 
   .footer-section h4 { color: #d4b27a; letter-spacing: 0.16em; }

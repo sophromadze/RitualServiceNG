@@ -41,8 +41,8 @@ import { LanguageService } from '../../../services/language.service';
       display: block; width: 46%; max-width: 160px; aspect-ratio: 500 / 46;
       background: var(--rs-ornament);
       opacity: 0.7;
-      -webkit-mask: url('/images/orn2.webp') center / contain no-repeat;
-      mask: url('/images/orn2.webp') center / contain no-repeat;
+      -webkit-mask: url('/images/ornament/orn2-line.svg') center / contain no-repeat;
+      mask: url('/images/ornament/orn2-line.svg') center / contain no-repeat;
     }
     .rs-media-placeholder__text {
       font-family: var(--rs-font-ui);

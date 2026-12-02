@@ -1,0 +1,57 @@
+// The Georgian ornament (chukurtma) - mixins only (no CSS output), usable from
+// component styles too. The global .rs-orn element is in _ornament.scss.
+//
+// Assets (vector, traced 1:1 from the original rasters, so they stay sharp
+// on retina; the shape is not redrawn):
+//   /images/ornament/orn1-row.svg   one carved motif, 527x70 incl. a 6 %
+//                                   transparent margin left and right
+//   /images/ornament/orn2-line.svg  the thin flourish (divider), 500x46
+// Both are used as CSS masks, so every design paints them in its own colour.
+//
+// Rules for every band of motifs (header, bands, footer):
+// - exactly ONE row: the motif is sized by the band height (mask-size: auto H),
+//   repeated only horizontally, vertically centred - never repeat-y, never cut;
+// - `space` repetition: only whole motifs, the leftover width is spread
+//   evenly between them (the motif keeps its exact proportions).
+
+$orn-row: url('/images/ornament/orn1-row.svg');
+$orn-line: url('/images/ornament/orn2-line.svg');
+$orn-row-ratio: calc(527 / 70);
+
+@mixin orn-mask($image, $size: contain, $repeat: no-repeat, $position: center) {
+  -webkit-mask-image: $image;
+  mask-image: $image;
+  -webkit-mask-size: $size;
+  mask-size: $size;
+  -webkit-mask-repeat: $repeat;
+  mask-repeat: $repeat;
+  -webkit-mask-position: $position;
+  mask-position: $position;
+}
+
+// One clean row of carved motifs, filling the element's width.
+// $motif-h = height of one motif; the element must be at least that tall.
+@mixin orn-row($motif-h, $color: var(--rs-ornament)) {
+  background: $color;
+  @include orn-mask($orn-row, auto $motif-h, space no-repeat, center);
+}
+
+// A stand-alone band element/pseudo-element of height $h with one row in it.
+@mixin orn-band($h: 18px, $color: var(--rs-ornament)) {
+  content: '';
+  display: block;
+  height: $h;
+  @include orn-row($h, $color);
+}
+
+// Thin flourish divider (orn2). Use on ::before/::after or an empty element.
+@mixin orn-divider($width: 180px, $height: null, $color: var(--rs-ornament)) {
+  content: '';
+  display: block;
+  width: $width;
+  max-width: 100%;
+  @if $height { height: $height; } @else { aspect-ratio: 500 / 46; }
+  background: $color;
+  opacity: var(--rs-ornament-opacity);
+  @include orn-mask($orn-line);
+}
