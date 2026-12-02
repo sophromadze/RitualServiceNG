@@ -28,25 +28,46 @@ RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
 # ---------------------------------------------------------------------------
 # 301 redirects. The query string is kept (Apache default for R without QSD).
 # Rules below were derived from the Search Console export (URLs with clicks /
-# impressions that are not pages of the current site). Each redirect lands on
-# a prerendered page, possibly via one more DirectorySlash hop.
-# Verified by `npm run check:urls`, which evaluates these exact rules.
+# impressions that are not pages of the current site). Every redirect lands
+# on a prerendered page in ONE hop: specific rules come first and accept the
+# junk variants (/ka/ prefix, appended /funeral-planning, missing slash);
+# generic rules emit the final trailing-slash URL themselves.
+# Verified by `npm run check:urls`, which evaluates these exact rules and
+# fails on any chain of more than one redirect.
 # ---------------------------------------------------------------------------
 
-# Georgian has no /ka/ prefix: /ka and /ka/ -> /, /ka/<path> -> /<path>
-# (trailing slash kept as requested; a missing one is added by DirectorySlash).
-RewriteRule ^ka/?$ / [L,R=301]
-RewriteRule ^ka/(.+)$ /$1 [L,R=301]
+# Old service/product slugs -> current pages (same language), optional /ka/
+# prefix, anything appended after the slug ignored.
+RewriteRule ^(?:ka/)?((?:en|ru)/)?services/(?:dressing|embalming)(?:/.*)?$ /$1services/embalming-dressing/ [L,R=301]
+RewriteRule ^(?:ka/)?((?:en|ru)/)?services/grave-decoration(?:/.*)?$ /$1services/cemetery-decoration/ [L,R=301]
+RewriteRule ^(?:ka/)?((?:en|ru)/)?services/banquet-hall(?:/.*)?$ /$1services/hall/ [L,R=301]
+RewriteRule ^(?:ka/)?((?:en|ru)/)?services/katafalka(?:/.*)?$ /$1services/hearse/ [L,R=301]
+RewriteRule ^(?:ka/)?((?:en|ru)/)?products/hearse(?:/.*)?$ /$1services/hearse/ [L,R=301]
+RewriteRule ^(?:ka/)?((?:en|ru)/)?services/(?:qvaze-xatva|stone-engraving)(?:/.*)?$ /$1services/grave-stones/ [L,R=301]
+# OWNER REVIEW: no exact equivalent page exists for these two.
+RewriteRule ^(?:ka/)?((?:en|ru)/)?services/colored-photo(?:/.*)?$ /$1services/grave-stones/ [L,R=301]
+RewriteRule ^(?:ka/)?((?:en|ru)/)?services/agent-service(?:/.*)?$ /$1services/ [L,R=301]
+
+# BEGIN generated redirects (scripts/generate-routes.mjs, REDIRECTS in site-structure.ts)
+# URLs that are no longer pages (2026-11 restructure; Revision 2 keeps only
+# /products). One hop, same language, also with a /ka/ prefix or an appended
+# /funeral-planning; trailing slash = canonical form. Query string is kept.
+RewriteRule ^(?:ka/)?((?:en|ru)/)?products(?:/(?:(?:en|ru)/)?funeral-planning)?/?$ /$1products/coffins/ [L,R=301]
+# END generated redirects
+
+# Old site URLs ("funeral-planning" appended by old relative links).
+RewriteRule ^(?:ka/)?funeral-planning/?$ / [L,R=301]
+RewriteRule ^(?:ka/)?(.+?)/(?:(?:en|ru)/)?funeral-planning/?$ /$1/ [L,R=301]
 
 # URLs produced by the old client-side hreflang bug (path minus 3 chars,
 # e.g. /services -> /karvices, /?lang=ru -> /enang=ru).
-RewriteRule ^karvices(.*)$ /services$1 [L,R=301]
-RewriteRule ^(en|ru)rvices(.*)$ /$1/services$2 [L,R=301]
+RewriteRule ^karvices(.*?)/?$ /services$1/ [L,R=301]
+RewriteRule ^(en|ru)rvices(.*?)/?$ /$1/services$2/ [L,R=301]
 # (/products itself is no longer a page: straight to the coffins page.)
 RewriteRule ^kaoducts/?$ /products/coffins/ [L,R=301]
 RewriteRule ^(en|ru)oducts/?$ /$1/products/coffins/ [L,R=301]
-RewriteRule ^kaoducts(/.+)$ /products$1 [L,R=301]
-RewriteRule ^(en|ru)oducts(/.+)$ /$1/products$2 [L,R=301]
+RewriteRule ^kaoducts(/.+?)/?$ /products$1/ [L,R=301]
+RewriteRule ^(en|ru)oducts(/.+?)/?$ /$1/products$2/ [L,R=301]
 RewriteRule ^kacations/?$ /locations/ [L,R=301]
 RewriteRule ^(en|ru)cations/?$ /$1/locations/ [L,R=301]
 RewriteRule ^kaout/?$ /about/ [L,R=301]
@@ -54,28 +75,12 @@ RewriteRule ^(en|ru)out/?$ /$1/about/ [L,R=301]
 RewriteRule ^kaang=.*$ / [L,R=301]
 RewriteRule ^(en|ru)ang=.*$ /$1/ [L,R=301]
 
-# Old site URLs ("funeral-planning" appended by old relative links).
-RewriteRule ^funeral-planning/?$ / [L,R=301]
-RewriteRule ^(.+?)/(?:(?:en|ru)/)?funeral-planning/?$ /$1/ [L,R=301]
-
-# Old service/product slugs -> current pages (same language). Targets point
-# straight at the final page (no redirect chains; Revision 2 restored the
-# embalming-dressing and hearse pages as targets).
-RewriteRule ^((?:en|ru)/)?services/(?:dressing|embalming)(?:/.*)?$ /$1services/embalming-dressing/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?services/grave-decoration(?:/.*)?$ /$1services/cemetery-decoration/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?services/banquet-hall(?:/.*)?$ /$1services/hall/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?services/katafalka(?:/.*)?$ /$1services/hearse/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?products/hearse(?:/.*)?$ /$1services/hearse/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?services/(?:qvaze-xatva|stone-engraving)(?:/.*)?$ /$1services/grave-stones/ [L,R=301]
-# OWNER REVIEW: no exact equivalent page exists for these two.
-RewriteRule ^((?:en|ru)/)?services/colored-photo(?:/.*)?$ /$1services/grave-stones/ [L,R=301]
-RewriteRule ^((?:en|ru)/)?services/agent-service(?:/.*)?$ /$1services/ [L,R=301]
-
-# BEGIN generated redirects (scripts/generate-routes.mjs, REDIRECTS in site-structure.ts)
-# Pages whose topic moved into another page (2026-11 restructure). One hop,
-# same language, trailing slash = canonical form. Query string is kept.
-RewriteRule ^((?:en|ru)/)?products/?$ /$1products/coffins/ [L,R=301]
-# END generated redirects
+# Georgian has no /ka/ prefix: /ka and /ka/ -> /, /ka/<path> -> /<path>/
+# (slash added here, so there is no second DirectorySlash hop; files keep
+# their name).
+RewriteRule ^ka/?$ / [L,R=301]
+RewriteRule ^ka/(.+\.[A-Za-z0-9]+)$ /$1 [L,R=301]
+RewriteRule ^ka/(.+?)/?$ /$1/ [L,R=301]
 
 # Unknown URLs: real HTTP 404 with the localized 404 page.
 # (Previously every unknown path was rewritten to /index.html = the home page

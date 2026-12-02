@@ -10,17 +10,26 @@
  *   (c) gsc-pages.csv in the repo root, if present (Search Console export of
  *       pages that get clicks: Performance -> Pages -> Export -> CSV)
  *   (d) fixed /ka/ samples that must redirect to existing pages
+ *   (e) every older sitemap in scripts/old-sitemaps/ (+ --sitemap=<file>)
  * and resolves each one the way Apache will: the RewriteRules of the BUILT
  * .htaccess are evaluated hop by hop (plus mod_dir DirectorySlash and the
- * deny rules). Every URL must end on a prerendered page (HTTP 200) within 5
- * hops. Any Search Console URL that would become a 404 fails the check with a
+ * deny rules). Every URL must end on a prerendered page (HTTP 200) directly
+ * or with ONE 301 - a chain of two or more redirects fails. Any Search Console URL that would become a 404 fails the check with a
  * proposed 301 target - it must not be deployed as a 404.
  */
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, ORIGIN, indexablePages, prerenderRoutes } from './site-routes.mjs';
 
 const browserDir = process.argv.slice(2).find((a) => !a.startsWith('--')) || join(ROOT, 'dist', 'ritual-service-ng', 'browser');
+// Older sitemaps: every URL that was ever in a sitemap must still reach a page
+// in one step. Always checked: scripts/old-sitemaps/*.xml (the pre-restructure
+// sitemap and the Revision 1 sitemap); more with --sitemap=<file>.
+const oldSitemapDir = join(ROOT, 'scripts', 'old-sitemaps');
+const extraSitemaps = [
+  ...(existsSync(oldSitemapDir) ? readdirSync(oldSitemapDir).filter((f) => f.endsWith('.xml')).map((f) => join(oldSitemapDir, f)) : []),
+  ...process.argv.slice(2).filter((a) => a.startsWith('--sitemap=')).map((a) => a.slice('--sitemap='.length)),
+];
 if (!existsSync(join(browserDir, 'index.html'))) {
   console.error(`Build output not found in ${browserDir}. Run "npm run build" first.`);
   process.exit(2);
@@ -105,6 +114,10 @@ const sitemapPath = join(browserDir, 'sitemap.xml');
 if (!existsSync(sitemapPath)) { console.error('sitemap.xml missing from build output'); process.exit(1); }
 const sitemapLocs = [...readFileSync(sitemapPath, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 sitemapLocs.forEach((u) => add(u, 'sitemap'));
+let extraCount = 0;
+for (const f of extraSitemaps) {
+  for (const m of readFileSync(f, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) { add(m[1].trim(), 'old-sitemap'); extraCount++; }
+}
 
 const gscPath = join(ROOT, 'gsc-pages.csv');
 let gscCount = 0;
@@ -146,7 +159,11 @@ const rows = [];
 for (const [url, srcs] of sources) {
   const r = resolve(url);
   const s = [...srcs].join('+');
-  if (r.status !== 200) {
+  if (r.status === 200 && r.chain.length > 1) {
+    // Every old URL must reach its page in ONE step (no redirect chains).
+    failures++;
+    rows.push(`FAIL chain of ${r.chain.length} redirects: ${url} -> ${r.chain.join(' -> ')} [${s}]`);
+  } else if (r.status !== 200) {
     failures++;
     const suggestion = srcs.has('gsc') ? ` -> propose 301 to ${propose(url)}` : '';
     rows.push(`FAIL ${r.status} ${url} [${s}]${r.chain.length ? ' via ' + r.chain.join(' -> ') : ''}${suggestion}`);
@@ -171,7 +188,7 @@ for (const u of inSitemap) if (!expectedUrls.has(u)) { failures++; rows.push(`FA
 if (process.argv.includes('--verbose')) rows.forEach((r) => console.log(r));
 else rows.filter((r) => r.startsWith('FAIL')).forEach((r) => console.log(r));
 const redirected = rows.filter((r) => r.startsWith('ok')).length;
-console.log(`\nChecked ${sources.size} unique URLs (prerender ${prerenderRoutes().length}, sitemap ${sitemapLocs.length}, gsc ${gscCount}, ka samples ${KA_SAMPLES.length}); ${redirected} resolve via 301 (--verbose to list).`);
+console.log(`\nChecked ${sources.size} unique URLs (prerender ${prerenderRoutes().length}, sitemap ${sitemapLocs.length}, gsc ${gscCount}, ka samples ${KA_SAMPLES.length}, old sitemaps ${extraCount}); ${redirected} resolve via 301 (--verbose to list).`);
 if (failures) {
   console.error(`${failures} problem(s). Do not deploy until every Search Console URL resolves (add a 301 for any proposed target).`);
   process.exit(1);

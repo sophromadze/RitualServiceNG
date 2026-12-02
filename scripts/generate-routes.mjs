@@ -69,12 +69,13 @@ ${entries.join('\n')}
 // ---- .htaccess redirect block -------------------------------------------------------
 const esc = (p) => p.replace(/^\//, '').replace(/[.]/g, '\\.');
 const rules = REDIRECTS.map(({ from, to }) =>
-  `RewriteRule ^((?:en|ru)/)?${esc(from)}/?$ /$1${to.replace(/^\//, '')}/ [L,R=301]`);
+  `RewriteRule ^(?:ka/)?((?:en|ru)/)?${esc(from)}(?:/(?:(?:en|ru)/)?funeral-planning)?/?$ /$1${to.replace(/^\//, '')}/ [L,R=301]`);
 const BEGIN = '# BEGIN generated redirects';
 const END = '# END generated redirects';
 const block = `${BEGIN} (scripts/generate-routes.mjs, REDIRECTS in site-structure.ts)
-# Pages whose topic moved into another page (2026-11 restructure). One hop,
-# same language, trailing slash = canonical form. Query string is kept.
+# URLs that are no longer pages (2026-11 restructure; Revision 2 keeps only
+# /products). One hop, same language, also with a /ka/ prefix or an appended
+# /funeral-planning; trailing slash = canonical form. Query string is kept.
 ${rules.join('\n')}
 ${END}`;
 const htPath = join(ROOT, 'public', '.htaccess');
