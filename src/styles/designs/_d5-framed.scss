@@ -1,0 +1,419 @@
+// Design 5 - Framed Classic (a variant of design 1: same palette and ornament)
+// A carved band of motifs on top of the header, logo | phone (right) |
+// language, a framed navigation row with small gold diamonds. Serif only
+// (Noto Serif Georgian 400/500/600), centred and quieter. The home photo sits
+// in a double gold frame with a framed plaque; cards are bordered with gold
+// corner lines; ornament rows frame the CTA and the footer; side-drawer menu.
+@use 'design' as *;
+@use '../ornament' as *;
+@use 'palette' as *;
+
+$band: 22px;   // ornament band on top of the header
+
+// hairline frame corners: eight 1px gradients, one tick per corner edge
+@mixin corner-ticks($inset: 6px, $len: 14px, $c: gold(0.75)) {
+  background-image:
+    linear-gradient($c, $c), linear-gradient($c, $c), linear-gradient($c, $c), linear-gradient($c, $c),
+    linear-gradient($c, $c), linear-gradient($c, $c), linear-gradient($c, $c), linear-gradient($c, $c);
+  background-repeat: no-repeat;
+  background-size: $len 1px, 1px $len, $len 1px, 1px $len, $len 1px, 1px $len, $len 1px, 1px $len;
+  background-position:
+    $inset $inset, $inset $inset,
+    calc(100% - #{$inset}) $inset, calc(100% - #{$inset}) $inset,
+    $inset calc(100% - #{$inset}), $inset calc(100% - #{$inset}),
+    calc(100% - #{$inset}) calc(100% - #{$inset}), calc(100% - #{$inset}) calc(100% - #{$inset});
+}
+
+// corner ticks drawn over a card that has a photo
+@mixin ticks-overlay {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    @include corner-ticks();
+  }
+}
+
+// one whole motif above a centred title
+@mixin motif-above {
+  content: '';
+  display: block;
+  width: 136px;
+  height: 18px;
+  margin: 0 auto 14px;
+  opacity: 0.8;
+  @include orn-row(18px);
+}
+
+@include design-tokens(5) {
+  @include serene-palette;
+
+  --rs-font-body: var(--rs-font-serif);
+  --rs-font-ui: 'RS Serif Medium', Georgia, 'Times New Roman', serif;
+  --rs-font-heading: 'RS Serif Semibold', Georgia, 'Times New Roman', serif;
+  --rs-body-size: 1.0625rem;
+  --rs-body-line: 1.8;
+  --rs-heading-weight: 600;
+  --rs-heading-line: 1.32;
+  --rs-heading-tracking: 0.02em;
+  --rs-h1: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem);
+  --rs-h2: clamp(1.3rem, 1.1rem + 0.7vw, 1.7rem);
+  --rs-h3: 1.12rem;
+  --rs-display: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+  --rs-eyebrow-transform: none;
+  --rs-eyebrow-size: 0.9rem;
+  --rs-eyebrow-tracking: 0.04em;
+
+  --rs-radius-sm: 0;
+  --rs-radius-md: 0;
+  --rs-radius-lg: 0;
+  --rs-card-border: 1px solid #4a4c52;
+  --rs-card-shadow-hover: none;
+
+  --rs-hdr-row1: 66px;
+  --rs-hdr-row2: 46px;
+  --rs-header-orn-opacity: 0.6;
+  --rs-header-h-mobile: calc(#{$band} + 58px);
+
+  @media (min-width: 803px) {
+    --rs-header-h: calc(#{$band} + var(--rs-hdr-row1) + var(--rs-hdr-row2));
+  }
+}
+
+@include design(5) {
+
+  // ---- header: carved band on top ------------------------------------------------------------
+  .site-header {
+    background: linear-gradient(#0e0f10 0 #{$band - 1}, gold(0.4) #{$band - 1} $band, var(--rs-header-bg) $band);
+    border-bottom-color: gold(0.3);
+  }
+
+  .site-header::before {
+    top: 0;
+    height: $band - 1;
+    @include orn-row(12px, var(--rs-header-orn));
+  }
+
+  .navbar-container { padding-top: $band; }
+
+  @media (min-width: 803px) {
+    .navbar-container {
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        'brand . contact lang'
+        'nav   nav nav   nav';
+    }
+  }
+
+  // "24/7" above the number, right-aligned
+  .rs-header-contact {
+    justify-self: end;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    line-height: 1.35;
+  }
+
+  .rs-header-contact__phone { font-size: 1.1rem; color: var(--rs-price); }
+  .rs-header-contact__hours { font-size: 0.85rem; }
+
+  // navigation: a double hairline on top, gold diamonds between the items
+  .desktop-nav {
+    gap: 10px;
+    border-top: 1px solid gold(0.28);
+    box-shadow: inset 0 3px 0 -2px gold(0.14);
+  }
+
+  .desktop-nav > :not(:first-child)::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -2px;
+    background: gold(0.6);
+    transform: rotate(45deg);
+  }
+
+  .nav-link {
+    padding: 0 14px;
+    font-size: 0.98rem;
+
+    &::after { left: 14px; right: 14px; bottom: 9px; }
+  }
+
+  .dropdown-menu {
+    padding: 12px 6px;
+    border: 1px solid gold(0.45);
+    outline: 1px solid gold(0.16);
+    outline-offset: -6px;
+  }
+
+  .dropdown-item { padding: 8px 18px; }
+  .dropdown-item:hover { background: none; color: var(--rs-accent-hover); }
+
+  @media (max-width: 802px) {
+    .navbar-container { grid-template-rows: calc(var(--rs-header-h) - #{$band}); }
+  }
+
+  // ---- mobile menu: a drawer from the right ------------------------------------------------------
+  .rs-menu-backdrop {
+    display: block;
+    position: fixed;
+    top: var(--rs-header-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: charcoal(0.6);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+    z-index: 999;
+
+    &.open { opacity: 1; visibility: visible; }
+  }
+
+  .mobile-menu {
+    left: auto;
+    right: 0;
+    width: min(86vw, 360px);
+    padding: 34px 0 24px;
+    border-left: 1px solid gold(0.4);
+    opacity: 1;
+    transform: translateX(102%);
+    transition: transform 0.3s ease, visibility 0.3s;
+
+    &.open { transform: none; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 16px;
+      right: 16px;
+      height: 14px;
+      opacity: 0.5;
+      @include orn-row(14px);
+    }
+  }
+
+  .mobile-nav-section,
+  .mobile-nav-link.main-link { border-bottom-color: #26282c; }
+
+  .mobile-nav-hub-link,
+  .mobile-nav-link.main-link { font-weight: 600; font-family: var(--rs-font-heading); }
+
+  .mobile-nav-toggle { border-left-color: #26282c; }
+
+  // ---- buttons: square, with an inner hairline -------------------------------------------------------
+  .btn,
+  .rs-btn { letter-spacing: 0.02em; }
+
+  .rs-btn--primary,
+  .rs-btn--gold,
+  .btn-primary { box-shadow: inset 0 0 0 3px var(--rs-accent), inset 0 0 0 4px charcoal(0.55); }
+
+  .rs-btn--outline,
+  .btn-secondary { box-shadow: inset 0 0 0 3px var(--rs-bg), inset 0 0 0 4px gold(0.45); }
+
+  // ---- breadcrumb: centred, small dots ------------------------------------------------------------------
+  .breadcrumb-content { justify-content: center; }
+  .breadcrumb-list { justify-content: center; font-family: var(--rs-font-serif); }
+  .breadcrumb-separator i { display: none; }
+  .breadcrumb-separator::before { content: '\00b7'; color: var(--rs-accent); font-size: 1.1rem; }
+
+  // ---- home hero: the photo in a double gold frame, a framed plaque on it -----------------------------------
+  .hero-section {
+    --rs-hero-overlay: linear-gradient(180deg, rgba(14, 15, 16, 0.3), rgba(14, 15, 16, 0.55));
+    width: calc(100% - 2 * var(--rs-gutter));
+    max-width: calc(var(--rs-container-wide) - 2 * var(--rs-gutter));
+    min-height: clamp(380px, 50vh, 470px);
+    margin: 22px auto 0;
+    align-items: center;
+    border: 1px solid gold(0.55);
+    outline: 1px solid gold(0.22);
+    outline-offset: 5px;
+  }
+
+  .hero-content { padding: 32px var(--rs-gutter); }
+
+  .hero-text {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 26px 36px 30px;
+    text-align: center;
+    background-color: charcoal(0.78);
+    border: 1px solid gold(0.45);
+    @include corner-ticks(5px, 16px);
+
+    h1 { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.7rem); }
+    h2 { font-family: var(--rs-font-serif); margin-bottom: 20px; }
+  }
+
+  .hero-brand { color: var(--rs-accent); }
+  .rs-orn.hero-orn { display: block; width: 200px; height: 18px; margin: 0 auto 16px; }
+  .cta-buttons { justify-content: center; }
+
+  @media (max-width: 802px) {
+    .hero-section { width: calc(100% - 20px); margin-top: 12px; min-height: 0; }
+    .hero-content { padding: 96px 12px 12px; }
+    .hero-text { padding: 20px 16px 22px; }
+  }
+
+  // ---- section titles: centred, one motif above ---------------------------------------------------------------
+  .section-header h2::before,
+  .why-rs-title h2::before,
+  .rs-home-title--center::before,
+  .diff-head h3::before { @include motif-above; }
+
+  .rs-home-section,
+  .what-makes-us-section,
+  .services-section,
+  .why-choose-section,
+  .rs-description-section { border-top: 1px solid #232528; }
+
+  // ---- cards: bordered, gold corner lines, centred --------------------------------------------------------------
+  .service-card,
+  .rs-home-tile,
+  .rs-teaser,
+  .rs-coffin { @include ticks-overlay; }
+
+  .service-card { border: 1px solid #4a4c52; }
+  .service-card:hover { border-color: gold(0.7); }
+
+  .card-content {
+    align-items: center;
+    text-align: center;
+
+    h3 { font-family: var(--rs-font-heading); font-weight: 600; font-size: 1.05rem; }
+    .btn { align-self: center; }
+  }
+
+  .rs-home-tile__label { text-align: center; }
+
+  .rs-home-hall,
+  .diff-feature,
+  .rs-card {
+    align-items: center;
+    text-align: center;
+    background-color: var(--rs-surface);
+    border: 1px solid #4a4c52;
+    @include corner-ticks();
+  }
+
+  .rs-home-hall__title { font-size: 1.15rem; }
+
+  .rs-home-coffins__media,
+  .rs-description-img,
+  .rs-hub-block__media {
+    border: 1px solid gold(0.5);
+    outline: 1px solid gold(0.2);
+    outline-offset: 5px;
+  }
+
+  .rs-home-coffins,
+  .rs-home-cemetery,
+  .rs-description-section { background: #18191c; }
+
+  .why-rs-content { text-align: center; }
+  .feature-header { justify-content: center; }
+  .checkmark { width: 7px; height: 7px; transform: rotate(45deg) translateY(-0.15em); }
+
+  // ---- inner pages -------------------------------------------------------------------------------------------------
+  .rs-hero--compact { text-align: center; border-bottom: 1px solid gold(0.25); }
+  .rs-hero__title { margin-left: auto; margin-right: auto; }
+  .rs-hero__lead { margin-left: auto; margin-right: auto; }
+  .rs-hero__cta { justify-content: center; }
+  .rs-hero__orn { display: block; width: 150px; height: 14px; margin: 0 auto 14px; }
+  .rs-hero__subtitle { color: var(--rs-price); }
+
+  .rs-hero__media {
+    overflow: visible;
+    border: 1px solid gold(0.5);
+    outline: 1px solid gold(0.2);
+    outline-offset: 5px;
+
+    picture { overflow: hidden; }
+  }
+
+  // coffin tabs: centred boxes
+  .rs-tabs { background: var(--rs-bg); border-bottom: 0; }
+  .rs-tabs__inner { gap: 8px; padding-top: 14px; padding-bottom: 2px; }
+
+  .rs-tabs__item {
+    padding: 8px 18px;
+    border: 1px solid #4a4c52;
+    color: var(--rs-text);
+
+    &:first-child { margin-left: auto; }
+    &:last-child { margin-right: auto; }
+    &::after { display: none; }
+    &.is-active { border-color: var(--rs-accent); color: var(--rs-accent-hover); box-shadow: inset 0 0 0 3px var(--rs-bg), inset 0 0 0 4px gold(0.35); }
+  }
+
+  .rs-related__item { border-color: #4a4c52; }
+  .rs-coffin__name,
+  .rs-teaser__title { font-family: var(--rs-font-heading); }
+  .rs-highlight { border-left: 0; padding: 14px 0; border-block: 1px solid gold(0.35); text-align: center; color: #efe3cc; }
+
+  // ---- CTA: framed by two rows of motifs ------------------------------------------------------------------------------
+  .contact-cta {
+    padding: calc(var(--rs-section-y) + 18px) 0;
+
+    &::before,
+    &::after {
+      @include orn-band(16px);
+      position: absolute;
+      left: 0;
+      right: 0;
+      opacity: 0.35;
+    }
+
+    &::before { top: 16px; }
+    &::after { bottom: 16px; }
+
+    p { font-family: var(--rs-font-heading); font-size: 1.25rem; color: var(--rs-heading); }
+  }
+
+  // ---- footer: centred, stacked, ornament rows top and bottom ----------------------------------------------------------
+  .site-footer::before { @include orn-band(14px); opacity: 0.4; margin-top: 16px; }
+  .site-footer::after { @include orn-band(14px); opacity: 0.4; margin: 0 0 16px; }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 26px;
+    text-align: center;
+  }
+
+  .company-info { display: flex; flex-direction: column; align-items: center; }
+  .company-description { margin-left: auto; margin-right: auto; }
+  .footer-contact { align-items: center; }
+  .footer-social { justify-content: center; }
+
+  .locations {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 28px;
+    width: 100%;
+    max-width: 900px;
+
+    h4 { grid-column: 1 / -1; }
+  }
+
+  .location-item { border-bottom: 0; }
+  .quick-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; }
+  .footer-section h4 { font-family: var(--rs-font-heading); text-transform: none; letter-spacing: 0.04em; font-size: 0.95rem; color: var(--rs-accent); }
+  .footer-bottom { text-align: center; }
+
+  @media (max-width: 700px) {
+    .locations { grid-template-columns: 1fr; }
+  }
+
+  .rs-callbar { border-top: 1px solid gold(0.45); box-shadow: none; }
+}
