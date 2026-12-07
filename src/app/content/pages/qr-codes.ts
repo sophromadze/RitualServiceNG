@@ -1,4 +1,5 @@
 import { LocalizedPage } from '../types';
+// TEMP-HIDDEN: qr-codes - this page is not routed, linked or listed anywhere (see registry.ts / site-structure.ts); kept for restoration.
 
 /**
  * /services/qr-codes - new page (C6). No photo yet -> media placeholder.

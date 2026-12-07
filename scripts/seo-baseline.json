@@ -5,7 +5,7 @@
   },
   "/services": {
     "title": "სარიტუალო მომსახურება 24/7 - დამკრძალავი ბიურო რიტუალ სერვისი",
-    "description": "პირველადი სარიტუალო მომსახურება, სასახლეები, გადასვენება კატაფალკით, საპანაშვიდე დარბაზები და საქელეხო სივრცე თბილისში. 24/7."
+    "description": "პირველადი სარიტუალო მომსახურება, სასახლეები, გადასვენება კატაფალკით, საპანაშვიდე დარბაზები და საქელეხო დარბაზი თბილისში. 24/7."
   },
   "/services/primary-ritual-service": {
     "title": "პირველადი სარიტუალო მომსახურება - ყველაფერი ერთი ზარით | რიტუალ სერვისი",
@@ -16,8 +16,8 @@
     "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ პროფესიონალურ მოსამზადებელ მომსახურებას დაკრძალვამდე."
   },
   "/products/shrouds": {
-    "title": "სუდარები - რიტუალ სერვისი",
-    "description": "ბუნებრივი მასალების სუდარები"
+    "title": "სუდარა და ზეწარი - რიტუალ სერვისი",
+    "description": "ბუნებრივი მასალების სუდარა და ზეწარი"
   },
   "/products/hand-cross": {
     "title": "ხელის ხის ჯვარი - ჯვარი დაკრძალვისთვის | რიტუალ სერვისი",
@@ -85,7 +85,7 @@
   },
   "/products/cemetery-accessories": {
     "title": "სასაფლაოს აქსესუარები - სასანთლეები, საყვავილეები, ჯვრები | რიტუალ სერვისი",
-    "description": "სასანთლეები, საყვავილეები, ჯვრები და ხელოვნური ყვავილები სხვადასხვა დიზაინით."
+    "description": "გრანიტისა და მარმარილოს სასაფლაოს აქსესუარები: სასანთლე სახლი, ვაზა ყვავილებისთვის, ჯვრები, ფოტო და წარწერა ქვაზე."
   },
   "/products/cemetery-cross": {
     "title": "სასაფლაოს ხის ჯვარი - ჯვარი საფლავზე | რიტუალ სერვისი",
@@ -185,7 +185,7 @@
   },
   "/en/products/cemetery-accessories": {
     "title": "Cemetery Accessories - Candle Holders, Flower Vases, Crosses | Ritual Service",
-    "description": "Candle holders, flower vases, crosses and artificial flowers in a variety of designs."
+    "description": "Granite and marble cemetery accessories: candle houses, flower vases, crosses, a photo and an inscription on the stone."
   },
   "/en/products/cemetery-cross": {
     "title": "Wooden Grave Cross - Cross for the Grave | Ritual Service",
@@ -285,7 +285,7 @@
   },
   "/ru/products/cemetery-accessories": {
     "title": "Кладбищенские аксессуары - подсвечники, вазы, кресты | Ритуал Сервис",
-    "description": "Подсвечники, вазы для цветов, кресты и искусственные цветы разного дизайна."
+    "description": "Кладбищенские аксессуары из гранита и мрамора: лампадка-домик, ваза для цветов, кресты, фото и надпись на камне."
   },
   "/ru/products/cemetery-cross": {
     "title": "Деревянный крест на могилу | Ритуал Сервис",
@@ -315,24 +315,12 @@
     "title": "საფლავის ქანდაკებები და ინდივიდუალური ნამუშევრები | რიტუალ სერვისი",
     "description": "ქანდაკებები და დეკორატიული ნამუშევრები თქვენი სურვილითა და ინდივიდუალური დიზაინით."
   },
-  "/services/qr-codes": {
-    "title": "QR კოდი საფლავის ქვაზე | რიტუალ სერვისი",
-    "description": "ინდივიდუალური QR კოდი საფლავის ქვაზე - ფოტოები, ვიდეოები და მოგონებები ერთი დასკანერებით."
-  },
   "/en/services/sculptures": {
     "title": "Grave Sculptures and Custom Works | Ritual Service",
     "description": "Sculptures and decorative works made to your wishes and an individual design."
   },
-  "/en/services/qr-codes": {
-    "title": "QR Code for a Gravestone | Ritual Service",
-    "description": "A personal QR code on the gravestone - photos, videos and memories with a single scan."
-  },
   "/ru/services/sculptures": {
     "title": "Скульптуры на могилу и индивидуальные работы | Ритуал Сервис",
     "description": "Скульптуры и декоративные работы по вашему желанию и индивидуальному дизайну."
-  },
-  "/ru/services/qr-codes": {
-    "title": "QR-код на надгробный камень | Ритуал Сервис",
-    "description": "Индивидуальный QR-код на надгробии - фотографии, видео и воспоминания одним сканированием."
   }
 }

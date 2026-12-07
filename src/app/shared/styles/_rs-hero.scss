@@ -1,6 +1,16 @@
 // Compact page header for every inner page (content pages + hubs).
-// Big heroes exist only on the home page. Text left, a modest photo right;
-// on phones the photo becomes a short band under the text.
+// Big heroes exist only on the home page.
+//
+// Desktop (> 768px): text left, photo right. The photo sits in a fixed
+// landscape frame (4:3, max 360px high, cropped with object-fit: cover -
+// MediaFigureComponent fit="cover"). Exception (fit="natural"): transparent
+// cutouts and single tall product photos stay uncropped, frame sized to the
+// photo (content hero.fit: 'contain').
+//
+// Phones (<= 768px), `rs-hero--photo`: the same <img> (alt text, LCP, no
+// second request) becomes the header background behind the centred text,
+// under a dark overlay; cutouts are shown whole (contain) and faded.
+//
 // `rs-hero--no-media`: coffin pages - only H1 + price line, products follow.
 
 .rs-hero {
@@ -22,6 +32,8 @@
 
   &--no-media { padding: calc(var(--rs-head-y) * 0.7) 0 calc(var(--rs-head-y) * 0.55); }
   &--no-media &__inner { grid-template-columns: 1fr; }
+
+  &__text { min-width: 0; }
 
   &__eyebrow {
     margin: 0 0 10px;
@@ -67,12 +79,12 @@
     gap: 12px;
   }
 
-  // The photo frame itself is MediaFigureComponent (own aspect ratio, no
-  // empty space); here only its height limit and the placeholder box.
+  // The photo frame itself is MediaFigureComponent; here only its height
+  // limit (fixed 4:3 cover frame -> at most 480 x 360) and the placeholder box.
   &__media {
     position: relative;
     width: 100%;
-    --rs-figure-max-h: 320px;
+    --rs-figure-max-h: 360px;
 
     > app-media-placeholder {
       display: block;
@@ -83,27 +95,76 @@
     }
   }
 
-  @media (max-width: 802px) {
-    padding: var(--rs-head-y) 0 0;
+  // ---- phones: centred text; the photo becomes the background ---------------
+  @media (max-width: 768px) {
+    padding: var(--rs-head-y) 0 calc(var(--rs-head-y) + 8px);
 
     &--no-media { padding: var(--rs-head-y) 0 10px; }
 
-    &__inner { grid-template-columns: 1fr; gap: 14px; }
+    &__inner {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      text-align: center;
+    }
 
-    // phone CTA lives in the sticky call bar on phones
-    &__cta { display: none; }
+    &__title { margin-inline: auto; }
+    &__orn { margin: 0 auto 16px; }
+    &__lead { margin: 0 auto 18px; font-size: 1rem; }
+    &__cta { justify-content: center; }
 
-    &__lead { margin-bottom: 0; font-size: 1rem; }
-
+    // pages without a photo: placeholder band under the text
     &__media {
       margin: 0 auto 16px;
       --rs-figure-max-h: 240px;
 
       > app-media-placeholder { aspect-ratio: 16 / 9; max-height: 180px; width: min(100%, 400px); margin: 0 auto; }
     }
-  }
 
-  @media (max-width: 600px) {
-    &__media { --rs-figure-max-h: 200px; }
+    &--photo {
+      display: flex;
+      align-items: center;
+      min-height: 340px;
+      padding: 44px 0 40px;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--rs-hero-bg);
+    }
+
+    // the section (not the inner grid) is the positioning box of the photo
+    &--photo &__inner { position: static; width: 100%; }
+    &--photo &__text { position: relative; z-index: 1; }
+
+    &--photo &__eyebrow { color: var(--rs-hero-muted); }
+    &--photo &__title,
+    &--photo &__lead { color: var(--rs-hero-text); }
+    &--photo &__title { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+    &--photo &__lead { opacity: 1; }
+
+    &--photo &__media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      margin: 0;
+      pointer-events: none;   // no lightbox on the background photo
+
+      > app-media-figure {
+        height: 100%;
+        --rs-figure-width: 100%;
+        --rs-figure-height: 100%;
+        --rs-figure-border: 0;
+        --rs-figure-radius: 0;
+        --rs-figure-shadow: none;
+      }
+
+      // cutouts: whole object (contain, set by the figure itself), centred, faded
+      > app-media-figure.is-cutout { --rs-figure-opacity: 0.35; }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--rs-hero-photo-overlay);
+      }
+    }
   }
 }

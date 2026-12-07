@@ -28,3 +28,32 @@ export function fill(text: string, lang: Lang): string {
 export function formatPrice(price: number, lang: Lang): string {
   return lang === 'en' ? `${price} GEL` : `${price} ₾`;
 }
+
+/** Inline page link inside a paragraph: `[text](page:<id>)`. */
+const INLINE_RE = /\[([^\]]+)\]\(page:([\w-]+)\)|\{PHONE\}/g;
+
+export interface TextSegment {
+  text: string;
+  /** Link to this page (site-structure id). */
+  pageId?: string;
+  /** Phone link. */
+  tel?: boolean;
+}
+
+/** Splits paragraph text into plain text, page links and the phone link. */
+export function textSegments(text: string): TextSegment[] {
+  const out: TextSegment[] = [];
+  let last = 0;
+  for (const m of text.matchAll(INLINE_RE)) {
+    if (m.index! > last) out.push({ text: text.slice(last, m.index) });
+    out.push(m[0] === '{PHONE}' ? { text: m[0], tel: true } : { text: m[1], pageId: m[2] });
+    last = m.index! + m[0].length;
+  }
+  if (last < text.length) out.push({ text: text.slice(last) });
+  return out;
+}
+
+/** Paragraph text without link markup (summaries, meta texts). */
+export function plainText(text: string): string {
+  return text.replace(/\[([^\]]+)\]\(page:[\w-]+\)/g, '$1');
+}

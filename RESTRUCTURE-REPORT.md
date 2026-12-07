@@ -85,7 +85,7 @@ Every rule applies in ka (`/`), `/en/` and `/ru/`, with or without trailing slas
 | `/products/refrigeration/` | **301** | `/services/primary-ritual-service/` |
 | `/services/hearse/` | **301** | `/services/transportation/` |
 | `/services/microbus/` | **301** | `/services/hall/` |
-| - | new 200 | `/services/primary-ritual-service/`, `/cemetery-services/`, `/services/sculptures/`, `/services/qr-codes/` |
+| - | new 200 | `/services/primary-ritual-service/`, `/cemetery-services/`, `/services/sculptures/`, `/services/qr-codes/` | <!-- TEMP-HIDDEN: qr-codes - /services/qr-codes/ is currently hidden: plain 404, no redirect -->
 | legacy (`services/katafalka`, `products/hearse`) | 301 | now directly `/services/transportation/` |
 | legacy (`services/dressing`, `services/embalming`) | 301 | now directly `/services/primary-ritual-service/` |
 
@@ -98,7 +98,7 @@ Verified with the Apache emulation in `check-urls.mjs`: all 60 URLs of the previ
 | # | Default / decision | Where |
 |---|---|---|
 | RS-Q7 | All existing hall photos assigned to **Gldani**; Digomi and Jikia show the photo placeholder | `data/halls.ts` (`// TODO(RS-Q7)`) |
-| RS-Q10 | **No** memento.ge link on the QR page | `content/pages/qr-codes.ts` (`// TODO(RS-Q10)`) |
+| RS-Q10 | **No** memento.ge link on the QR page | `content/pages/qr-codes.ts` (`// TODO(RS-Q10)`) | <!-- TEMP-HIDDEN: qr-codes -->
 | - | Ukrainian coffins: empty group -> conspicuous dashed "models and prices coming soon" block + call button; build prints a warning; red "⚠ TODO: ფასები" label only in dev builds | `data/coffins.ts` (`// TODO: უკრაინული მოდელები და ფასები - კლიენტისგან`) |
 | - | Missing photos -> `<app-media-placeholder>` (sculptures, QR codes, coffin models, Digomi/Jikia halls) | |
 | - | Primary-service hero: `balzamireba.webp` until `/images/primary-service/hero.webp`; mourning-halls hero: `sapanashvide-darbazi.webp` until `/images/halls/gldani/exterior.webp` | content file / `HALLS_HERO` |

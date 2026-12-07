@@ -15,11 +15,11 @@ import { LOCATIONS } from '../../data/locations';
 import { PageNode, ancestry, navItems, pageById } from '../../data/site-structure';
 import { PAGE_CONTENT } from '../../content/registry';
 import { Block, ListItem, PageContent } from '../../content/types';
-import { fill } from '../../content/placeholders';
+import { TextSegment, fill, plainText, textSegments } from '../../content/placeholders';
 import { pageJsonLd } from './page-json-ld';
 import { PrimaryServiceHeroComponent } from '../../shared/components/primary-service-hero/primary-service-hero.component';
 import { MediaGalleryComponent } from '../../shared/components/media-gallery/media-gallery.component';
-import { SERVICE_MEDIA } from '../../data/service-media';
+import { CATALOG_GALLERIES, SERVICE_MEDIA } from '../../data/service-media';
 import { MediaItem } from '../../data/halls';
 import { MediaFigureComponent } from '../../shared/components/media-figure/media-figure.component';
 import { MediaSplitComponent } from '../../shared/components/media-split/media-split.component';
@@ -50,6 +50,10 @@ export class ContentPageComponent implements OnInit, OnDestroy {
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly locations = LOCATIONS;
   gallery: MediaItem[] = [];
+  /** The page gallery is placed by a `pageGallery` block (otherwise: top of the body). */
+  galleryInBody = false;
+  /** Product catalog grid: small uniform square tiles (data/service-media.ts CATALOG_GALLERIES). */
+  galleryCatalog = false;
 
   lang: Lang = 'ka';
   page!: PageNode;
@@ -95,6 +99,8 @@ export class ContentPageComponent implements OnInit, OnDestroy {
     // (header photo, photos placed next to a text section).
     const shown = new Set([this.content.hero.image, ...this.content.blocks.map((b) => this.blockPhoto(b)?.src)]);
     this.gallery = (SERVICE_MEDIA[pageId] ?? []).filter((item) => !shown.has(item.src));
+    this.galleryInBody = this.content.blocks.some((b) => b.type === 'pageGallery');
+    this.galleryCatalog = CATALOG_GALLERIES.has(pageId);
     this.productFirst = this.page.section === 'coffins';
     this.primaryService = pageId === 'primary-ritual-service';
     const [first, ...rest] = this.content.blocks;
@@ -113,7 +119,11 @@ export class ContentPageComponent implements OnInit, OnDestroy {
       this.lead = null;
       this.body = this.content.blocks;
     }
-    this.sections = this.groupSections(this.body);
+    // The header photo is shown once: an in-text photo of the same file is
+    // dropped and its text section becomes single-column (not on the coffin
+    // pages, whose header has no photo).
+    const heroPhoto = this.productFirst ? null : this.content.hero.image ?? null;
+    this.sections = this.groupSections(this.body, heroPhoto);
     const section = this.page.nav?.[0]?.section;
     // Coffin pages link to each other through the tab bar instead.
     this.related = section && section !== 'coffins' ? navItems(section).filter((p) => p.id !== pageId) : [];
@@ -155,7 +165,7 @@ export class ContentPageComponent implements OnInit, OnDestroy {
    * A photo that directly follows text blocks becomes a text + photo section
    * with the text from the preceding h2 (or from the start of the run).
    */
-  private groupSections(blocks: Block[]): BodySection[] {
+  private groupSections(blocks: Block[], heroPhoto: string | null): BodySection[] {
     const out: BodySection[] = [];
     let run: Block[] = [];
     const flush = () => {
@@ -164,6 +174,7 @@ export class ContentPageComponent implements OnInit, OnDestroy {
     };
     for (const b of blocks) {
       const photo = this.blockPhoto(b);
+      if (photo && photo.src === heroPhoto) continue;
       if (!photo) {
         run.push(b);
         continue;
@@ -201,6 +212,19 @@ export class ContentPageComponent implements OnInit, OnDestroy {
 
   label(p: PageNode): string {
     return p.navLabel[this.lang];
+  }
+
+  private segmentCache = new Map<string, TextSegment[]>();
+
+  /** Paragraph text split into text, inline page links and the phone link. */
+  segments(text: string): TextSegment[] {
+    let segs = this.segmentCache.get(text);
+    if (!segs) this.segmentCache.set(text, (segs = textSegments(text)));
+    return segs;
+  }
+
+  plain(text: string): string {
+    return plainText(text);
   }
 
   asItem(item: string | ListItem): ListItem {

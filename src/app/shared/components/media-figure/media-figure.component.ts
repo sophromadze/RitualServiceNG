@@ -6,9 +6,11 @@ import { IMG } from '../../responsive-image';
 /**
  * One content photo (page header and in-text images), shared by every page.
  *
- * The frame always has the photo's own aspect ratio (from the image
- * manifest), so there is never empty space around the photo and product
- * photos are never cropped. Tall photos are limited by --rs-figure-max-h
+ * fit 'natural' (default): the frame has the photo's own aspect ratio (from
+ * the image manifest), so there is never empty space around the photo and
+ * product photos are never cropped.
+ * fit 'cover': fixed frame (`frameRatio`, default 4:3), the photo is cropped
+ * to fill it (`position` = object-position). Cutouts always stay 'natural'. Tall photos are limited by --rs-figure-max-h
  * (the width shrinks with them). Transparent cutouts (`*-cutout.png`) get no
  * frame, only a faint glow. Width/height + aspect-ratio prevent layout shift;
  * lazy unless `priority`. Click opens the full-size photo (shared lightbox).
@@ -19,7 +21,9 @@ import { IMG } from '../../responsive-image';
   imports: [NgTemplateOutlet],
   host: {
     '[class.is-cutout]': 'cutout',
+    '[class.is-cover]': 'cover',
     '[style.--rs-figure-ar]': 'ratio',
+    '[style.--rs-figure-pos]': 'position',
   },
   templateUrl: './media-figure.component.html',
   styleUrl: './media-figure.component.scss',
@@ -33,6 +37,11 @@ export class MediaFigureComponent {
   @Input() sizes: string = IMG.sizes.card;
   /** Open the full-size photo on click. */
   @Input() zoom = true;
+  @Input() fit: 'natural' | 'cover' = 'natural';
+  /** Frame aspect ratio (width / height) for fit 'cover'. */
+  @Input() frameRatio = 4 / 3;
+  /** object-position for fit 'cover', e.g. 'center 30%'. */
+  @Input() position: string | null = null;
 
   readonly img = IMG;
   isOpen = false;
@@ -54,9 +63,15 @@ export class MediaFigureComponent {
     return IMG.height(this.src) ?? 900;
   }
 
-  /** width / height, e.g. 0.75 for a 3:4 portrait photo */
+  /** Cropped into a fixed frame (never for cutouts). */
+  get cover(): boolean {
+    return this.fit === 'cover' && !this.cutout;
+  }
+
+  /** Frame width / height: the photo's own ratio (e.g. 0.75 for 3:4 portrait) or the fixed cover frame. */
   get ratio(): number {
-    return Math.round((this.width / this.height) * 10000) / 10000;
+    const r = this.cover ? this.frameRatio : this.width / this.height;
+    return Math.round(r * 10000) / 10000;
   }
 
   t(key: string): string {

@@ -11,7 +11,7 @@ import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
 import { PageNode, ancestry, pageById } from '../../data/site-structure';
 import { HUB_CONTENT, PAGE_CONTENT } from '../../content/registry';
 import { Block, HubContent, HubEntry } from '../../content/types';
-import { fill } from '../../content/placeholders';
+import { fill, plainText } from '../../content/placeholders';
 
 export interface HubBlock {
   entry: HubEntry;
@@ -19,6 +19,22 @@ export interface HubBlock {
   title: string;
   text: string;
   points: string[];
+  /** Block photo: entry override or the target page's image. */
+  image: string | null;
+  /** Media rule, see hubFit(). */
+  fit: 'natural' | 'cover';
+}
+
+/**
+ * Hub block photo framing: landscape photos fill a 3:2 frame (cover);
+ * cutout PNGs and tall/portrait photos are shown whole (frame sized to the
+ * photo, max height in the SCSS) so a product is never cut off.
+ */
+export function hubFit(src: string): 'natural' | 'cover' {
+  if (/-cutout\.png$/i.test(src)) return 'natural';
+  const w = IMG.width(src);
+  const h = IMG.height(src);
+  return w && h && w < h ? 'natural' : 'cover';
 }
 
 /**
@@ -85,11 +101,14 @@ export class SectionHubComponent implements OnInit, OnDestroy {
       .map((i) => (typeof i === 'string' ? i : i.title || i.text || ''))
       .filter(Boolean)
       .slice(0, 4);
+    const image = entry.image ?? page.image ?? null;
     return {
       entry,
       page,
+      image,
+      fit: image ? hubFit(image) : 'cover',
       title: page.navLabel[this.lang],
-      text: entry.text ?? firstP?.text ?? '',
+      text: plainText(entry.text ?? firstP?.text ?? ''),
       points: entry.variant === 'small' || entry.variant === 'coffins' ? [] : points,
     };
   }

@@ -1,4 +1,4 @@
-<section class="rs-hero rs-hero--compact">
+<section class="rs-hero rs-hero--compact rs-hero--photo">
   <div class="rs-hero__inner">
     <div class="rs-hero__text">
       <p class="rs-hero__eyebrow">{{ t('home.funeral_bureau') }}</p>
@@ -14,7 +14,8 @@
       </div>
     </div>
     <div class="rs-hero__media">
-      <app-media-figure [src]="hub.hero.image" [alt]="f(hub.hero.h1)" [lang]="lang" [priority]="true" [sizes]="img.sizes.heroColumn"></app-media-figure>
+      <app-media-figure [src]="hub.hero.image" [alt]="f(hub.hero.h1)" [lang]="lang" [priority]="true" [sizes]="img.sizes.heroColumn"
+                        [fit]="hub.hero.fit === 'contain' ? 'natural' : 'cover'" [position]="hub.hero.imagePosition ?? null"></app-media-figure>
     </div>
   </div>
 </section>
@@ -44,14 +45,9 @@
       } @else {
         <article class="rs-hub-block" [class.rs-hub-block--reverse]="odd" [id]="b.page.id">
           <div class="rs-hub-block__media">
-            @if (b.page.image; as src) {
-              <picture>
-                @if (img.srcset(src, 'avif'); as avif) {
-                  <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
-                  <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
-                }
-                <img [src]="src" [alt]="b.title" [attr.width]="img.width(src) || 640" [attr.height]="img.height(src) || 427" loading="lazy" decoding="async">
-              </picture>
+            @if (b.image; as src) {
+              <app-media-figure [src]="src" [alt]="b.title" [lang]="lang" [zoom]="false" [sizes]="img.sizes.card"
+                                [fit]="b.fit" [frameRatio]="3 / 2"></app-media-figure>
             } @else {
               <app-media-placeholder [lang]="lang"></app-media-placeholder>
             }

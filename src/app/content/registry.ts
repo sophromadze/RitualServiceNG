@@ -15,8 +15,8 @@ import { GRAVE_STONES } from './pages/grave-stones';
 import { METAL_LETTERS } from './pages/metal-letters';
 // TEMP-HIDDEN: sculptures
 // import { SCULPTURES } from './pages/sculptures'; // TEMP-HIDDEN: sculptures
-// Temporarily disabled; page content is preserved for restoration.
-// import { QR_CODES } from './pages/qr-codes';
+// TEMP-HIDDEN: qr-codes - page content is preserved for restoration.
+// import { QR_CODES } from './pages/qr-codes'; // TEMP-HIDDEN: qr-codes
 import { CEMETERY_ACCESSORIES } from './pages/cemetery-accessories';
 import { HAND_CROSS } from './pages/hand-cross';
 import { CEMETERY_CROSS } from './pages/cemetery-cross';
@@ -50,7 +50,7 @@ export const PAGE_CONTENT: Record<string, LocalizedPage> = {
   'grave-stones': GRAVE_STONES,
   'metal-letters': METAL_LETTERS,
   // sculptures: SCULPTURES, // TEMP-HIDDEN: sculptures
-  // 'qr-codes': QR_CODES,
+  // 'qr-codes': QR_CODES, // TEMP-HIDDEN: qr-codes
   'cemetery-accessories': CEMETERY_ACCESSORIES,
   'cemetery-cross': CEMETERY_CROSS,
 };

@@ -2,7 +2,7 @@
   <app-primary-service-hero [content]="content" [lang]="lang"></app-primary-service-hero>
 } @else {
 <!-- Compact header for the other content pages -->
-<section class="rs-hero rs-hero--compact" [class.rs-hero--no-media]="productFirst">
+<section class="rs-hero rs-hero--compact" [class.rs-hero--no-media]="productFirst" [class.rs-hero--photo]="!productFirst && !!content.hero.image">
   <div class="rs-hero__inner">
     <div class="rs-hero__text">
       <p class="rs-hero__eyebrow">{{ t('home.funeral_bureau') }}</p>
@@ -12,7 +12,7 @@
         <p class="rs-hero__subtitle">{{ f(content.hero.subtitle) }}</p>
       }
       @if (lead) {
-        <p class="rs-hero__lead">{{ f(lead) }}</p>
+        <p class="rs-hero__lead">{{ f(plain(lead)) }}</p>
       }
       @if (!productFirst) {
         <div class="rs-hero__cta">
@@ -25,7 +25,8 @@
     @if (!productFirst) {
       <div class="rs-hero__media">
         @if (content.hero.image; as src) {
-          <app-media-figure [src]="src" [alt]="f(content.hero.imageAlt)" [lang]="lang" [priority]="true" [sizes]="img.sizes.heroColumn"></app-media-figure>
+          <app-media-figure [src]="src" [alt]="f(content.hero.imageAlt)" [lang]="lang" [priority]="true" [sizes]="img.sizes.heroColumn"
+                          [fit]="content.hero.fit === 'contain' ? 'natural' : 'cover'" [position]="content.hero.imagePosition ?? null"></app-media-figure>
         } @else {
           <app-media-placeholder [lang]="lang"></app-media-placeholder>
         }
@@ -50,8 +51,8 @@
 <!-- Content blocks -->
 <section class="rs-section rs-page-body" [class.rs-page-body--product]="productFirst">
   <div class="rs-container rs-content">
-    @if (gallery.length) {
-      <app-media-gallery class="rs-service-gallery" [items]="gallery" [alt]="label(page)" [lang]="lang"></app-media-gallery>
+    @if (gallery.length && !galleryInBody) {
+      <ng-container *ngTemplateOutlet="pageGalleryTpl"></ng-container>
     }
     @for (s of sections; track $index) {
       @switch (s.kind) {
@@ -71,12 +72,16 @@
   </div>
 </section>
 
+<ng-template #pageGalleryTpl>
+  <app-media-gallery class="rs-service-gallery" [class.rs-service-gallery--catalog]="galleryCatalog" [items]="gallery" [alt]="label(page)" [lang]="lang"></app-media-gallery>
+</ng-template>
+
 <ng-template #blocksTpl let-blocks>
   @for (b of blocks; track $index) {
     @switch (b.type) {
       @case ('gallery') { <app-media-gallery class="rs-service-gallery" [items]="b.items" [alt]="b.title" [lang]="lang"></app-media-gallery> }
       @case ('p') {
-        <p class="rs-content__p" [class.rs-content__p--strong]="b.strong">{{ f(b.text) }}</p>
+        <p class="rs-content__p" [class.rs-content__p--strong]="b.strong">@for (seg of segments(b.text); track $index) {@if (seg.pageId) {<a class="rs-content__link" [routerLink]="href(seg.pageId)">{{ f(seg.text) }}</a>} @else if (seg.tel) {<a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a>} @else {{{ f(seg.text) }}}}</p>
       }
       @case ('h2') { <h2 class="rs-content__h2" [attr.id]="b.id || null">{{ f(b.text) }}</h2> }
       @case ('h3') { <h3 class="rs-content__h3">{{ f(b.text) }}</h3> }
@@ -170,6 +175,9 @@
       }
       @case ('catalog') {
         <app-coffin-catalog [group]="b.group" [title]="b.title" [lang]="lang" [collapsible]="!productFirst"></app-coffin-catalog>
+      }
+      @case ('pageGallery') {
+        @if (gallery.length) { <ng-container *ngTemplateOutlet="pageGalleryTpl"></ng-container> }
       }
       @case ('locations') {
         <app-hall-locations [lang]="lang"></app-hall-locations>

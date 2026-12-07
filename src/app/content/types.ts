@@ -22,7 +22,10 @@ export interface PageTeaser {
 
 export type Block =
   | { type: 'gallery'; title: string; items: import('../data/halls').MediaItem[] }
-  /** Paragraph. `strong` = emphasised paragraph. */
+  /**
+   * Paragraph. `strong` = emphasised paragraph. Inline links to other pages:
+   * `[link text](page:<site-structure id>)`; `{PHONE}` becomes a tel: link.
+   */
   | { type: 'p'; text: string; strong?: boolean }
   | { type: 'h2'; text: string; id?: string }
   | { type: 'h3'; text: string }
@@ -46,7 +49,19 @@ export type Block =
    * Content photo. Right after a text section (h2 + paragraphs/lists) it is
    * shown next to that text (MediaSplitComponent), otherwise on its own.
    */
-  | { type: 'image'; src: string; alt: string };
+  | { type: 'image'; src: string; alt: string }
+  /**
+   * Position of the page's photo gallery (data/service-media.ts). Without
+   * this block the gallery is shown at the top of the page body.
+   */
+  | { type: 'pageGallery' };
+
+/**
+ * Header photo framing. Default: fixed landscape frame, cropped (cover).
+ * 'contain': uncropped, frame sized to the photo - for single tall product
+ * photos where cover would cut the subject off (cutout PNGs always are).
+ */
+export type HeroFit = 'cover' | 'contain';
 
 export interface PageContent {
   seo: { title: string; description: string; keywords: string };
@@ -56,6 +71,9 @@ export interface PageContent {
     /** Omitted = media placeholder */
     image?: string;
     imageAlt: string;
+    fit?: HeroFit;
+    /** object-position of a cropped header photo, e.g. 'center 30%'. */
+    imagePosition?: string;
   };
   blocks: Block[];
 }
@@ -66,6 +84,8 @@ export type LocalizedPage = Record<Lang, PageContent>;
 export interface HubEntry {
   pageId: string;
   variant?: 'default' | 'small' | 'coffins';
+  /** Photo override (default: the target page's image), e.g. when the page image is already the hub's header photo. */
+  image?: string;
   /** Override for the summary text */
   text?: string;
   /** Extra buttons to other pages (coffins: Georgian / Ukrainian) */
@@ -74,7 +94,7 @@ export interface HubEntry {
 
 export interface HubContent {
   seo: { title: string; description: string; keywords: string };
-  hero: { h1: string; image: string };
+  hero: { h1: string; image: string; fit?: HeroFit; imagePosition?: string };
   intro: string[];
   entries: HubEntry[];
   /** Blocks after the entries (CTA text, links to other hubs, notes). */

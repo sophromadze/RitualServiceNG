@@ -28,11 +28,11 @@
   aspect-ratio: var(--rs-gallery-aspect-ratio, 3 / 2);
   height: var(--rs-gallery-thumb-height, auto);
   padding: 0;
-  border: 0;
+  border: var(--rs-gallery-thumb-border, 0);
   border-radius: var(--rs-radius-sm);
   overflow: hidden;
   cursor: zoom-in;
-  background: var(--rs-color-surface-alt);
+  background: var(--rs-gallery-thumb-bg, var(--rs-color-surface-alt));
 
   picture, img {
     display: block;
@@ -72,9 +72,12 @@
   border-radius: var(--rs-radius-sm);
 }
 
-// Transparent cutouts: no dark box behind them, only a faint glow.
+// Transparent cutouts: no dark box behind them, only a faint glow (a
+// catalog grid sets --rs-gallery-cutout-bg / -inset to give them the same
+// tile as the photos).
 .rs-gallery__thumb--cutout {
-  background: var(--rs-cutout-glow);
+  background: var(--rs-gallery-cutout-bg, var(--rs-cutout-glow));
 
+  picture { inset: var(--rs-gallery-cutout-inset, 0); }
   img { object-fit: contain; filter: var(--rs-cutout-shadow); }
 }

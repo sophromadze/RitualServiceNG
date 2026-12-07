@@ -30,6 +30,11 @@ const extraSitemaps = [
   ...(existsSync(oldSitemapDir) ? readdirSync(oldSitemapDir).filter((f) => f.endsWith('.xml')).map((f) => join(oldSitemapDir, f)) : []),
   ...process.argv.slice(2).filter((a) => a.startsWith('--sitemap=')).map((a) => a.slice('--sitemap='.length)),
 ];
+// Pages that are hidden on purpose and were never on the live site: they
+// appear only in a never-deployed sitemap snapshot (scripts/old-sitemaps/),
+// get NO redirect and must end on the normal 404 page.
+// TEMP-HIDDEN: qr-codes - remove this entry when the QR page is restored.
+const EXPECTED_404_RE = /^https:\/\/ritualservice\.ge\/(?:(?:en|ru)\/)?services\/qr-codes\/?$/; // TEMP-HIDDEN: qr-codes
 if (!existsSync(join(browserDir, 'index.html'))) {
   console.error(`Build output not found in ${browserDir}. Run "npm run build" first.`);
   process.exit(2);
@@ -156,9 +161,18 @@ function propose(urlString) {
 
 let failures = 0;
 const rows = [];
+let expected404 = 0;
 for (const [url, srcs] of sources) {
   const r = resolve(url);
   const s = [...srcs].join('+');
+  if (EXPECTED_404_RE.test(url) && !srcs.has('gsc')) {
+    expected404++;
+    if (r.status !== 404 || r.chain.length) {
+      failures++;
+      rows.push(`FAIL hidden page must be a plain 404 (no redirect): ${url} -> ${r.status}${r.chain.length ? ' via ' + r.chain.join(' -> ') : ''} [${s}]`);
+    }
+    continue;
+  }
   if (r.status === 200 && r.chain.length > 1) {
     // Every old URL must reach its page in ONE step (no redirect chains).
     failures++;
@@ -188,7 +202,7 @@ for (const u of inSitemap) if (!expectedUrls.has(u)) { failures++; rows.push(`FA
 if (process.argv.includes('--verbose')) rows.forEach((r) => console.log(r));
 else rows.filter((r) => r.startsWith('FAIL')).forEach((r) => console.log(r));
 const redirected = rows.filter((r) => r.startsWith('ok')).length;
-console.log(`\nChecked ${sources.size} unique URLs (prerender ${prerenderRoutes().length}, sitemap ${sitemapLocs.length}, gsc ${gscCount}, ka samples ${KA_SAMPLES.length}, old sitemaps ${extraCount}); ${redirected} resolve via 301 (--verbose to list).`);
+console.log(`\nChecked ${sources.size} unique URLs (prerender ${prerenderRoutes().length}, sitemap ${sitemapLocs.length}, gsc ${gscCount}, ka samples ${KA_SAMPLES.length}, old sitemaps ${extraCount}); ${redirected} resolve via 301 (--verbose to list); ${expected404} hidden never-live URL(s) end on 404 as intended.`);
 if (failures) {
   console.error(`${failures} problem(s). Do not deploy until every Search Console URL resolves (add a 301 for any proposed target).`);
   process.exit(1);

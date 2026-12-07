@@ -15,6 +15,7 @@ export const HAND_CROSS: LocalizedPage = {
     hero: {
       h1: 'ხელის ხის ჯვარი',
       image: '/images/wood-hand-cross1.jpeg',
+      fit: 'contain', // tall single product photo: uncropped
       imageAlt: 'ხელის ხის ჯვარი',
     },
     blocks: [
@@ -38,6 +39,7 @@ export const HAND_CROSS: LocalizedPage = {
     hero: {
       h1: 'Wooden Hand Cross',
       image: '/images/wood-hand-cross1.jpeg',
+      fit: 'contain', // tall single product photo: uncropped
       imageAlt: 'Wooden hand cross',
     },
     blocks: [
@@ -61,6 +63,7 @@ export const HAND_CROSS: LocalizedPage = {
     hero: {
       h1: 'Ручной деревянный крест',
       image: '/images/wood-hand-cross1.jpeg',
+      fit: 'contain', // tall single product photo: uncropped
       imageAlt: 'Ручной деревянный крест',
     },
     blocks: [

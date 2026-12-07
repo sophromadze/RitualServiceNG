@@ -15,6 +15,7 @@ export const CEMETERY_CROSS: LocalizedPage = {
     hero: {
       h1: 'სასაფლაოს ხის ჯვარი',
       image: '/images/wood-cross1.jpeg',
+      fit: 'contain', // tall single product photo: uncropped
       imageAlt: 'სასაფლაოს ხის ჯვარი',
     },
     blocks: [
@@ -38,6 +39,7 @@ export const CEMETERY_CROSS: LocalizedPage = {
     hero: {
       h1: 'Wooden Grave Cross',
       image: '/images/wood-cross1.jpeg',
+      fit: 'contain', // tall single product photo: uncropped
       imageAlt: 'Wooden grave cross',
     },
     blocks: [
@@ -61,6 +63,7 @@ export const CEMETERY_CROSS: LocalizedPage = {
     hero: {
       h1: 'Деревянный крест на могилу',
       image: '/images/wood-cross1.jpeg',
+      fit: 'contain', // tall single product photo: uncropped
       imageAlt: 'Деревянный крест на могилу',
     },
     blocks: [

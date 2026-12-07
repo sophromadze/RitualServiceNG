@@ -190,12 +190,12 @@ export const PAGES: PageNode[] = [
   //     nav: [{ section: 'cemetery', order: 5 }],
   //     navLabel: { ka: 'ქანდაკებები', en: 'Sculptures', ru: 'Скульптуры' }, // TEMP-HIDDEN: sculptures
   //   },
-  // Temporarily disabled: restore this entry, registry and hub entries to re-enable QR codes.
+  // TEMP-HIDDEN: qr-codes - restore this entry, the registry and hub entries to re-enable QR codes.
   // {
-  // id: 'qr-codes', kind: 'content', section: 'cemetery', path: '/services/qr-codes',
+  // id: 'qr-codes', kind: 'content', section: 'cemetery', path: '/services/qr-codes', // TEMP-HIDDEN: qr-codes
   // parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE,
   // nav: [{ section: 'cemetery', order: 6 }],
-  // navLabel: { ka: 'QR კოდები', en: 'QR Codes', ru: 'QR-коды' },
+  // navLabel: { ka: 'QR კოდები', en: 'QR Codes', ru: 'QR-коды' }, // TEMP-HIDDEN: qr-codes
   // },
 
   {

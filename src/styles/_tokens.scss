@@ -55,6 +55,8 @@ body {
   --rs-hero-text: #ffffff;
   --rs-hero-muted: rgba(255, 255, 255, 0.82);
   --rs-hero-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6));
+  // inner-page header photo on phones (background behind the centred text)
+  --rs-hero-photo-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.72) 60%, rgba(0, 0, 0, 0.78) 100%);
   --rs-head-bg: var(--rs-surface-2);   // compact inner-page header
   --rs-head-text: var(--rs-heading);
   --rs-head-muted: var(--rs-text-muted);

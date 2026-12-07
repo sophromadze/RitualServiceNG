@@ -76,7 +76,33 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public",
+                  "ignore": [
+                    "**/backup*",
+                    "**/*.config",
+                    "**/*.bak",
+                    "**/*.old",
+                    "**/*.orig",
+                    "**/*.log",
+                    "**/*.tmp",
+                    "**/*~",
+                    "**/.env*",
+                    "**/.git*",
+                    "**/.DS_Store",
+                    "**/Thumbs.db"
+                  ]
+                },
+                "src/favicon.ico",
+                {
+                  "glob": "com.chrome.devtools.json",
+                  "input": "dev-assets",
+                  "output": ".well-known/appspecific"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"

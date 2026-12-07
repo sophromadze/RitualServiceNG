@@ -31,3 +31,6 @@ export const SERVICE_MEDIA: Record<string, MediaItem[]> = {
     'cross1-cutout.png', 'cross2.jpeg', 'saflavis-qva1-cutout.png',
   ),
 };
+
+/** Pages whose gallery is a product catalog: small uniform square tiles (desktop 5 per row, tablet 3, phone 2). */
+export const CATALOG_GALLERIES = new Set<string>(['cemetery-accessories']);

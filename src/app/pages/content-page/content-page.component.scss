@@ -355,3 +355,28 @@
   --rs-gallery-aspect-ratio: 3 / 2;
   --rs-gallery-image-fit: cover;
 }
+
+// Product catalog (e.g. cemetery accessories): small uniform square tiles,
+// desktop 5 per row, tablet 3, phone 2. Photos fill the tile (cover);
+// cutouts sit whole (contain) on the same tile background.
+:host .rs-service-gallery--catalog {
+  --rs-gallery-columns: repeat(5, minmax(0, 1fr));
+  --rs-gallery-mobile-columns: repeat(2, minmax(0, 1fr));
+  --rs-gallery-aspect-ratio: 1 / 1;
+  --rs-gallery-thumb-bg: var(--rs-surface-2);
+  --rs-gallery-thumb-border: 1px solid var(--rs-border);
+  --rs-gallery-cutout-bg: var(--rs-surface-2);
+  --rs-gallery-cutout-inset: 10%;
+  margin: 0.4em 0 var(--rs-block-gap);
+
+  @media (max-width: 1024px) { --rs-gallery-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+// inline page link inside a paragraph
+.rs-content__link {
+  color: var(--rs-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover { color: var(--rs-link-hover); }
+}

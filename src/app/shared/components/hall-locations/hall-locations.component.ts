@@ -7,7 +7,11 @@ import { Lang, SITE } from '../../../data/site-config';
 import { pageHref } from '../../site';
 import { MediaGalleryComponent } from '../media-gallery/media-gallery.component';
 
-/** Mourning-hall branches (Gldani, Digomi, Jikia) with gallery, directions and call buttons. */
+/**
+ * Mourning-hall branches (Gldani, Digomi, Jikia) with gallery and a directions
+ * button each. All branches share one phone number, so there is ONE call
+ * button below the cards (number from data/site-config.ts).
+ */
 @Component({
   selector: 'app-hall-locations',
   standalone: true,
@@ -29,13 +33,14 @@ import { MediaGalleryComponent } from '../media-gallery/media-gallery.component'
                [attr.aria-label]="t('halls.directions') + ': ' + l.hallTitle[lang]">
               <i class="fa-solid fa-route" aria-hidden="true"></i> {{ t('halls.directions') }}
             </a>
-            <a class="rs-btn rs-btn--outline rs-hall__btn" [attr.href]="tel"
-               [attr.aria-label]="t('common.call') + ': ' + l.hallTitle[lang]">
-              <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ t('common.call') }}
-            </a>
           </div>
         </article>
       }
+    </div>
+    <div class="rs-halls__call">
+      <a class="rs-btn rs-btn--primary" [attr.href]="tel">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ t('common.call') }}: {{ phoneDisplay }}
+      </a>
     </div>
     <a class="rs-halls__map" [routerLink]="locationsHref">
       <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> {{ t('halls.all_locations') }}
@@ -70,11 +75,13 @@ import { MediaGalleryComponent } from '../media-gallery/media-gallery.component'
     .rs-hall__address i { color: var(--rs-accent); flex: none; }
     .rs-hall__gallery { margin: 0 0 var(--rs-space-3); }
     /* pinned to the bottom: aligned across cards whatever the address length */
-    .rs-hall__actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--rs-space-2); }
+    .rs-hall__actions { margin-top: auto; display: grid; grid-template-columns: 1fr; }
     .rs-hall__btn {
       justify-content: center; gap: 6px; min-width: 0;
       padding: 8px 10px; font-size: 0.875rem; white-space: nowrap;
     }
+    .rs-halls__call { display: flex; justify-content: center; margin-top: var(--rs-space-4); }
+    .rs-halls__call .rs-btn { gap: 8px; }
     .rs-halls__map {
       display: inline-flex; align-items: center; gap: var(--rs-space-2);
       margin-top: var(--rs-space-3);
@@ -89,6 +96,7 @@ export class HallLocationsComponent {
   readonly locations = LOCATIONS;
   readonly media = HALL_MEDIA;
   readonly tel = `tel:${SITE.contact.phone.tel}`;
+  readonly phoneDisplay = SITE.contact.phone.display;
 
   constructor(private languageService: LanguageService) {}
 
