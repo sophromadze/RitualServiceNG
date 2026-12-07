@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ListItem, PageContent } from '../../../content/types';
 import { Lang, pageHref, PHONE_DISPLAY, PHONE_TEL } from '../../site';
+import { IMG } from '../../responsive-image';
 
 @Component({
   selector: 'app-primary-service-hero',
@@ -16,6 +17,7 @@ export class PrimaryServiceHeroComponent {
   @Input() embedded = false;
   readonly viewFull = { ka: 'ნახე სრულად', en: 'View details', ru: 'Подробнее' };
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
+  readonly img = IMG;
   // Outline icons follow the seven services in the existing localized card list.
   readonly icons = [
     'M18 5h12l6 12-5 26H17l-5-26 6-12Z M20 9h8l4 9-4 21h-8l-4-21 4-9Z M24 14v10 M20 18h8',

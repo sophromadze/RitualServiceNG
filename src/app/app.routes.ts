@@ -1,26 +1,26 @@
 import { Route, Routes } from '@angular/router';
 import { Type } from '@angular/core';
-import { HomeComponent } from './pages/home/home.component';
-import { AboutComponent } from './pages/about/about.component';
-import { LocationsComponent } from './pages/locations/locations.component';
-import { NotFoundComponent } from './pages/not-found/not-found.component';
-import { ContentPageComponent } from './pages/content-page/content-page.component';
-import { SectionHubComponent } from './pages/section-hub/section-hub.component';
 import { Lang, LANGS } from './data/site-config';
 import { PAGES, PageKind, PageNode, redirectRoutes } from './data/site-structure';
 
 /**
  * Routes are generated from data/site-structure.ts: every page in every
  * language (ka without prefix, /en, /ru). Route data: { pageId, lang }.
+ *
+ * Every page component is lazy-loaded (own chunk), so the initial bundle only
+ * holds the shell (header/footer/services) plus the chunk of the page being
+ * opened; prerendered HTML is hydrated once that chunk is in.
  */
 
-const COMPONENT: Record<PageKind, Type<unknown>> = {
-  home: HomeComponent,
-  hub: SectionHubComponent,
-  content: ContentPageComponent,
-  about: AboutComponent,
-  locations: LocationsComponent,
+type Loader = () => Promise<Type<unknown>>;
+const COMPONENT: Record<PageKind, Loader> = {
+  home: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
+  hub: () => import('./pages/section-hub/section-hub.component').then((m) => m.SectionHubComponent),
+  content: () => import('./pages/content-page/content-page.component').then((m) => m.ContentPageComponent),
+  about: () => import('./pages/about/about.component').then((m) => m.AboutComponent),
+  locations: () => import('./pages/locations/locations.component').then((m) => m.LocationsComponent),
 };
+const notFound: Loader = () => import('./pages/not-found/not-found.component').then((m) => m.NotFoundComponent);
 
 /**
  * Georgian route data that the home and locations components have always
@@ -42,7 +42,7 @@ const KA_ROUTE_SEO: Record<string, Record<string, string>> = {
 function pageRoute(page: PageNode, lang: Lang): Route {
   const path = page.path.replace(/^\//, '');
   const seo = lang === 'ka' ? KA_ROUTE_SEO[page.id] : undefined;
-  return { path, component: COMPONENT[page.kind], data: { ...seo, pageId: page.id, lang } };
+  return { path, loadComponent: COMPONENT[page.kind], data: { ...seo, pageId: page.id, lang } };
 }
 
 function languageRoutes(lang: Lang): Routes {
@@ -52,7 +52,7 @@ function languageRoutes(lang: Lang): Routes {
     // absolute, language-aware redirectTo. Not prerendered (not in PAGES).
     ...redirectRoutes(lang),
     // Prerendered localized 404 pages (/en/404/, /ru/404/); /404/ is below.
-    ...(lang === 'ka' ? [] : [{ path: '404', component: NotFoundComponent }]),
+    ...(lang === 'ka' ? [] : [{ path: '404', loadComponent: notFound }]),
   ];
 }
 
@@ -68,6 +68,6 @@ export const routes: Routes = [
   // 404 page (prerendered at /404/, /en/404/, /ru/404/ and served by the web
   // server for unknown URLs). Unknown client-side routes render it too instead
   // of silently redirecting to the home page (that produced soft 404s).
-  { path: '404', component: NotFoundComponent },
-  { path: '**', component: NotFoundComponent },
+  { path: '404', loadComponent: notFound },
+  { path: '**', loadComponent: notFound },
 ];

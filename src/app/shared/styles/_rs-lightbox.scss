@@ -17,6 +17,9 @@
   align-items: center;
   justify-content: center;
 
+  // <picture> (AVIF/WebP sources) must not become a box between stage and img.
+  picture { display: contents; }
+
   img, video {
     max-width: 100%;
     max-height: calc(100vh - 80px);

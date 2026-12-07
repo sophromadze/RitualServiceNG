@@ -13,7 +13,7 @@
     </div>
     
     @for (l of locations; track l.id) {
-      <div class="location-item" [attr.data-key]="l.id" [id]="l.id">
+      <div class="location-item" [attr.data-key]="l.id" [id]="l.id" (click)="activateMap(l.id)">
         <div class="location-content">
           <div class="location-icon">
             <i class="fa-solid fa-building"></i>
@@ -27,9 +27,24 @@
     }
   </div>
   
-  <div id="map">
-    <div class="map-loading" *ngIf="!isMapInitialized">
-      <span>Loading map...</span>
-    </div>
+  <div id="map" #map>
+    <!-- Static map (same pins) until the interactive map is requested: click,
+         a branch click, a #branch link, or the map scrolling into view after
+         the visitor's first interaction. Google Maps JS is not loaded before. -->
+    @if (!isMapInitialized) {
+      <button type="button" class="map-placeholder" [class.is-loading]="mapRequested" (click)="activateMap()" [attr.aria-label]="mapCta[lang]">
+        <picture>
+          <source type="image/avif" [attr.media]="mobileMedia" [attr.srcset]="img.srcset(mapImage.mobile, 'avif')" [attr.sizes]="mapSizes.mobile">
+          <source type="image/webp" [attr.media]="mobileMedia" [attr.srcset]="img.srcset(mapImage.mobile, 'webp')" [attr.sizes]="mapSizes.mobile">
+          <source type="image/avif" [attr.srcset]="img.srcset(mapImage.desktop, 'avif')" [attr.sizes]="mapSizes.desktop">
+          <source type="image/webp" [attr.srcset]="img.srcset(mapImage.desktop, 'webp')" [attr.sizes]="mapSizes.desktop">
+          <img [src]="img.fallback(mapImage.desktop)" alt="" [attr.width]="img.width(mapImage.desktop)" [attr.height]="img.height(mapImage.desktop)" fetchpriority="high" decoding="async">
+        </picture>
+        <span class="map-placeholder__cta">
+          <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+          {{ mapRequested ? mapLoading[lang] : mapCta[lang] }}
+        </span>
+      </button>
+    }
   </div>
 </section>

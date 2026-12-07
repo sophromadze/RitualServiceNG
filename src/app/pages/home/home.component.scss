@@ -415,8 +415,12 @@
 .rs-description-img {
   aspect-ratio: 4 / 3;
   border-radius: var(--rs-media-radius);
-  background: var(--rs-surface-3) url('/images/services2.webp') center / cover no-repeat;
+  // AVIF/WebP image-set() variants set inline by the component (hashed
+  // names from the image manifest): 400px on phones, 800px above.
+  background: var(--rs-surface-3) center / cover no-repeat;
+  background-image: var(--rs-bg-sm);
   filter: var(--rs-media-filter);
+  @media (min-width: 601px) { background-image: var(--rs-bg-lg); }
 }
 
 .rs-description-content {

@@ -252,12 +252,12 @@ export class SeoService {
    * phone-only header photo) two links are written, scoped by `media` like
    * the <picture> sources, so each viewport preloads only its own image.
    */
-  setLcpPreload(src: string | null, sizes: string, mobileSrc: string | null = null): void {
+  setLcpPreload(src: string | null, sizes: string, mobileSrc: string | null = null, mobileSizes: string = SIZES.fullWidth): void {
     const head = this.document.head;
     head.querySelectorAll('link[data-lcp-preload]').forEach((el) => el.remove());
     if (!src) return;
     if (mobileSrc) {
-      this.appendPreload(mobileSrc, SIZES.fullWidth, MOBILE_MEDIA);
+      this.appendPreload(mobileSrc, mobileSizes, MOBILE_MEDIA);
       this.appendPreload(src, sizes, DESKTOP_MEDIA);
     } else {
       this.appendPreload(src, sizes, null);

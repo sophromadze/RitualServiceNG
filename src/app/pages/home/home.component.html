@@ -4,7 +4,7 @@
   <picture>
     <source type="image/avif" [attr.srcset]="img.srcset(heroImage, 'avif')" [attr.sizes]="img.sizes.fullWidth">
     <source type="image/webp" [attr.srcset]="img.srcset(heroImage, 'webp')" [attr.sizes]="img.sizes.fullWidth">
-    <img [src]="heroImage"
+    <img [src]="img.fallback(heroImage)"
          alt="Ritual Service - დამკრძალავი ბიურო თბილისში"
          class="hero-bg-image"
          [attr.width]="img.width(heroImage)"
@@ -46,9 +46,9 @@
             <span class="service-group__collage" [class.service-group__collage--three]="group.images.length === 3" [class.service-group__collage--four]="group.images.length === 4" aria-hidden="true">
               @for (src of group.images; track src) {
                 <picture>
-                  <source type="image/avif" [attr.srcset]="img.srcset(src, 'avif')" sizes="(max-width: 600px) 50vw, (max-width: 900px) 25vw, 200px">
-                  <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" sizes="(max-width: 600px) 50vw, (max-width: 900px) 25vw, 200px">
-                  <img [src]="src" alt="" [attr.width]="img.width(src)" [attr.height]="img.height(src)" loading="lazy" decoding="async">
+                  <source type="image/avif" [attr.srcset]="img.srcset(src, 'avif')" [attr.sizes]="img.sizes.homeCollage">
+                  <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.homeCollage">
+                  <img [src]="img.fallback(src)" alt="" [attr.width]="img.width(src)" [attr.height]="img.height(src)" loading="lazy" decoding="async">
                 </picture>
               }
             </span>
@@ -97,9 +97,9 @@
         <a class="rs-home-coffin-photo" [routerLink]="href(coffin)">
           @if (coffin.image; as src) {
             <picture>
-              <source type="image/avif" [attr.srcset]="img.srcset(src, 'avif')" [attr.sizes]="img.sizes.card">
-              <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
-              <img [src]="src" [alt]="label(coffin)" [attr.width]="img.width(src)" [attr.height]="img.height(src)" loading="lazy" decoding="async">
+              <source type="image/avif" [attr.srcset]="img.srcset(src, 'avif')" [attr.sizes]="img.sizes.homeCoffin">
+              <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.homeCoffin">
+              <img [src]="img.fallback(src)" [alt]="label(coffin)" [attr.width]="img.width(src)" [attr.height]="img.height(src)" loading="lazy" decoding="async">
             </picture>
           }
           <span>{{ label(coffin) }}</span>
@@ -129,7 +129,7 @@
           </a>
         </div>
         @if (service.media.length) {
-          <app-media-gallery class="rs-home-service__gallery" [class.rs-home-service__gallery--stacked]="service.id === 'transport' || service.id === 'spaces'" [items]="service.media" [alt]="service.title[lang]" [lang]="lang"></app-media-gallery>
+          <app-media-gallery class="rs-home-service__gallery" [class.rs-home-service__gallery--stacked]="service.id === 'transport' || service.id === 'spaces'" [items]="service.media" [alt]="service.title[lang]" [lang]="lang" [sizes]="img.sizes.homeGallery"></app-media-gallery>
         }
       </div>
     </div>
@@ -146,17 +146,17 @@
       </div>
       <div class="diff-content">
         <div class="diff-feature">
-          <img src="/images/experience.webp" alt="გამოცდილება" class="feature-icon" width="100" height="100" loading="lazy" decoding="async">
+          <picture><source type="image/avif" [attr.srcset]="img.srcset('/images/experience.webp', 'avif')" sizes="100px"><img [src]="img.fallback('/images/experience.webp')" alt="გამოცდილება" class="feature-icon" width="100" height="100" loading="lazy" decoding="async"></picture>
           <h3>{{translate('what_makes_us.professionalism.title')}}</h3>
           <p>{{translate('what_makes_us.professionalism.desc')}}</p>
         </div>
         <div class="diff-feature">
-          <img src="/images/trust.webp" alt="სანდოობა" class="feature-icon" width="100" height="100" loading="lazy" decoding="async">
+          <picture><source type="image/avif" [attr.srcset]="img.srcset('/images/trust.webp', 'avif')" sizes="100px"><img [src]="img.fallback('/images/trust.webp')" alt="სანდოობა" class="feature-icon" width="100" height="100" loading="lazy" decoding="async"></picture>
           <h3>{{translate('what_makes_us.trust.title')}}</h3>
           <p>{{translate('what_makes_us.trust.desc')}}</p>
         </div>
         <div class="diff-feature">
-          <img src="/images/care1.webp" alt="ზრუნვა" class="feature-icon" width="100" height="100" loading="lazy" decoding="async">
+          <picture><source type="image/avif" [attr.srcset]="img.srcset('/images/care1.webp', 'avif')" sizes="100px"><img [src]="img.fallback('/images/care1.webp')" alt="ზრუნვა" class="feature-icon" width="100" height="100" loading="lazy" decoding="async"></picture>
           <h3>{{translate('what_makes_us.care.title')}}</h3>
           <p>{{translate('what_makes_us.care.desc')}} - {{translate('home.funeral_bureau')}}</p>
         </div>
@@ -169,7 +169,7 @@
 <section class="rs-description-section">
   <div class="container">
     <div class="rs-description">
-      <div class="rs-description-img"></div>
+      <div class="rs-description-img" [style.--rs-bg-sm]="img.background(descriptionImage, 400)" [style.--rs-bg-lg]="img.background(descriptionImage, 800)"></div>
       <div class="rs-description-content">
         <h3>{{translate('ritual_service.title')}} - {{translate('home.funeral_bureau_tbilisi')}}</h3>
         <span class="rs-orn ornament" aria-hidden="true"></span>

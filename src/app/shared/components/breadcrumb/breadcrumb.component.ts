@@ -1,5 +1,5 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -27,7 +27,12 @@ export class BreadcrumbComponent implements OnInit, OnDestroy {
   // readonly mementoUrl = SITE.partners.memento; // Restore with the commented template link.
   private sub = new Subscription();
 
-  constructor(private router: Router, private languageService: LanguageService) {}
+  constructor(private router: Router, private languageService: LanguageService, private location: Location) {}
+
+  /** router.url is '/' until the first navigation ends: use the browser path until then (no flash/shift). */
+  private get url(): string {
+    return this.router.navigated ? this.router.url : this.location.path() || '/';
+  }
 
   ngOnInit(): void {
     this.sub.add(this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => this.build()));
@@ -39,7 +44,7 @@ export class BreadcrumbComponent implements OnInit, OnDestroy {
   }
 
   private build(): void {
-    const { lang, path } = parseUrl(this.router.url);
+    const { lang, path } = parseUrl(this.url);
     const page = pageByPath(path);
     this.breadcrumbs = page
       ? ancestry(page.id).filter((p) => p.id !== 'home').map((p) => ({ label: p.navLabel[lang], url: pageHref(lang, p) }))
@@ -51,7 +56,7 @@ export class BreadcrumbComponent implements OnInit, OnDestroy {
   }
 
   isHomePage(): boolean {
-    return parseUrl(this.router.url).path === '';
+    return parseUrl(this.url).path === '';
   }
 
   getHomeLink(): string {

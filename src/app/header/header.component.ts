@@ -1,12 +1,12 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, Inject, NgZone, PLATFORM_ID } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, Location, isPlatformBrowser } from '@angular/common';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 import { LanguageService } from '../services/language.service';
 import { LanguageSelectorComponent } from '../shared/components/language-selector/language-selector.component';
 import { BreadcrumbComponent } from '../shared/components/breadcrumb/breadcrumb.component';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref, parseUrl } from '../shared/site';
-import { IMAGE_MANIFEST } from '../shared/image-manifest';
+import { imgBackground, imgVariant } from '../shared/responsive-image';
 import { PageNode, pageByPath } from '../data/site-structure';
 import { HEADER_NAV, HeaderDropdownSection, HeaderNavEntry } from '../data/header-navigation';
 
@@ -23,6 +23,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   @Output() languageChange = new EventEmitter<string>();
 
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
+  readonly logo = { avif: imgVariant('/images/logo2.webp', 0, 'avif'), webp: imgVariant('/images/logo2.webp', 0, 'webp') };
   isMenuOpen = false;
   /** Home page: the breadcrumb bar is hidden (the hero replaces it). */
   isHome = false;
@@ -43,11 +44,22 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private router: Router,
     private languageService: LanguageService,
     private zone: NgZone,
+    private location: Location,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
+  /**
+   * Current URL. Until the first navigation has finished (hydration of a
+   * prerendered page waits for the lazy page chunk) router.url is still '/',
+   * which would hide the breadcrumb bar for a moment (layout shift): use the
+   * browser's path then.
+   */
+  private get url(): string {
+    return this.router.navigated ? this.router.url : this.location.path() || '/';
+  }
+
   ngOnInit(): void {
-    this.isHome = parseUrl(this.router.url).path === '';
+    this.isHome = parseUrl(this.url).path === '';
     if (isPlatformBrowser(this.platformId)) {
       this.outsideClick = (event: Event) => {
         const target = event.target as HTMLElement;
@@ -98,11 +110,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return pageHref(this.lang, p);
   }
 
-  /** CSS value for a menu thumbnail: the smallest generated WebP, or none. */
+  /** CSS value for a menu thumbnail: image-set() of the smallest AVIF/WebP variant, or none. */
   thumb(p: PageNode): string | null {
-    if (!p.image) return null;
-    const e = IMAGE_MANIFEST[p.image];
-    return `url(${e ? `/images/r/${e.name}-${e.widths[0]}.webp` : p.image})`;
+    return p.image ? imgBackground(p.image, 0) : null;
   }
 
   homeHref(): string {
@@ -137,7 +147,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   /** Only the group containing the current page is marked active. */
   isActive(entry: HeaderNavEntry): boolean {
-    const current = pageByPath(parseUrl(this.router.url).path);
+    const current = pageByPath(parseUrl(this.url).path);
     if (!current) return false;
     if (current.id === entry.page.id) return true;
     if (!entry.section) return false;

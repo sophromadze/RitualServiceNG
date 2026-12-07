@@ -4,7 +4,9 @@
 # them directly; /<path> (no slash) is 301-redirected to /<path>/ by mod_dir
 # (DirectorySlash, Apache default) exactly as before.
 
-# Enable rewrite engine
+# Enable rewrite engine. Every block of this file is wrapped in <IfModule>, so a
+# missing module disables that block instead of failing the site with a 500.
+<IfModule mod_rewrite.c>
 RewriteEngine On
 
 # Force HTTPS redirect
@@ -13,15 +15,19 @@ RewriteCond %{HTTP_HOST} ^(www\.)?ritualservice\.ge$ [NC]
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Set index.html as the default document
-DirectoryIndex index.html
+<IfModule mod_dir.c>
+    DirectoryIndex index.html
+</IfModule>
 
 # ---------------------------------------------------------------------------
 # Never serve backups, server configs, logs or dotfiles (defense in depth -
 # the Angular build already excludes them, see angular.json "ignore").
 # ---------------------------------------------------------------------------
-<FilesMatch "(?i)(^backup|\.(config|bak|old|orig|log|tmp|env|ini|sql)$|^\.)">
-    Require all denied
-</FilesMatch>
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)(^backup|\.(config|bak|old|orig|log|tmp|env|ini|sql)$|^\.)">
+        Require all denied
+    </FilesMatch>
+</IfModule>
 # dot-directories / dotfiles anywhere in the path (e.g. /.git/), except /.well-known/
 RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
 
@@ -84,6 +90,7 @@ RewriteRule ^(en|ru)ang=.*$ /$1/ [L,R=301]
 RewriteRule ^ka/?$ / [L,R=301]
 RewriteRule ^ka/(.+\.[A-Za-z0-9]+)$ /$1 [L,R=301]
 RewriteRule ^ka/(.+?)/?$ /$1/ [L,R=301]
+</IfModule>
 
 # Unknown URLs: real HTTP 404 with the localized 404 page.
 # (Previously every unknown path was rewritten to /index.html = the home page
@@ -96,34 +103,41 @@ ErrorDocument 404 /404/index.html
     ErrorDocument 404 /ru/404/index.html
 </If>
 
-# Enable compression
+# ---------------------------------------------------------------------------
+# Content types for modern formats
+# ---------------------------------------------------------------------------
+<IfModule mod_mime.c>
+    AddType image/avif .avif
+    AddType image/webp .webp
+    AddType font/woff2 .woff2
+    AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Compression: brotli when the module is there (it runs first and marks the
+# response encoded, so deflate skips it), gzip/deflate otherwise / for
+# clients without br. Images and woff2 are already compressed.
+# ---------------------------------------------------------------------------
 <IfModule mod_brotli.c>
-    AddOutputFilterByType BROTLI_COMPRESS text/plain text/html text/xml text/css image/svg+xml application/xml application/xhtml+xml application/rss+xml application/javascript application/x-javascript application/json
+    <IfModule mod_filter.c>
+        AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml text/javascript application/javascript application/x-javascript application/json application/ld+json application/manifest+json application/xml application/xhtml+xml application/rss+xml image/svg+xml image/x-icon
+    </IfModule>
 </IfModule>
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/plain
-    AddOutputFilterByType DEFLATE text/html
-    AddOutputFilterByType DEFLATE text/xml
-    AddOutputFilterByType DEFLATE text/css
-    AddOutputFilterByType DEFLATE image/svg+xml
-    AddOutputFilterByType DEFLATE application/xml
-    AddOutputFilterByType DEFLATE application/xhtml+xml
-    AddOutputFilterByType DEFLATE application/rss+xml
-    AddOutputFilterByType DEFLATE application/javascript
-    AddOutputFilterByType DEFLATE application/x-javascript
-    AddOutputFilterByType DEFLATE application/json
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript application/javascript application/x-javascript application/json application/ld+json application/manifest+json application/xml application/xhtml+xml application/rss+xml image/svg+xml image/x-icon
+    </IfModule>
 </IfModule>
 
-# Make sure modern formats get correct content types
-AddType image/avif .avif
-AddType image/webp .webp
-AddType font/woff2 .woff2
-
-# Set cache headers for static assets
+# ---------------------------------------------------------------------------
+# Caching
+# ---------------------------------------------------------------------------
+# Defaults by type (mod_expires); the Cache-Control headers below refine them.
 <IfModule mod_expires.c>
     ExpiresActive on
     ExpiresByType text/css "access plus 1 year"
     ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
     ExpiresByType image/png "access plus 1 year"
     ExpiresByType image/jpg "access plus 1 year"
     ExpiresByType image/jpeg "access plus 1 year"
@@ -134,17 +148,26 @@ AddType font/woff2 .woff2
     ExpiresByType image/x-icon "access plus 1 month"
     ExpiresByType font/woff2 "access plus 1 year"
     ExpiresByType text/html "access plus 0 seconds"
-    ExpiresByType application/xml "access plus 1 day"
-    ExpiresByType text/xml "access plus 1 day"
+    ExpiresByType application/xml "access plus 1 hour"
+    ExpiresByType text/xml "access plus 1 hour"
+    ExpiresByType text/plain "access plus 1 hour"
 </IfModule>
 
 <IfModule mod_headers.c>
-    # HTML must always be revalidated so deploys are picked up immediately.
+    # HTML (index.html and every prerendered page) must always be revalidated
+    # so deploys are picked up immediately.
     <FilesMatch "\.html$">
         Header set Cache-Control "no-cache"
     </FilesMatch>
-    # Angular bundles have content hashes in their names -> safe to cache forever.
-    <FilesMatch "-[A-Z0-9]{8}\.(js|css)$">
+    # Content-hashed files never change under the same name -> cache forever:
+    # Angular bundles (main-ABCD1234.js, chunk-ABCD1234.js, styles-ABCD1234.css),
+    # image variants and og images (name-800.1a2b3c4d.avif, name.1a2b3c4d.jpg)
+    # and the self-hosted fonts.
+    <FilesMatch "(-[A-Z0-9]{8}\.(js|css)|\.[0-9a-f]{8}\.(avif|webp|jpe?g|png)|\.woff2)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    # sitemap / robots: short cache (search engines re-read them).
+    <FilesMatch "^(robots\.txt|sitemap[^/]*\.xml)$">
+        Header set Cache-Control "public, max-age=3600"
     </FilesMatch>
 </IfModule>

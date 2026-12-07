@@ -9,6 +9,7 @@ import { MediaPlaceholderComponent } from '../media-placeholder/media-placeholde
  * Thumbnail grid + lightbox for images and videos.
  * Videos: poster thumbnail with a play icon; in the lightbox
  * <video controls preload="none" playsinline> (no autoplay).
+ * The lightbox shows the largest generated AVIF/WebP variant, never the original.
  * No items -> media placeholder.
  */
 @Component({
@@ -25,6 +26,8 @@ export class MediaGalleryComponent {
   @Input() lang = 'ka';
   /** Show only the first item as thumbnail (the lightbox still has all). */
   @Input() firstOnly = false;
+  /** `sizes` of the thumbnails (rendered tile width per breakpoint). */
+  @Input() sizes: string = IMG.sizes.galleryTile;
 
   readonly img = IMG;
   openIndex: number | null = null;

@@ -4,6 +4,7 @@ import { RouterModule, Router } from '@angular/router';
 import { LanguageService } from '../services/language.service';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../shared/site';
 import { SITE } from '../data/site-config';
+import { imgVariant } from '../shared/responsive-image';
 import { LOCATIONS } from '../data/locations';
 import { PageNode, TOP_NAV, pageById } from '../data/site-structure';
 
@@ -22,6 +23,7 @@ export class FooterComponent {
   readonly locations = LOCATIONS;
   readonly quickLinks: PageNode[] = TOP_NAV.map((id) => pageById(id));
   readonly year = new Date().getFullYear();
+  readonly logo = { avif: imgVariant('/images/logo.webp', 0, 'avif'), webp: imgVariant('/images/logo.webp', 0, 'webp') };
 
   constructor(
     private languageService: LanguageService,

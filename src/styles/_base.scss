@@ -220,3 +220,7 @@ strong { font-weight: 600; }
   .no-print { display: none !important; }
   body { background: #fff !important; color: #000 !important; padding: 0 !important; }
 }
+
+// <source> never renders; inside a `display: contents` <picture> (logos,
+// lightbox) it would otherwise become an empty flex item and add a gap.
+picture > source { display: none; }

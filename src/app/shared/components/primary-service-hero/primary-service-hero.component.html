@@ -1,5 +1,13 @@
 <section class="primary-hero" aria-labelledby="primary-service-title">
-  <img class="primary-hero__image" [src]="content.hero.image" alt="" width="1536" height="1024" [attr.fetchpriority]="embedded ? 'auto' : 'high'" [attr.loading]="embedded ? 'lazy' : 'eager'" decoding="async">
+  @if (content.hero.image; as src) {
+    <picture>
+      @if (img.srcset(src, 'avif'); as avif) {
+        <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.primaryHero">
+        <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.primaryHero">
+      }
+      <img class="primary-hero__image" [src]="img.fallback(src)" alt="" [attr.width]="img.width(src) || 1536" [attr.height]="img.height(src) || 1024" [attr.fetchpriority]="embedded ? null : 'high'" [attr.loading]="embedded ? 'lazy' : 'eager'" decoding="async">
+    </picture>
+  }
   <div class="primary-hero__inner">
     <div class="primary-hero__panel">
       @if (embedded) {

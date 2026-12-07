@@ -5,7 +5,8 @@ import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { MediaPlaceholderComponent } from '../../shared/components/media-placeholder/media-placeholder.component';
-import { IMG } from '../../shared/responsive-image';
+import { IMG, imgOg } from '../../shared/responsive-image';
+import { SITE } from '../../data/site-config';
 import { MediaFigureComponent } from '../../shared/components/media-figure/media-figure.component';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
 import { PageNode, ancestry, pageById } from '../../data/site-structure';
@@ -23,6 +24,8 @@ export interface HubBlock {
   image: string | null;
   /** Media rule, see hubFit(). */
   fit: 'natural' | 'cover';
+  /** `sizes` of the block photo, see hubSizes(). */
+  sizes: string;
 }
 
 /**
@@ -35,6 +38,22 @@ export function hubFit(src: string): 'natural' | 'cover' {
   const w = IMG.width(src);
   const h = IMG.height(src);
   return w && h && w < h ? 'natural' : 'cover';
+}
+
+/**
+ * `sizes` of a hub block photo. Cover frames: the 3:2 column (SIZES.hubBlock).
+ * Natural frames (portrait photos, cutouts) are height-capped by
+ * --rs-figure-max-h (380px desktop, 260px <= 860px; section-hub.component.scss),
+ * so their width is that height x the photo's aspect ratio, never wider than
+ * the column (560px / 390px).
+ */
+export function hubSizes(src: string, fit: 'natural' | 'cover'): string {
+  const w = IMG.width(src);
+  const h = IMG.height(src);
+  if (fit === 'cover' || !w || !h) return IMG.sizes.hubBlock;
+  const mobile = Math.round(Math.min(260 * w / h, 390));
+  const desktop = Math.round(Math.min(380 * w / h, 560));
+  return `(max-width: 860px) ${mobile}px, ${desktop}px`;
 }
 
 /**
@@ -85,6 +104,7 @@ export class SectionHubComponent implements OnInit, OnDestroy {
       title: this.f(this.hub.seo.title),
       description: this.f(this.hub.seo.description),
       keywords: this.hub.seo.keywords,
+      ogImage: imgOg(this.hub.hero.image) ? `${SITE.domain}${imgOg(this.hub.hero.image)}` : undefined,
     }, lang);
     const crumbs = ancestry(pageId).map((p) => ({ name: p.id === 'home' ? this.t('nav.home') : p.navLabel[lang], path: p.path }));
     this.seo.setJsonLd([this.seo.breadcrumbSchema(lang, crumbs)]);
@@ -102,11 +122,13 @@ export class SectionHubComponent implements OnInit, OnDestroy {
       .filter(Boolean)
       .slice(0, 4);
     const image = entry.image ?? page.image ?? null;
+    const fit = image ? hubFit(image) : 'cover';
     return {
       entry,
       page,
       image,
-      fit: image ? hubFit(image) : 'cover',
+      fit,
+      sizes: image ? hubSizes(image, fit) : IMG.sizes.hubBlock,
       title: page.navLabel[this.lang],
       text: plainText(entry.text ?? firstP?.text ?? ''),
       points: entry.variant === 'small' || entry.variant === 'coffins' ? [] : points,

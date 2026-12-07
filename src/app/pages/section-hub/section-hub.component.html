@@ -31,7 +31,13 @@
         <a class="rs-hub-small" [routerLink]="href(b.page.id)">
           <span class="rs-hub-small__media">
             @if (b.page.image; as src) {
-              <img [src]="src" [alt]="b.title" [attr.width]="img.width(src) || 400" [attr.height]="img.height(src) || 300" loading="lazy" decoding="async">
+              <picture>
+                @if (img.srcset(src, 'avif'); as avif) {
+                  <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.hubSmall">
+                  <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.hubSmall">
+                }
+                <img [src]="img.fallback(src)" [alt]="b.title" [attr.width]="img.width(src) || 400" [attr.height]="img.height(src) || 300" loading="lazy" decoding="async">
+              </picture>
             } @else {
               <app-media-placeholder [lang]="lang"></app-media-placeholder>
             }
@@ -46,7 +52,7 @@
         <article class="rs-hub-block" [class.rs-hub-block--reverse]="odd" [id]="b.page.id">
           <div class="rs-hub-block__media">
             @if (b.image; as src) {
-              <app-media-figure [src]="src" [alt]="b.title" [lang]="lang" [zoom]="false" [sizes]="img.sizes.card"
+              <app-media-figure [src]="src" [alt]="b.title" [lang]="lang" [zoom]="false" [sizes]="b.sizes"
                                 [fit]="b.fit" [frameRatio]="3 / 2"></app-media-figure>
             } @else {
               <app-media-placeholder [lang]="lang"></app-media-placeholder>

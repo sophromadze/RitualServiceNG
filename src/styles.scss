@@ -4,11 +4,13 @@
  * (font faces: inline in src/index.html)
  * styles/_base.scss       elements, layout helpers, buttons
  * styles/_ornament.scss   the Georgian ornament as recolourable masks
+ * styles/_icons.scss      self-hosted Font Awesome subset (scripts/build-icons.mjs)
  * styles/designs/d1-serene is the selected, unchanged Serene Dark design.
  */
 
 @use 'styles/tokens';
 @use 'styles/base';
 @use 'styles/ornament';
+@use 'styles/icons';
 
 @use 'styles/designs/d1-serene';

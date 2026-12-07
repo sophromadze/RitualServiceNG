@@ -28,6 +28,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   readonly img = IMG;
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly heroImage = '/images/mainImage2.webp';
+  /** CSS background of the description block (image-set, see .rs-description-img). */
+  readonly descriptionImage = '/images/services2.webp';
   readonly serviceGroups = HOME_SERVICE_GROUPS;
   readonly serviceDetails = HOME_SERVICE_DETAILS;
   readonly primaryContent = PRIMARY_RITUAL_SERVICE;

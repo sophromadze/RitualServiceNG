@@ -12,9 +12,9 @@
       <div class="section-content reverse">
         <div class="image-content">
           <picture>
-            <source type="image/avif" [attr.srcset]="img.srcset('/images/services.webp', 'avif')" sizes="(max-width: 768px) 100vw, 50vw">
-            <source type="image/webp" [attr.srcset]="img.srcset('/images/services.webp', 'webp')" sizes="(max-width: 768px) 100vw, 50vw">
-            <img src="/images/services.webp" alt="{{translate('about.what_offer.image_alt')}}" class="section-image" width="1024" height="387" decoding="async">
+            <source type="image/avif" [attr.srcset]="img.srcset('/images/services.webp', 'avif')" [attr.sizes]="img.sizes.about">
+            <source type="image/webp" [attr.srcset]="img.srcset('/images/services.webp', 'webp')" [attr.sizes]="img.sizes.about">
+            <img [src]="img.fallback('/images/services.webp')" alt="{{translate('about.what_offer.image_alt')}}" class="section-image" [attr.width]="img.width('/images/services.webp')" [attr.height]="img.height('/images/services.webp')" fetchpriority="high" decoding="async">
           </picture>
         </div>
         <div class="text-content">
@@ -74,9 +74,9 @@
         </div>
         <div class="image-content">
           <picture>
-            <source type="image/avif" [attr.srcset]="img.srcset('/images/services2.webp', 'avif')" sizes="(max-width: 768px) 100vw, 50vw">
-            <source type="image/webp" [attr.srcset]="img.srcset('/images/services2.webp', 'webp')" sizes="(max-width: 768px) 100vw, 50vw">
-            <img src="/images/services2.webp" alt="{{translate('about.our_goal.image_alt')}}" class="section-image" width="1600" height="789" loading="lazy" decoding="async">
+            <source type="image/avif" [attr.srcset]="img.srcset('/images/services2.webp', 'avif')" [attr.sizes]="img.sizes.about">
+            <source type="image/webp" [attr.srcset]="img.srcset('/images/services2.webp', 'webp')" [attr.sizes]="img.sizes.about">
+            <img [src]="img.fallback('/images/services2.webp')" alt="{{translate('about.our_goal.image_alt')}}" class="section-image" [attr.width]="img.width('/images/services2.webp')" [attr.height]="img.height('/images/services2.webp')" loading="lazy" decoding="async">
           </picture>
         </div>
       </div>

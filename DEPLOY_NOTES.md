@@ -47,7 +47,7 @@ every page's title/description with `scripts/seo-baseline.json`.
 ### 2. Deploy
 
 Upload the **contents** of `dist/ritual-service-ng/browser/` to the web root, replacing the old files
-(including the hidden file **`.htaccess`**). New folders that must be uploaded: `fonts/`, `images/r/`,
+(including the hidden file **`.htaccess`**). New folders that must be uploaded: `fonts/`, `images/r/`, `images/og/`, `images/map/`,
 `404/`, `en/404/`, `ru/404/`.
 
 Delete from the server if present (no longer produced by the build, must not be public):
@@ -176,8 +176,11 @@ MAINJS=$(curl -s "$SITE/" | grep -oE 'main-[A-Z0-9]+\.js' | head -1)
 curl -sI -H 'Accept-Encoding: br, gzip' "$SITE/$MAINJS" | grep -iE 'content-encoding|cache-control|expires'
 
 # Cache headers for new assets
-curl -sI "$SITE/images/r/qvaze-xatva-640.avif" | grep -iE 'content-type|cache-control|expires'
-curl -sI "$SITE/fonts/noto-sans-georgian-georgian.woff2" | grep -iE 'content-type|cache-control|expires'
+# (hashed image variants and fonts: "public, max-age=31536000, immutable"; HTML: "no-cache")
+VARIANT=$(curl -s "$SITE/" | grep -oE '/images/r/[^" ]+\.avif' | head -1)
+curl -sI "$SITE$VARIANT" | grep -iE 'content-type|cache-control|expires'
+curl -sI "$SITE/fonts/rs-sans-400-geo.woff2" | grep -iE 'content-type|cache-control|expires'
+curl -sI "$SITE/" | grep -iE 'cache-control'
 ```
 
 Also open `https://ritualservice.ge/services/grave-stones/` on a phone: the page must appear immediately
@@ -236,5 +239,8 @@ the Performance report for 2–4 weeks.
   `prerender-routes.txt` and to `PAGE_PATHS` in `src/app/shared/site.ts`. The sitemap is regenerated on
   every `npm run build`; `npm run verify:seo` will fail if anything is out of sync. Add the new page's
   title/description to `scripts/seo-baseline.json` once approved.
-- **New/changed images:** add them to `scripts/generate-images.mjs` and run `npm run images:generate`
-  (needs the `sharp` devDependency), commit the generated files.
+- **New/changed images:** put the original in `public/images/`; `npm run build` generates the hashed
+  AVIF/WebP variants (`prebuild`, needs the `sharp` devDependency). Commit the generated files
+  (`public/images/r/`, `public/images/og/`, `src/app/shared/image-manifest.ts`). A replaced photo gets
+  new URLs, so the year-long `immutable` cache never serves the old one. Never change a self-hosted
+  font file under the same name: fonts are cached as immutable too (give a changed font a new name).

@@ -8,11 +8,15 @@
           <a [routerLink]="homeHref()"
              class="brand-link"
              [attr.aria-label]="translate('header.company_name')">
-            <img src="/images/logo2.webp"
-                 alt="Ritual Service Logo"
-                 class="brand-logo"
-                 width="40"
-                 height="40">
+            <picture style="display: contents">
+              <source type="image/avif" [attr.srcset]="logo.avif">
+              <img [src]="logo.webp"
+                   alt="Ritual Service Logo"
+                   class="brand-logo"
+                   width="40"
+                   height="40"
+                   decoding="async">
+            </picture>
             <span class="brand-text">Ritual Service</span>
           </a>
         </div>

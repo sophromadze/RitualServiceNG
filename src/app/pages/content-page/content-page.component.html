@@ -151,10 +151,10 @@
                     @if (target.image; as src) {
                       <picture>
                         @if (img.srcset(src, 'avif'); as avif) {
-                          <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
-                          <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
+                          <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="b.large ? img.sizes.teaserLarge : img.sizes.teaser">
+                          <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="b.large ? img.sizes.teaserLarge : img.sizes.teaser">
                         }
-                        <img [src]="src" alt=""
+                        <img [src]="img.fallback(src)" alt=""
                              [attr.width]="img.width(src) || 640" [attr.height]="img.height(src) || 427"
                              loading="lazy" decoding="async">
                       </picture>

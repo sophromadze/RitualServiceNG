@@ -7,6 +7,7 @@ import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
 import { LOCATIONS, MAP_CENTER, locationById } from '../../data/locations';
+import { IMG, MOBILE_MEDIA } from '../../shared/responsive-image';
 
 declare global {
   interface Window {
@@ -35,6 +36,21 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   private locationMarkerMap = new Map();
   public isMapInitialized = false;
 
+  // Map facade: static AVIF/WebP screenshots of this map (same pins) are shown
+  // until the interactive map is requested, so Google Maps JS (~1 MB) never
+  // competes with the page load.
+  readonly img = IMG;
+  readonly mobileMedia = MOBILE_MEDIA;
+  readonly mapImage = { mobile: '/images/map/branches-map-mobile.jpg', desktop: '/images/map/branches-map-desktop.jpg' };
+  /** object-fit: cover in a 600px-high box (1.33:1 source): never narrower than 800px on desktop. */
+  readonly mapSizes = { mobile: 'calc(100vw - 32px)', desktop: '(max-width: 1190px) 800px, calc(100vw - 390px)' };
+  readonly mapCta: Record<Lang, string> = { ka: 'ინტერაქტიული რუკის ჩატვირთვა', en: 'Load the interactive map', ru: 'Загрузить интерактивную карту' };
+  readonly mapLoading: Record<Lang, string> = { ka: 'რუკა იტვირთება…', en: 'Loading the map…', ru: 'Карта загружается…' };
+  mapRequested = false;
+  /** Branch to focus once the map is ready (clicked before it was loaded). */
+  private pendingLocation: string | null = null;
+  private disarmTriggers: (() => void) | null = null;
+
   @ViewChild('map', { static: false }) mapElement!: ElementRef;
 
   constructor(
@@ -61,10 +77,11 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       })
     );
 
-    // Handle fragment navigation from footer
+    // Handle fragment navigation from footer (#gldani etc.): load the map now.
     this.subscriptions.add(
       this.route.fragment.subscribe(fragment => {
-        if (fragment) {
+        if (fragment && isPlatformBrowser(this.platformId)) {
+          if (locationById(fragment)) this.activateMap();
           // Wait for the map to be initialized and then handle the fragment
           setTimeout(() => {
             this.handleFragmentNavigation(fragment);
@@ -82,11 +99,52 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   ngAfterViewInit(): void {
     // Only initialize map if we're in the browser
     if (isPlatformBrowser(this.platformId)) {
-      this.loadGoogleMapsScript();
+      this.armMapTriggers();
     }
   }
 
+  /**
+   * Load the interactive map when it scrolls into view, but only after the
+   * visitor's first interaction (scroll, touch, mouse, key): on desktop the
+   * map is visible at once, so the first mouse move loads it; on phones it
+   * loads when scrolled to. Page load itself never pulls in Google Maps.
+   */
+  private armMapTriggers(): void {
+    const el: HTMLElement | null = this.mapElement?.nativeElement ?? null;
+    if (!el) return;
+    const events = ['scroll', 'wheel', 'pointerdown', 'pointermove', 'touchstart', 'keydown'];
+    let observer: IntersectionObserver | null = null;
+    const arm = () => {
+      events.forEach((e) => window.removeEventListener(e, arm));
+      if (!('IntersectionObserver' in window)) {
+        this.activateMap();
+        return;
+      }
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) this.activateMap();
+      }, { rootMargin: '200px' });
+      observer.observe(el);
+    };
+    events.forEach((e) => window.addEventListener(e, arm, { passive: true }));
+    this.disarmTriggers = () => {
+      events.forEach((e) => window.removeEventListener(e, arm));
+      observer?.disconnect();
+    };
+  }
+
+  /** Load Google Maps (once). `locationId`: branch to focus when it is ready. */
+  activateMap(locationId?: string): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (locationId && !this.isMapInitialized) this.pendingLocation = locationId;
+    if (this.mapRequested) return;
+    this.mapRequested = true;
+    this.disarmTriggers?.();
+    this.disarmTriggers = null;
+    this.loadGoogleMapsScript();
+  }
+
   ngOnDestroy(): void {
+    this.disarmTriggers?.();
     this.subscriptions.unsubscribe();
     // Clean up map resources
     if (this.map) {
@@ -150,6 +208,10 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       this.addMyLocationButton();
       
       this.isMapInitialized = true;
+      if (this.pendingLocation) {
+        this.handleFragmentNavigation(this.pendingLocation);
+        this.pendingLocation = null;
+      }
     } catch (error) {
       console.error("Error initializing map:", error);
       this.showMapError();
@@ -493,7 +555,8 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.seoService.updateSEO(seoData, this.currentLanguage);
     this.seoService.setJsonLd([this.seoService.funeralHomeSchema(this.currentLanguage as Lang)]);
-    this.seoService.setLcpPreload(null, '');
+    // The static map is the largest element in the first viewport (LCP).
+    this.seoService.setLcpPreload(this.mapImage.desktop, this.mapSizes.desktop, this.mapImage.mobile, this.mapSizes.mobile);
   }
 
   translate(key: string): string {

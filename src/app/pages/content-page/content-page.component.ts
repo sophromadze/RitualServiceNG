@@ -8,7 +8,7 @@ import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { MediaPlaceholderComponent } from '../../shared/components/media-placeholder/media-placeholder.component';
 import { CoffinCatalogComponent } from '../../shared/components/coffin-catalog/coffin-catalog.component';
 import { HallLocationsComponent } from '../../shared/components/hall-locations/hall-locations.component';
-import { IMG } from '../../shared/responsive-image';
+import { IMG, imgOg } from '../../shared/responsive-image';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
 import { SITE } from '../../data/site-config';
 import { LOCATIONS } from '../../data/locations';
@@ -157,12 +157,13 @@ export class ContentPageComponent implements OnInit, OnDestroy {
       title: this.f(seo.title),
       description: this.f(seo.description),
       keywords: seo.keywords,
-      ogImage: hero.image ? `${SITE.domain}${hero.image}` : undefined,
+      // JPEG/PNG for social crawlers: the generated 1200x630 JPEG of the header photo.
+      ogImage: hero.image && imgOg(hero.image) ? `${SITE.domain}${imgOg(hero.image)}` : undefined,
     }, this.lang);
     const crumbs = ancestry(this.page.id).map((p) => ({ name: p.id === 'home' ? this.t('nav.home') : p.navLabel[this.lang], path: p.path }));
     this.seo.setJsonLd(pageJsonLd(this.seo, this.lang, this.page, this.content, crumbs, (s) => this.f(s)));
     // no header photo on the coffin pages -> nothing to preload there
-    this.seo.setLcpPreload(this.productFirst ? null : hero.image ?? null, this.primaryService ? IMG.sizes.fullWidth : IMG.sizes.heroColumn, hero.mobileImage ?? null);
+    this.seo.setLcpPreload(this.productFirst ? null : hero.image ?? null, this.primaryService ? IMG.sizes.primaryHero : IMG.sizes.heroColumn, hero.mobileImage ?? null);
   }
 
   /** The single photo of an image block or of a one-photo gallery block. */

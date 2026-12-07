@@ -13,7 +13,7 @@ import { IMG, MOBILE_MEDIA } from '../../responsive-image';
  * to fill it (`position` = object-position). Cutouts always stay 'natural'. Tall photos are limited by --rs-figure-max-h
  * (the width shrinks with them). Transparent cutouts (`*-cutout.png`) get no
  * frame, only a faint glow. Width/height + aspect-ratio prevent layout shift;
- * lazy unless `priority`. Click opens the full-size photo (shared lightbox).
+ * lazy unless `priority`. Click opens the largest generated variant (lightbox).
  */
 @Component({
   selector: 'app-media-figure',
@@ -37,7 +37,7 @@ export class MediaFigureComponent {
   @Input() lang = 'ka';
   /** Header photo: eager + high fetch priority (LCP). */
   @Input() priority = false;
-  @Input() sizes: string = IMG.sizes.card;
+  @Input() sizes: string = IMG.sizes.split;
   /** Open the full-size photo on click. */
   @Input() zoom = true;
   @Input() fit: 'natural' | 'cover' = 'natural';
