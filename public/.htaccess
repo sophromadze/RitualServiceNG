@@ -90,18 +90,31 @@ RewriteRule ^(en|ru)ang=.*$ /$1/ [L,R=301]
 RewriteRule ^ka/?$ / [L,R=301]
 RewriteRule ^ka/(.+\.[A-Za-z0-9]+)$ /$1 [L,R=301]
 RewriteRule ^ka/(.+?)/?$ /$1/ [L,R=301]
+
+# One URL per page: an explicitly requested .../index.html 301s to the
+# trailing-slash canonical form (THE_REQUEST = what the client asked for, so
+# DirectoryIndex's own internal index.html lookup is not redirected).
+RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
+RewriteRule (^|/)index\.html$ /%1 [L,R=301]
 </IfModule>
 
-# Unknown URLs: real HTTP 404 with the localized 404 page.
-# (Previously every unknown path was rewritten to /index.html = the home page
-#  with HTTP 200, i.e. a "soft 404".)
+# Unknown URLs: real HTTP 404. There is NO index.html fallback (that served
+# the home page with HTTP 200 for every unknown path = soft 404s; every real
+# page is a prerendered file, checked by verify:seo / check:urls).
+#  - files (path ending in an extension: .json .xml .txt .js .css images
+#    fonts ...) and anything under /.well-known/ (e.g. /.well-known/ard.json):
+#    a short plain 404, never an HTML page a client would try to parse
+#  - page URLs: the prerendered, noindex 404 page of the language
 ErrorDocument 404 /404/index.html
-<If "%{REQUEST_URI} =~ m#^/en(/|$)#">
+<If "%{REQUEST_URI} =~ m#^/\.well-known/|\.[A-Za-z0-9]{1,8}$#">
+    ErrorDocument 404 "Not Found"
+</If>
+<ElseIf "%{REQUEST_URI} =~ m#^/en(/|$)#">
     ErrorDocument 404 /en/404/index.html
-</If>
-<If "%{REQUEST_URI} =~ m#^/ru(/|$)#">
+</ElseIf>
+<ElseIf "%{REQUEST_URI} =~ m#^/ru(/|$)#">
     ErrorDocument 404 /ru/404/index.html
-</If>
+</ElseIf>
 
 # ---------------------------------------------------------------------------
 # Content types for modern formats
@@ -111,6 +124,11 @@ ErrorDocument 404 /404/index.html
     AddType image/webp .webp
     AddType font/woff2 .woff2
     AddType application/manifest+json .webmanifest
+    # sitemap.xml -> application/xml; robots.txt, llms.txt -> text/plain;
+    # all UTF-8 (llms.txt contains Georgian).
+    AddType application/xml .xml
+    AddType text/plain .txt
+    AddCharset utf-8 .xml .txt .html .json .webmanifest
 </IfModule>
 
 # ---------------------------------------------------------------------------
@@ -167,7 +185,7 @@ ErrorDocument 404 /404/index.html
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
     # sitemap / robots: short cache (search engines re-read them).
-    <FilesMatch "^(robots\.txt|sitemap[^/]*\.xml)$">
+    <FilesMatch "^(robots\.txt|llms\.txt|sitemap[^/]*\.xml)$">
         Header set Cache-Control "public, max-age=3600"
     </FilesMatch>
 </IfModule>

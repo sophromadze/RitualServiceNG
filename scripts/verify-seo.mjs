@@ -12,6 +12,8 @@
  *  - no "/karvices"-style or "/ka/" paths
  *  - no raw translation keys, no "555 755", no "works!"
  *  - every JSON-LD block parses; no aggregateRating / review / Product
+ *    (Product only as priced coffin models); geo only = branch coordinates
+ *    of src/app/data/locations.ts; Offers: numeric price / minPrice + GEL
  *  - <title> and meta description identical to scripts/seo-baseline.json
  *    (the pre-change site) - titles/descriptions must not change
  *  - (Phase 2) exactly one <h1>; no hidden-text blocks (hidden-SEO classes,
@@ -29,6 +31,8 @@ import { join, relative } from 'node:path';
 // (2026-11 restructure: the founding year lives in src/app/data/site-config.ts)
 const FOUNDING_YEAR = Number((readFileSync(new URL('../src/app/data/site-config.ts', import.meta.url), 'utf8')
   .match(/foundingYear: (\d{4}),/) || [])[1]);
+const PHONE_DISPLAY = (readFileSync(new URL('../src/app/data/site-config.ts', import.meta.url), 'utf8')
+  .match(/display: '([^']+)'/) || [])[1];
 const EXPECTED_YEARS = new Date().getFullYear() - FOUNDING_YEAR;
 const GEORGIAN_RE = /[Ⴀ-ჿᲐ-Ჿ]/;
 // Files that must never be published (backups, server configs, logs, dotfiles except .htaccess)
@@ -49,6 +53,10 @@ if (!existsSync(join(browserDir, 'index.html'))) {
 }
 
 const baselinePath = join(ROOT, 'scripts', 'seo-baseline.json');
+// Branch coordinates (the only allowed JSON-LD geo values).
+const BRANCH_COORDS = new Set([...readFileSync(join(ROOT, 'src', 'app', 'data', 'locations.ts'), 'utf8')
+  .matchAll(/lat: ([\d.-]+),\s*lng: ([\d.-]+)/g)].map((m) => `${Number(m[1])},${Number(m[2])}`));
+const indexablePaths = new Set(indexablePages().map((p) => p.path));
 const baseline = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, 'utf8')) : null;
 
 const decode = (s) => s
@@ -185,7 +193,21 @@ for (const route of routes) {
         if (o && (typeof o.price !== 'number' || o.priceCurrency !== 'GEL')) fail(route, `Product ${el.item.sku}: invalid Offer`);
       }
     }
-    if (/"geo"/.test(s)) fail(route, 'JSON-LD contains unverified geo coordinates');
+    // geo: only the branch coordinates from data/locations.ts
+    for (const m of s.matchAll(/"latitude":([\d.-]+),"longitude":([\d.-]+)/g)) {
+      if (!BRANCH_COORDS.has(`${m[1]},${m[2]}`)) fail(route, `JSON-LD geo ${m[1]},${m[2]} is not a branch from locations.ts`);
+    }
+    if (/"geo"/.test(s) && !/"latitude"/.test(s)) fail(route, 'JSON-LD geo without coordinates');
+    // Offers with prices: numeric, GEL; starting prices as PriceSpecification.minPrice
+    for (const m of s.matchAll(/"priceSpecification":(\{[^}]*\})/g)) {
+      const ps = JSON.parse(m[1]);
+      if (ps['@type'] !== 'PriceSpecification' || typeof ps.minPrice !== 'number' || ps.priceCurrency !== 'GEL') fail(route, `invalid priceSpecification ${m[1]}`);
+    }
+    // nothing that points at a hidden (TEMP-HIDDEN) or redirected page
+    for (const u of s.match(/https:\/\/ritualservice\.ge\/[^"]*/g) || []) {
+      const { path: p2 } = splitRoute(u.slice('https://ritualservice.ge'.length).split('#')[0] || '/');
+      if (!u.includes('#') && !/\.(png|jpe?g|webp|avif|svg|mp4)$/i.test(u) && !indexablePaths.has(p2)) fail(route, `JSON-LD URL is not a live page: ${u}`);
+    }
   }
   if (!errorPage && /^\/services\/.+/.test(path)) {
     const types = blocks.map((b) => { try { return JSON.parse(b)['@type']; } catch { return null; } });
@@ -255,9 +277,37 @@ const pageUrls = new Set(pages.map((p) => p.url));
 for (const l of locs) if (!pageUrls.has(l)) fail('sitemap', `unexpected URL ${l}`);
 for (const u of pageUrls) if (!locs.includes(u)) fail('sitemap', `missing ${u}`);
 
-// robots.txt
+// sitemap: valid shape, hreflang alternates + lastmod on every entry
+if (!/^<\?xml version="1.0" encoding="UTF-8"\?>/.test(sitemap)) fail('sitemap', 'missing XML declaration');
+if (!sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"') || !sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) fail('sitemap', 'namespaces');
+for (const u of sitemap.match(/<url>[\s\S]*?<\/url>/g) || []) {
+  const loc = (u.match(/<loc>([^<]+)<\/loc>/) || [])[1];
+  const { path } = splitRoute(loc.slice('https://ritualservice.ge'.length) || '/');
+  const alts = [...u.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => `${m[1]} ${m[2]}`).sort().join('|');
+  const exp = [...LANGS.map((l) => `${l} ${absoluteUrl(l, path)}`), `x-default ${absoluteUrl('ka', path)}`].sort().join('|');
+  if (alts !== exp) fail('sitemap', `hreflang of ${loc}`);
+  const lm = (u.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1];
+  if (!lm || !/^\d{4}-\d{2}-\d{2}$/.test(lm)) fail('sitemap', `lastmod of ${loc}: ${lm}`);
+}
+
+// robots.txt: sitemap reference, nothing blocked
 const robotsTxt = readFileSync(join(browserDir, 'robots.txt'), 'utf8');
 if (!robotsTxt.includes('Sitemap: https://ritualservice.ge/sitemap.xml')) fail('robots.txt', 'must reference https://ritualservice.ge/sitemap.xml');
+for (const m of robotsTxt.matchAll(/^Disallow:\s*(\S+)/gim)) fail('robots.txt', `blocks ${m[1]}`);
+
+// llms.txt: present, only live pages, phone and founding year from site-config
+const llmsPath = join(browserDir, 'llms.txt');
+if (!existsSync(llmsPath)) fail('llms.txt', 'missing (postbuild: scripts/generate-llms.mjs)');
+else {
+  const llms = readFileSync(llmsPath, 'utf8');
+  if (!llms.startsWith('# ')) fail('llms.txt', 'must start with an H1');
+  for (const u of llms.match(/https:\/\/ritualservice\.ge\/[^\s),]*/g) || []) {
+    const { path } = splitRoute(u.slice('https://ritualservice.ge'.length) || '/');
+    if (!indexablePaths.has(path)) fail('llms.txt', `not a live page: ${u}`);
+  }
+  if (!llms.includes(`since ${FOUNDING_YEAR}`)) fail('llms.txt', `founding year ${FOUNDING_YEAR} missing`);
+  if (!PHONE_DISPLAY || !llms.includes(PHONE_DISPLAY)) fail('llms.txt', `phone ${PHONE_DISPLAY} missing`);
+}
 
 if (UPDATE_BASELINE) {
   for (const k of Object.keys(baseline || {})) {

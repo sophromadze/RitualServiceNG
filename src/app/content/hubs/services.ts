@@ -5,7 +5,7 @@ export const SERVICES_HUB: LocalizedHub = {
   ka: {
     seo: {
       title: 'სარიტუალო მომსახურება 24/7 - დამკრძალავი ბიურო რიტუალ სერვისი',
-      description: 'პირველადი სარიტუალო მომსახურება, სასახლეები, გადასვენება კატაფალკით, საპანაშვიდე დარბაზები და საქელეხო დარბაზი თბილისში. 24/7.',
+      description: 'პირველადი სარიტუალო მომსახურება, სასახლეები[[ {FROM_PRICE} ლარიდან]], გადასვენება კატაფალკით, საპანაშვიდე დარბაზები და საქელეხო დარბაზი თბილისში. 24/7.',
       keywords: 'სარიტუალო მომსახურება, დამკრძალავი ბიურო, დაკრძალვის სერვისები, პირველადი სარიტუალო მომსახურება, ბალზამირება, მიცვალებულის ჩაცმა, სასახლეები, კატაფალკა, გადასვენება, საპანაშვიდე დარბაზი, საქელეხო დარბაზი, ჩასასვენებელი ლიფტი, damkrdzalavi biuro, balzamireba, katafalka, gadasveneba, sapanashvide, sudara',
     },
     hero: { h1: 'სარიტუალო მომსახურება - დამკრძალავი ბიურო {BRAND}', image: '/images/services.webp', imagePosition: '30% center' },
@@ -34,7 +34,7 @@ export const SERVICES_HUB: LocalizedHub = {
   en: {
     seo: {
       title: 'Funeral Services 24/7 - Ritual Service Funeral Home',
-      description: 'Primary funeral service, coffins, hearse transportation, mourning halls and a memorial reception hall in Tbilisi. 24/7.',
+      description: 'Primary funeral service, coffins[[ from {FROM_PRICE} GEL]], hearse transportation, mourning halls and a memorial reception hall in Tbilisi. 24/7.',
       keywords: 'funeral services, funeral home Tbilisi, primary funeral service, embalming, dressing of the deceased, coffins, hearse, transportation of the deceased, mourning hall, memorial reception hall, lifting machine',
     },
     hero: { h1: 'Funeral Services - {BRAND} Funeral Home', image: '/images/services.webp', imagePosition: '30% center' },
@@ -63,7 +63,7 @@ export const SERVICES_HUB: LocalizedHub = {
   ru: {
     seo: {
       title: 'Ритуальные услуги 24/7 - похоронное бюро Ритуал Сервис',
-      description: 'Первичные ритуальные услуги, гробы, перевозка на катафалке, траурные залы и зал для поминок в Тбилиси. 24/7.',
+      description: 'Первичные ритуальные услуги, гробы[[ от {FROM_PRICE} лари]], перевозка на катафалке, траурные залы и зал для поминок в Тбилиси. 24/7.',
       keywords: 'ритуальные услуги, похоронное бюро Тбилиси, первичные ритуальные услуги, бальзамирование, одевание усопшего, гробы, катафалк, перевозка покойного, траурный зал, зал для поминок, подъемная машина',
     },
     hero: { h1: 'Ритуальные услуги - похоронное бюро {BRAND}', image: '/images/services.webp', imagePosition: '30% center' },

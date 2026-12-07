@@ -338,7 +338,8 @@
   min-height: 400px;
 
   @media (max-width: 768px) {
-    height: 350px;
+    // Tall enough for an open info window (stacked buttons) + its pin.
+    height: 420px;
     order: 2;
     border-radius: 10px;
     width: 100%;
@@ -441,8 +442,27 @@
     color: #7a6338;
   }
 
+  // Google wraps the content in .gm-style-iw-d (overflow: scroll): no inner
+  // scrollbars for our window - its width comes from maxWidth (map width).
+  .gm-style-iw-d:has(> .rs-iw) {
+    overflow: hidden auto !important;
+  }
+
+  // Width = map width - 48px, max 300px (--rs-iw-max, set with the content);
+  // Google's own inline cap (map width - 130px) left 158px on a 320px phone.
+  .gm-style-iw-c:has(.rs-iw) {
+    max-width: var(--rs-iw-max, 300px) !important;
+  }
+
+  .rs-iw__head,
   .rs-iw {
-    width: min(260px, calc(100vw - 96px));
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .rs-iw {
+    width: 100%;
     padding: 2px 0 4px;
     font-family: var(--rs-font-body);
   }
@@ -475,10 +495,22 @@
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
-    white-space: nowrap;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 
     &:focus-visible { outline: 2px solid #7a6338; outline-offset: 2px; }
+  }
+
+  // Narrow window: one button per row, full width.
+  .rs-iw--stack .rs-iw__actions {
+    flex-direction: column;
+  }
+
+  .rs-iw--stack .rs-iw__btn {
+    width: 100%;
   }
 
   .rs-iw__btn--call {

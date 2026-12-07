@@ -5,7 +5,7 @@
   },
   "/services": {
     "title": "სარიტუალო მომსახურება 24/7 - დამკრძალავი ბიურო რიტუალ სერვისი",
-    "description": "პირველადი სარიტუალო მომსახურება, სასახლეები, გადასვენება კატაფალკით, საპანაშვიდე დარბაზები და საქელეხო დარბაზი თბილისში. 24/7."
+    "description": "პირველადი სარიტუალო მომსახურება, სასახლეები 600 ლარიდან, გადასვენება კატაფალკით, საპანაშვიდე დარბაზები და საქელეხო დარბაზი თბილისში. 24/7."
   },
   "/services/primary-ritual-service": {
     "title": "პირველადი სარიტუალო მომსახურება - ყველაფერი ერთი ზარით | რიტუალ სერვისი",
@@ -52,8 +52,8 @@
     "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ ჩასასვენებელ ლიფტს ჩვენ გთავაზობთ მიცვალებულის ჩასასვენებელი ლიფტის მომსახურებას, რომელიც უზრუნველყოფს კუბოს უსაფრთხო, მოწესრიგებულ და ღირსეულ დაშვებას სამარხში."
   },
   "/products/coffins": {
-    "title": "სასახლეები - ქართული და უკრაინული | რიტუალ სერვისი",
-    "description": "ქართული სასახლეები 600 ლარიდან და უკრაინული პრემიუმ სასახლეები. კონსულტაცია და მიტანა თბილისსა და რეგიონებში."
+    "title": "სასახლეები და ფასები - ქართული და უკრაინული | რიტუალ სერვისი",
+    "description": "ქართული სასახლეები (ფასი 600 ლარიდან) და უკრაინული პრემიუმ სასახლეები. კონსულტაცია, შერჩევა და მიტანა თბილისსა და რეგიონებში."
   },
   "/products/coffins/georgian": {
     "title": "ქართული სასახლეები (კუბო) 600 ლარიდან - ფასები | რიტუალ სერვისი",
@@ -105,7 +105,7 @@
   },
   "/en/services": {
     "title": "Funeral Services 24/7 - Ritual Service Funeral Home",
-    "description": "Primary funeral service, coffins, hearse transportation, mourning halls and a memorial reception hall in Tbilisi. 24/7."
+    "description": "Primary funeral service, coffins from 600 GEL, hearse transportation, mourning halls and a memorial reception hall in Tbilisi. 24/7."
   },
   "/en/services/primary-ritual-service": {
     "title": "Primary Funeral Service - Everything With One Call | Ritual Service",
@@ -152,8 +152,8 @@
     "description": "Funeral Bureau Ritual Service offers a lifting machine service. We offer the deceased lifting machine service, which ensures safe, orderly and dignified lowering of the coffin into the grave."
   },
   "/en/products/coffins": {
-    "title": "Coffins - Georgian and Ukrainian | Ritual Service",
-    "description": "Georgian coffins from 600 GEL and premium Ukrainian coffins. Advice and delivery in Tbilisi and the regions."
+    "title": "Coffins and Prices - Georgian and Ukrainian | Ritual Service",
+    "description": "Georgian coffins (price from 600 GEL) and premium Ukrainian coffins. Advice, selection and delivery in Tbilisi and the regions."
   },
   "/en/products/coffins/georgian": {
     "title": "Georgian Coffins from 600 GEL - Prices | Ritual Service",
@@ -205,7 +205,7 @@
   },
   "/ru/services": {
     "title": "Ритуальные услуги 24/7 - похоронное бюро Ритуал Сервис",
-    "description": "Первичные ритуальные услуги, гробы, перевозка на катафалке, траурные залы и зал для поминок в Тбилиси. 24/7."
+    "description": "Первичные ритуальные услуги, гробы от 600 лари, перевозка на катафалке, траурные залы и зал для поминок в Тбилиси. 24/7."
   },
   "/ru/services/primary-ritual-service": {
     "title": "Первичные ритуальные услуги - всё одним звонком | Ритуал Сервис",
@@ -252,8 +252,8 @@
     "description": "Похоронное бюро Ритуал Сервис предлагает услуги подъемной машины. Мы предлагаем услуги подъемной машины для умершего, которая обеспечивает безопасное, упорядоченное и достойное опускание гроба в могилу."
   },
   "/ru/products/coffins": {
-    "title": "Гробы - грузинские и украинские | Ритуал Сервис",
-    "description": "Грузинские гробы от 600 лари и украинские гробы премиум-класса. Консультация и доставка по Тбилиси и регионам."
+    "title": "Гробы и цены - грузинские и украинские | Ритуал Сервис",
+    "description": "Грузинские гробы (цена от 600 лари) и украинские гробы премиум-класса. Консультация, подбор и доставка по Тбилиси и регионам."
   },
   "/ru/products/coffins/georgian": {
     "title": "Грузинские гробы от 600 лари - цены | Ритуал Сервис",
@@ -310,17 +310,5 @@
   "/ru/404": {
     "title": "Страница не найдена - Ритуал Сервис",
     "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
-  },
-  "/services/sculptures": {
-    "title": "საფლავის ქანდაკებები და ინდივიდუალური ნამუშევრები | რიტუალ სერვისი",
-    "description": "ქანდაკებები და დეკორატიული ნამუშევრები თქვენი სურვილითა და ინდივიდუალური დიზაინით."
-  },
-  "/en/services/sculptures": {
-    "title": "Grave Sculptures and Custom Works | Ritual Service",
-    "description": "Sculptures and decorative works made to your wishes and an individual design."
-  },
-  "/ru/services/sculptures": {
-    "title": "Скульптуры на могилу и индивидуальные работы | Ритуал Сервис",
-    "description": "Скульптуры и декоративные работы по вашему желанию и индивидуальному дизайну."
   }
 }

@@ -229,16 +229,22 @@ the Performance report for 2–4 weeks.
 
 ## Notes for maintainers
 
-- **Years of experience — yearly rebuild required.** The number is computed as
-  `current year − FOUNDING_YEAR` (`FOUNDING_YEAR = 2004` in `src/app/shared/site.ts`; 2026 → 22,
-  Georgian "22-წლიანი", Russian "22 года"). Prerendered HTML gets the number **at build time**, so
-  **rebuild and redeploy every January** (put it in the calendar). `npm run verify:seo` fails if the
-  built pages show a different number than `current year − 2004`.
-- **Phone, branches, Facebook URL:** single source in `src/app/shared/site.ts`.
-- **New page?** Add the route in `src/app/app.routes.ts` (all 3 languages), add it to
-  `prerender-routes.txt` and to `PAGE_PATHS` in `src/app/shared/site.ts`. The sitemap is regenerated on
-  every `npm run build`; `npm run verify:seo` will fail if anything is out of sync. Add the new page's
-  title/description to `scripts/seo-baseline.json` once approved.
+- **Years of experience - yearly rebuild required.** The number is computed as
+  `current year - foundingYear` (`foundingYear: 2011` in `src/app/data/site-config.ts`; 2026 -> 15).
+  Prerendered HTML gets the number **at build time**, so **rebuild and redeploy every January**.
+  `npm run verify:seo` fails if the built pages show a different number.
+- **Phone, founding year, Facebook URL:** `src/app/data/site-config.ts`. **Branches/addresses/coordinates:**
+  `src/app/data/locations.ts`. **Prices:** `src/app/data/coffins.ts` (pages with prices: `data/prices.ts`).
+  Page texts, meta descriptions ({FROM_PRICE}), JSON-LD and llms.txt all read these files.
+- **New page?** Add it to `PAGES` in `src/app/data/site-structure.ts` and its content file to
+  `src/app/content/`. `npm run build` regenerates `prerender-routes.txt`, `routes.txt`,
+  `public/sitemap.xml`, `public/robots.txt`, the redirect block of `public/.htaccess` (prebuild) and
+  `llms.txt` in the build output (postbuild). Sitemap `<lastmod>` = date of the last git commit of the
+  page's content file (`pageSources()` in `scripts/generate-routes.mjs`). After an approved
+  title/description change run `node scripts/verify-seo.mjs --update-baseline`.
+- **404s:** there is no index.html fallback. Unknown page URLs get HTTP 404 with the localized
+  prerendered 404 page; URLs with a file extension and everything under `/.well-known/` get a plain 404
+  (no HTML a client would try to parse, e.g. Lighthouse's `/.well-known/ard.json`).
 - **New/changed images:** put the original in `public/images/`; `npm run build` generates the hashed
   AVIF/WebP variants (`prebuild`, needs the `sharp` devDependency). Commit the generated files
   (`public/images/r/`, `public/images/og/`, `src/app/shared/image-manifest.ts`). A replaced photo gets

@@ -211,6 +211,23 @@ for (const [name, list] of [['prerender-routes.txt', prerender], ['routes.txt', 
   for (const r of list) if (redirected.has(r)) fail(name, `contains redirected URL ${r}`);
 }
 
+// ---- 4b. llms.txt: prices and pages = the data ---------------------------------------------
+const llmsFile = join(browserDir, 'llms.txt');
+if (!existsSync(llmsFile)) fail('llms.txt', 'missing');
+else {
+  const llms = readFileSync(llmsFile, 'utf8');
+  const from = M.getFromPrice('georgian');
+  if (from !== null && !llms.includes(`from ${from} GEL`)) fail('llms.txt', `starting price ${from} GEL missing`);
+  for (const c of M.COFFINS) {
+    if (c.active && c.price !== null && !llms.includes(`${c.name.en} (${c.name.ka}): ${c.price} GEL`)) fail('llms.txt', `price of ${c.id} missing`);
+  }
+  for (const page of M.PAGES) if (!llms.includes(`](${abs('ka', page.path)})`)) fail('llms.txt', `page ${page.id} not listed`);
+  const llmsUrls = new Set(llms.match(/https:\/\/ritualservice\.ge\/[^\s),]*/g) || []);
+  for (const r of M.REDIRECTS) {
+    for (const lang of LANGS) if (llmsUrls.has(abs(lang, r.from))) fail('llms.txt', `redirected URL ${abs(lang, r.from)}`);
+  }
+}
+
 // ---- 5. no em/en dash in Georgian content ------------------------------------------------------
 const kaTexts = JSON.stringify([
   ...Object.values(M.PAGE_CONTENT).map((c) => c.ka),

@@ -76,8 +76,10 @@ export interface Branch {
   id: LocationId;
   name: Record<Lang, string>;
   street: Record<Lang, string>;
+  lat: number;
+  lng: number;
 }
 
 export const LOCALITY: Record<Lang, string> = CITY;
 
-export const BRANCHES: Branch[] = LOCATIONS.map(({ id, name, street }) => ({ id, name, street }));
+export const BRANCHES: Branch[] = LOCATIONS.map(({ id, name, street, lat, lng }) => ({ id, name, street, lat, lng }));

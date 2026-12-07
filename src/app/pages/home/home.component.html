@@ -86,7 +86,9 @@
   <div class="container rs-home-service__inner">
     <div class="rs-home-service__body">
       <h2 id="home-coffins-title" class="rs-home-title">{{ coffinTitle[lang] }}</h2>
-      <p class="rs-home-price">{{ coffinPrice[lang] }}</p>
+      @if (coffinPrice[lang]) {
+        <p class="rs-home-price">{{ coffinPrice[lang] }}</p>
+      }
       <p class="rs-home-text">{{ coffinDescription[lang] }}</p>
       <div class="rs-home-actions">
         <a class="rs-btn rs-btn--primary" [routerLink]="href(coffins)">{{ viewFull[lang] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>

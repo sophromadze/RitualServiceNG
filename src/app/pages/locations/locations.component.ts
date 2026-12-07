@@ -40,6 +40,10 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   activeId: string | null = null;
   /** Branch whose info window is open (re-rendered on language change). */
   private openId: string | null = null;
+  /** Content element of the open info window (measured to keep it inside the map). */
+  private iwBody: HTMLElement | null = null;
+  /** Removes the resize/orientation listeners while no info window is open. */
+  private stopViewportWatch: (() => void) | null = null;
 
   // Map facade: static AVIF/WebP screenshots of this map (same pins) are shown
   // until the interactive map is requested, so Google Maps JS (~1 MB) never
@@ -165,6 +169,7 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngOnDestroy(): void {
     this.disarmTriggers?.();
+    this.stopViewportWatch?.();
     this.subscriptions.unsubscribe();
     // Clean up map resources
     this.infoWindow?.close();
@@ -254,8 +259,14 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       const pinColor = rootStyle.getPropertyValue('--rs-branch').trim();
       const glyphColor = rootStyle.getPropertyValue('--rs-branch-glyph').trim();
 
-      this.infoWindow = new window.google.maps.InfoWindow({ maxWidth: 300 });
-      this.infoWindow.addListener('closeclick', () => this.zone.run(() => { this.openId = null; }));
+      // Width follows the map (narrow phones); panning is done by fitInfoWindow()
+      // so the window and the pin both stay inside the map with a margin.
+      this.infoWindow = new window.google.maps.InfoWindow({ maxWidth: this.iwMaxWidth(), disableAutoPan: true });
+      this.infoWindow.addListener('closeclick', () => this.zone.run(() => {
+        this.openId = null;
+        this.stopViewportWatch?.();
+      }));
+      this.infoWindow.addListener('domready', () => this.scheduleFit());
 
       for (const loc of this.locations) {
         const position = { lat: loc.lat, lng: loc.lng };
@@ -299,9 +310,75 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     this.openId = id;
     this.infoWindow.close();
     this.renderInfoWindow(loc);
-    this.infoWindow.open({ map: this.map, anchor: marker, shouldFocus: false });
-    this.map.panTo(marker.position);
     if (zoom) this.map.setZoom(16);
+    // Centre on the pin first (no animation), then fitInfoWindow() (domready)
+    // shifts the map just enough for the whole window to be visible.
+    this.map.setCenter(marker.position);
+    this.infoWindow.open({ map: this.map, anchor: marker, shouldFocus: false });
+    this.watchViewport();
+  }
+
+  /**
+   * Fit after the window is laid out, again when the map has settled (a
+   * camera move still running - first open, zoom - swallows an earlier
+   * panBy) and once more as a fallback. A fitted window needs no pan, so the
+   * repeats are no-ops.
+   */
+  private scheduleFit(): void {
+    requestAnimationFrame(() => this.fitInfoWindow());
+    window.google.maps.event.addListenerOnce(this.map, 'idle', () => this.fitInfoWindow());
+    setTimeout(() => this.fitInfoWindow(), 450);
+  }
+
+  /** Info window width: map width minus a margin, at most 300px. */
+  private iwMaxWidth(): number {
+    const mapWidth = (this.mapElement?.nativeElement as HTMLElement | undefined)?.clientWidth || window.innerWidth;
+    return Math.max(180, Math.min(300, mapWidth - 48));
+  }
+
+  /**
+   * Pan the map so the open info window (and the pin under it) lies inside
+   * the map with a margin - Google's own autoPan leaves almost none, and on
+   * narrow phones the window was cut off.
+   */
+  private fitInfoWindow(): void {
+    const mapEl = this.mapElement?.nativeElement as HTMLElement | undefined;
+    const card = this.iwBody?.closest('.gm-style-iw-c') as HTMLElement | null;
+    const marker = this.openId ? this.markerById.get(this.openId) : null;
+    if (!mapEl || !card || !this.map) return;
+    const pad = 12;
+    const m = mapEl.getBoundingClientRect();
+    const r = card.getBoundingClientRect();
+    const pinBottom = (marker?.content as HTMLElement | undefined)?.getBoundingClientRect().bottom ?? r.bottom;
+    let dx = 0;
+    let dy = 0;
+    if (r.top < m.top + pad) dy = r.top - (m.top + pad);
+    else if (pinBottom > m.bottom - pad) dy = Math.min(pinBottom - (m.bottom - pad), r.top - (m.top + pad));
+    if (r.left < m.left + pad) dx = r.left - (m.left + pad);
+    else if (r.right > m.right - pad) dx = r.right - (m.right - pad);
+    if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) this.map.panBy(Math.round(dx), Math.round(dy));
+  }
+
+  /** While an info window is open: follow resizes / orientation changes. */
+  private watchViewport(): void {
+    if (this.stopViewportWatch) return;
+    let frame = 0;
+    const onChange = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!this.openId || !this.infoWindow) return;
+        const loc = locationById(this.openId);
+        if (loc) this.renderInfoWindow(loc); // new maxWidth + layout; domready refits
+      });
+    };
+    window.addEventListener('resize', onChange, { passive: true });
+    window.addEventListener('orientationchange', onChange, { passive: true });
+    this.stopViewportWatch = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', onChange);
+      window.removeEventListener('orientationchange', onChange);
+      this.stopViewportWatch = null;
+    };
   }
 
   private refreshInfoWindow(): void {
@@ -320,8 +397,10 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     sub.textContent = this.translate('halls.card_subtitle');
     header.append(name, sub);
 
+    const maxWidth = this.iwMaxWidth();
     const body = document.createElement('div');
-    body.className = 'rs-iw';
+    // Narrow window: buttons one per row, full width (labels never cut).
+    body.className = maxWidth < 280 ? 'rs-iw rs-iw--stack' : 'rs-iw';
     const address = document.createElement('p');
     address.className = 'rs-iw__address';
     address.textContent = loc.address[this.lang];
@@ -333,7 +412,10 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     );
     body.append(address, actions);
 
-    this.infoWindow.setOptions({ headerContent: header, content: body, ariaLabel: loc.name[this.lang] });
+    this.iwBody = body;
+    // Google caps the window at ~map width - 130px on its own; the CSS uses this instead.
+    (this.mapElement?.nativeElement as HTMLElement | undefined)?.style.setProperty('--rs-iw-max', `${maxWidth}px`);
+    this.infoWindow.setOptions({ headerContent: header, content: body, ariaLabel: loc.name[this.lang], maxWidth });
   }
 
   private iwButton(href: string, icon: string, label: string, mod: string, newTab = false): HTMLAnchorElement {

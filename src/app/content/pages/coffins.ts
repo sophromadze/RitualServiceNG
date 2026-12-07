@@ -11,8 +11,8 @@ import { LocalizedPage } from '../types';
 export const COFFINS_PAGE: LocalizedPage = {
   ka: {
     seo: {
-      title: 'სასახლეები - ქართული და უკრაინული | რიტუალ სერვისი',
-      description: 'ქართული სასახლეები[[ {FROM_PRICE} ლარიდან]] და უკრაინული პრემიუმ სასახლეები. კონსულტაცია და მიტანა თბილისსა და რეგიონებში.',
+      title: 'სასახლეები და ფასები - ქართული და უკრაინული | რიტუალ სერვისი',
+      description: 'ქართული სასახლეები[[ (ფასი {FROM_PRICE} ლარიდან)]] და უკრაინული პრემიუმ სასახლეები. კონსულტაცია, შერჩევა და მიტანა თბილისსა და რეგიონებში.',
       keywords: 'სასახლეები, სასახლე, კუბო, კუბოები, სასახლე კუბოები, სასახლის ფასი, ხის სასახლეები, sasaxleebi, sasaxle, kubo, sarkofagi',
     },
     hero: {
@@ -34,8 +34,8 @@ export const COFFINS_PAGE: LocalizedPage = {
   },
   en: {
     seo: {
-      title: 'Coffins - Georgian and Ukrainian | Ritual Service',
-      description: 'Georgian coffins[[ from {FROM_PRICE} GEL]] and premium Ukrainian coffins. Advice and delivery in Tbilisi and the regions.',
+      title: 'Coffins and Prices - Georgian and Ukrainian | Ritual Service',
+      description: 'Georgian coffins[[ (price from {FROM_PRICE} GEL)]] and premium Ukrainian coffins. Advice, selection and delivery in Tbilisi and the regions.',
       keywords: 'coffins, coffin, coffin prices, wooden coffins, coffins Tbilisi, funeral coffins',
     },
     hero: {
@@ -57,8 +57,8 @@ export const COFFINS_PAGE: LocalizedPage = {
   },
   ru: {
     seo: {
-      title: 'Гробы - грузинские и украинские | Ритуал Сервис',
-      description: 'Грузинские гробы[[ от {FROM_PRICE} лари]] и украинские гробы премиум-класса. Консультация и доставка по Тбилиси и регионам.',
+      title: 'Гробы и цены - грузинские и украинские | Ритуал Сервис',
+      description: 'Грузинские гробы[[ (цена от {FROM_PRICE} лари)]] и украинские гробы премиум-класса. Консультация, подбор и доставка по Тбилиси и регионам.',
       keywords: 'гробы, гроб, цены на гробы, деревянные гробы, гробы Тбилиси, ритуальные гробы',
     },
     hero: {

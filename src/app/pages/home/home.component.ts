@@ -13,6 +13,7 @@ import { HOME_SERVICE_GROUPS } from './home-service-groups';
 import { HOME_SERVICE_DETAILS } from './home-service-details';
 import { MediaGalleryComponent } from '../../shared/components/media-gallery/media-gallery.component';
 import { PRIMARY_RITUAL_SERVICE } from '../../content/pages/primary-ritual-service';
+import { fill } from '../../content/placeholders';
 import { PrimaryServiceHeroComponent } from '../../shared/components/primary-service-hero/primary-service-hero.component';
 
 @Component({
@@ -49,7 +50,12 @@ export class HomeComponent implements OnInit, OnDestroy {
     en: 'Georgian and Ukrainian Coffins',
     ru: 'Грузинские и украинские гробы',
   };
-  readonly coffinPrice = { ka: 'სასახლეები 600 ლარიდან', en: 'Coffins from 600 GEL', ru: 'Гробы от 600 лари' };
+  /** Starting price from data/coffins.ts (empty = no priced model, line hidden). */
+  readonly coffinPrice: Record<Lang, string> = {
+    ka: fill('[[სასახლეები {FROM_PRICE} ლარიდან]]', 'ka'),
+    en: fill('[[Coffins from {FROM_PRICE} GEL]]', 'en'),
+    ru: fill('[[Гробы от {FROM_PRICE} лари]]', 'ru'),
+  };
   readonly coffinDescription = {
     ka: 'შეარჩიეთ ქართული ან უკრაინული კუბო სასურველი მასალითა და დიზაინით. კატალოგში ნახავთ სასახლეების ფოტოებსა და ქართული მოდელების ფასებს; კონსულტანტი კუბოს შერჩევასა და მიტანის ორგანიზებაში დაგეხმარებათ.',
     en: 'Explore Georgian and Ukrainian coffins in a range of materials and designs. View the photos and choose a suitable option.',

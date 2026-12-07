@@ -9,6 +9,7 @@ import {
 } from '../shared/site';
 import { SITE, socialLinks } from '../data/site-config';
 import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, fullLabel, navItems, pageById } from '../data/site-structure';
+import { fromPriceSpecification, pagePrice } from '../data/prices';
 import { DESKTOP_MEDIA, MOBILE_MEDIA, SIZES, imgSrcset } from '../shared/responsive-image';
 
 export interface SEOData {
@@ -93,10 +94,11 @@ export class SeoService {
     this.setMetaProperty('og:type', 'website');
     this.setMetaProperty('og:site_name', 'Ritual Service');
 
-    this.setMetaProperty('twitter:card', 'summary_large_image');
-    this.setMetaProperty('twitter:title', data.title || defaults.title);
-    this.setMetaProperty('twitter:description', data.description || defaults.description);
-    this.setMetaProperty('twitter:image', data.ogImage || `${SITE_ORIGIN}${SITE.ogImage}`);
+    // Twitter cards use name= (not property=), like index.html's tags they replace.
+    this.setMetaName('twitter:card', 'summary_large_image');
+    this.setMetaName('twitter:title', data.title || defaults.title);
+    this.setMetaName('twitter:description', data.description || defaults.description);
+    this.setMetaName('twitter:image', data.ogImage || `${SITE_ORIGIN}${SITE.ogImage}`);
   }
 
   // ---------------------------------------------------------------------------
@@ -152,7 +154,7 @@ export class SeoService {
     }
   }
 
-  /** FuneralHome with the three Tbilisi branches (real data only). */
+  /** FuneralHome with the three Tbilisi branches (data/locations.ts, site-config.ts). */
   funeralHomeSchema(lang: Lang): object {
     const hours = {
       '@type': 'OpeningHoursSpecification',
@@ -183,6 +185,7 @@ export class SeoService {
         name: `${ORG_NAME[lang]} - ${b.name[lang]}`,
         telephone: PHONE_E164,
         address: address(b.street[lang]),
+        geo: { '@type': 'GeoCoordinates', latitude: b.lat, longitude: b.lng },
         openingHoursSpecification: hours,
       })),
       areaServed: { '@type': 'City', name: LOCALITY[lang] },
@@ -192,14 +195,25 @@ export class SeoService {
     };
   }
 
-  /** Services and products as in the navigation (site-structure.ts) - only live URLs, no prices. */
+  /**
+   * Services and products as in the navigation (site-structure.ts) - only live
+   * URLs. Pages with prices in the data (data/prices.ts) get their starting
+   * price; real Product + Offer data per model is on the coffin type pages.
+   */
   private offerCatalog(lang: Lang): object {
-    // Products are listed as plain offers (a bare Product without price would
-    // be reported as incomplete); real Product + Offer data is on the coffins
-    // page (ItemList).
-    const offer = (p: PageNode): object => (p.path.startsWith('/products/')
-      ? { '@type': 'Offer', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) }
-      : { '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) } });
+    const offer = (p: PageNode): object => {
+      // Products are listed as plain offers (a bare Product without price would be reported as incomplete).
+      const o: Record<string, unknown> = p.path.startsWith('/products/')
+        ? { '@type': 'Offer', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) }
+        : { '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.navLabel[lang], url: absoluteUrl(lang, p.path) } };
+      const price = pagePrice(p.id);
+      if (price) {
+        o['priceCurrency'] = price.currency;
+        o['priceSpecification'] = fromPriceSpecification(price);
+        o['availability'] = 'https://schema.org/InStock';
+      }
+      return o;
+    };
     const sectionOf = (id: string) => (Object.keys(SECTION_HUB) as DropdownSection[]).find((s) => SECTION_HUB[s] === id);
     return {
       '@type': 'OfferCatalog',
