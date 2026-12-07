@@ -78,10 +78,16 @@
 
 .brand-text {
   font-family: var(--rs-font-brand);
-  font-size: 1.3rem;
-  line-height: 1.2;
+  font-size: 1.5rem;
+  line-height: 1;
   white-space: nowrap;
   color: inherit;
+  // Courgette's ascent is much taller than its descent, so the glyphs sit
+  // ~0.07em above the line box centre; nudge them down to match the logo's centre.
+  position: relative;
+  top: 0.07em;
+  display: flex;
+  align-items: center;
 }
 
 // ---- desktop navigation ----------------------------------------------------------
@@ -410,7 +416,7 @@
   .rs-header-call { display: flex; }
 
   .brand-logo { width: 34px; height: 34px; }
-  .brand-text { font-size: 1.1rem; }
+  .brand-text { font-size: 1.25rem; }
   .brand-link { gap: 10px; }
 }
 
