@@ -34,7 +34,7 @@ if (!existsSync(join(browserDir, 'index.html'))) {
 const entry = `
   export * from './src/app/data/site-structure';
   export { PAGE_CONTENT, HUB_CONTENT } from './src/app/content/registry';
-  export { fill } from './src/app/content/placeholders';
+  export { fill, plainText, textSegments } from './src/app/content/placeholders';
   export { COFFINS, coffinsOf, getFromPrice } from './src/app/data/coffins';
   export { pageHref } from './src/app/shared/site';
 `;
@@ -184,10 +184,18 @@ for (const page of M.PAGES) {
     if (!html) continue;
     const text = norm(strip(html.slice(html.indexOf('<body'))));
     for (const t of textsOf(content[lang].blocks)) {
-      const want = norm(M.fill(t, lang));
+      // Compare visible text: inline `[label](page:id)` links render as <a>label</a>,
+      // so drop the link markup (and any tags / entities) before matching.
+      const want = norm(strip(M.plainText(M.fill(t, lang))));
       if (!want) continue;
       textCount++;
       if (!text.includes(want)) fail(url, `text missing from HTML: "${want.slice(0, 60)}..."`);
+      // ...and every inline page link is rendered as a real link to that page.
+      for (const seg of M.textSegments(t)) {
+        if (!seg.pageId) continue;
+        const href = M.pageHref(lang, seg.pageId);
+        if (!html.includes(`href="${href}"`)) fail(url, `inline link to ${seg.pageId} (${href}) missing`);
+      }
     }
   }
 }

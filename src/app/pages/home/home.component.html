@@ -45,7 +45,7 @@
           <summary class="service-group__summary" [attr.aria-controls]="'service-group-' + group.id">
             <span class="service-group__collage" [class.service-group__collage--three]="group.images.length === 3" [class.service-group__collage--four]="group.images.length === 4" aria-hidden="true">
               @for (src of group.images; track src) {
-                <picture>
+                <picture [class.is-cutout]="isCutout(src)">
                   <source type="image/avif" [attr.srcset]="img.srcset(src, 'avif')" [attr.sizes]="img.sizes.homeCollage">
                   <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.homeCollage">
                   <img [src]="img.fallback(src)" alt="" [attr.width]="img.width(src)" [attr.height]="img.height(src)" loading="lazy" decoding="async">

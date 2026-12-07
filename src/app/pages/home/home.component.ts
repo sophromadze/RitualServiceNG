@@ -31,6 +31,11 @@ export class HomeComponent implements OnInit, OnDestroy {
   /** CSS background of the description block (image-set, see .rs-description-img). */
   readonly descriptionImage = '/images/services2.webp';
   readonly serviceGroups = HOME_SERVICE_GROUPS;
+
+  /** Transparent `*-cutout.png` product shots: shown whole (contain), never cropped. */
+  isCutout(src: string): boolean {
+    return /-cutout\.png$/i.test(src);
+  }
   readonly serviceDetails = HOME_SERVICE_DETAILS;
   readonly primaryContent = PRIMARY_RITUAL_SERVICE;
   readonly viewFull = { ka: 'ნახე სრულად', en: 'View details', ru: 'Подробнее' };

@@ -64,6 +64,9 @@ const DETAILS: CategoryDetail[] = [
 
 export const HOME_SERVICE_DETAILS = DETAILS.map(detail => {
   const group = HOME_SERVICE_GROUPS.find(group => group.id === detail.id)!;
-  const media: MediaItem[] = detail.images.map(src => ({ type: 'image', src }));
+  // Transparent cutouts are contained (whole object visible), photos keep cover.
+  const media: MediaItem[] = detail.images.map(src => ({
+    type: 'image', src, ...(/-cutout\.png$/i.test(src) ? { fit: 'contain' as const } : {}),
+  }));
   return { ...detail, title: group.title, services: group.services, page: pageById(detail.pageId), media };
 });
