@@ -49,6 +49,19 @@ export class ContentPageComponent implements OnInit, OnDestroy {
   readonly img = IMG;
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly locations = LOCATIONS;
+
+  /** Phone header shows the whole mobileImage (hero.mobileImageFit 'contain'). */
+  get mobileContain(): boolean {
+    return !!this.content?.hero.mobileImage && this.content.hero.mobileImageFit === 'contain';
+  }
+
+  /** width / height of the contained mobile photo (sets the phone header's min height). */
+  get mobileAr(): number | null {
+    const src = this.mobileContain ? this.content.hero.mobileImage! : null;
+    const w = src && IMG.width(src), h = src && IMG.height(src);
+    return w && h ? Math.round((w / h) * 10000) / 10000 : null;
+  }
+
   gallery: MediaItem[] = [];
   /** The page gallery is placed by a `pageGallery` block (otherwise: top of the body). */
   galleryInBody = false;

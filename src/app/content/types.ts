@@ -81,6 +81,14 @@ export interface PageContent {
      * viewport); og:image and JSON-LD keep `image`.
      */
     mobileImage?: string;
+    /**
+     * How `mobileImage` fills the phone header: 'cover' (default, cropped) or
+     * 'contain' (whole photo, centred; the header box is filled with
+     * `mobileImageFill` and is at least as tall as the photo, capped).
+     */
+    mobileImageFit?: 'cover' | 'contain';
+    /** Fill colour around a 'contain' mobile photo, e.g. '#fff' for a photo on white. */
+    mobileImageFill?: string;
   };
   blocks: Block[];
 }

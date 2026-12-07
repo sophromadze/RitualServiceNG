@@ -2,7 +2,8 @@
   <app-primary-service-hero [content]="content" [lang]="lang"></app-primary-service-hero>
 } @else {
 <!-- Compact header for the other content pages -->
-<section class="rs-hero rs-hero--compact" [class.rs-hero--no-media]="productFirst" [class.rs-hero--photo]="!productFirst && !!content.hero.image">
+<section class="rs-hero rs-hero--compact" [class.rs-hero--no-media]="productFirst" [class.rs-hero--photo]="!productFirst && !!content.hero.image"
+         [class.rs-hero--mobile-contain]="mobileContain" [style.--rs-hero-mobile-ar]="mobileAr">
   <div class="rs-hero__inner">
     <div class="rs-hero__text">
       <p class="rs-hero__eyebrow">{{ t('home.funeral_bureau') }}</p>
@@ -27,7 +28,8 @@
         @if (content.hero.image; as src) {
           <app-media-figure [src]="src" [alt]="f(content.hero.imageAlt)" [lang]="lang" [priority]="true" [sizes]="img.sizes.heroColumn"
                           [fit]="content.hero.fit === 'contain' ? 'natural' : 'cover'" [position]="content.hero.imagePosition ?? null"
-                          [mobileSrc]="content.hero.mobileImage ?? null"></app-media-figure>
+                          [mobileSrc]="content.hero.mobileImage ?? null"
+                          [mobileFit]="content.hero.mobileImageFit ?? 'cover'" [mobileFill]="content.hero.mobileImageFill ?? null"></app-media-figure>
         } @else {
           <app-media-placeholder [lang]="lang"></app-media-placeholder>
         }

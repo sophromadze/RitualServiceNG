@@ -130,6 +130,14 @@
       background: var(--rs-hero-bg);
     }
 
+    // hero.mobileImageFit 'contain': the box is at least as tall as the whole
+    // photo at full width (its aspect ratio, --rs-hero-mobile-ar), capped at
+    // 560px (wider phones/tablets: photo centred, fill colour at the sides);
+    // taller text still grows the box (flex + padding).
+    &--photo.rs-hero--mobile-contain {
+      min-height: max(340px, min(calc(100vw / var(--rs-hero-mobile-ar, 1)), 560px));
+    }
+
     // the section (not the inner grid) is the positioning box of the photo
     &--photo &__inner { position: static; width: 100%; }
     &--photo &__text { position: relative; z-index: 1; }

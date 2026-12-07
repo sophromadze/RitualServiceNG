@@ -79,4 +79,12 @@ button.rs-figure__frame {
 
     img { object-fit: cover; filter: var(--rs-media-filter); }
   }
+
+  // mobileFit 'contain': the whole photo, centred; the box around it takes
+  // the fill colour (e.g. white for a photo on white) so no edge shows.
+  :host(.is-mobile-contain) .rs-figure__frame {
+    background: var(--rs-figure-mobile-fill, var(--rs-surface-2));
+
+    img { object-fit: contain; object-position: center; }
+  }
 }

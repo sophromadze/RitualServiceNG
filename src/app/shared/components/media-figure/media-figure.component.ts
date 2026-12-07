@@ -23,6 +23,8 @@ import { IMG, MOBILE_MEDIA } from '../../responsive-image';
     '[class.is-cutout]': 'cutout',
     '[class.is-cover]': 'cover',
     '[class.has-mobile-src]': '!!mobileSrc',
+    '[class.is-mobile-contain]': "!!mobileSrc && mobileFit === 'contain'",
+    '[style.--rs-figure-mobile-fill]': 'mobileSrc ? mobileFill : null',
     '[style.--rs-figure-ar]': 'ratio',
     '[style.--rs-figure-pos]': 'position',
   },
@@ -50,6 +52,9 @@ export class MediaFigureComponent {
    */
   @Input() mobileSrc: string | null = null;
   @Input() mobileSizes: string = IMG.sizes.fullWidth;
+  /** 'contain': the whole mobile photo, centred on `mobileFill`. */
+  @Input() mobileFit: 'cover' | 'contain' = 'cover';
+  @Input() mobileFill: string | null = null;
 
   readonly mobileMedia = MOBILE_MEDIA;
 
