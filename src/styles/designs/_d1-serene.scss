@@ -18,7 +18,7 @@
   --rs-radius-sm: 2px;
   --rs-radius-md: 2px;
   --rs-radius-lg: 2px;
-  --rs-hdr-row1: 76px;
+  --rs-hdr-row1: 60px;
   --rs-hdr-row2: 46px;
 }
 
@@ -49,7 +49,7 @@
   .cta-buttons { justify-content: center; }
   .hero-text h1 { font-weight: 500; }
   .hero-section { align-items: center; }
-  .hero-content { padding-top: var(--rs-hero-pad-b); }
+  app-home .hero-content { padding-top: var(--rs-hero-pad-b); }
 
   .section-header h2::after,
   .why-rs-title h2::after,
@@ -62,7 +62,7 @@
 
   // ---- home --------------------------------------------------------------------------
   .service-card { background: var(--rs-surface); }
-  .card-content h3 { font-family: var(--rs-font-heading); font-weight: 500; font-size: 1.15rem; }
+  .card-content h3 { font-family: var(--rs-font-heading); font-weight: 500; font-size: var(--rs-service-card-title-size, 1.15rem); }
 
   .rs-home-coffins,
   .rs-home-cemetery,
@@ -78,14 +78,6 @@
   .rs-hero--compact { border-bottom: 1px solid var(--rs-border); }
   .rs-hero__orn { width: 150px; height: 14px; }
   .rs-hero__subtitle { color: var(--rs-price); }
-
-  .rs-hero__media {
-    overflow: visible;
-    outline: 1px solid rgba(196, 164, 108, 0.35);
-    outline-offset: 8px;
-
-    picture { overflow: hidden; }
-  }
 
   .rs-tabs { background: var(--rs-head-bg); }
   .rs-highlight { border-left-color: var(--rs-accent); color: #efe3cc; }

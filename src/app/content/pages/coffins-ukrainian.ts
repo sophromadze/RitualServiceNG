@@ -2,10 +2,9 @@ import { LocalizedPage } from '../types';
 
 /**
  * /products/coffins/ukrainian (Revision 2) - RESTRUCTURE.md §3.2 section B +
- * the Ukrainian catalog ("models and prices coming soon" until the client
- * sends them; the ItemList JSON-LD appears automatically once models exist).
- * No Georgian models or images on this page. No hero photo yet: placeholder
- * until Ukrainian coffin photos exist (public/images/coffins/ukrainian/).
+ * the Ukrainian gallery and a separate contact-for-price prompt until the
+ * client supplies models/prices. ItemList JSON-LD appears once models exist.
+ * Gallery photos are not matched to individual models. No Georgian images.
  * The patriarch sentence is about the TYPE of coffin; never use it in meta/schema.
  */
 export const COFFINS_UKRAINIAN: LocalizedPage = {

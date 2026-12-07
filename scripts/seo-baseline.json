@@ -19,6 +19,10 @@
     "title": "სუდარები - რიტუალ სერვისი",
     "description": "ბუნებრივი მასალების სუდარები"
   },
+  "/products/hand-cross": {
+    "title": "ხელის ხის ჯვარი - ჯვარი დაკრძალვისთვის | რიტუალ სერვისი",
+    "description": "მცირე ზომის ხელის ხის ჯვარი, რომელსაც დაკრძალვის წესის დროს გარდაცვლილს ხელებთან ან სასახლეში ათავსებენ. ფოტო და დახმარება შერჩევაში."
+  },
   "/products/refrigeration": {
     "title": "სასახლე კუბო მაცივრები - რიტუალ სერვისი",
     "description": "სასახლე-მაცივრები და სტაციონარული მაცივრები"
@@ -32,8 +36,8 @@
     "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ კატაფალკის მომსახურებას, რომელიც უზრუნველყოფს მიცვალებულის ღირსეულ და უსაფრთხო გადაყვანას დაკრძალვამდე."
   },
   "/services/hall": {
-    "title": "საქელეხო სივრცე - დარბაზი ქელეხისთვის | რიტუალ სერვისი",
-    "description": "სრულად აღჭურვილი საქელეხო სივრცე (საბანკეტო დარბაზი) სტუმრების მისაღებად დაკრძალვის შემდეგ. წინასწარი დაჯავშნით."
+    "title": "საქელეხო დარბაზი - დარბაზი ქელეხისთვის | რიტუალ სერვისი",
+    "description": "სრულად აღჭურვილი საქელეხო დარბაზი (საბანკეტო დარბაზი) სტუმრების მისაღებად დაკრძალვის შემდეგ. წინასწარი დაჯავშნით."
   },
   "/services/microbus": {
     "title": "მარშუტკა - რიტუალ სერვისი",
@@ -61,7 +65,7 @@
   },
   "/cemetery-services": {
     "title": "სასაფლაოს მომსახურება - საფლავის მოპირკეთება, ქვები, წარწერები | რიტუალ სერვისი",
-    "description": "საფლავის მოპირკეთება, ამოჭრა, საფლავის ქვები და მონტაჟი, წარწერები, ქანდაკებები, QR კოდები და აქსესუარები."
+    "description": "საფლავის მოპირკეთება, ამოჭრა, საფლავის ქვები და მონტაჟი, წარწერები და აქსესუარები."
   },
   "/services/cemetery-decoration": {
     "title": "საფლავის მოპირკეთება ბუნებრივი ქვით - თბილისი | რიტუალ სერვისი",
@@ -72,24 +76,20 @@
     "description": "საფლავის ამოჭრა და დაკრძალვისთვის მომზადება - დროულად და პასუხისმგებლობით."
   },
   "/services/grave-stones": {
-    "title": "საფლავის ქვები, მონტაჟი და ქვაზე ხატვა | რიტუალ სერვისი",
-    "description": "უკრაინული, ინდური და ჩინური გრანიტის და მარმარილოს საფლავის ქვები პროფესიონალური მონტაჟით. ქვაზე ხატვა."
+    "title": "საფლავის ქვები და მონტაჟი | რიტუალ სერვისი",
+    "description": "უკრაინული, ინდური და ჩინური გრანიტის და მარმარილოს საფლავის ქვები პროფესიონალური მონტაჟით."
   },
   "/services/metal-letters": {
-    "title": "საფლავის წარწერები - ალუმინის, ლითონის, უჟანგავი ფოლადის | რიტუალ სერვისი",
-    "description": "საფლავის ქვაზე დასამონტაჟებელი ალუმინის, ლითონის და უჟანგავი ფოლადის წარწერები."
-  },
-  "/services/sculptures": {
-    "title": "საფლავის ქანდაკებები და ინდივიდუალური ნამუშევრები | რიტუალ სერვისი",
-    "description": "ქანდაკებები და დეკორატიული ნამუშევრები თქვენი სურვილითა და ინდივიდუალური დიზაინით."
-  },
-  "/services/qr-codes": {
-    "title": "QR კოდი საფლავის ქვაზე | რიტუალ სერვისი",
-    "description": "ინდივიდუალური QR კოდი საფლავის ქვაზე - ფოტოები, ვიდეოები და მოგონებები ერთი დასკანერებით."
+    "title": "საფლავის წარწერები და საფლავის ქვაზე ხატვა | რიტუალ სერვისი",
+    "description": "საფლავის ქვაზე დასამონტაჟებელი ალუმინის, ლითონისა და უჟანგავი ფოლადის წარწერები, პორტრეტები და ქვაზე ხატვა."
   },
   "/products/cemetery-accessories": {
     "title": "სასაფლაოს აქსესუარები - სასანთლეები, საყვავილეები, ჯვრები | რიტუალ სერვისი",
     "description": "სასანთლეები, საყვავილეები, ჯვრები და ხელოვნური ყვავილები სხვადასხვა დიზაინით."
+  },
+  "/products/cemetery-cross": {
+    "title": "სასაფლაოს ხის ჯვარი - ჯვარი საფლავზე | რიტუალ სერვისი",
+    "description": "საფლავზე დასადგამი ხის ჯვარი გრძელი ღეროთი და წაწვეტებული ქვედა ნაწილით. ფოტო, დანიშნულება და დახმარება შერჩევაში."
   },
   "/about": {
     "title": "დამკრძალავი ბიურო თბილისში - Ritual Service | damkrdzalavi biuro tbilisshi | hermesi ritualebi",
@@ -118,6 +118,10 @@
   "/en/products/shrouds": {
     "title": "Shrouds - Ritual Service",
     "description": "Natural material shrouds"
+  },
+  "/en/products/hand-cross": {
+    "title": "Wooden Hand Cross - Cross for the Funeral | Ritual Service",
+    "description": "A small wooden hand cross placed by the hands of the deceased or inside the coffin during the funeral. Photo and help choosing."
   },
   "/en/products/refrigeration": {
     "title": "Refrigeration - Ritual Service",
@@ -161,7 +165,7 @@
   },
   "/en/cemetery-services": {
     "title": "Cemetery Services - Grave Cladding, Gravestones, Inscriptions | Ritual Service",
-    "description": "Grave cladding, grave digging, gravestones and installation, inscriptions, sculptures, QR codes and cemetery accessories."
+    "description": "Grave cladding, grave digging, gravestones and installation, inscriptions and cemetery accessories."
   },
   "/en/services/cemetery-decoration": {
     "title": "Grave Cladding with Natural Stone - Tbilisi | Ritual Service",
@@ -172,24 +176,20 @@
     "description": "Grave digging and preparation for the funeral - on time and with responsibility."
   },
   "/en/services/grave-stones": {
-    "title": "Gravestones, Installation and Stone Painting | Ritual Service",
-    "description": "Ukrainian, Indian and Chinese granite and marble gravestones with professional installation. Painting on stone."
+    "title": "Gravestones and Installation | Ritual Service",
+    "description": "Ukrainian, Indian and Chinese granite and marble gravestones with professional installation."
   },
   "/en/services/metal-letters": {
-    "title": "Grave Inscriptions - Aluminium, Metal, Stainless Steel | Ritual Service",
-    "description": "Inscriptions in aluminium, metal and stainless steel for mounting on gravestones."
-  },
-  "/en/services/sculptures": {
-    "title": "Grave Sculptures and Custom Works | Ritual Service",
-    "description": "Sculptures and decorative works made to your wishes and an individual design."
-  },
-  "/en/services/qr-codes": {
-    "title": "QR Code for a Gravestone | Ritual Service",
-    "description": "A personal QR code on the gravestone - photos, videos and memories with a single scan."
+    "title": "Gravestone Inscriptions and Stone Painting | Ritual Service",
+    "description": "Aluminium, metal and stainless steel inscriptions for gravestones, portraits and stone painting."
   },
   "/en/products/cemetery-accessories": {
     "title": "Cemetery Accessories - Candle Holders, Flower Vases, Crosses | Ritual Service",
     "description": "Candle holders, flower vases, crosses and artificial flowers in a variety of designs."
+  },
+  "/en/products/cemetery-cross": {
+    "title": "Wooden Grave Cross - Cross for the Grave | Ritual Service",
+    "description": "A wooden grave cross with a long shaft and a pointed lower end, placed at the burial site. Photo, purpose and help choosing."
   },
   "/en/about": {
     "title": "About Us - Ritual Service, Funeral Home in Tbilisi",
@@ -218,6 +218,10 @@
   "/ru/products/shrouds": {
     "title": "Саваны - Ритуал Сервис",
     "description": "Саваны из натуральных материалов"
+  },
+  "/ru/products/hand-cross": {
+    "title": "Ручной деревянный крест - крест для похорон | Ритуал Сервис",
+    "description": "Небольшой ручной деревянный крест, который во время похорон располагают у рук усопшего или в гробу. Фото и помощь в выборе."
   },
   "/ru/products/refrigeration": {
     "title": "Холодильники - Ритуал Сервис",
@@ -261,7 +265,7 @@
   },
   "/ru/cemetery-services": {
     "title": "Услуги на кладбище - облицовка могил, надгробия, надписи | Ритуал Сервис",
-    "description": "Облицовка могил, копание могилы, надгробные камни и установка, надписи, скульптуры, QR-коды и кладбищенские аксессуары."
+    "description": "Облицовка могил, копание могилы, надгробные камни и установка, надписи и кладбищенские аксессуары."
   },
   "/ru/services/cemetery-decoration": {
     "title": "Облицовка могил натуральным камнем - Тбилиси | Ритуал Сервис",
@@ -272,24 +276,20 @@
     "description": "Копание могилы и подготовка к захоронению - своевременно и ответственно."
   },
   "/ru/services/grave-stones": {
-    "title": "Надгробные камни, установка и роспись на камне | Ритуал Сервис",
-    "description": "Надгробные камни из украинского, индийского и китайского гранита и мрамора с профессиональной установкой. Роспись на камне."
+    "title": "Надгробные камни и установка | Ритуал Сервис",
+    "description": "Надгробные камни из украинского, индийского и китайского гранита и мрамора с профессиональной установкой."
   },
   "/ru/services/metal-letters": {
-    "title": "Надписи на надгробие - алюминий, металл, нержавеющая сталь | Ритуал Сервис",
-    "description": "Надписи из алюминия, металла и нержавеющей стали для установки на надгробный камень."
-  },
-  "/ru/services/sculptures": {
-    "title": "Скульптуры на могилу и индивидуальные работы | Ритуал Сервис",
-    "description": "Скульптуры и декоративные работы по вашему желанию и индивидуальному дизайну."
-  },
-  "/ru/services/qr-codes": {
-    "title": "QR-код на надгробный камень | Ритуал Сервис",
-    "description": "Индивидуальный QR-код на надгробии - фотографии, видео и воспоминания одним сканированием."
+    "title": "Надписи на надгробие и роспись на камне | Ритуал Сервис",
+    "description": "Надписи из алюминия, металла и нержавеющей стали для надгробий, портреты и роспись на камне."
   },
   "/ru/products/cemetery-accessories": {
     "title": "Кладбищенские аксессуары - подсвечники, вазы, кресты | Ритуал Сервис",
     "description": "Подсвечники, вазы для цветов, кресты и искусственные цветы разного дизайна."
+  },
+  "/ru/products/cemetery-cross": {
+    "title": "Деревянный крест на могилу | Ритуал Сервис",
+    "description": "Деревянный крест на могилу с длинным стержнем и заостренной нижней частью. Фото, назначение и помощь в выборе."
   },
   "/ru/about": {
     "title": "О нас - Ритуал Сервис, похоронное бюро в Тбилиси",
@@ -310,5 +310,29 @@
   "/ru/404": {
     "title": "Страница не найдена - Ритуал Сервис",
     "description": "დამკრძალავი ბიურო თბილისში - damkrdzalavi biuro tbilisshi. პროფესიონალური hermesi და ritualebi მომსახურება 24/7. დამკრძალავი ბიურო Ritual Service გთავაზობთ სრულ კომპლექს სარიტუალო მომსახურებისა."
+  },
+  "/services/sculptures": {
+    "title": "საფლავის ქანდაკებები და ინდივიდუალური ნამუშევრები | რიტუალ სერვისი",
+    "description": "ქანდაკებები და დეკორატიული ნამუშევრები თქვენი სურვილითა და ინდივიდუალური დიზაინით."
+  },
+  "/services/qr-codes": {
+    "title": "QR კოდი საფლავის ქვაზე | რიტუალ სერვისი",
+    "description": "ინდივიდუალური QR კოდი საფლავის ქვაზე - ფოტოები, ვიდეოები და მოგონებები ერთი დასკანერებით."
+  },
+  "/en/services/sculptures": {
+    "title": "Grave Sculptures and Custom Works | Ritual Service",
+    "description": "Sculptures and decorative works made to your wishes and an individual design."
+  },
+  "/en/services/qr-codes": {
+    "title": "QR Code for a Gravestone | Ritual Service",
+    "description": "A personal QR code on the gravestone - photos, videos and memories with a single scan."
+  },
+  "/ru/services/sculptures": {
+    "title": "Скульптуры на могилу и индивидуальные работы | Ритуал Сервис",
+    "description": "Скульптуры и декоративные работы по вашему желанию и индивидуальному дизайну."
+  },
+  "/ru/services/qr-codes": {
+    "title": "QR-код на надгробный камень | Ритуал Сервис",
+    "description": "Индивидуальный QR-код на надгробии - фотографии, видео и воспоминания одним сканированием."
   }
 }

@@ -1,4 +1,7 @@
-<!-- Compact page header (inner pages never get a big hero) -->
+@if (primaryService) {
+  <app-primary-service-hero [content]="content" [lang]="lang"></app-primary-service-hero>
+} @else {
+<!-- Compact header for the other content pages -->
 <section class="rs-hero rs-hero--compact" [class.rs-hero--no-media]="productFirst">
   <div class="rs-hero__inner">
     <div class="rs-hero__text">
@@ -22,15 +25,7 @@
     @if (!productFirst) {
       <div class="rs-hero__media">
         @if (content.hero.image; as src) {
-          <picture>
-            @if (img.srcset(src, 'avif'); as avif) {
-              <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.heroColumn">
-              <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.heroColumn">
-            }
-            <img [src]="src" [alt]="f(content.hero.imageAlt)"
-                 [attr.width]="img.width(src) || 1200" [attr.height]="img.height(src) || 800"
-                 fetchpriority="high" loading="eager" decoding="async">
-          </picture>
+          <app-media-figure [src]="src" [alt]="f(content.hero.imageAlt)" [lang]="lang" [priority]="true" [sizes]="img.sizes.heroColumn"></app-media-figure>
         } @else {
           <app-media-placeholder [lang]="lang"></app-media-placeholder>
         }
@@ -38,6 +33,7 @@
     }
   </div>
 </section>
+}
 
 @if (coffinTabs.length) {
   <!-- Coffin pages: tabs are plain links to prerendered pages (crawlable). -->
@@ -54,17 +50,35 @@
 <!-- Content blocks -->
 <section class="rs-section rs-page-body" [class.rs-page-body--product]="productFirst">
   <div class="rs-container rs-content">
-    <ng-container *ngTemplateOutlet="blocksTpl; context: { $implicit: body }"></ng-container>
+    @if (gallery.length) {
+      <app-media-gallery class="rs-service-gallery" [items]="gallery" [alt]="label(page)" [lang]="lang"></app-media-gallery>
+    }
+    @for (s of sections; track $index) {
+      @switch (s.kind) {
+        @case ('split') {
+          <app-media-split [src]="s.src" [alt]="f(s.alt)" [lang]="lang">
+            <ng-container *ngTemplateOutlet="blocksTpl; context: { $implicit: s.blocks }"></ng-container>
+          </app-media-split>
+        }
+        @case ('figure') {
+          <app-media-figure class="rs-content__figure" [src]="s.src" [alt]="f(s.alt)" [lang]="lang"></app-media-figure>
+        }
+        @default {
+          <ng-container *ngTemplateOutlet="blocksTpl; context: { $implicit: s.blocks }"></ng-container>
+        }
+      }
+    }
   </div>
 </section>
 
 <ng-template #blocksTpl let-blocks>
   @for (b of blocks; track $index) {
     @switch (b.type) {
+      @case ('gallery') { <app-media-gallery class="rs-service-gallery" [items]="b.items" [alt]="b.title" [lang]="lang"></app-media-gallery> }
       @case ('p') {
         <p class="rs-content__p" [class.rs-content__p--strong]="b.strong">{{ f(b.text) }}</p>
       }
-      @case ('h2') { <h2 class="rs-content__h2">{{ f(b.text) }}</h2> }
+      @case ('h2') { <h2 class="rs-content__h2" [attr.id]="b.id || null">{{ f(b.text) }}</h2> }
       @case ('h3') { <h3 class="rs-content__h3">{{ f(b.text) }}</h3> }
       @case ('list') {
         <ul class="rs-list">
@@ -112,7 +126,7 @@
         <p class="rs-content__p rs-content__contact">{{ f(b.text) }} <a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a></p>
       }
       @case ('link') {
-        <a class="rs-link-card" [routerLink]="href(b.pageId)">
+        <a class="rs-link-card" [routerLink]="href(b.pageId)" [fragment]="b.fragment">
           <span>{{ f(b.text) }}</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
@@ -123,42 +137,36 @@
           <ul class="rs-teasers__grid">
             @for (teaser of b.items; track teaser.pageId) {
               @let target = pageOf(teaser.pageId);
-              <li class="rs-teaser">
-                <a class="rs-teaser__media" [routerLink]="href(teaser.pageId)" tabindex="-1" aria-hidden="true">
-                  @if (target.image; as src) {
-                    <picture>
-                      @if (img.srcset(src, 'avif'); as avif) {
-                        <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
-                        <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
-                      }
-                      <img [src]="src" [alt]="label(target)"
-                           [attr.width]="img.width(src) || 640" [attr.height]="img.height(src) || 427"
-                           loading="lazy" decoding="async">
-                    </picture>
-                  } @else {
-                    <app-media-placeholder [lang]="lang"></app-media-placeholder>
-                  }
+              <li class="rs-teasers__cell">
+                <a class="rs-teaser" [routerLink]="href(teaser.pageId)">
+                  <span class="rs-teaser__media">
+                    @if (target.image; as src) {
+                      <picture>
+                        @if (img.srcset(src, 'avif'); as avif) {
+                          <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
+                          <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
+                        }
+                        <img [src]="src" alt=""
+                             [attr.width]="img.width(src) || 640" [attr.height]="img.height(src) || 427"
+                             loading="lazy" decoding="async">
+                      </picture>
+                    } @else {
+                      <app-media-placeholder [lang]="lang"></app-media-placeholder>
+                    }
+                  </span>
+                  <span class="rs-teaser__body">
+                    <h3 class="rs-teaser__title">{{ label(target) }}</h3>
+                    <span class="rs-teaser__text">{{ f(teaser.text) }}</span>
+                    <span class="rs-teaser__more">{{ t('common.learn_more') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                  </span>
                 </a>
-                <div class="rs-teaser__body">
-                  <h3 class="rs-teaser__title"><a [routerLink]="href(teaser.pageId)">{{ label(target) }}</a></h3>
-                  <p class="rs-teaser__text">{{ f(teaser.text) }}</p>
-                  <a class="rs-teaser__more" [routerLink]="href(teaser.pageId)">{{ t('common.learn_more') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </div>
               </li>
             }
           </ul>
         </section>
       }
       @case ('image') {
-        <picture class="rs-content__image">
-          @if (img.srcset(b.src, 'avif'); as avif) {
-            <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
-            <source type="image/webp" [attr.srcset]="img.srcset(b.src, 'webp')" [attr.sizes]="img.sizes.card">
-          }
-          <img [src]="b.src" [alt]="f(b.alt)"
-               [attr.width]="img.width(b.src) || 640" [attr.height]="img.height(b.src) || 427"
-               loading="lazy" decoding="async">
-        </picture>
+        <app-media-figure class="rs-content__figure" [src]="b.src" [alt]="f(b.alt)" [lang]="lang"></app-media-figure>
       }
       @case ('catalog') {
         <app-coffin-catalog [group]="b.group" [title]="b.title" [lang]="lang" [collapsible]="!productFirst"></app-coffin-catalog>

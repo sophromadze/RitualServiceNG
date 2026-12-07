@@ -1,0 +1,35 @@
+<section class="primary-hero" aria-labelledby="primary-service-title">
+  <img class="primary-hero__image" [src]="content.hero.image" alt="" width="1536" height="1024" [attr.fetchpriority]="embedded ? 'auto' : 'high'" [attr.loading]="embedded ? 'lazy' : 'eager'" decoding="async">
+  <div class="primary-hero__inner">
+    <div class="primary-hero__panel">
+      @if (embedded) {
+        <h2 id="primary-service-title">{{ title }}</h2>
+      } @else {
+        <h1 id="primary-service-title">{{ title }}</h1>
+      }
+      <span class="rs-orn primary-hero__orn" aria-hidden="true"></span>
+      <ul class="primary-hero__services">
+        @for (service of services; track $index) {
+          <li>
+            <span class="primary-hero__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path [attr.d]="icons[$index]"></path></svg>
+            </span>
+            @if (service.pageId) {
+              <a [routerLink]="href(service.pageId)">{{ service.title }}</a>
+            } @else {
+              <span>{{ service.title }}</span>
+            }
+          </li>
+        }
+      </ul>
+      <div class="primary-hero__closing">
+        <span class="rs-orn primary-hero__orn" aria-hidden="true"></span>
+        <p>{{ tagline }}</p>
+        <a class="rs-btn rs-btn--gold" [href]="phone.tel">{{ phone.display }}</a>
+        @if (embedded) {
+          <a class="rs-btn rs-btn--outline primary-hero__more" [routerLink]="href('primary-ritual-service')">{{ viewFull[lang] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        }
+      </div>
+    </div>
+  </div>
+</section>

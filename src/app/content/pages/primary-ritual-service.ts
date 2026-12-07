@@ -5,8 +5,7 @@ import { LocalizedPage } from '../types';
  * Parent of embalming-dressing, shrouds and refrigeration (Revision 2: those
  * are separate pages again). This page links to them (list items + teaser
  * cards) and does NOT target their keywords, so each keyword has one page.
- * Hero: client infographic will be /images/primary-service/hero.webp - until
- * then balzamireba.webp.
+ * Hero: supplied primary-service.png with a separate accessible service list.
  */
 export const PRIMARY_RITUAL_SERVICE: LocalizedPage = {
   ka: {
@@ -16,8 +15,9 @@ export const PRIMARY_RITUAL_SERVICE: LocalizedPage = {
       keywords: 'პირველადი სარიტუალო მომსახურება, პირველადი მომსახურება, სარიტუალო მომსახურება, სასახლის მიტანა, ხის ჯვარი, ხის ჯვრები, pirveladi saritualo momsaxureba',
     },
     hero: {
-      h1: 'პირველადი სარიტუალო მომსახურება - ყველა საჭირო სერვისი ერთ სივრცეში',
-      image: '/images/balzamireba.webp',
+      h1: 'პირველადი სარიტუალო მომსახურება',
+      subtitle: 'ყველა საჭირო სერვისი ერთ სივრცეში',
+      image: '/images/primary-service/primary-service.png',
       imageAlt: 'პირველადი სარიტუალო მომსახურება - სასახლე, მაცივარი, ბალზამირება, ჩაცმა, გრიმი, სუდარა, ხის ჯვარი',
     },
     blocks: [
@@ -26,13 +26,13 @@ export const PRIMARY_RITUAL_SERVICE: LocalizedPage = {
       { type: 'h2', text: 'პირველადი მომსახურება მოიცავს' },
       {
         type: 'cards', items: [
-          { pageId: 'coffins', title: 'სასახლის ადგილზე მიტანა', text: 'თქვენ მიერ შერჩეული სასახლის ტრანსპორტირება და ადგილზე მიწოდება.' },
-          { pageId: 'refrigeration', title: 'სარიტუალო მაცივარი', text: 'საჭიროების შემთხვევაში მაცივრის ადგილზე მიტანა და მომსახურება.' },
+          { pageId: 'coffins', title: 'სასახლის მიწოდება', text: 'თქვენ მიერ შერჩეული სასახლის ტრანსპორტირება და ადგილზე მიწოდება.' },
+          { pageId: 'refrigeration', title: 'სასახლე მაცივარი', text: 'საჭიროების შემთხვევაში მაცივრის ადგილზე მიტანა და მომსახურება.' },
           { pageId: 'embalming-dressing', title: 'ბალზამირება', text: 'საჭიროებისამებრ შესაბამისი პროცედურის ჩატარება.' },
           { pageId: 'embalming-dressing', title: 'გარდაცვლილის ჩაცმა და მოწესრიგება', text: 'სათანადო მომზადება და მოწესრიგების სრული მომსახურება.' },
-          { pageId: 'embalming-dressing', title: 'გრიმი', text: 'გარდაცვლილის ვიზუალური მომზადება.' },
+          { pageId: 'embalming-dressing', title: 'მაკიაჟი', text: 'გარდაცვლილის ვიზუალური მომზადება.' },
           { pageId: 'shrouds', title: 'სუდარა და ზეწარი', text: 'პირველადი სარიტუალო მომსახურებისთვის აუცილებელი ნივთები.' },
-          { title: 'ხის ჯვრები', text: 'სხვადასხვა ტიპის ხის ჯვრის შეთავაზება და ადგილზე მიწოდება.' },
+          { pageId: 'hand-cross', title: 'ხელის ხის ჯვარი', text: 'ხელის ხის ჯვრის შეთავაზება და ადგილზე მიწოდება.' },
         ],
       },
       { type: 'p', text: 'ჩვენი გუნდი ადგილზე მოაგვარებს ყველა ძირითად საკითხს - სასახლისა და მაცივრის მიწოდებიდან დაწყებული, გარდაცვლილის მომზადებითა და მოწესრიგებით დასრულებული.' },
@@ -40,8 +40,8 @@ export const PRIMARY_RITUAL_SERVICE: LocalizedPage = {
       { type: 'link', pageId: 'coffins', text: 'სასახლეები და ფასები' },
       {
         type: 'pages', title: 'დეტალურად თითოეული მომსახურების შესახებ', items: [
-          { pageId: 'embalming-dressing', text: 'ბალზამირება, გრიმი და გარდაცვლილის ჩაცმა - მომზადება დაკრძალვამდე.' },
-          { pageId: 'shrouds', text: 'ტრადიციული, მინიმალისტური და სპეციალური დიზაინის სუდარები.' },
+          { pageId: 'embalming-dressing', text: 'ბალზამირება, მაკიაჟი და გარდაცვლილის ჩაცმა - მომზადება დაკრძალვამდე.' },
+          { pageId: 'shrouds', text: 'ტრადიციული, მინიმალისტური და სპეციალური დიზაინის სუდარა და ზეწარი.' },
           { pageId: 'refrigeration', text: 'სასახლე მაცივრის მიტანა და მომსახურება თბილისსა და რეგიონებში.' },
         ],
       },
@@ -54,8 +54,9 @@ export const PRIMARY_RITUAL_SERVICE: LocalizedPage = {
       keywords: 'primary funeral service, funeral service package, funeral services Tbilisi, coffin delivery, wooden cross, wooden crosses',
     },
     hero: {
-      h1: 'Primary Funeral Service - Everything You Need in One Place',
-      image: '/images/balzamireba.webp',
+      h1: 'Primary Funeral Service',
+      subtitle: 'Everything You Need in One Place',
+      image: '/images/primary-service/primary-service.png',
       imageAlt: 'Primary funeral service - coffin, refrigerator, embalming, dressing, makeup, shroud, wooden cross',
     },
     blocks: [
@@ -70,7 +71,7 @@ export const PRIMARY_RITUAL_SERVICE: LocalizedPage = {
           { pageId: 'embalming-dressing', title: 'Dressing and preparation of the deceased', text: 'Proper preparation and complete care of the deceased.' },
           { pageId: 'embalming-dressing', title: 'Makeup', text: 'Cosmetic preparation of the deceased.' },
           { pageId: 'shrouds', title: 'Shroud and sheet', text: 'The essential items for the primary funeral service.' },
-          { title: 'Wooden crosses', text: 'A choice of wooden crosses, delivered on site.' },
+          { pageId: 'hand-cross', title: 'Wooden hand cross', text: 'A wooden hand cross, delivered on site.' },
         ],
       },
       { type: 'p', text: 'Our team takes care of all the main tasks on site - from delivering the coffin and the refrigerator to preparing and dressing the deceased.' },
@@ -92,8 +93,9 @@ export const PRIMARY_RITUAL_SERVICE: LocalizedPage = {
       keywords: 'первичные ритуальные услуги, ритуальные услуги, ритуальные услуги Тбилиси, доставка гроба, деревянный крест, деревянные кресты',
     },
     hero: {
-      h1: 'Первичные ритуальные услуги - всё необходимое в одном месте',
-      image: '/images/balzamireba.webp',
+      h1: 'Первичные ритуальные услуги',
+      subtitle: 'Всё необходимое в одном месте',
+      image: '/images/primary-service/primary-service.png',
       imageAlt: 'Первичные ритуальные услуги - гроб, холодильник, бальзамирование, одевание, грим, саван, деревянный крест',
     },
     blocks: [
@@ -108,7 +110,7 @@ export const PRIMARY_RITUAL_SERVICE: LocalizedPage = {
           { pageId: 'embalming-dressing', title: 'Одевание и подготовка усопшего', text: 'Надлежащая подготовка и полный уход за усопшим.' },
           { pageId: 'embalming-dressing', title: 'Грим', text: 'Визуальная подготовка усопшего.' },
           { pageId: 'shrouds', title: 'Саван и простыня', text: 'Предметы, необходимые для первичного ритуального обслуживания.' },
-          { title: 'Деревянные кресты', text: 'Выбор деревянных крестов разных видов и доставка на место.' },
+          { pageId: 'hand-cross', title: 'Ручной деревянный крест', text: 'Ручной деревянный крест с доставкой на место.' },
         ],
       },
       { type: 'p', text: 'Наша команда решит на месте все основные вопросы - от доставки гроба и холодильника до подготовки и одевания усопшего.' },

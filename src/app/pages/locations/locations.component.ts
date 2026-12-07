@@ -170,9 +170,11 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       await new Promise(resolve => setTimeout(resolve, 500));
       let locationItems = document.querySelectorAll('.location-list .location-item');
       
-      // Same colours as the branch list (CSS tokens --rs-branch-1..3 of the active design).
-      const rootStyle = getComputedStyle(document.documentElement);
-      const pinColors = [1, 2, 3].map((n) => rootStyle.getPropertyValue(`--rs-branch-${n}`).trim() || '#6b5a3a');
+      // One colour for every branch, shared with the branch list: the CSS
+      // tokens --rs-branch / --rs-branch-glyph (src/styles/_tokens.scss).
+      const rootStyle = getComputedStyle(document.body);
+      const pinColor = rootStyle.getPropertyValue('--rs-branch').trim();
+      const glyphColor = rootStyle.getPropertyValue('--rs-branch-glyph').trim();
       
       for (let i = 0; i < locationItems.length; i++) {
         const item = locationItems[i] as HTMLElement;
@@ -188,10 +190,10 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
         }
         
         const pin = new PinElement({
-          background: pinColors[i % pinColors.length],
-          borderColor: "#fff",
-          glyphColor: "#fff",
-          scale: 1.2,
+          background: pinColor,
+          borderColor: glyphColor,
+          glyphColor: glyphColor,
+          scale: 1.3,
         });
         
         const lat = position['lat'];

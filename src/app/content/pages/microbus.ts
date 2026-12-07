@@ -14,13 +14,13 @@ export const MICROBUS: LocalizedPage = {
       keywords: 'მარშუტკა, marshutka, microbus service',
     },
     hero: {
-      h1: 'მარშუტკა',
+      h1: 'სტუმრების ტრანსპორტირება',
       image: '/images/marshutka.webp',
-      imageAlt: 'მარშუტკა',
+      imageAlt: 'სტუმრების ტრანსპორტირება',
     },
     blocks: [
       { type: 'p', text: 'დამკრძალავი ბიურო {BRAND} გთავაზობთ მარშუტკის მომსახურების სერვისს. სტუმრების უსაფრთხო და კომფორტული გადაყვანა.' },
-      { type: 'p', text: 'სტუმრების ორგანიზებული ტრანსპორტირება სასურველი მიმართულებით - საქელეხო სივრცესთან ერთად, ერთ მომსახურებაში.' },
+      { type: 'p', text: 'სტუმრების ორგანიზებული ტრანსპორტირება სასურველი მიმართულებით - საქელეხო დარბაზთან ერთად, ერთ მომსახურებაში.' },
       { type: 'h2', text: 'გთავაზობთ მარშუტკის მომსახურებას სტუმრების გადასაყვანად დაკრძალვის დღეს' },
       {
         type: 'list', items: [
@@ -30,7 +30,7 @@ export const MICROBUS: LocalizedPage = {
           'მომსახურება თბილისსა და რეგიონებში',
         ],
       },
-      { type: 'link', pageId: 'hall', text: 'საქელეხო სივრცე და სტუმრების ტრანსპორტირება' },
+      { type: 'link', pageId: 'hall', text: 'საქელეხო დარბაზი და სტუმრების ტრანსპორტირება' },
       { type: 'contact', text: 'დაგვიკავშირდით და ჩვენ ვიზრუნებთ სტუმართა მარტივ და უსაფრთხო გადაადგილებაზე. 24/7 გამოძახება.' },
     ],
   },
@@ -41,7 +41,7 @@ export const MICROBUS: LocalizedPage = {
       keywords: 'მარშუტკა, marshutka, microbus service',
     },
     hero: {
-      h1: 'Minibus',
+      h1: 'Guest Transportation',
       image: '/images/marshutka.webp',
       imageAlt: 'Minibus',
     },
@@ -68,7 +68,7 @@ export const MICROBUS: LocalizedPage = {
       keywords: 'მარშუტკა, marshutka, microbus service',
     },
     hero: {
-      h1: 'Маршрутка',
+      h1: 'Перевозка гостей',
       image: '/images/marshutka.webp',
       imageAlt: 'Маршрутка',
     },

@@ -68,7 +68,8 @@ ${entries.join('\n')}
 
 // ---- .htaccess redirect block -------------------------------------------------------
 const esc = (p) => p.replace(/^\//, '').replace(/[.]/g, '\\.');
-const rules = REDIRECTS.map(({ from, to }) =>
+const rules = REDIRECTS.map(({ from, to, note }) => (note ? `# ${note}
+` : '') +
   `RewriteRule ^(?:ka/)?((?:en|ru)/)?${esc(from)}(?:/(?:(?:en|ru)/)?funeral-planning)?/?$ /$1${to.replace(/^\//, '')}/ [L,R=301]`);
 const BEGIN = '# BEGIN generated redirects';
 const END = '# END generated redirects';

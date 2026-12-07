@@ -11,6 +11,7 @@ Everything that changes often lives in data files - no component has to be touch
 | Phone, Facebook/other social links (null = hidden), founding year (years are computed), domain, brand | `src/app/data/site-config.ts` |
 | Branches (names, addresses, coordinates, order) | `src/app/data/locations.ts` |
 | Pages, menus, breadcrumb parents, redirects, sitemap `lastmod` | `src/app/data/site-structure.ts` |
+| Header groups, item order and header-specific labels | `src/app/data/header-navigation.ts` |
 | Page texts (ka/en/ru, title/description/keywords) | `src/app/content/pages/<id>.ts`, hubs in `src/app/content/hubs/` |
 | General UI strings (buttons, labels) | `src/app/services/language.service.ts` |
 | Coffin models and prices | `src/app/data/coffins.ts` |
@@ -21,11 +22,11 @@ Texts may use `{PHONE}`, `{YEARS}`, `{YEARS_RU}`, `{FOUNDING_YEAR}`, `{BRAND}`, 
 
 ### Coffin photos
 
-1. Put the file at `public/images/coffins/<group>/<id>-1.webp` (`-2`, `-3` ... for more angles), e.g. `public/images/coffins/georgian/g01-1.webp`. Size: 1200 px wide, webp, max. 150 KB.
-2. In `src/app/data/coffins.ts` fill `images: ['/images/coffins/georgian/g01-1.webp']` for that model.
-3. Nothing else: the placeholder is replaced and the JSON-LD gets `image`. Ukrainian models: add entries with ids `u01`, `u02` ... to the `UKRAINIAN` array (ids never change).
+Each type page has a separate price list and photo gallery. `COFFIN_PHOTOS` in `src/app/data/coffins.ts` lists Georgian photos (`public/images/geo-coffin1.jpeg` through `geo-coffin11.jpeg`) and Ukrainian photos (`ukr-coffins1.jpeg` through `ukr-coffins7.jpeg`) in numeric filename order.
 
-Each group has its own page: Georgian models on `/products/coffins/georgian/`, Ukrainian models on `/products/coffins/ukrainian/` (its ItemList JSON-LD appears as soon as the first model exists). `/products/coffins/` is an overview without a catalog. Keep each group's photos in its own folder - nothing is mixed between the two pages. The Ukrainian page's hero photo is a placeholder until a photo is set as `image` of `coffins-ukrainian` in `src/app/data/site-structure.ts` and `hero.image` in `src/app/content/pages/coffins-ukrainian.ts`.
+Photo numbers do **not** correspond to model numbers or prices. Keep these photos in the group gallery; do not assign them to individual models or Product JSON-LD without a confirmed mapping. The existing model-specific `images` field is reserved for confirmed images in structured data.
+
+Georgian models and their prices appear on `/products/coffins/georgian/`. `/products/coffins/ukrainian/` shows its own gallery and a contact-for-price prompt until Ukrainian models and prices are supplied. Add confirmed entries with stable ids `u01`, `u02`, etc. to `UKRAINIAN`; its ItemList JSON-LD appears automatically. `/products/coffins/` remains an overview without a catalog.
 
 A model with `price: null` shows "price to be confirmed" and gets no Offer in JSON-LD; the build prints a warning for missing prices / empty groups.
 
@@ -33,7 +34,7 @@ A model with `price: null` shows "price to be confirmed" and gets no Offer in JS
 
 Files go to `public/images/halls/<gldani|dighomi|jikia>/` and `public/videos/halls/`, then one line per item in `src/app/data/halls.ts`.
 Videos: mp4 (H.264) + optional webm, max. 30 s, 720p, max. 8 MB, always with a poster image and `uploadDate` (adds VideoObject JSON-LD). No autoplay.
-Hero of the mourning-halls page: replace `HALLS_HERO` in `halls.ts` with `/images/halls/gldani/exterior.webp` once it exists; primary-service hero: set `hero.image` in `content/pages/primary-ritual-service.ts` to `/images/primary-service/hero.webp`.
+Hero of the mourning-halls page: replace `HALLS_HERO` in `halls.ts` with `/images/halls/gldani/exterior.webp` once it exists; primary-service hero: set `hero.image` in `content/pages/primary-ritual-service.ts` to `/images/primary-service/primary-service.png`.
 For responsive variants (AVIF/WebP sizes) add the file name to `IMAGES` in `scripts/generate-images.mjs` and run `npm run images:generate`.
 
 ### Checks before deploying
@@ -45,12 +46,10 @@ npm run check:urls     # .htaccess redirects + Search Console URLs
 npm run check:dist     # every page x language, coffin catalog, internal links, route lists
 ```
 
-### Design proposals (temporary)
+### Site design
 
-Five visual directions live side by side until one is chosen - see `DESIGN-PROPOSALS.md`.
-Dev server: `http://localhost:4200/?design=1` ... `?design=5` (dev builds only; remembered in
-localStorage). Gallery: `npm run build && npm run screenshots:designs`, then open
-`design-proposals/index.html`.
+The site uses the original Serene Dark design in `src/styles/designs/_d1-serene.scss`.
+The same design is used in development and production; there is no design switcher.
 
 ## Development server
 

@@ -16,7 +16,7 @@
  * `ng build` does not need to run this.
  */
 import sharp from 'sharp';
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,17 +26,19 @@ const outDir = join(imgDir, 'r');
 mkdirSync(outDir, { recursive: true });
 
 // Content images rendered with <img>/<picture> (heroes, cards, sections).
-const IMAGES = [
+const IMAGES = [...new Set([
   'mainImage2.webp',
   'balzamireba.webp', 'gadasveneba.webp', 'sapanashvide-darbazi.webp', 'katafalka.webp',
   'marshutka.webp', 'sabanketo-darbazi.webp', 'sasaflao.webp', 'qvaze-xatva.webp',
   'litonis-warwerebi.webp', 'samarxis-gachra.webp', 'chasasvenebeli-lifti.webp',
   'sapanashvide-darbazi-2.jpeg', 'sapanashvide-darbazi-3.jpeg', 'sapanashvide-darbazi-4.jpeg',
   'sapanashvide-darbazi-5.jpeg', 'sapanashvide-darbazi-6.jpeg',
-  'kuboebi-2.webp', 'kuboebi-3.webp', 'sudarebi.webp', 'kubo-macivrebi.webp', 'sasaflaos-aqsesuarebi.webp',
+  'kuboebi-2.webp', 'kuboebi-3.webp', 'sudarebi.webp', 'kubo-macivrebi.webp',
   'services.webp', 'services2.webp',
   'transport.webp', 'samarxis-gachra-2.webp',
-];
+  'saflavis-qva1-cutout.png', 'cross1-cutout.png',
+  ...readdirSync(imgDir).filter(file => /\.jpe?g$/i.test(file)),
+])];
 const STEPS = [400, 640, 960, 1280, 1920];
 
 const manifest = {};
@@ -47,9 +49,13 @@ for (const file of IMAGES) {
   const name = basename(file, extname(file));
   const widths = [...new Set([...STEPS.filter((w) => w < meta.width), meta.width])].sort((a, b) => a - b);
   for (const w of widths) {
+    const avif = join(outDir, `${name}-${w}.avif`);
+    const webp = join(outDir, `${name}-${w}.webp`);
+    // Keep unchanged variants; adding new photos should only encode new inputs.
+    if ([avif, webp].every(path => existsSync(path) && statSync(path).mtimeMs >= statSync(src).mtimeMs)) continue;
     const pipeline = () => sharp(src).resize({ width: w, withoutEnlargement: true });
-    await pipeline().avif({ quality: 50, effort: 6 }).toFile(join(outDir, `${name}-${w}.avif`));
-    await pipeline().webp({ quality: 74, effort: 6 }).toFile(join(outDir, `${name}-${w}.webp`));
+    await pipeline().avif({ quality: 50, effort: 6 }).toFile(avif);
+    await pipeline().webp({ quality: 74, effort: 6 }).toFile(webp);
   }
   manifest[`/images/${file}`] = { name, w: meta.width, h: meta.height, widths };
   console.log(`${file}: ${meta.width}x${meta.height} -> ${widths.join(', ')}`);

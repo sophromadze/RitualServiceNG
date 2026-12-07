@@ -21,9 +21,10 @@ export interface PageTeaser {
 }
 
 export type Block =
+  | { type: 'gallery'; title: string; items: import('../data/halls').MediaItem[] }
   /** Paragraph. `strong` = emphasised paragraph. */
   | { type: 'p'; text: string; strong?: boolean }
-  | { type: 'h2'; text: string }
+  | { type: 'h2'; text: string; id?: string }
   | { type: 'h3'; text: string }
   /** Bullet list. Items with title+text render as "**title** - text". */
   | { type: 'list'; items: (string | ListItem)[] }
@@ -38,10 +39,13 @@ export type Block =
   /** Paragraph ending with the phone link. */
   | { type: 'contact'; text: string }
   /** Small inline link card to another page (e.g. "Cemetery services ->"). */
-  | { type: 'link'; pageId: string; text: string }
+  | { type: 'link'; pageId: string; text: string; fragment?: string }
   /** Teaser cards linking to detail pages (image, label, short text, "learn more"). */
   | { type: 'pages'; title?: string; items: PageTeaser[]; large?: boolean }
-  /** Standalone content image. */
+  /**
+   * Content photo. Right after a text section (h2 + paragraphs/lists) it is
+   * shown next to that text (MediaSplitComponent), otherwise on its own.
+   */
   | { type: 'image'; src: string; alt: string };
 
 export interface PageContent {

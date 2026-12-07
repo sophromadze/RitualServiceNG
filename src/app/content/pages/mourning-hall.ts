@@ -4,8 +4,8 @@ import { HALLS_HERO } from '../../data/halls';
 /**
  * /services/mourning-hall - "საპანაშვიდე დარბაზები" (plural) on three
  * branches (RESTRUCTURE.md §3.6). Branch blocks come from data/locations.ts,
- * photos/videos from data/halls.ts.
- * Hero: /images/halls/gldani/exterior.webp once available (see HALLS_HERO).
+ * Branch-specific photos/videos come from data/halls.ts; the shared gallery uses service-media.ts.
+ * Main photos are selected in service-media.ts and HALLS_HERO.
  */
 export const MOURNING_HALL: LocalizedPage = {
   ka: {
@@ -15,9 +15,9 @@ export const MOURNING_HALL: LocalizedPage = {
       keywords: 'საპანაშვიდე დარბაზი, საპანაშვიდე დარბაზები, პანაშვიდი, საპანაშვიდე დარბაზი გლდანში, საპანაშვიდე დარბაზი დიღომში, საპანაშვიდე დარბაზი ჯიქიაზე, sapanashvide darbazi, sapanashvide',
     },
     hero: {
-      h1: 'საპანაშვიდე დარბაზები - კომფორტული და სრულად აღჭურვილი სივრცეები',
+      h1: 'საპანაშვიდე დარბაზები - კომფორტული და სრულად აღჭურვილი დარბაზები',
       image: HALLS_HERO,
-      imageAlt: 'საპანაშვიდე დარბაზი გლდანში',
+      imageAlt: 'საპანაშვიდე დარბაზი',
     },
     blocks: [
       { type: 'p', text: 'გთავაზობთ კეთილმოწყობილ საპანაშვიდე დარბაზებს თბილისში, სამ ლოკაციაზე: გლდანში, დიღომსა და ჯიქიაზე.' },
@@ -27,7 +27,7 @@ export const MOURNING_HALL: LocalizedPage = {
       {
         type: 'list', items: [
           'სამი მოსახერხებელი ლოკაცია - გლდანი, დიღომი და ჯიქია',
-          'კეთილმოწყობილი და მოწესრიგებული სივრცეები',
+          'კეთილმოწყობილი და მოწესრიგებული დარბაზები',
           'პანაშვიდისთვის საჭირო ინვენტარი და აღჭურვილობა',
           'სათანადო გარემო ოჯახის წევრებისა და სტუმრების მისაღებად',
           'ორგანიზებული მომსახურება და ყველა საჭირო პირობა',
@@ -42,10 +42,10 @@ export const MOURNING_HALL: LocalizedPage = {
           'წყნარი ატმოსფერო და სრულად უზრუნველყოფილი ინფრასტრუქტურა (სკამები, განათება, ჰაერის ვენტილაცია)',
         ],
       },
-      { type: 'contact', text: 'დარბაზები მზად არის 24/7. ჩვენ ვიზრუნებთ სივრცეზე, სადაც ღირსეულად გამოემშვიდობებით საყვარელ ადამიანს. წინასწარ დაჯავშნა რეკომენდებულია - დაგვიკავშირდით ნომერზე' },
+      { type: 'contact', text: 'დარბაზები მზად არის 24/7. ჩვენ ვიზრუნებთ დარბაზზე, სადაც ღირსეულად გამოემშვიდობებით საყვარელ ადამიანს. წინასწარ დაჯავშნა რეკომენდებულია - დაგვიკავშირდით ნომერზე' },
       { type: 'h2', text: 'ჩვენი ლოკაციები' },
       { type: 'locations' },
-      { type: 'highlight', text: 'საპანაშვიდე დარბაზები სამ ლოკაციაზე - ყველა საჭირო პირობა ერთ სივრცეში.' },
+      { type: 'highlight', text: 'საპანაშვიდე დარბაზები სამ ლოკაციაზე - ყველა საჭირო პირობა ერთ დარბაზში.' },
     ],
   },
   en: {
@@ -55,9 +55,9 @@ export const MOURNING_HALL: LocalizedPage = {
       keywords: 'mourning hall, mourning halls, funeral wake, memorial service hall, mourning hall Gldani, mourning hall Digomi, mourning hall Jikia, Tbilisi',
     },
     hero: {
-      h1: 'Mourning Halls - Comfortable, Fully Equipped Spaces',
+      h1: 'Mourning Halls - Comfortable, Fully Equipped Halls',
       image: HALLS_HERO,
-      imageAlt: 'Mourning hall in Gldani',
+      imageAlt: 'Mourning hall',
     },
     blocks: [
       { type: 'p', text: 'We offer well-appointed mourning halls in Tbilisi at three locations: Gldani, Digomi and Jikia.' },
@@ -67,7 +67,7 @@ export const MOURNING_HALL: LocalizedPage = {
       {
         type: 'list', items: [
           'Three convenient locations - Gldani, Digomi and Jikia',
-          'Well-appointed, well-kept spaces',
+          'Well-appointed, well-kept halls',
           'The furnishings and equipment needed for the wake',
           'A fitting setting to receive family members and guests',
           'Organised service and every necessary condition',
@@ -82,7 +82,7 @@ export const MOURNING_HALL: LocalizedPage = {
           'Quiet atmosphere and fully provided infrastructure (benches, lighting, air ventilation)',
         ],
       },
-      { type: 'contact', text: 'The halls are ready 24/7. We take care of the space where you can say goodbye to your loved one with dignity. Advance booking is recommended - contact us at' },
+      { type: 'contact', text: 'The halls are ready 24/7. We take care of the hall where you can say goodbye to your loved one with dignity. Advance booking is recommended - contact us at' },
       { type: 'h2', text: 'Our locations' },
       { type: 'locations' },
       { type: 'highlight', text: 'Mourning halls at three locations - everything you need in one place.' },
@@ -95,9 +95,9 @@ export const MOURNING_HALL: LocalizedPage = {
       keywords: 'траурный зал, траурные залы, панихида, зал для панихиды, траурный зал Глдани, траурный зал Дигоми, траурный зал Джикия, Тбилиси',
     },
     hero: {
-      h1: 'Траурные залы - комфортные и полностью оборудованные помещения',
+      h1: 'Траурные залы - комфортные и полностью оборудованные залы',
       image: HALLS_HERO,
-      imageAlt: 'Траурный зал в Глдани',
+      imageAlt: 'Траурный зал',
     },
     blocks: [
       { type: 'p', text: 'Мы предлагаем благоустроенные траурные залы в Тбилиси в трех местах: в Глдани, Дигоми и на Джикия.' },
@@ -107,7 +107,7 @@ export const MOURNING_HALL: LocalizedPage = {
       {
         type: 'list', items: [
           'Три удобных места - Глдани, Дигоми и Джикия',
-          'Благоустроенные и ухоженные помещения',
+          'Благоустроенные и ухоженные залы',
           'Инвентарь и оборудование для панихиды',
           'Подходящая обстановка для приема родных и гостей',
           'Организованное обслуживание и все необходимые условия',
@@ -122,10 +122,10 @@ export const MOURNING_HALL: LocalizedPage = {
           'Тихая атмосфера и полностью обеспеченная инфраструктура (скамейки, освещение, вентиляция воздуха)',
         ],
       },
-      { type: 'contact', text: 'Залы готовы 24/7. Мы заботимся о пространстве, где можно достойно попрощаться с любимым человеком. Рекомендуется предварительное бронирование - свяжитесь с нами по номеру' },
+      { type: 'contact', text: 'Залы готовы 24/7. Мы заботимся о зале, где можно достойно попрощаться с любимым человеком. Рекомендуется предварительное бронирование - свяжитесь с нами по номеру' },
       { type: 'h2', text: 'Наши филиалы' },
       { type: 'locations' },
-      { type: 'highlight', text: 'Траурные залы в трех местах - все необходимые условия в одном пространстве.' },
+      { type: 'highlight', text: 'Траурные залы в трех местах - все необходимые условия в одном зале.' },
     ],
   },
 };

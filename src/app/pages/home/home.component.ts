@@ -8,14 +8,17 @@ import { isPlatformBrowser } from '@angular/common';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { IMG } from '../../shared/responsive-image';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
-import { PageNode, fullLabel, navItems, pageById } from '../../data/site-structure';
-import { LOCATIONS } from '../../data/locations';
-import { MediaPlaceholderComponent } from '../../shared/components/media-placeholder/media-placeholder.component';
+import { PageNode, pageById } from '../../data/site-structure';
+import { HOME_SERVICE_GROUPS } from './home-service-groups';
+import { HOME_SERVICE_DETAILS } from './home-service-details';
+import { MediaGalleryComponent } from '../../shared/components/media-gallery/media-gallery.component';
+import { PRIMARY_RITUAL_SERVICE } from '../../content/pages/primary-ritual-service';
+import { PrimaryServiceHeroComponent } from '../../shared/components/primary-service-hero/primary-service-hero.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, CtaComponent, MediaPlaceholderComponent],
+  imports: [CommonModule, RouterModule, CtaComponent, MediaGalleryComponent, PrimaryServiceHeroComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -25,6 +28,26 @@ export class HomeComponent implements OnInit, OnDestroy {
   readonly img = IMG;
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly heroImage = '/images/mainImage2.webp';
+  readonly serviceGroups = HOME_SERVICE_GROUPS;
+  readonly serviceDetails = HOME_SERVICE_DETAILS;
+  readonly primaryContent = PRIMARY_RITUAL_SERVICE;
+  readonly viewFull = { ka: 'ნახე სრულად', en: 'View details', ru: 'Подробнее' };
+  readonly coffins = pageById('coffins');
+  readonly coffinPhotos = [
+    { ...pageById('coffins-georgian'), image: '/images/geo-coffin2.jpeg' },
+    { ...pageById('coffins-ukrainian'), image: '/images/ukr-coffins2.jpeg' },
+  ];
+  readonly coffinTitle = {
+    ka: 'ქართული და უკრაინული ("კუბო") სასახლეები',
+    en: 'Georgian and Ukrainian Coffins',
+    ru: 'Грузинские и украинские гробы',
+  };
+  readonly coffinPrice = { ka: 'სასახლეები 600 ლარიდან', en: 'Coffins from 600 GEL', ru: 'Гробы от 600 лари' };
+  readonly coffinDescription = {
+    ka: 'შეარჩიეთ ქართული ან უკრაინული კუბო სასურველი მასალითა და დიზაინით. კატალოგში ნახავთ სასახლეების ფოტოებსა და ქართული მოდელების ფასებს; კონსულტანტი კუბოს შერჩევასა და მიტანის ორგანიზებაში დაგეხმარებათ.',
+    en: 'Explore Georgian and Ukrainian coffins in a range of materials and designs. View the photos and choose a suitable option.',
+    ru: 'Грузинские и украинские гробы из разных материалов и с различным оформлением. Посмотрите фотографии и выберите подходящий вариант.',
+  };
   private subscriptions: Subscription = new Subscription();
   private translateCache = new Map<string, string>();
 
@@ -47,18 +70,8 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   ];
 
-  // Sections built from data/site-structure.ts and data/locations.ts
-  readonly serviceCards: PageNode[] = navItems('services');
-  readonly cemeteryCards: PageNode[] = navItems('cemetery');
+  // Other sections built from data/site-structure.ts and data/locations.ts.
   readonly servicesHub = pageById('services');
-  readonly cemeteryHub = pageById('cemetery-services');
-  readonly fullLabel = fullLabel;
-  readonly coffins = pageById('coffins');
-  readonly coffinsGeorgian = pageById('coffins-georgian');
-  readonly coffinsUkrainian = pageById('coffins-ukrainian');
-  readonly mourningHall = pageById('mourning-hall');
-  readonly coffinsImage = '/images/kuboebi-2.webp';
-  readonly locations = LOCATIONS;
 
   constructor(
     private route: ActivatedRoute,

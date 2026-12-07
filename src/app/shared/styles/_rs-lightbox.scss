@@ -1,0 +1,57 @@
+// Full-size image/video overlay (MediaGalleryComponent, MediaFigureComponent).
+
+.rs-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--rs-color-overlay-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rs-lightbox__stage {
+  max-width: calc(100vw - 140px);
+  max-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img, video {
+    max-width: 100%;
+    max-height: calc(100vh - 80px);
+    width: auto;
+    height: auto;
+    border-radius: var(--rs-radius-sm);
+  }
+
+  @media (max-width: 600px) {
+    max-width: 100vw;
+  }
+}
+
+.rs-lightbox__btn {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--rs-color-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  z-index: 1;
+
+  &:hover { background: rgba(255, 255, 255, 0.35); }
+}
+
+.rs-lightbox__close { top: 16px; right: 16px; }
+.rs-lightbox__prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.rs-lightbox__next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 600px) {
+  .rs-lightbox__prev, .rs-lightbox__next { top: auto; bottom: 20px; transform: none; }
+}

@@ -1,44 +1,64 @@
 <header class="site-header" [class.is-scrolled]="scrolled">
   <nav class="navbar" role="navigation" aria-label="Main navigation">
-    <!-- One grid. Desktop: logo | phone + 24/7 (centred) | language, navigation below.
-         Phones: logo | call | menu. DOM order = focus order: logo, phone, language, nav. -->
+    <!-- Separate top and bottom bars. On phones, the top bar holds the logo, call and menu controls. -->
     <div class="navbar-container">
-      <!-- Brand Logo -->
-      <div class="navbar-brand">
-        <a [routerLink]="homeHref()"
-           class="brand-link"
-           [attr.aria-label]="translate('header.company_name')">
-          <img src="/images/logo2.webp"
-               alt="Ritual Service Logo"
-               class="brand-logo"
-               width="40"
-               height="40">
-          <span class="brand-text">Ritual Service</span>
-        </a>
-      </div>
+      <div class="header-top">
+        <!-- Brand Logo -->
+        <div class="navbar-brand">
+          <a [routerLink]="homeHref()"
+             class="brand-link"
+             [attr.aria-label]="translate('header.company_name')">
+            <img src="/images/logo2.webp"
+                 alt="Ritual Service Logo"
+                 class="brand-logo"
+                 width="40"
+                 height="40">
+            <span class="brand-text">Ritual Service</span>
+          </a>
+        </div>
 
-      <!-- Phone + 24/7: centred in the top row on desktop -->
-      <div class="rs-header-contact">
-        <span class="rs-header-contact__hours">
-          <i class="fa-regular fa-clock" aria-hidden="true"></i>
-          {{ translate('contact.24_7_service') }}
-        </span>
-        <a class="rs-header-contact__phone" [attr.href]="phone.tel" data-link-location="header">
+        <!-- Phone + 24/7: centred in the top row on desktop -->
+        <div class="rs-header-contact">
+          <span class="rs-header-contact__hours">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            {{ translate('contact.24_7_service') }}
+          </span>
+          <a class="rs-header-contact__phone" [attr.href]="phone.tel" data-link-location="header">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            {{ phone.display }}
+          </a>
+        </div>
+
+        <!-- Language Selector (desktop; on phones it is in the menu) -->
+        <div class="navbar-language">
+          <app-language-selector
+            [currentLanguage]="currentLanguage"
+            (languageChange)="onLanguageChange($event)">
+          </app-language-selector>
+        </div>
+
+        <!-- Phones: call button next to the menu button -->
+        <a class="rs-header-call" [attr.href]="phone.tel" data-link-location="header-mobile"
+           [attr.aria-label]="translate('common.call') + ' ' + phone.display">
           <i class="fa-solid fa-phone" aria-hidden="true"></i>
-          {{ phone.display }}
         </a>
-      </div>
 
-      <!-- Language Selector (desktop; on phones it is in the menu) -->
-      <div class="navbar-language">
-        <app-language-selector
-          [currentLanguage]="currentLanguage"
-          (languageChange)="onLanguageChange($event)">
-        </app-language-selector>
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle"
+                type="button"
+                [class.active]="isMenuOpen"
+                (click)="toggleMobileMenu()"
+                [attr.aria-expanded]="isMenuOpen"
+                aria-controls="mobile-menu"
+                aria-label="Toggle navigation menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
       </div>
 
       <!-- Desktop Navigation (second row) -->
-      <div class="navbar-nav desktop-nav">
+      <div class="header-bottom navbar-nav desktop-nav">
         @for (e of entries; track e.page.id) {
           @if (e.section; as section) {
             <!-- Label = link to the hub; the submenu opens on hover and on keyboard focus. -->
@@ -60,9 +80,9 @@
                 <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
               </a>
               <div class="dropdown-menu" [id]="'nav-sub-' + section" [class.show]="openDropdown === section">
-                @for (item of e.items; track item.page.id) {
+                @for (item of e.items; track item.page.id + ':' + item.child + ':' + (item.fragment || '')) {
                   <!-- .rs-thumb: small photo, shown only by designs with a mega menu (CSS var, loads nothing elsewhere) -->
-                  <a [routerLink]="href(item.page)" class="dropdown-item" [class.dropdown-item--child]="item.child" (click)="closeAll()"><span class="rs-thumb" aria-hidden="true" [style.--rs-thumb]="thumb(item.page)"></span><span class="dropdown-item__label">{{ label(item.page) }}</span></a>
+                  <a [routerLink]="href(item.page)" [fragment]="item.fragment" class="dropdown-item" [class.dropdown-item--child]="item.child" (click)="closeAll()"><span class="rs-thumb" aria-hidden="true" [style.--rs-thumb]="thumb(item.page)"></span><span class="dropdown-item__label">{{ label(item.page) }}</span></a>
                 }
               </div>
             </div>
@@ -71,25 +91,6 @@
           }
         }
       </div>
-
-      <!-- Phones: call button next to the menu button -->
-      <a class="rs-header-call" [attr.href]="phone.tel" data-link-location="header-mobile"
-         [attr.aria-label]="translate('common.call') + ' ' + phone.display">
-        <i class="fa-solid fa-phone" aria-hidden="true"></i>
-      </a>
-
-      <!-- Mobile Menu Toggle -->
-      <button class="mobile-menu-toggle"
-              type="button"
-              [class.active]="isMenuOpen"
-              (click)="toggleMobileMenu()"
-              [attr.aria-expanded]="isMenuOpen"
-              aria-controls="mobile-menu"
-              aria-label="Toggle navigation menu">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
     </div>
 
     <!-- Backdrop behind drawer / sheet style menus (designs decide whether it shows) -->
@@ -112,8 +113,8 @@
               </button>
             </div>
             <div class="mobile-dropdown" [id]="'mobile-sub-' + section" [class.open]="openMobile === section">
-              @for (item of e.items; track item.page.id) {
-                <a [routerLink]="href(item.page)" class="mobile-nav-link" [class.mobile-nav-link--child]="item.child" (click)="closeAll()"><span class="rs-thumb" aria-hidden="true" [style.--rs-thumb]="thumb(item.page)"></span><span class="mobile-nav-link__label">{{ label(item.page) }}</span></a>
+              @for (item of e.items; track item.page.id + ':' + item.child + ':' + (item.fragment || '')) {
+                <a [routerLink]="href(item.page)" [fragment]="item.fragment" class="mobile-nav-link" [class.mobile-nav-link--child]="item.child" (click)="closeAll()"><span class="rs-thumb" aria-hidden="true" [style.--rs-thumb]="thumb(item.page)"></span><span class="mobile-nav-link__label">{{ label(item.page) }}</span></a>
               }
             </div>
           </div>

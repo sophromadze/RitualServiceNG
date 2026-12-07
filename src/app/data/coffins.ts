@@ -1,14 +1,17 @@
 /**
  * Coffin catalog. Prices in GEL (whole numbers).
  *
- * Adding photos later (see README.md):
- *  1. put the file at public/images/coffins/<group>/<id>-1.webp (-2, -3 ... for
- *     more angles); 1200px wide, webp, <= 150 KB
- *  2. fill `images: ['/images/coffins/georgian/g01-1.webp']` below
- *  Nothing else changes: the placeholder disappears and the JSON-LD gets `image`.
+ * Group photos are independent of the price list: their model/price mapping
+ * is unconfirmed. Never assign a gallery photo to a model by file number.
  */
 
 export type CoffinGroupId = 'georgian' | 'ukrainian';
+
+/** Gallery order follows the uploaded filenames, not the numbered price list. */
+export const COFFIN_PHOTOS: Record<CoffinGroupId, string[]> = {
+  georgian: Array.from({ length: 11 }, (_, i) => `/images/geo-coffin${i + 1}.jpeg`),
+  ukrainian: Array.from({ length: 7 }, (_, i) => `/images/ukr-coffins${i + 1}.jpeg`),
+};
 export type CoffinMaterial = 'beech' | 'chestnut' | 'walnut' | 'pine' | 'mdf' | 'mixed';
 export type CoffinShape = 'georgian' | 'italian' | 'round' | 'balk'; // ქართული / იტალიური / მრგვალი / ბალკიანი
 
@@ -21,7 +24,7 @@ export interface Coffin {
   material: CoffinMaterial;
   /** GEL, integer. null = price not known yet ("price to be confirmed"). */
   price: number | null;
-  /** Empty = placeholder. */
+  /** Only confirmed model-specific images for structured data; not group photos. */
   images: string[];
   /** false = hidden, data kept. */
   active: boolean;
@@ -34,8 +37,8 @@ const g = (
 
 /**
  * Georgian group - exactly the client's order. 17 separate models: models with
- * the same name differ in design (photos will tell them apart) and are NOT
- * duplicates. The card always shows "Model No. N".
+ * the same name differ in design and are NOT duplicates. The price list
+ * keeps "Model No. N"; these numbers do not identify gallery photos.
  */
 const GEORGIAN: Coffin[] = [
   g('g01', 'ქართული წიფელი', 'Georgian beech', 'Грузинский бук', 'georgian', 'beech', 600),

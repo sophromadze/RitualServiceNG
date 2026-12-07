@@ -4,12 +4,7 @@
  * (font faces: inline in src/index.html)
  * styles/_base.scss       elements, layout helpers, buttons
  * styles/_ornament.scss   the Georgian ornament as recolourable masks
- * styles/designs/*        the five design proposals, each scoped to
- *                         html[data-design="N"] (tokens + layout overrides);
- *                         since round 2 all share design 1's palette (_palette.scss)
- *
- * Choosing a design later: keep its partial, delete the other four `@use`
- * lines and files, and remove the dev-only switcher (see DESIGN-PROPOSALS.md).
+ * styles/designs/d1-serene is the selected, unchanged Serene Dark design.
  */
 
 @use 'styles/tokens';
@@ -17,7 +12,3 @@
 @use 'styles/ornament';
 
 @use 'styles/designs/d1-serene';
-@use 'styles/designs/d2-compact';
-@use 'styles/designs/d3-mega';
-@use 'styles/designs/d4-editorial';
-@use 'styles/designs/d5-framed';

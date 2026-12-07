@@ -230,15 +230,6 @@ export const IMAGE_MANIFEST: Record<string, ImageEntry> = {
       1200
     ]
   },
-  "/images/sasaflaos-aqsesuarebi.webp": {
-    "name": "sasaflaos-aqsesuarebi",
-    "w": 425,
-    "h": 332,
-    "widths": [
-      400,
-      425
-    ]
-  },
   "/images/services.webp": {
     "name": "services",
     "w": 1024,
@@ -281,6 +272,444 @@ export const IMAGE_MANIFEST: Record<string, ImageEntry> = {
       400,
       640,
       743
+    ]
+  },
+  "/images/saflavis-qva1-cutout.png": {
+    "name": "saflavis-qva1-cutout",
+    "w": 1254,
+    "h": 1254,
+    "widths": [
+      400,
+      640,
+      960,
+      1254
+    ]
+  },
+  "/images/cross1-cutout.png": {
+    "name": "cross1-cutout",
+    "w": 1200,
+    "h": 1200,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/images/cross1.jpeg": {
+    "name": "cross1",
+    "w": 1200,
+    "h": 1200,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/images/cross2.jpeg": {
+    "name": "cross2",
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/images/geo-coffin1.jpeg": {
+    "name": "geo-coffin1",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/geo-coffin10.jpeg": {
+    "name": "geo-coffin10",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/geo-coffin11.jpeg": {
+    "name": "geo-coffin11",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/geo-coffin2.jpeg": {
+    "name": "geo-coffin2",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/geo-coffin3.jpeg": {
+    "name": "geo-coffin3",
+    "w": 1600,
+    "h": 1066,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/geo-coffin4.jpeg": {
+    "name": "geo-coffin4",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/geo-coffin5.jpeg": {
+    "name": "geo-coffin5",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/geo-coffin6.jpeg": {
+    "name": "geo-coffin6",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/geo-coffin7.jpeg": {
+    "name": "geo-coffin7",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/geo-coffin8.jpeg": {
+    "name": "geo-coffin8",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/geo-coffin9.jpeg": {
+    "name": "geo-coffin9",
+    "w": 1066,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1066
+    ]
+  },
+  "/images/katafalka2.jpeg": {
+    "name": "katafalka2",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/saflavi1.jpeg": {
+    "name": "saflavi1",
+    "w": 1412,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1412
+    ]
+  },
+  "/images/saflavis-aqsesuarebi1.jpeg": {
+    "name": "saflavis-aqsesuarebi1",
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/images/saflavis-aqsesuarebi2.jpeg": {
+    "name": "saflavis-aqsesuarebi2",
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/images/saflavis-aqsesuarebi3.jpeg": {
+    "name": "saflavis-aqsesuarebi3",
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/images/saflavis-mopirketeba1.jpeg": {
+    "name": "saflavis-mopirketeba1",
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/images/saflavis-qva1.jpeg": {
+    "name": "saflavis-qva1",
+    "w": 800,
+    "h": 800,
+    "widths": [
+      400,
+      640,
+      800
+    ]
+  },
+  "/images/saflavis-qvaze-xatva1.jpeg": {
+    "name": "saflavis-qvaze-xatva1",
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1200
+    ]
+  },
+  "/images/saflavis-warwera1.jpeg": {
+    "name": "saflavis-warwera1",
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/sapanashvide-darbazi-10.jpeg": {
+    "name": "sapanashvide-darbazi-10",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/sapanashvide-darbazi-11.jpeg": {
+    "name": "sapanashvide-darbazi-11",
+    "w": 1068,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      960,
+      1068
+    ]
+  },
+  "/images/sapanashvide-darbazi-7.jpeg": {
+    "name": "sapanashvide-darbazi-7",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/sapanashvide-darbazi-8.jpeg": {
+    "name": "sapanashvide-darbazi-8",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/sapanashvide-darbazi-9.jpeg": {
+    "name": "sapanashvide-darbazi-9",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/saqelexo-darbazi1.jpeg": {
+    "name": "saqelexo-darbazi1",
+    "w": 1376,
+    "h": 768,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1376
+    ]
+  },
+  "/images/ukr-coffins1.jpeg": {
+    "name": "ukr-coffins1",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/ukr-coffins2.jpeg": {
+    "name": "ukr-coffins2",
+    "w": 900,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      900
+    ]
+  },
+  "/images/ukr-coffins3.jpeg": {
+    "name": "ukr-coffins3",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/ukr-coffins4.jpeg": {
+    "name": "ukr-coffins4",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/ukr-coffins5.jpeg": {
+    "name": "ukr-coffins5",
+    "w": 900,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      900
+    ]
+  },
+  "/images/ukr-coffins6.jpeg": {
+    "name": "ukr-coffins6",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/ukr-coffins7.jpeg": {
+    "name": "ukr-coffins7",
+    "w": 1600,
+    "h": 900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "/images/wood-cross1.jpeg": {
+    "name": "wood-cross1",
+    "w": 900,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      900
+    ]
+  },
+  "/images/wood-hand-cross1.jpeg": {
+    "name": "wood-hand-cross1",
+    "w": 900,
+    "h": 1600,
+    "widths": [
+      400,
+      640,
+      900
     ]
   }
 };

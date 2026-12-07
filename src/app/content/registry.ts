@@ -13,9 +13,13 @@ import { CEMETERY_DECORATION } from './pages/cemetery-decoration';
 import { GRAVE_PREPARATION } from './pages/grave-preparation';
 import { GRAVE_STONES } from './pages/grave-stones';
 import { METAL_LETTERS } from './pages/metal-letters';
-import { SCULPTURES } from './pages/sculptures';
-import { QR_CODES } from './pages/qr-codes';
+// TEMP-HIDDEN: sculptures
+// import { SCULPTURES } from './pages/sculptures'; // TEMP-HIDDEN: sculptures
+// Temporarily disabled; page content is preserved for restoration.
+// import { QR_CODES } from './pages/qr-codes';
 import { CEMETERY_ACCESSORIES } from './pages/cemetery-accessories';
+import { HAND_CROSS } from './pages/hand-cross';
+import { CEMETERY_CROSS } from './pages/cemetery-cross';
 import { EMBALMING_DRESSING } from './pages/embalming-dressing';
 import { SHROUDS } from './pages/shrouds';
 import { REFRIGERATION } from './pages/refrigeration';
@@ -29,6 +33,7 @@ import { MICROBUS } from './pages/microbus';
 export const PAGE_CONTENT: Record<string, LocalizedPage> = {
   'primary-ritual-service': PRIMARY_RITUAL_SERVICE,
   'embalming-dressing': EMBALMING_DRESSING,
+  'hand-cross': HAND_CROSS,
   shrouds: SHROUDS,
   refrigeration: REFRIGERATION,
   hearse: HEARSE,
@@ -44,9 +49,10 @@ export const PAGE_CONTENT: Record<string, LocalizedPage> = {
   'grave-preparation': GRAVE_PREPARATION,
   'grave-stones': GRAVE_STONES,
   'metal-letters': METAL_LETTERS,
-  sculptures: SCULPTURES,
-  'qr-codes': QR_CODES,
+  // sculptures: SCULPTURES, // TEMP-HIDDEN: sculptures
+  // 'qr-codes': QR_CODES,
   'cemetery-accessories': CEMETERY_ACCESSORIES,
+  'cemetery-cross': CEMETERY_CROSS,
 };
 
 export const HUB_CONTENT: Record<string, LocalizedHub> = {

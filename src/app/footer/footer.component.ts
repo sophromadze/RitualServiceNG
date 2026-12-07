@@ -18,7 +18,7 @@ export class FooterComponent {
   @Input() currentLanguage: string = 'ka';
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly facebookUrl = SITE.social.facebook;
-  readonly mementoUrl = SITE.partners.memento;
+  // readonly mementoUrl = SITE.partners.memento; // Restore with the commented template link.
   readonly locations = LOCATIONS;
   readonly quickLinks: PageNode[] = TOP_NAV.map((id) => pageById(id));
   readonly year = new Date().getFullYear();

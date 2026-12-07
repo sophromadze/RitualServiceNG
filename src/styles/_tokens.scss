@@ -27,10 +27,11 @@ body {
   --rs-border-strong: #c8c3ba;
   --rs-focus: #b08d57;
   --rs-price: var(--rs-heading);
-  // branch colours (locations list + map pins): muted, distinguishable
-  --rs-branch-1: #4f6d8f;
-  --rs-branch-2: #8f4f4f;
-  --rs-branch-3: #5b7a5a;
+  // branch colour (locations list + map pins): one clear red for every branch,
+  // the darker shade for hover/active. The map reads the same tokens.
+  --rs-branch: #d32f2f;
+  --rs-branch-dark: #b71c1c;
+  --rs-branch-glyph: #ffffff;
 
   // chrome
   --rs-header-bg: #ffffff;
@@ -107,6 +108,14 @@ body {
   --rs-card-shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.08);
   --rs-media-radius: var(--rs-card-radius);
   --rs-media-filter: none;        // e.g. grayscale for the editorial variant
+  // content photos (MediaFigureComponent): frame, shadow, max height
+  --rs-figure-radius: 10px;
+  --rs-figure-border: 1px solid var(--rs-border);
+  --rs-figure-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --rs-figure-max-h: 440px;
+  // transparent product cutouts: no frame, only a faint glow behind them
+  --rs-cutout-glow: radial-gradient(closest-side, rgba(0, 0, 0, 0.05), transparent);
+  --rs-cutout-shadow: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.18));
 
   // ---- layout ---------------------------------------------------------------
   --rs-container: 1200px;
@@ -125,7 +134,7 @@ body {
   // ---- spacing scale (shared by all designs) -----------------------------------
   // Round 2: about 35-40 % tighter than round 1 (design 1 before -> now:
   // sections 96 -> 60 px, cards 24-28 -> 18 px, grid gaps 24 -> 16 px,
-  // split layouts 56 -> 36 px, footer 64/40 -> 40/26 px; see DESIGN-PROPOSALS.md).
+// split layouts 56 -> 36 px, footer 64/40 -> 40/26 px).
   // Desktop (-lg) and phone (-sm) sources; the derived values switch at 802px.
   --rs-space-1: 4px;
   --rs-space-2: 8px;
@@ -190,7 +199,7 @@ body {
   --rs-color-danger: #b3261e;
 }
 
-// Desktop nav lives in row 2; below the hamburger breakpoint there is one row.
+// One header row and compact page spacing below the mobile breakpoint.
 @media (max-width: 802px) {
   :root,
   body {

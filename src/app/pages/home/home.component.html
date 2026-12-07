@@ -29,37 +29,48 @@
   </div>
 </section>
 
-<!-- Services (data/site-structure.ts) -->
-<section id="services-section" class="services-section">
+<!-- Expandable service categories -->
+<section id="service-categories" class="services-section service-categories" aria-labelledby="service-categories-title">
   <div class="container">
     <div class="section-header">
-      <h2>{{translate('seo.funeral_services')}} - {{translate('home.funeral_bureau_services')}}</h2>
-      <p>{{translate('services.description')}}</p>
+      <h2 id="service-categories-title">
+        <span>{{ translate('seo.funeral_services') }} -</span>
+        <span>{{ translate('home.funeral_bureau_services') }}</span>
+      </h2>
+      <p>{{ translate('services.description') }}</p>
     </div>
-
-    <div class="services-grid">
-      @for (service of serviceCards; track service.id) {
-        <a class="service-card" [routerLink]="href(service)">
-          @if (service.image; as src) {
-            <picture>
-              <source type="image/avif" [attr.srcset]="img.srcset(src, 'avif')" [attr.sizes]="img.sizes.card">
-              <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
-              <img [src]="src"
-                   [alt]="label(service)"
-                   [attr.width]="img.width(src)"
-                   [attr.height]="img.height(src)"
-                   loading="lazy"
-                   decoding="async"
-                   class="service-card-bg">
-            </picture>
-          }
-          <div class="card-overlay">
-            <div class="card-content">
-              <h3>{{ label(service) }}</h3>
-              <span class="btn btn-secondary">{{translate('common.learn_more')}}</span>
+    <div class="service-categories__grid">
+      @for (group of serviceGroups; track group.id) {
+        <details class="service-card service-group">
+          <summary class="service-group__summary" [attr.aria-controls]="'service-group-' + group.id">
+            <span class="service-group__collage" [class.service-group__collage--three]="group.images.length === 3" [class.service-group__collage--four]="group.images.length === 4" aria-hidden="true">
+              @for (src of group.images; track src) {
+                <picture>
+                  <source type="image/avif" [attr.srcset]="img.srcset(src, 'avif')" sizes="(max-width: 600px) 50vw, (max-width: 900px) 25vw, 200px">
+                  <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" sizes="(max-width: 600px) 50vw, (max-width: 900px) 25vw, 200px">
+                  <img [src]="src" alt="" [attr.width]="img.width(src)" [attr.height]="img.height(src)" loading="lazy" decoding="async">
+                </picture>
+              }
+            </span>
+            <div class="card-content service-group__content">
+              <h3>{{ group.title[lang] }}</h3>
+              <span class="service-group__toggle">
+                {{ translate('common.learn_more') }}
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+              </span>
             </div>
-          </div>
-        </a>
+          </summary>
+          <ul class="service-group__links" [id]="'service-group-' + group.id">
+            @for (service of group.services; track service.id) {
+              <li>
+                <a [routerLink]="href(service)">
+                  <span>{{ label(service) }}</span>
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </li>
+            }
+          </ul>
+        </details>
       }
     </div>
     <div class="rs-home-more">
@@ -68,71 +79,62 @@
   </div>
 </section>
 
-<!-- Coffins -->
-<section class="rs-home-section rs-home-coffins">
-  <div class="container rs-home-coffins__inner">
-    <div class="rs-home-coffins__media">
-      <picture>
-        <source type="image/avif" [attr.srcset]="img.srcset(coffinsImage, 'avif')" [attr.sizes]="img.sizes.card">
-        <source type="image/webp" [attr.srcset]="img.srcset(coffinsImage, 'webp')" [attr.sizes]="img.sizes.card">
-        <img [src]="coffinsImage" [alt]="label(coffins)" [attr.width]="img.width(coffinsImage)" [attr.height]="img.height(coffinsImage)" loading="lazy" decoding="async">
-      </picture>
-    </div>
-    <div class="rs-home-coffins__body">
-      <h2 class="rs-home-title">{{ translate('home.coffins_title') }}</h2>
-      <p class="rs-home-text">{{ translate('home.coffins_text') }}</p>
+<!-- Individual service sections -->
+<app-primary-service-hero id="home-primary-ritual-service" [content]="primaryContent[lang]" [lang]="lang" [embedded]="true"></app-primary-service-hero>
+
+<section id="home-coffins" class="rs-home-section rs-home-coffins" aria-labelledby="home-coffins-title">
+  <div class="container rs-home-service__inner">
+    <div class="rs-home-service__body">
+      <h2 id="home-coffins-title" class="rs-home-title">{{ coffinTitle[lang] }}</h2>
+      <p class="rs-home-price">{{ coffinPrice[lang] }}</p>
+      <p class="rs-home-text">{{ coffinDescription[lang] }}</p>
       <div class="rs-home-actions">
-        <a class="rs-btn rs-btn--primary" [routerLink]="href(coffinsGeorgian)">{{ translate('home.georgian_coffins') }}</a>
-        <a class="rs-btn rs-btn--outline" [routerLink]="href(coffinsUkrainian)">{{ translate('home.ukrainian_coffins') }}</a>
+        <a class="rs-btn rs-btn--primary" [routerLink]="href(coffins)">{{ viewFull[lang] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Mourning halls (data/locations.ts) -->
-<section class="rs-home-section rs-home-halls">
-  <div class="container">
-    <h2 class="rs-home-title rs-home-title--center">{{ translate('home.halls_title') }}</h2>
-    <p class="rs-home-text rs-home-text--center">{{ translate('home.halls_text') }}</p>
-    <ul class="rs-home-halls__grid">
-      @for (l of locations; track l.id) {
-        <li class="rs-home-hall">
-          <i class="fa-solid fa-building rs-home-hall__icon" aria-hidden="true"></i>
-          <h3 class="rs-home-hall__title">{{ l.hallTitle[lang] }}</h3>
-          <p class="rs-home-hall__address">{{ l.address[lang] }}</p>
-          <a class="rs-home-hall__link" [routerLink]="href(mourningHall)" [fragment]="'hall-' + l.id">{{ translate('home.hall_more') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        </li>
+    <div class="rs-home-coffin-photos">
+      @for (coffin of coffinPhotos; track coffin.id) {
+        <a class="rs-home-coffin-photo" [routerLink]="href(coffin)">
+          @if (coffin.image; as src) {
+            <picture>
+              <source type="image/avif" [attr.srcset]="img.srcset(src, 'avif')" [attr.sizes]="img.sizes.card">
+              <source type="image/webp" [attr.srcset]="img.srcset(src, 'webp')" [attr.sizes]="img.sizes.card">
+              <img [src]="src" [alt]="label(coffin)" [attr.width]="img.width(src)" [attr.height]="img.height(src)" loading="lazy" decoding="async">
+            </picture>
+          }
+          <span>{{ label(coffin) }}</span>
+        </a>
       }
-    </ul>
-  </div>
-</section>
-
-<!-- Cemetery services (data/site-structure.ts) -->
-<section class="rs-home-section rs-home-cemetery">
-  <div class="container">
-    <h2 class="rs-home-title rs-home-title--center">{{ fullLabel(cemeteryHub, lang) }}</h2>
-    <p class="rs-home-text rs-home-text--center">{{ translate('home.cemetery_text') }}</p>
-    <ul class="rs-home-cemetery__grid">
-      @for (p of cemeteryCards; track p.id) {
-        <li>
-          <a class="rs-home-tile" [routerLink]="href(p)">
-            <span class="rs-home-tile__media">
-              @if (p.image; as src) {
-                <img [src]="src" [alt]="label(p)" [attr.width]="img.width(src) || 400" [attr.height]="img.height(src) || 300" loading="lazy" decoding="async">
-              } @else {
-                <app-media-placeholder [lang]="lang"></app-media-placeholder>
-              }
-            </span>
-            <span class="rs-home-tile__label">{{ label(p) }}</span>
-          </a>
-        </li>
-      }
-    </ul>
-    <div class="rs-home-more">
-      <a class="rs-btn rs-btn--primary" [routerLink]="href(cemeteryHub)">{{ translate('home.all_cemetery') }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
+
+@for (service of serviceDetails; track service.id; let i = $index) {
+  <section class="rs-home-section rs-home-service" [class.rs-home-service--tinted]="i % 2 === 1"
+           [id]="'home-' + service.id" [attr.aria-labelledby]="'title-' + service.id">
+    <div class="container">
+      <div class="rs-home-service__inner">
+        <div class="rs-home-service__body">
+          <h2 class="rs-home-title" [id]="'title-' + service.id">{{ service.title[lang] }}</h2>
+          @for (paragraph of service.description[lang]; track $index) {
+            <p class="rs-home-text">{{ paragraph }}</p>
+          }
+          <ul class="rs-home-service__links">
+            @for (child of service.services; track child.id) {
+              <li><a [routerLink]="href(child)">{{ label(child) }}</a></li>
+            }
+          </ul>
+          <a class="rs-btn rs-btn--primary" [routerLink]="href(service.page)">
+            {{ viewFull[lang] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        @if (service.media.length) {
+          <app-media-gallery class="rs-home-service__gallery" [class.rs-home-service__gallery--stacked]="service.id === 'transport' || service.id === 'spaces'" [items]="service.media" [alt]="service.title[lang]" [lang]="lang"></app-media-gallery>
+        }
+      </div>
+    </div>
+  </section>
+}
 
 <!-- What Makes Us Different Section -->
 <section id="what-makes-us-different" class="what-makes-us-section">

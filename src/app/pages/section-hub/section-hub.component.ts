@@ -6,6 +6,7 @@ import { LanguageService } from '../../services/language.service';
 import { CtaComponent } from '../../shared/components/cta/cta.component';
 import { MediaPlaceholderComponent } from '../../shared/components/media-placeholder/media-placeholder.component';
 import { IMG } from '../../shared/responsive-image';
+import { MediaFigureComponent } from '../../shared/components/media-figure/media-figure.component';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
 import { PageNode, ancestry, pageById } from '../../data/site-structure';
 import { HUB_CONTENT, PAGE_CONTENT } from '../../content/registry';
@@ -29,7 +30,7 @@ export interface HubBlock {
 @Component({
   selector: 'app-section-hub',
   standalone: true,
-  imports: [RouterModule, CtaComponent, MediaPlaceholderComponent],
+  imports: [RouterModule, CtaComponent, MediaPlaceholderComponent, MediaFigureComponent],
   templateUrl: './section-hub.component.html',
   styleUrl: './section-hub.component.scss',
 })

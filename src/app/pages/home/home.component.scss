@@ -140,16 +140,6 @@
 }
 
 // ---- services ---------------------------------------------------------------------------
-.services-grid {
-  display: grid;
-  // 10 cards: 5 x 2 on desktop
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--rs-grid-gap);
-
-  // phones: two small cards per row instead of ten full-width ones
-  @media (max-width: 600px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 .service-card {
   display: flex;
   flex-direction: column;
@@ -166,19 +156,6 @@
   &:hover { color: var(--rs-heading); box-shadow: var(--rs-card-shadow-hover); }
 }
 
-.service-card-bg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: var(--rs-media-filter);
-  transition: transform 0.8s ease;
-}
-
-.service-card:hover .service-card-bg { transform: scale(1.03); }
-
-.card-overlay { flex: 1; display: flex; }
-
 .card-content {
   flex: 1;
   display: flex;
@@ -194,115 +171,203 @@
     h3 { font-size: 0.95rem; }
   }
 
-  // "learn more" reads as a quiet text link inside the card
-  .btn {
-    align-self: flex-start;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--rs-link);
-    font-size: 0.9rem;
+}
+
+// ---- expandable service categories ------------------------------------------------------
+.service-categories {
+  border-top: 1px solid var(--rs-border);
+  padding: 24px 0;
+
+  .section-header {
+    margin-bottom: 20px;
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(0.95rem, 4.9vw, 1.8rem);
+      line-height: 1.35;
+      hyphens: none;
+
+      span { display: block; }
+    }
+    p { margin-top: 12px; font-size: 0.95rem; line-height: 1.6; }
   }
 }
 
-.service-card:hover .card-content .btn { background: none; color: var(--rs-link-hover); }
-
-// ---- coffins -----------------------------------------------------------------------------
-.rs-home-coffins { background: var(--rs-surface-2); }
-
-.rs-home-coffins__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--rs-split-gap);
-  align-items: center;
-}
-
-.rs-home-coffins__media {
-  aspect-ratio: 4 / 3;
-  border-radius: var(--rs-media-radius);
-  overflow: hidden;
-
-  picture, img { display: block; width: 100%; height: 100%; }
-  img { object-fit: cover; filter: var(--rs-media-filter); }
-}
-
-@media (max-width: 860px) {
-  .rs-home-coffins__inner { grid-template-columns: 1fr; gap: var(--rs-split-gap-sm); }
-}
-
-// ---- mourning halls ------------------------------------------------------------------------
-.rs-home-halls__grid {
+.service-categories__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: var(--rs-grid-gap);
 
-  @media (max-width: 860px) { grid-template-columns: 1fr; }
+  @media (max-width: 900px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
 }
 
-.rs-home-hall {
-  display: flex;
-  flex-direction: column;
-  padding: var(--rs-card-pad);
-  background: var(--rs-surface);
-  border: var(--rs-card-border);
-  border-radius: var(--rs-card-radius);
-  box-shadow: var(--rs-card-shadow);
+.service-group {
+  --rs-service-card-title-size: 0.95rem;
+  display: block;
+  min-width: 0;
 
-  &__icon { display: none; }
-  &__title { margin: 0 0 8px; font-size: 1.15rem; }
-  &__address { margin: 0 0 12px; color: var(--rs-text-muted); }
-
-  &__link {
-    margin-top: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--rs-font-ui);
-    font-weight: 600;
-    font-size: 0.95rem;
-
-    i { font-size: 0.8em; transition: transform 0.3s ease; }
-    &:hover i { transform: translateX(3px); }
-  }
+  &[open] { border-color: var(--rs-accent); }
 }
 
-// ---- cemetery --------------------------------------------------------------------------------
-.rs-home-cemetery { background: var(--rs-surface-2); }
+.service-group__summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
 
-.rs-home-cemetery__grid {
+  &::-webkit-details-marker { display: none; }
+  &:focus-visible { outline: 2px solid var(--rs-focus); outline-offset: -4px; }
+}
+
+.service-group__collage {
   display: grid;
-  // 7 tiles: one row on desktop
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--rs-grid-gap-sm);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: 2.2 / 1;
+  gap: 3px;
+  overflow: hidden;
+  background: var(--rs-border);
+
+  &--three, &--four { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  &--three picture:first-child { grid-row: span 2; }
+
+  picture { min-width: 0; min-height: 0; aspect-ratio: auto; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--rs-media-filter); }
+  @media (max-width: 600px) { aspect-ratio: 3 / 1; }
 }
 
-.rs-home-tile {
+.service-group__content {
+  gap: 6px;
+  padding: 10px 12px;
+
+  h3 {
+    min-height: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    hyphens: none;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+
+.service-group__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+  color: var(--rs-link);
+  font-size: 0.85rem;
+
+  i { transition: transform 0.2s ease; }
+  .service-group[open] & i { transform: rotate(180deg); }
+}
+
+.service-group__links {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--rs-card-pad);
+  border-top: 1px solid var(--rs-border);
+
+  li + li { border-top: 1px solid var(--rs-border); }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 0;
+    color: var(--rs-text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    &:hover { color: var(--rs-link); }
+    &:focus-visible { outline: 2px solid var(--rs-focus); outline-offset: 2px; }
+  }
+  i { flex-shrink: 0; color: var(--rs-link); font-size: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-group__toggle i { transition: none; }
+}
+
+// ---- six service categories --------------------------------------------------------
+.rs-home-coffins, .rs-home-service--tinted { background: var(--rs-surface-2); }
+.rs-home-service__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--rs-split-gap);
+  align-items: stretch;
+}
+.rs-home-service__body {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  background: var(--rs-surface);
+  align-items: flex-start;
+  > .rs-btn, > .rs-home-actions { margin-top: auto; }
+}
+.rs-home-service__links {
+  margin: 0 0 24px;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  a { text-underline-offset: 4px; }
+  a:hover { text-decoration: underline; }
+}
+.rs-home-service__gallery {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  --rs-gallery-position: absolute;
+  --rs-gallery-columns: repeat(2, minmax(0, 1fr));
+  --rs-gallery-thumb-height: 100%;
+  --rs-gallery-aspect-ratio: auto;
+  --rs-gallery-image-fit: cover;
+}
+.rs-home-price { margin: 0 0 16px; font-size: 1.3rem; font-weight: 700; color: var(--rs-accent); }
+.rs-home-service__gallery--stacked {
+  --rs-gallery-columns: minmax(0, 1fr);
+  --rs-gallery-mobile-columns: minmax(0, 1fr);
+}
+.rs-home-coffin-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--rs-space-2);
+  min-height: 0;
+}
+.rs-home-coffin-photo {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
   border: var(--rs-card-border);
   border-radius: var(--rs-card-radius);
-  overflow: hidden;
-  color: var(--rs-heading);
-
-  &:hover { color: var(--rs-heading); border-color: var(--rs-accent); }
-
-  &__media {
-    display: block;
-    aspect-ratio: 4 / 3;
-    background: var(--rs-surface-2);
-
-    img { display: block; width: 100%; height: 100%; object-fit: cover; filter: var(--rs-media-filter); }
+  background: var(--rs-surface);
+  picture { position: absolute; inset: 0; display: block; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  span {
+    position: absolute; inset: auto 0 0;
+    display: block; padding: 32px 12px 14px;
+    font-weight: 600; text-align: center; color: #f4eee3;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
   }
-
-  &__label {
-    padding: 10px 12px 12px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    line-height: 1.4;
-  }
+}
+@media (max-width: 860px) {
+  .rs-home-service__inner { grid-template-columns: 1fr; gap: var(--rs-split-gap-sm); }
+  .rs-home-service__body { min-height: 0; }
+  .rs-home-service__gallery, .rs-home-coffin-photos { height: 240px; }
+}
+@media (max-width: 480px) {
+  .rs-home-service__gallery, .rs-home-coffin-photos { height: 160px; }
+  .rs-home-coffin-photo span { padding: 24px 8px 8px; font-size: 0.85rem; }
+}
+@media (max-width: 860px) {
+  .rs-home-service__gallery--stacked { height: 360px; }
+}
+@media (max-width: 480px) {
+  .rs-home-service__gallery--stacked { height: 320px; }
 }
 
 // ---- what makes us different ----------------------------------------------------------------

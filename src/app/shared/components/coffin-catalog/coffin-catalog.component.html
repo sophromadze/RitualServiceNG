@@ -1,7 +1,13 @@
+<section class="rs-catalog-gallery" [attr.aria-labelledby]="listId + '-gallery-title'">
+  <h2 class="rs-catalog-gallery__title" [id]="listId + '-gallery-title'">{{ t('catalog.gallery_' + group) }}</h2>
+  <app-media-gallery [items]="photos" [alt]="t('catalog.gallery_' + group)" [lang]="lang"></app-media-gallery>
+  <p class="rs-catalog-gallery__note">{{ t('catalog.gallery_note') }}</p>
+</section>
+
 <div class="rs-catalog" [class.rs-catalog--open]="open">
   @if (models.length) {
     <div class="rs-catalog__head">
-      <h2 class="rs-catalog__title">{{ f(title) }}</h2>
+      <h2 class="rs-catalog__title" [id]="listId + '-title'">{{ f(title) }}</h2>
       @if (collapsible) {
       <button type="button" class="rs-btn rs-btn--primary rs-catalog__toggle"
               [attr.aria-expanded]="open" [attr.aria-controls]="listId" (click)="toggle()">
@@ -10,10 +16,6 @@
       </button>
       }
     </div>
-
-    @if (devMode && missingPrices) {
-      <p class="rs-catalog__dev">⚠ TODO: ფასები</p>
-    }
 
     <!-- Always in the DOM: collapsed state is CSS only (SEO: all models + prices in the HTML) -->
     <div class="rs-catalog__collapse" [id]="listId" [attr.inert]="open ? null : ''">
@@ -36,44 +38,37 @@
           </div>
         }
 
-        <ul class="rs-catalog__grid">
+        <table class="rs-catalog__prices" [attr.aria-labelledby]="listId + '-title'">
+          <thead>
+            <tr>
+              <th scope="col">{{ t('catalog.name') }}</th>
+              <th scope="col">{{ t('catalog.price') }}</th>
+            </tr>
+          </thead>
+          <tbody>
           @for (c of visible; track c.id) {
-            <li class="rs-coffin">
-              <div class="rs-coffin__media">
-                @if (c.images.length) {
-                  <app-media-gallery [items]="media(c)" [firstOnly]="true" [alt]="modelLabel(c) + ' - ' + c.name[lang]" [lang]="lang"></app-media-gallery>
-                } @else {
-                  <app-media-placeholder [lang]="lang"></app-media-placeholder>
-                }
-              </div>
-              <div class="rs-coffin__body">
-                <p class="rs-coffin__model">{{ modelLabel(c) }}</p>
-                <h4 class="rs-coffin__name">{{ c.name[lang] }}</h4>
-                <p class="rs-coffin__material">{{ materialLabel(c.material) }}</p>
+            <tr class="rs-coffin">
+              <th scope="row">
+                <span class="rs-coffin__name">{{ c.name[lang] }}</span>
+                <span class="rs-coffin__model">{{ modelLabel(c) }}</span>
+              </th>
+              <td class="rs-coffin__price">
                 @if (c.price !== null) {
-                  <p class="rs-coffin__price">{{ price(c) }}</p>
+                  {{ price(c) }}
                 } @else {
-                  <p class="rs-coffin__price rs-coffin__price--tbc">{{ t('catalog.price_tbc') }}</p>
+                  {{ t('catalog.price_tbc') }}
                 }
-                <a class="rs-btn rs-btn--outline rs-coffin__call" [attr.href]="tel">
-                  <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ t('common.call') }}
-                </a>
-              </div>
-            </li>
+              </td>
+            </tr>
           }
-        </ul>
+          </tbody>
+        </table>
       </div>
     </div>
   } @else {
-    <!-- "Prices to be added": deliberately conspicuous -->
     <h2 class="rs-catalog__title">{{ f(title) }}</h2>
     <div class="rs-catalog__soon" [id]="listId">
-      @if (devMode) {
-        <p class="rs-catalog__dev">⚠ TODO: ფასები</p>
-      }
-      <i class="fa-regular fa-clock rs-catalog__soon-icon" aria-hidden="true"></i>
-      <p class="rs-catalog__soon-title">{{ t('catalog.coming_soon') }}</p>
-      <p class="rs-catalog__soon-text">{{ t('catalog.call_for_price') }}</p>
+      <p class="rs-catalog__soon-text">{{ t('catalog.prices_contact') }}</p>
       <a class="rs-btn rs-btn--primary" [attr.href]="tel">
         <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ t('common.call') }}
       </a>

@@ -15,7 +15,7 @@ export const HEARSE: LocalizedPage = {
     },
     hero: {
       h1: 'კატაფალკის მომსახურება',
-      image: '/images/katafalka.webp',
+      image: '/images/katafalka2.jpeg',
       imageAlt: 'კატაფალკის მომსახურება',
     },
     blocks: [
@@ -35,7 +35,7 @@ export const HEARSE: LocalizedPage = {
     },
     hero: {
       h1: 'Hearse Service',
-      image: '/images/katafalka.webp',
+      image: '/images/katafalka2.jpeg',
       imageAlt: 'Hearse Service',
     },
     blocks: [
@@ -55,7 +55,7 @@ export const HEARSE: LocalizedPage = {
     },
     hero: {
       h1: 'Услуги катафалка',
-      image: '/images/katafalka.webp',
+      image: '/images/katafalka2.jpeg',
       imageAlt: 'Услуги катафалка',
     },
     blocks: [

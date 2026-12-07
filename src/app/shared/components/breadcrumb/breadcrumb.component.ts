@@ -24,7 +24,7 @@ export class BreadcrumbComponent implements OnInit, OnDestroy {
   @Input() currentLanguage: string = 'ka';
   breadcrumbs: Array<{ label: string; url: string }> = [];
   readonly facebookUrl = SITE.social.facebook;
-  readonly mementoUrl = SITE.partners.memento;
+  // readonly mementoUrl = SITE.partners.memento; // Restore with the commented template link.
   private sub = new Subscription();
 
   constructor(private router: Router, private languageService: LanguageService) {}

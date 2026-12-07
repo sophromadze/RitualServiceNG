@@ -49,6 +49,8 @@ export interface PageNode {
 const RESTRUCTURE_DATE = '2026-11-30';
 /** Revision 2: restored pages, old content merged back, coffins split. */
 const REVISION2_DATE = '2026-12-02';
+/** Wooden crosses split into two pages, image and layout batch. */
+const CROSS_SPLIT_DATE = '2026-12-07';
 
 export const PAGES: PageNode[] = [
   {
@@ -78,7 +80,15 @@ export const PAGES: PageNode[] = [
     id: 'shrouds', kind: 'content', section: 'services', path: '/products/shrouds',
     parentId: 'primary-ritual-service', inNav: false, lastmod: REVISION2_DATE, image: '/images/sudarebi.webp',
     nav: [{ section: 'services', order: 1.2 }],
-    navLabel: { ka: 'სუდარები', en: 'Shrouds', ru: 'Саваны' },
+    navLabel: { ka: 'სუდარა და ზეწარი', en: 'Shrouds', ru: 'Саваны' },
+  },
+  {
+    // Split from /products/wooden-crosses (2026-12-07): the hand cross belongs to the primary service.
+    id: 'hand-cross', kind: 'content', section: 'services',
+    path: '/products/hand-cross', parentId: 'primary-ritual-service',
+    inNav: false, lastmod: CROSS_SPLIT_DATE, image: '/images/wood-hand-cross1.jpeg',
+    nav: [{ section: 'services', order: 1.4 }],
+    navLabel: { ka: 'ხელის ხის ჯვარი', en: 'Wooden Hand Cross', ru: 'Ручной деревянный крест' },
   },
   {
     id: 'refrigeration', kind: 'content', section: 'services', path: '/products/refrigeration',
@@ -94,32 +104,32 @@ export const PAGES: PageNode[] = [
   },
   {
     id: 'hearse', kind: 'content', section: 'services', path: '/services/hearse',
-    parentId: 'transportation', inNav: false, lastmod: REVISION2_DATE, image: '/images/katafalka.webp',
+    parentId: 'transportation', inNav: false, lastmod: REVISION2_DATE, image: '/images/katafalka2.jpeg',
     nav: [{ section: 'services', order: 2.1 }],
     navLabel: { ka: 'კატაფალკის მომსახურება', en: 'Hearse Service', ru: 'Услуги катафалка' },
   },
   {
     id: 'hall', kind: 'content', section: 'services', path: '/services/hall',
-    parentId: 'services', inNav: false, lastmod: REVISION2_DATE, image: '/images/sabanketo-darbazi.webp',
+    parentId: 'services', inNav: false, lastmod: REVISION2_DATE, image: '/images/saqelexo-darbazi1.jpeg',
     nav: [{ section: 'services', order: 3 }],
-    navLabel: { ka: 'საქელეხო სივრცე', en: 'Memorial Reception Hall', ru: 'Зал для поминок' },
+    navLabel: { ka: 'საქელეხო დარბაზი', en: 'Memorial Reception Hall', ru: 'Зал для поминок' },
   },
   {
     id: 'microbus', kind: 'content', section: 'services', path: '/services/microbus',
     parentId: 'hall', inNav: false, lastmod: REVISION2_DATE, image: '/images/marshutka.webp',
     nav: [{ section: 'services', order: 3.1 }],
-    navLabel: { ka: 'მარშუტკა', en: 'Microbus', ru: 'Маршрутка' },
+    navLabel: { ka: 'სტუმრების ტრანსპორტირება', en: 'Guest Transportation', ru: 'Перевозка гостей' },
   },
   {
     id: 'mourning-hall', kind: 'content', section: 'services', path: '/services/mourning-hall',
-    parentId: 'services', inNav: false, lastmod: REVISION2_DATE, image: '/images/sapanashvide-darbazi.webp',
+    parentId: 'services', inNav: false, lastmod: REVISION2_DATE, image: '/images/sapanashvide-darbazi-2.jpeg',
     nav: [{ section: 'services', order: 4 }],
     navLabel: { ka: 'საპანაშვიდე დარბაზები', en: 'Mourning Halls', ru: 'Траурные залы' },
   },
   {
-    id: 'lifting-machine', kind: 'content', section: 'services', path: '/services/lifting-machine',
-    parentId: 'services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/chasasvenebeli-lifti.webp',
-    nav: [{ section: 'services', order: 5 }],
+    id: 'lifting-machine', kind: 'content', section: 'cemetery', path: '/services/lifting-machine',
+    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE, image: '/images/chasasvenebeli-lifti.webp',
+    nav: [{ section: 'cemetery', order: 2.5 }],
     navLabel: { ka: 'ჩასასვენებელი ლიფტი', en: 'Lifting Machine', ru: 'Подъемная машина' },
   },
 
@@ -132,14 +142,13 @@ export const PAGES: PageNode[] = [
   {
     // No Italian category: "იტალიური ..." are names of Georgian models.
     id: 'coffins-georgian', kind: 'content', section: 'coffins', path: '/products/coffins/georgian',
-    parentId: 'coffins', inNav: false, lastmod: REVISION2_DATE, image: '/images/kuboebi-2.webp',
+    parentId: 'coffins', inNav: false, lastmod: REVISION2_DATE, image: '/images/geo-coffin3.jpeg',
     nav: [{ section: 'coffins', order: 1 }],
     navLabel: { ka: 'ქართული სასახლეები', en: 'Georgian Coffins', ru: 'Грузинские гробы' },
   },
   {
-    // No photo yet (placeholder) - Ukrainian photos go to public/images/coffins/ukrainian/.
     id: 'coffins-ukrainian', kind: 'content', section: 'coffins', path: '/products/coffins/ukrainian',
-    parentId: 'coffins', inNav: false, lastmod: REVISION2_DATE,
+    parentId: 'coffins', inNav: false, lastmod: REVISION2_DATE, image: '/images/ukr-coffins7.jpeg',
     nav: [{ section: 'coffins', order: 2 }],
     navLabel: { ka: 'უკრაინული სასახლეები', en: 'Ukrainian Coffins', ru: 'Украинские гробы' },
   },
@@ -147,7 +156,7 @@ export const PAGES: PageNode[] = [
   // ---- Cemetery services (URLs stay under /services/ to keep rankings) -------
   {
     id: 'cemetery-services', kind: 'hub', section: 'cemetery', path: '/cemetery-services', parentId: 'home', inNav: true, lastmod: RESTRUCTURE_DATE,
-    navLabel: { ka: 'სასაფლაო', en: 'Cemetery', ru: 'Кладбище' },
+    navLabel: { ka: 'საფლავი', en: 'Cemetery', ru: 'Кладбище' },
     fullLabel: { ka: 'სასაფლაოს მომსახურება', en: 'Cemetery Services', ru: 'Услуги на кладбище' },
   },
   {
@@ -164,7 +173,7 @@ export const PAGES: PageNode[] = [
   },
   {
     id: 'grave-stones', kind: 'content', section: 'cemetery', path: '/services/grave-stones',
-    parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/qvaze-xatva.webp',
+    parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/saflavis-qva1-cutout.png',
     nav: [{ section: 'cemetery', order: 3 }],
     navLabel: { ka: 'საფლავის ქვები და მონტაჟი', en: 'Gravestones and Installation', ru: 'Надгробные камни и установка' },
   },
@@ -172,27 +181,37 @@ export const PAGES: PageNode[] = [
     id: 'metal-letters', kind: 'content', section: 'cemetery', path: '/services/metal-letters',
     parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/litonis-warwerebi.webp',
     nav: [{ section: 'cemetery', order: 4 }],
-    navLabel: { ka: 'წარწერები', en: 'Inscriptions', ru: 'Надписи' },
+    navLabel: { ka: 'წარწერები და ქვაზე ხატვა', en: 'Inscriptions and Stone Painting', ru: 'Надписи и роспись на камне' },
   },
-  {
-    id: 'sculptures', kind: 'content', section: 'cemetery', path: '/services/sculptures',
-    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE,
-    nav: [{ section: 'cemetery', order: 5 }],
-    navLabel: { ka: 'ქანდაკებები', en: 'Sculptures', ru: 'Скульптуры' },
-  },
-  {
-    id: 'qr-codes', kind: 'content', section: 'cemetery', path: '/services/qr-codes',
-    parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE,
-    nav: [{ section: 'cemetery', order: 6 }],
-    navLabel: { ka: 'QR კოდები', en: 'QR Codes', ru: 'QR-коды' },
-  },
+  // TEMP-HIDDEN: sculptures
+  //   {
+  //     id: 'sculptures', kind: 'content', section: 'cemetery', path: '/services/sculptures', // TEMP-HIDDEN: sculptures
+  //     parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE,
+  //     nav: [{ section: 'cemetery', order: 5 }],
+  //     navLabel: { ka: 'ქანდაკებები', en: 'Sculptures', ru: 'Скульптуры' }, // TEMP-HIDDEN: sculptures
+  //   },
+  // Temporarily disabled: restore this entry, registry and hub entries to re-enable QR codes.
+  // {
+  // id: 'qr-codes', kind: 'content', section: 'cemetery', path: '/services/qr-codes',
+  // parentId: 'cemetery-services', inNav: false, lastmod: RESTRUCTURE_DATE,
+  // nav: [{ section: 'cemetery', order: 6 }],
+  // navLabel: { ka: 'QR კოდები', en: 'QR Codes', ru: 'QR-коды' },
+  // },
 
   {
     // URL kept under /products/ (rankings); menu + breadcrumb: cemetery.
     id: 'cemetery-accessories', kind: 'content', section: 'cemetery', path: '/products/cemetery-accessories',
-    parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/sasaflaos-aqsesuarebi.webp',
+    parentId: 'cemetery-services', inNav: false, lastmod: REVISION2_DATE, image: '/images/saflavis-aqsesuarebi1.jpeg',
     nav: [{ section: 'cemetery', order: 7 }],
     navLabel: { ka: 'სასაფლაოს აქსესუარები', en: 'Cemetery Accessories', ru: 'Кладбищенские аксессуары' },
+  },
+  {
+    // Split from /products/wooden-crosses (2026-12-07); the old URL redirects here.
+    id: 'cemetery-cross', kind: 'content', section: 'cemetery',
+    path: '/products/cemetery-cross', parentId: 'cemetery-services',
+    inNav: false, lastmod: CROSS_SPLIT_DATE, image: '/images/wood-cross1.jpeg',
+    nav: [{ section: 'cemetery', order: 7.1 }],
+    navLabel: { ka: 'სასაფლაოს ხის ჯვარი', en: 'Wooden Grave Cross', ru: 'Деревянный крест на могилу' },
   },
 
   // ---- General ----------------------------------------------------------------
@@ -220,11 +239,15 @@ export const TOP_NAV: string[] = ['services', 'coffins', 'cemetery-services', 'a
  * Old URLs whose topic moved into another page: 301 in every language
  * (.htaccess, generated) and redirectTo in the Angular router.
  */
-export const REDIRECTS: { from: string; to: string }[] = [
+export const REDIRECTS: { from: string; to: string; note?: string }[] = [
   // The products hub was dropped (coffins became a top-level link).
   // (Revision 1 also redirected embalming-dressing, shrouds, refrigeration,
   // hearse and microbus; Revision 2 restored them as pages.)
   { from: '/products', to: '/products/coffins' },
+  // The combined wooden crosses page was split (hand cross / cemetery cross).
+  { from: '/products/wooden-crosses', to: '/products/cemetery-cross' },
+  // TEMP-HIDDEN: sculptures - page hidden; remove this redirect when restoring it.
+  { from: '/services/sculptures', to: '/cemetery-services', note: 'TEMP-HIDDEN: sculptures' },
 ];
 
 /**

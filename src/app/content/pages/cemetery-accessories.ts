@@ -10,7 +10,7 @@ export const CEMETERY_ACCESSORIES: LocalizedPage = {
     },
     hero: {
       h1: 'სასაფლაოს აქსესუარები',
-      image: '/images/sasaflaos-aqsesuarebi.webp',
+      image: '/images/saflavis-aqsesuarebi1.jpeg',
       imageAlt: 'სასაფლაოს აქსესუარები - სასანთლეები, საყვავილეები, ჯვრები',
     },
     blocks: [
@@ -37,6 +37,7 @@ export const CEMETERY_ACCESSORIES: LocalizedPage = {
         ],
       },
       { type: 'p', text: 'გააუმჯობესეთ მემორიალის იერსახე დეტალებით, რომლებიც სიწმინდისა და სიყვარულის ნიშნებად რჩება მრავალი წლის განმავლობაში.' },
+      { type: 'link', pageId: 'cemetery-cross', text: 'სასაფლაოს ხის ჯვარი' },
       { type: 'contact', text: 'დეტალებისთვის დაგვიკავშირდით:' },
     ],
   },
@@ -48,7 +49,7 @@ export const CEMETERY_ACCESSORIES: LocalizedPage = {
     },
     hero: {
       h1: 'Cemetery Accessories',
-      image: '/images/sasaflaos-aqsesuarebi.webp',
+      image: '/images/saflavis-aqsesuarebi1.jpeg',
       imageAlt: 'Cemetery accessories - candle holders, flower vases, crosses',
     },
     blocks: [
@@ -75,6 +76,7 @@ export const CEMETERY_ACCESSORIES: LocalizedPage = {
         ],
       },
       { type: 'p', text: 'Enhance the memorial with details that remain signs of holiness and love for many years.' },
+      { type: 'link', pageId: 'cemetery-cross', text: 'Wooden grave cross' },
       { type: 'contact', text: 'Contact us for details:' },
     ],
   },
@@ -86,7 +88,7 @@ export const CEMETERY_ACCESSORIES: LocalizedPage = {
     },
     hero: {
       h1: 'Кладбищенские аксессуары',
-      image: '/images/sasaflaos-aqsesuarebi.webp',
+      image: '/images/saflavis-aqsesuarebi1.jpeg',
       imageAlt: 'Кладбищенские аксессуары - подсвечники, вазы, кресты',
     },
     blocks: [
@@ -113,6 +115,7 @@ export const CEMETERY_ACCESSORIES: LocalizedPage = {
         ],
       },
       { type: 'p', text: 'Улучшите внешний вид мемориала деталями, которые остаются знаками святости и любви на долгие годы.' },
+      { type: 'link', pageId: 'cemetery-cross', text: 'Деревянный крест на могилу' },
       { type: 'contact', text: 'Свяжитесь с нами для деталей:' },
     ],
   },

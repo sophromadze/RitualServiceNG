@@ -4,6 +4,14 @@
 
 :host { display: block; }
 
+// Center the heading and ornament on all three coffin pages.
+.rs-hero--no-media {
+  text-align: center;
+
+  .rs-hero__title,
+  .rs-hero__orn { margin-inline: auto; }
+}
+
 // ---- coffin tabs ----------------------------------------------------------------
 .rs-tabs {
   background: var(--rs-head-bg);
@@ -83,24 +91,17 @@
     &--strong { font-weight: 600; color: var(--rs-heading); }
   }
 
-  &__h2 { margin: 1.8em 0 0.7em; font-size: var(--rs-h2); }
+  &__h2 { margin: 1.8em 0 0.7em; font-size: var(--rs-h2); scroll-margin-top: calc(var(--rs-header-h) + 24px); }
   &__h3 { margin: 1.5em 0 0.6em; font-size: var(--rs-h3); }
 
   > :first-child { margin-top: 0; }
 
   &__contact { margin-top: 1.5em; }
 
-  &__image {
-    display: block;
-    max-width: 720px;
-    margin: 20px 0;
-
-    img {
-      display: block;
-      width: 100%;
-      border-radius: var(--rs-media-radius);
-      filter: var(--rs-media-filter);
-    }
+  // a photo that does not follow a text section
+  &__figure {
+    margin: 1.6em 0;
+    --rs-figure-max-h: 420px;
   }
 }
 
@@ -188,14 +189,20 @@
 }
 
 // ---- teasers (child pages, coffin type cards) -----------------------------------------
+// Horizontal card: photo left (~40 %, cover, as tall as the card), text and
+// "learn more" right. The whole card is one link. Stacks again <= 576px.
+// The coffin type cards on the coffin overview (`--large`, a catalog page)
+// keep their vertical layout.
 .rs-teasers {
   margin: 1.6em 0;
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
     gap: var(--rs-grid-gap);
   }
+
+  &__cell { display: flex; min-width: 0; }
 
   &--large &__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -208,41 +215,51 @@
 }
 
 .rs-teaser {
-  display: flex;
-  flex-direction: column;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  max-width: 640px;
+  min-height: 190px;
   background: var(--rs-surface);
   border: var(--rs-card-border);
   border-radius: var(--rs-card-radius);
   box-shadow: var(--rs-card-shadow);
   overflow: hidden;
-  transition: box-shadow 0.3s ease;
+  color: var(--rs-text);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
 
-  &:hover { box-shadow: var(--rs-card-shadow-hover); }
-
-  &__media {
-    display: block;
-    aspect-ratio: 3 / 2;
-    background: var(--rs-surface-2);
-
-    picture, img { display: block; width: 100%; height: 100%; }
-    img { object-fit: cover; filter: var(--rs-media-filter); }
+  &:hover, &:focus-visible {
+    color: var(--rs-text);
+    border-color: var(--rs-accent);
+    box-shadow: var(--rs-card-shadow-hover);
   }
 
+  &:focus-visible { outline: 3px solid var(--rs-focus); outline-offset: 2px; }
+
+  &__media {
+    position: relative;
+    display: block;
+    background: var(--rs-surface-2);
+
+    picture, img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    img { object-fit: cover; filter: var(--rs-media-filter); transition: transform 0.4s ease; }
+  }
+
+  &:hover &__media img { transform: scale(1.03); }
+
   &__body {
-    flex: 1;
     display: flex;
     flex-direction: column;
-    padding: var(--rs-card-pad-sm) var(--rs-card-pad) var(--rs-card-pad);
+    padding: var(--rs-card-pad);
   }
 
   &__title {
     margin: 0 0 8px;
     font-size: 1.15rem;
-
-    a { color: var(--rs-heading); &:hover { color: var(--rs-link-hover); } }
+    color: var(--rs-heading);
   }
 
-  &__text { margin: 0 0 12px; font-size: 0.98rem; color: var(--rs-text); }
+  &__text { display: block; margin: 0 0 12px; font-size: 0.98rem; color: var(--rs-text); }
 
   &__more {
     margin-top: auto;
@@ -252,10 +269,28 @@
     font-family: var(--rs-font-ui);
     font-weight: 600;
     font-size: 0.95rem;
+    color: var(--rs-link);
 
     i { font-size: 0.8em; transition: transform 0.3s ease; }
-    &:hover i { transform: translateX(3px); }
   }
+
+  &:hover &__more { color: var(--rs-link-hover); i { transform: translateX(3px); } }
+
+  @media (max-width: 576px) {
+    grid-template-columns: 1fr;
+    max-width: none;
+
+    &__media { aspect-ratio: 16 / 9; }
+  }
+}
+
+// coffin type cards (catalog page): photo on top, as before
+.rs-teasers--large .rs-teaser {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  max-width: none;
+
+  .rs-teaser__media { aspect-ratio: 3 / 2; }
 }
 
 // ---- related pages ------------------------------------------------------------------
@@ -313,4 +348,10 @@
   }
 
   &__note { max-width: var(--rs-measure); margin: 0; color: var(--rs-text-muted); font-size: 0.95rem; }
+}
+:host .rs-service-gallery {
+  margin-bottom: var(--rs-block-gap);
+  --rs-gallery-min-width: 240px;
+  --rs-gallery-aspect-ratio: 3 / 2;
+  --rs-gallery-image-fit: cover;
 }

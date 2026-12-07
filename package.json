@@ -18,8 +18,7 @@
     "check:urls": "node scripts/check-urls.mjs",
     "check:dist": "node scripts/check-dist.mjs",
     "check:routes": "node scripts/generate-routes.mjs --check",
-    "images:generate": "node scripts/generate-images.mjs",
-    "screenshots:designs": "node scripts/screenshot-designs.mjs"
+    "images:generate": "node scripts/generate-images.mjs"
   },
   "private": true,
   "dependencies": {

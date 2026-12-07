@@ -17,6 +17,21 @@ import { PAGE_CONTENT } from '../../content/registry';
 import { Block, ListItem, PageContent } from '../../content/types';
 import { fill } from '../../content/placeholders';
 import { pageJsonLd } from './page-json-ld';
+import { PrimaryServiceHeroComponent } from '../../shared/components/primary-service-hero/primary-service-hero.component';
+import { MediaGalleryComponent } from '../../shared/components/media-gallery/media-gallery.component';
+import { SERVICE_MEDIA } from '../../data/service-media';
+import { MediaItem } from '../../data/halls';
+import { MediaFigureComponent } from '../../shared/components/media-figure/media-figure.component';
+import { MediaSplitComponent } from '../../shared/components/media-split/media-split.component';
+
+/** Blocks that can form the text column of a text + photo section. */
+const TEXT_BLOCKS = new Set<Block['type']>(['p', 'h2', 'h3', 'list', 'highlight']);
+
+/** Body split into runs of plain blocks, text + photo sections and lone photos. */
+export type BodySection =
+  | { kind: 'blocks'; blocks: Block[] }
+  | { kind: 'split'; blocks: Block[]; src: string; alt: string }
+  | { kind: 'figure'; src: string; alt: string };
 
 /**
  * Generic page renderer: hero + content blocks from content/pages/<id>.ts.
@@ -26,7 +41,7 @@ import { pageJsonLd } from './page-json-ld';
 @Component({
   selector: 'app-content-page',
   standalone: true,
-  imports: [RouterModule, NgTemplateOutlet, CtaComponent, MediaPlaceholderComponent, CoffinCatalogComponent, HallLocationsComponent],
+  imports: [RouterModule, NgTemplateOutlet, CtaComponent, MediaPlaceholderComponent, CoffinCatalogComponent, HallLocationsComponent, PrimaryServiceHeroComponent, MediaGalleryComponent, MediaFigureComponent, MediaSplitComponent],
   templateUrl: './content-page.component.html',
   styleUrl: './content-page.component.scss',
 })
@@ -34,6 +49,7 @@ export class ContentPageComponent implements OnInit, OnDestroy {
   readonly img = IMG;
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly locations = LOCATIONS;
+  gallery: MediaItem[] = [];
 
   lang: Lang = 'ka';
   page!: PageNode;
@@ -41,6 +57,8 @@ export class ContentPageComponent implements OnInit, OnDestroy {
   /** First paragraph, shown in the hero (like the previous service pages). */
   lead: string | null = null;
   body: Block[] = [];
+  /** `body` grouped for rendering (text + photo sections side by side). */
+  sections: BodySection[] = [];
   related: PageNode[] = [];
   relatedTitleKey = 'related.services';
   /**
@@ -49,6 +67,7 @@ export class ContentPageComponent implements OnInit, OnDestroy {
    * a photo; the descriptive text follows below. Same blocks, other order.
    */
   productFirst = false;
+  primaryService = false;
   /** Coffin pages: tab bar [all][Georgian][Ukrainian] - real links, prerendered. */
   coffinTabs: { page: PageNode; label: string; active: boolean }[] = [];
 
@@ -72,9 +91,17 @@ export class ContentPageComponent implements OnInit, OnDestroy {
     this.lang = lang;
     this.page = pageById(pageId);
     this.content = PAGE_CONTENT[pageId][lang];
+    // The page gallery shows only photos that are not already on the page
+    // (header photo, photos placed next to a text section).
+    const shown = new Set([this.content.hero.image, ...this.content.blocks.map((b) => this.blockPhoto(b)?.src)]);
+    this.gallery = (SERVICE_MEDIA[pageId] ?? []).filter((item) => !shown.has(item.src));
     this.productFirst = this.page.section === 'coffins';
+    this.primaryService = pageId === 'primary-ritual-service';
     const [first, ...rest] = this.content.blocks;
-    if (this.productFirst) {
+    if (this.primaryService) {
+      this.lead = null;
+      this.body = this.content.blocks;
+    } else if (this.productFirst) {
       const isProduct = (b: Block) => b.type === 'catalog' || (b.type === 'pages' && !!b.large);
       this.lead = null;
       this.body = [...this.content.blocks.filter(isProduct), ...this.content.blocks.filter((b) => !isProduct(b))];
@@ -86,6 +113,7 @@ export class ContentPageComponent implements OnInit, OnDestroy {
       this.lead = null;
       this.body = this.content.blocks;
     }
+    this.sections = this.groupSections(this.body);
     const section = this.page.nav?.[0]?.section;
     // Coffin pages link to each other through the tab bar instead.
     this.related = section && section !== 'coffins' ? navItems(section).filter((p) => p.id !== pageId) : [];
@@ -111,7 +139,47 @@ export class ContentPageComponent implements OnInit, OnDestroy {
     const crumbs = ancestry(this.page.id).map((p) => ({ name: p.id === 'home' ? this.t('nav.home') : p.navLabel[this.lang], path: p.path }));
     this.seo.setJsonLd(pageJsonLd(this.seo, this.lang, this.page, this.content, crumbs, (s) => this.f(s)));
     // no header photo on the coffin pages -> nothing to preload there
-    this.seo.setLcpPreload(this.productFirst ? null : hero.image ?? null, IMG.sizes.heroColumn);
+    this.seo.setLcpPreload(this.productFirst ? null : hero.image ?? null, this.primaryService ? IMG.sizes.fullWidth : IMG.sizes.heroColumn);
+  }
+
+  /** The single photo of an image block or of a one-photo gallery block. */
+  private blockPhoto(b: Block): { src: string; alt: string } | null {
+    if (b.type === 'image') return { src: b.src, alt: b.alt };
+    if (b.type === 'gallery' && b.items.length === 1 && b.items[0].type === 'image') {
+      return { src: b.items[0].src, alt: b.items[0].alt?.[this.lang] ?? b.title };
+    }
+    return null;
+  }
+
+  /**
+   * A photo that directly follows text blocks becomes a text + photo section
+   * with the text from the preceding h2 (or from the start of the run).
+   */
+  private groupSections(blocks: Block[]): BodySection[] {
+    const out: BodySection[] = [];
+    let run: Block[] = [];
+    const flush = () => {
+      if (run.length) out.push({ kind: 'blocks', blocks: run });
+      run = [];
+    };
+    for (const b of blocks) {
+      const photo = this.blockPhoto(b);
+      if (!photo) {
+        run.push(b);
+        continue;
+      }
+      let start = run.length;
+      while (start > 0 && TEXT_BLOCKS.has(run[start - 1].type)) {
+        start--;
+        if (run[start].type === 'h2') break;
+      }
+      const text = run.slice(start);
+      run = run.slice(0, start);
+      flush();
+      out.push(text.length ? { kind: 'split', blocks: text, ...photo } : { kind: 'figure', ...photo });
+    }
+    flush();
+    return out;
   }
 
   // ---- template helpers -------------------------------------------------------

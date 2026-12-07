@@ -16,45 +16,71 @@ import { MediaGalleryComponent } from '../media-gallery/media-gallery.component'
     <div class="rs-halls">
       @for (l of locations; track l.id) {
         <article class="rs-hall" [id]="'hall-' + l.id">
-          <div class="rs-hall__info">
-            <h3 class="rs-hall__title">{{ l.hallTitle[lang] }}</h3>
-            <p class="rs-hall__address"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ l.address[lang] }}</p>
-            <div class="rs-hall__actions">
-              <a class="rs-btn rs-btn--primary" [attr.href]="directions(l)" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-route" aria-hidden="true"></i> {{ t('halls.directions') }}
-              </a>
-              <a class="rs-btn rs-btn--outline" [attr.href]="tel">
-                <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ t('common.call') }}
-              </a>
-            </div>
+          <h3 class="rs-hall__title">
+            <span class="rs-hall__name">{{ l.name[lang] }}</span>
+            <span class="rs-hall__sub">{{ t('halls.card_subtitle') }}</span>
+          </h3>
+          <p class="rs-hall__address"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>{{ l.address[lang] }}</span></p>
+          @if (media[l.id].length) {
+            <app-media-gallery class="rs-hall__gallery" [items]="media[l.id]" [alt]="l.hallTitle[lang]" [lang]="lang" [firstOnly]="true"></app-media-gallery>
+          }
+          <div class="rs-hall__actions">
+            <a class="rs-btn rs-btn--primary rs-hall__btn" [attr.href]="directions(l)" target="_blank" rel="noopener noreferrer"
+               [attr.aria-label]="t('halls.directions') + ': ' + l.hallTitle[lang]">
+              <i class="fa-solid fa-route" aria-hidden="true"></i> {{ t('halls.directions') }}
+            </a>
+            <a class="rs-btn rs-btn--outline rs-hall__btn" [attr.href]="tel"
+               [attr.aria-label]="t('common.call') + ': ' + l.hallTitle[lang]">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i> {{ t('common.call') }}
+            </a>
           </div>
-          <app-media-gallery class="rs-hall__gallery" [items]="media[l.id]" [alt]="l.hallTitle[lang]" [lang]="lang"></app-media-gallery>
         </article>
       }
-      <a class="rs-halls__map" [routerLink]="locationsHref">
-        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> {{ t('halls.all_locations') }}
-      </a>
     </div>
+    <a class="rs-halls__map" [routerLink]="locationsHref">
+      <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> {{ t('halls.all_locations') }}
+    </a>
   `,
   styles: [`
     :host { display: block; margin: var(--rs-space-3) 0 var(--rs-space-4); }
-    .rs-halls { display: grid; gap: var(--rs-space-4); }
+    /* 3 compact cards in a row; 2 on tablets, 1 on phones */
+    .rs-halls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rs-space-4); }
+    @media (max-width: 1024px) { .rs-halls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .rs-halls { grid-template-columns: 1fr; } }
     .rs-hall {
-      display: grid; grid-template-columns: 2fr 3fr; gap: var(--rs-space-4); align-items: start;
-      background: var(--rs-color-surface); border-radius: var(--rs-radius-lg);
-      padding: var(--rs-space-4); box-shadow: var(--rs-shadow-md);
+      display: flex; flex-direction: column;
+      padding: var(--rs-space-4);
+      background: var(--rs-surface);
+      border: var(--rs-figure-border);
+      border-radius: var(--rs-card-radius);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
       scroll-margin-top: calc(var(--rs-header-h) + 20px);
     }
-    @media (max-width: 768px) { .rs-hall { grid-template-columns: 1fr; padding: var(--rs-space-3); } }
-    .rs-hall__title { font-size: 1.3rem; margin: 0 0 var(--rs-space-2); color: var(--rs-color-text-strong); }
-    .rs-hall__address { color: var(--rs-color-text); margin: 0 0 var(--rs-space-3); }
-    .rs-hall__address i { color: var(--rs-color-accent); margin-right: 6px; }
-    .rs-hall__actions { display: flex; flex-wrap: wrap; gap: var(--rs-space-2); }
-    .rs-halls__map {
-      justify-self: start; display: inline-flex; align-items: center; gap: var(--rs-space-2);
-      font-weight: 600; color: var(--rs-color-primary);
+    .rs-hall:hover { border-color: var(--rs-accent); box-shadow: var(--rs-card-shadow-hover); }
+    .rs-hall__title { margin: 0 0 var(--rs-space-2); display: flex; flex-direction: column; gap: 2px; }
+    .rs-hall__name { font-size: 1.35rem; color: var(--rs-heading); }
+    .rs-hall__sub {
+      font-family: var(--rs-font-ui); font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.04em; color: var(--rs-accent);
     }
-    .rs-halls__map:hover { color: var(--rs-color-accent); }
+    .rs-hall__address {
+      display: flex; gap: 8px; align-items: baseline;
+      margin: 0 0 var(--rs-space-3); color: var(--rs-text); font-size: 0.95rem; line-height: 1.5;
+    }
+    .rs-hall__address i { color: var(--rs-accent); flex: none; }
+    .rs-hall__gallery { margin: 0 0 var(--rs-space-3); }
+    /* pinned to the bottom: aligned across cards whatever the address length */
+    .rs-hall__actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: var(--rs-space-2); }
+    .rs-hall__btn {
+      justify-content: center; gap: 6px; min-width: 0;
+      padding: 8px 10px; font-size: 0.875rem; white-space: nowrap;
+    }
+    .rs-halls__map {
+      display: inline-flex; align-items: center; gap: var(--rs-space-2);
+      margin-top: var(--rs-space-3);
+      font-weight: 600; color: var(--rs-accent);
+    }
+    .rs-halls__map:hover { color: var(--rs-accent-hover); }
   `],
 })
 export class HallLocationsComponent {

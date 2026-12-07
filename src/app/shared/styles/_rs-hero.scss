@@ -67,17 +67,20 @@
     gap: 12px;
   }
 
+  // The photo frame itself is MediaFigureComponent (own aspect ratio, no
+  // empty space); here only its height limit and the placeholder box.
   &__media {
     position: relative;
-    aspect-ratio: 4 / 3;
-    max-height: 280px;
     width: 100%;
-    border-radius: var(--rs-media-radius);
-    overflow: hidden;
-    background: var(--rs-surface-2);
+    --rs-figure-max-h: 320px;
 
-    picture, img { display: block; width: 100%; height: 100%; }
-    img { object-fit: cover; filter: var(--rs-media-filter); }
+    > app-media-placeholder {
+      display: block;
+      aspect-ratio: 4 / 3;
+      max-height: 280px;
+      border-radius: var(--rs-media-radius);
+      overflow: hidden;
+    }
   }
 
   @media (max-width: 802px) {
@@ -93,11 +96,14 @@
     &__lead { margin-bottom: 0; font-size: 1rem; }
 
     &__media {
-      aspect-ratio: 16 / 7;
-      max-height: none;
-      margin: 0 calc(-1 * var(--rs-gutter));
-      width: calc(100% + 2 * var(--rs-gutter));
-      border-radius: 0;
+      margin: 0 auto 16px;
+      --rs-figure-max-h: 240px;
+
+      > app-media-placeholder { aspect-ratio: 16 / 9; max-height: 180px; width: min(100%, 400px); margin: 0 auto; }
     }
+  }
+
+  @media (max-width: 600px) {
+    &__media { --rs-figure-max-h: 200px; }
   }
 }

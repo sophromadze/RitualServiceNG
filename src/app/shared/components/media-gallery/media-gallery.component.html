@@ -1,8 +1,8 @@
 @if (items.length) {
-  <ul class="rs-gallery" [class.rs-gallery--single]="thumbs.length === 1">
+  <ul class="rs-gallery">
     @for (item of thumbs; track item.src; let i = $index) {
       <li class="rs-gallery__item">
-        <button type="button" class="rs-gallery__thumb" (click)="open(i)"
+        <button type="button" class="rs-gallery__thumb" [class.rs-gallery__thumb--cutout]="item.fit === 'contain'" (click)="open(i)"
                 [attr.aria-label]="item.type === 'video' ? t('gallery.play') : t('gallery.open')">
           @if (item.type === 'video') {
             @if (item.poster) {
@@ -17,7 +17,7 @@
                 <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.card">
                 <source type="image/webp" [attr.srcset]="img.srcset(item.src, 'webp')" [attr.sizes]="img.sizes.card">
               }
-              <img [src]="item.src" [alt]="altOf(item, i)"
+              <img [src]="item.src" [alt]="altOf(item, i)" [style.object-fit]="item.fit || null"
                    [attr.width]="img.width(item.src) || 640" [attr.height]="img.height(item.src) || 427"
                    loading="lazy" decoding="async">
             </picture>

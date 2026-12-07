@@ -1,7 +1,4 @@
-// Design 1's palette (Serene Dark), shared by all five designs since round 2:
-// the client chose design 1, and the variants 2-5 change structure,
-// typography and component styling only. Variants may use tints/shades of
-// these colours (listed per design in DESIGN-PROPOSALS.md), never new hues.
+// Palette for the selected original Serene Dark design.
 //
 // Core colours
 //   charcoal  #141517 (bg)  #1b1c1f (surface)  #18191c (surface-2)  #26282c (surface-3)
@@ -34,9 +31,10 @@ $cream: #f1ebe0;
   --rs-border-strong: #4a4c52;
   --rs-focus: #d8bd8a;
   --rs-price: #e3c78f;
-  --rs-branch-1: #8fa6c0;
-  --rs-branch-2: #c09090;
-  --rs-branch-3: #9bb59a;
+  --rs-figure-border: 1px solid rgba(196, 164, 108, 0.32);
+  --rs-figure-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --rs-cutout-glow: radial-gradient(closest-side, rgba(196, 164, 108, 0.12), rgba(196, 164, 108, 0.03) 70%, transparent);
+  --rs-cutout-shadow: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
 
   --rs-header-bg: #141517;
   --rs-header-text: #ece6da;

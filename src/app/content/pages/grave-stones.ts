@@ -1,17 +1,17 @@
 import { LocalizedPage } from '../types';
 
-/** /services/grave-stones - "საფლავის ქვები და მონტაჟი" (C3). Stone painting text kept below. */
+/** /services/grave-stones - "საფლავის ქვები და მონტაჟი" (C3). Stone painting is linked to the combined inscriptions page. */
 export const GRAVE_STONES: LocalizedPage = {
   ka: {
     seo: {
-      title: 'საფლავის ქვები, მონტაჟი და ქვაზე ხატვა | რიტუალ სერვისი',
-      description: 'უკრაინული, ინდური და ჩინური გრანიტის და მარმარილოს საფლავის ქვები პროფესიონალური მონტაჟით. ქვაზე ხატვა.',
+      title: 'საფლავის ქვები და მონტაჟი | რიტუალ სერვისი',
+      description: 'უკრაინული, ინდური და ჩინური გრანიტის და მარმარილოს საფლავის ქვები პროფესიონალური მონტაჟით.',
       keywords: 'საფლავის ქვები, საფლავის ქვა, საფლავის ქვის მონტაჟი, ქვაზე ხატვა, საფლავის ქვაზე ხატვა, გრანიტი, მარმარილო, უკრაინული გრანიტი, ინდური გრანიტი, ჩინური გრანიტი, კურსების გრანიტი, ბაზალტი, გაბრო, ლაბრადორი, saflavis qvebi, qvaze xatva',
     },
     hero: {
       h1: 'საფლავის ქვები და მონტაჟი',
-      image: '/images/qvaze-xatva.webp',
-      imageAlt: 'საფლავის ქვები და ქვაზე ხატვა',
+      image: '/images/saflavis-qva1-cutout.png',
+      imageAlt: 'საფლავის ქვები',
     },
     blocks: [
       { type: 'p', text: 'გთავაზობთ სხვადასხვა წარმოშობის, მაღალი ხარისხის საფლავის ქვებს მონტაჟის სრული მომსახურებით:' },
@@ -27,17 +27,8 @@ export const GRAVE_STONES: LocalizedPage = {
         ],
       },
       { type: 'p', text: 'დაგეხმარებით საფლავის ქვის შერჩევაში და უზრუნველვყოფთ მის პროფესიონალურ მონტაჟს. ვმუშაობთ ხარისხზე, გამძლეობასა და თითოეული მომხმარებლის სურვილზე მორგებულ მომსახურებაზე.' },
-      { type: 'p', text: 'ასევე ვასრულებთ ქვაზე ხატვას - გამოსახულების ან პორტრეტის დატანას საფლავის ქვაზე.' },
+      { type: 'link', pageId: 'metal-letters', fragment: 'stone-painting', text: 'საფლავის ქვაზე ხატვა და წარწერები' },
       { type: 'p', text: 'გთავაზობთ საფლავის ქვებს როგორც დასადგამს, ასევე დასადებს - სხვადასხვა მასალის, დიზაინისა და ზომის, რათა საყვარელი ადამიანის მემორიალი ღირსეულად მოაწყოთ.' },
-      { type: 'h2', text: 'საფლავის ქვებზე ხატვა' },
-      { type: 'p', text: 'ჩვენ გთავაზობთ საფლავის ქვებზე მაღალხარისხიან და დეტალურ ხატვას, რომელიც სრულყოფილად გადმოსცემს მემორიალის მნიშვნელობას და სახელს. ხატვას პროფესიონალები ასრულებენ სპეციალური, ამინდისადმი გამძლე საღებავებით, რომლებიც წლების განმავლობაში არ ხუნდება.' },
-      {
-        type: 'list', items: [
-          'შავ-თეთრი და ფერადი ხატვა',
-          'სასულიერო სიმბოლოები, რელიგიური გამოსახულებები',
-          'პერსონალური პორტრეტები და დეკორატიული ელემენტები',
-        ],
-      },
       { type: 'h2', text: 'რატომ გვირჩევენ ჩვენ?' },
       {
         type: 'list', items: [
@@ -53,14 +44,14 @@ export const GRAVE_STONES: LocalizedPage = {
   },
   en: {
     seo: {
-      title: 'Gravestones, Installation and Stone Painting | Ritual Service',
-      description: 'Ukrainian, Indian and Chinese granite and marble gravestones with professional installation. Painting on stone.',
+      title: 'Gravestones and Installation | Ritual Service',
+      description: 'Ukrainian, Indian and Chinese granite and marble gravestones with professional installation.',
       keywords: 'gravestones, headstones, gravestone installation, stone painting, portrait on gravestone, granite, marble, Ukrainian granite, Indian granite, Chinese granite, Kursebi granite, basalt, gabbro, labradorite, Tbilisi',
     },
     hero: {
       h1: 'Gravestones and Installation',
-      image: '/images/qvaze-xatva.webp',
-      imageAlt: 'Gravestones and stone painting',
+      image: '/images/saflavis-qva1-cutout.png',
+      imageAlt: 'Gravestones',
     },
     blocks: [
       { type: 'p', text: 'We offer high-quality gravestones of different origins together with a complete installation service:' },
@@ -76,17 +67,8 @@ export const GRAVE_STONES: LocalizedPage = {
         ],
       },
       { type: 'p', text: 'We will help you choose the gravestone and install it professionally. We focus on quality, durability and a service tailored to the wishes of every customer.' },
-      { type: 'p', text: 'We also paint on stone - applying an image or a portrait to the gravestone.' },
+      { type: 'link', pageId: 'metal-letters', fragment: 'stone-painting', text: 'Gravestone painting and inscriptions' },
       { type: 'p', text: 'We offer gravestones both upright and flat - in different materials, designs and sizes, so that you can arrange a dignified memorial for your loved one.' },
-      { type: 'h2', text: 'Stone painting on gravestones' },
-      { type: 'p', text: 'We offer high-quality and detailed painting on gravestones, which perfectly conveys the meaning and name of the memorial. The painting is done by professionals using special weather-resistant paints that do not fade over the years.' },
-      {
-        type: 'list', items: [
-          'Black and white and colour painting',
-          'Spiritual symbols, religious images',
-          'Personal portraits and decorative elements',
-        ],
-      },
       { type: 'h2', text: 'Why should you choose us?' },
       {
         type: 'list', items: [
@@ -102,14 +84,14 @@ export const GRAVE_STONES: LocalizedPage = {
   },
   ru: {
     seo: {
-      title: 'Надгробные камни, установка и роспись на камне | Ритуал Сервис',
-      description: 'Надгробные камни из украинского, индийского и китайского гранита и мрамора с профессиональной установкой. Роспись на камне.',
+      title: 'Надгробные камни и установка | Ритуал Сервис',
+      description: 'Надгробные камни из украинского, индийского и китайского гранита и мрамора с профессиональной установкой.',
       keywords: 'надгробные камни, надгробия, памятники, установка надгробия, роспись на камне, портрет на памятнике, гранит, мрамор, украинский гранит, индийский гранит, китайский гранит, курсебский гранит, базальт, габбро, лабрадор, Тбилиси',
     },
     hero: {
       h1: 'Надгробные камни и установка',
-      image: '/images/qvaze-xatva.webp',
-      imageAlt: 'Надгробные камни и роспись на камне',
+      image: '/images/saflavis-qva1-cutout.png',
+      imageAlt: 'Надгробные камни',
     },
     blocks: [
       { type: 'p', text: 'Мы предлагаем высококачественные надгробные камни разного происхождения с полным комплексом услуг по установке:' },
@@ -125,17 +107,8 @@ export const GRAVE_STONES: LocalizedPage = {
         ],
       },
       { type: 'p', text: 'Поможем выбрать надгробный камень и обеспечим его профессиональную установку. Мы делаем ставку на качество, долговечность и обслуживание с учетом пожеланий каждого клиента.' },
-      { type: 'p', text: 'Также выполняем роспись на камне - нанесение изображения или портрета на надгробный камень.' },
+      { type: 'link', pageId: 'metal-letters', fragment: 'stone-painting', text: 'Роспись на надгробии и надписи' },
       { type: 'p', text: 'Мы предлагаем надгробные камни как для установки, так и для размещения - различных материалов, дизайнов и размеров, чтобы вы могли достойно обустроить мемориал для вашего близкого человека.' },
-      { type: 'h2', text: 'Роспись на надгробных камнях' },
-      { type: 'p', text: 'Мы предлагаем высококачественную и детальную роспись на надгробных камнях, которая идеально передает значение и имя мемориала. Роспись выполняют профессионалы специальными, устойчивыми к погоде красками, которые не выцветают на протяжении многих лет.' },
-      {
-        type: 'list', items: [
-          'Черно-белая и цветная роспись',
-          'Духовные символы, религиозные изображения',
-          'Персональные портреты и декоративные элементы',
-        ],
-      },
       { type: 'h2', text: 'Почему стоит выбрать нас?' },
       {
         type: 'list', items: [

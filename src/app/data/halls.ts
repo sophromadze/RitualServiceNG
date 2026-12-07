@@ -10,6 +10,8 @@ import { LocationId } from './locations';
 export interface MediaItem {
   type: 'image' | 'video';
   src: string;
+  /** Fit a transparent product cutout inside the same thumbnail frame. */
+  fit?: 'cover' | 'contain';
   /** optional webm source for videos */
   webm?: string;
   poster?: string;
@@ -19,19 +21,12 @@ export interface MediaItem {
   uploadDate?: string;
 }
 
-/** Hero image of the mourning-halls page until /images/halls/gldani/exterior.webp exists. */
-export const HALLS_HERO = '/images/sapanashvide-darbazi.webp';
+/** Main photo selected for the mourning-hall page. */
+export const HALLS_HERO = '/images/sapanashvide-darbazi-2.jpeg';
 
-// TODO(RS-Q7): the existing hall photos are not sorted by branch yet; default = all Gldani.
+// Shared hall photos live in service-media.ts until their branches are confirmed.
 export const HALL_MEDIA: Record<LocationId, MediaItem[]> = {
-  gldani: [
-    { type: 'image', src: '/images/sapanashvide-darbazi.webp' },
-    { type: 'image', src: '/images/sapanashvide-darbazi-2.jpeg' },
-    { type: 'image', src: '/images/sapanashvide-darbazi-3.jpeg' },
-    { type: 'image', src: '/images/sapanashvide-darbazi-4.jpeg' },
-    { type: 'image', src: '/images/sapanashvide-darbazi-5.jpeg' },
-    { type: 'image', src: '/images/sapanashvide-darbazi-6.jpeg' },
-  ],
+  gldani: [],
   dighomi: [],
   jikia: [],
 };

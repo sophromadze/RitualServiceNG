@@ -1,12 +1,10 @@
-import { Component, Inject, Input, OnChanges, PLATFORM_ID, isDevMode } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Component, Input, OnChanges } from '@angular/core';
 import { LanguageService } from '../../../services/language.service';
 import {
-  COFFINS, Coffin, CoffinGroupId, CoffinMaterial, MATERIAL_LABEL, coffinsOf, hasMissingPrices, modelNumber,
+  COFFIN_PHOTOS, Coffin, CoffinGroupId, CoffinMaterial, MATERIAL_LABEL, coffinsOf, modelNumber,
 } from '../../../data/coffins';
 import { Lang, SITE } from '../../../data/site-config';
 import { fill, formatPrice } from '../../../content/placeholders';
-import { MediaPlaceholderComponent } from '../media-placeholder/media-placeholder.component';
 import { MediaGalleryComponent } from '../media-gallery/media-gallery.component';
 import { MediaItem } from '../../../data/halls';
 
@@ -23,7 +21,7 @@ type SortMode = 'order' | 'asc' | 'desc';
 @Component({
   selector: 'app-coffin-catalog',
   standalone: true,
-  imports: [MediaPlaceholderComponent, MediaGalleryComponent],
+  imports: [MediaGalleryComponent],
   templateUrl: './coffin-catalog.component.html',
   styleUrl: './coffin-catalog.component.scss',
 })
@@ -35,32 +33,28 @@ export class CoffinCatalogComponent implements OnChanges {
   @Input() collapsible = true;
 
   readonly tel = `tel:${SITE.contact.phone.tel}`;
-  readonly devMode = isDevMode();
-  readonly isBrowser: boolean;
 
   open = false;
   material: CoffinMaterial | 'all' = 'all';
   sort: SortMode = 'order';
   models: Coffin[] = [];
   materials: CoffinMaterial[] = [];
+  photos: MediaItem[] = [];
 
-  constructor(private languageService: LanguageService, @Inject(PLATFORM_ID) platformId: object) {
-    this.isBrowser = isPlatformBrowser(platformId);
-  }
+  constructor(private languageService: LanguageService) {}
 
   ngOnChanges(): void {
     if (!this.collapsible) this.open = true;
     this.models = coffinsOf(this.group);
+    this.photos = COFFIN_PHOTOS[this.group].map((src) => ({ type: 'image', src }));
+    this.material = 'all';
+    this.sort = 'order';
     // chips only for materials that exist in the data
     this.materials = [...new Set(this.models.map((c) => c.material))];
   }
 
   get listId(): string {
     return `coffin-catalog-${this.group}`;
-  }
-
-  get missingPrices(): boolean {
-    return hasMissingPrices(this.group);
   }
 
   /** Models after filter + sort (browser only; the prerender shows `models`). */
@@ -98,13 +92,4 @@ export class CoffinCatalogComponent implements OnChanges {
     return c.price === null ? '' : formatPrice(c.price, this.lang);
   }
 
-  /** Several photos: the card shows the first, a click opens all in the lightbox. */
-  media(c: Coffin): MediaItem[] {
-    return c.images.map((src) => ({ type: 'image' as const, src }));
-  }
-
-  /** Total count across groups (for the dev hint). */
-  get totalModels(): number {
-    return COFFINS.length;
-  }
 }

@@ -1,7 +1,7 @@
 import { LocalizedPage } from '../types';
 
 /**
- * /services/hall - "საქელეხო სივრცე" (memorial reception hall), formerly
+ * /services/hall - "საქელეხო დარბაზი" (memorial reception hall), formerly
  * "დარბაზი" (RESTRUCTURE.md §3.5) + the old hall page's text (Revision 2).
  * Parent of /services/microbus (own page again): links to it and does not
  * target the minibus keywords.
@@ -9,31 +9,32 @@ import { LocalizedPage } from '../types';
 export const HALL: LocalizedPage = {
   ka: {
     seo: {
-      title: 'საქელეხო სივრცე - დარბაზი ქელეხისთვის | რიტუალ სერვისი',
-      description: 'სრულად აღჭურვილი საქელეხო სივრცე (საბანკეტო დარბაზი) სტუმრების მისაღებად დაკრძალვის შემდეგ. წინასწარი დაჯავშნით.',
-      keywords: 'საქელეხო სივრცე, ქელეხი, დარბაზი ქელეხისთვის, საბანკეტო დარბაზი, დარბაზი, sakelexo sivrce, darbazi, sabanketo darbazi, hall service',
+      title: 'საქელეხო დარბაზი - დარბაზი ქელეხისთვის | რიტუალ სერვისი',
+      description: 'სრულად აღჭურვილი საქელეხო დარბაზი (საბანკეტო დარბაზი) სტუმრების მისაღებად დაკრძალვის შემდეგ. წინასწარი დაჯავშნით.',
+      keywords: 'საქელეხო დარბაზი, ქელეხი, დარბაზი ქელეხისთვის, საბანკეტო დარბაზი, დარბაზი, sakelexo sivrce, darbazi, sabanketo darbazi, hall service',
     },
     hero: {
-      h1: 'საქელეხო სივრცე და სტუმრების ტრანსპორტირება',
-      image: '/images/sabanketo-darbazi.webp',
-      imageAlt: 'საქელეხო სივრცე',
+      h1: 'საქელეხო დარბაზი და სტუმრების ტრანსპორტირება',
+      image: '/images/saqelexo-darbazi1.jpeg',
+      imageAlt: 'საქელეხო დარბაზი',
     },
     blocks: [
-      { type: 'p', text: 'გთავაზობთ საქელეხო სივრცესა და სტუმრების ტრანსპორტირებას, რათა დაკრძალვის შემდგომი ღონისძიების ორგანიზება თქვენთვის მაქსიმალურად მარტივი და კომფორტული იყოს.' },
+      { type: 'p', text: 'გთავაზობთ საქელეხო დარბაზსა და სტუმრების ტრანსპორტირებას, რათა დაკრძალვის შემდგომი ღონისძიების ორგანიზება თქვენთვის მაქსიმალურად მარტივი და კომფორტული იყოს.' },
       { type: 'h2', text: 'მომსახურება მოიცავს' },
       {
         type: 'list', items: [
-          { title: 'საქელეხო სივრცე', text: 'კეთილმოწყობილი გარემო სტუმრების მისაღებად და საქელეხო სუფრის ორგანიზებისთვის.' },
+          { title: 'საქელეხო დარბაზი', text: 'კეთილმოწყობილი გარემო სტუმრების მისაღებად და საქელეხო სუფრის ორგანიზებისთვის.' },
           { pageId: 'microbus', title: 'მარშრუტკის მომსახურება', text: 'სტუმრების ორგანიზებული ტრანსპორტირება სასურველი მიმართულებით.' },
         ],
       },
-      { type: 'p', text: 'ჩვენ ვიზრუნებთ როგორც სივრცეზე, ისე სტუმრების გადაადგილებაზე, რომ ოჯახს საორგანიზაციო საზრუნავი შევუმსუბუქოთ.' },
-      { type: 'highlight', text: 'საქელეხო სივრცე და ტრანსპორტირება ერთ მომსახურებაში - ყველაფერი თქვენი კომფორტისთვის.' },
-      { type: 'h2', text: 'საქელეხო სივრცე (საბანკეტო დარბაზი)' },
-      { type: 'p', text: 'გთავაზობთ სრულად აღჭურვილ საქელეხო სივრცეს, სადაც შეგიძლიათ შეხვდეთ და მიიღოთ სტუმრები დაკრძალვის შემდეგ მშვიდ, მოწესრიგებულ და სოლიდურ გარემოში.' },
+      { type: 'p', text: 'ჩვენ ვიზრუნებთ როგორც დარბაზზე, ისე სტუმრების გადაადგილებაზე, რომ ოჯახს საორგანიზაციო საზრუნავი შევუმსუბუქოთ.' },
+      { type: 'highlight', text: 'საქელეხო დარბაზი და ტრანსპორტირება ერთ მომსახურებაში - ყველაფერი თქვენი კომფორტისთვის.' },
+      { type: 'image', src: '/images/sabanketo-darbazi.webp', alt: 'საქელეხო დარბაზი - გაშლილი სუფრები' },
+      { type: 'h2', text: 'საქელეხო დარბაზი (საბანკეტო დარბაზი)' },
+      { type: 'p', text: 'გთავაზობთ სრულად აღჭურვილ საქელეხო დარბაზს, სადაც შეგიძლიათ შეხვდეთ და მიიღოთ სტუმრები დაკრძალვის შემდეგ მშვიდ, მოწესრიგებულ და სოლიდურ გარემოში.' },
       {
         type: 'list', items: [
-          'კომფორტული სივრცე',
+          'კომფორტული დარბაზი',
           'ყველა საჭირო ინფრასტრუქტურით უზრუნველყოფილი',
           'მოსახერხებელი მდებარეობა',
           '24/7 წვდომა და მომსახურება',
@@ -44,7 +45,7 @@ export const HALL: LocalizedPage = {
           { pageId: 'microbus', text: 'კომფორტული და თანამედროვე მარშუტკა სტუმრების გადასაყვანად დაკრძალვის დღეს - თბილისსა და რეგიონებში.' },
         ],
       },
-      { type: 'contact', text: 'ჩვენი საქელეხო სივრცე შექმნილია იმისთვის, რომ ამ მძიმე წუთებში ყველა სერვისი ერთ სივრცეში მიიღოთ. წინასწარ დაჯავშნა აუცილებელია - დაგვიკავშირდით ნომერზე' },
+      { type: 'contact', text: 'ჩვენი საქელეხო დარბაზი შექმნილია იმისთვის, რომ ამ მძიმე წუთებში ყველა სერვისი ერთ დარბაზში მიიღოთ. წინასწარ დაჯავშნა აუცილებელია - დაგვიკავშირდით ნომერზე' },
     ],
   },
   en: {
@@ -55,7 +56,7 @@ export const HALL: LocalizedPage = {
     },
     hero: {
       h1: 'Memorial Reception Hall and Guest Transportation',
-      image: '/images/sabanketo-darbazi.webp',
+      image: '/images/saqelexo-darbazi1.jpeg',
       imageAlt: 'Memorial reception hall',
     },
     blocks: [
@@ -63,17 +64,18 @@ export const HALL: LocalizedPage = {
       { type: 'h2', text: 'The service includes' },
       {
         type: 'list', items: [
-          { title: 'Memorial reception hall', text: 'a well-appointed space to receive guests and hold the memorial meal.' },
+          { title: 'Memorial reception hall', text: 'a well-appointed hall to receive guests and hold the memorial meal.' },
           { pageId: 'microbus', title: 'Minibus service', text: 'organised transportation of guests to the destination of your choice.' },
         ],
       },
       { type: 'p', text: 'We take care of both the venue and your guests\' transport, to ease the family\'s organisational burden.' },
       { type: 'highlight', text: 'Memorial reception hall and transportation in one service - everything for your comfort.' },
+      { type: 'image', src: '/images/sabanketo-darbazi.webp', alt: 'Memorial reception hall with set tables' },
       { type: 'h2', text: 'Memorial reception hall (banquet hall)' },
       { type: 'p', text: 'We offer a fully equipped memorial reception hall where you can meet and receive guests after the funeral in a peaceful, orderly and dignified environment.' },
       {
         type: 'list', items: [
-          'Comfortable space',
+          'Comfortable hall',
           'Equipped with all necessary infrastructure',
           'Convenient location',
           '24/7 access and service',
@@ -84,7 +86,7 @@ export const HALL: LocalizedPage = {
           { pageId: 'microbus', text: 'A comfortable, modern minibus for your guests on the day of the funeral - in Tbilisi and the regions.' },
         ],
       },
-      { type: 'contact', text: 'Our hall is designed so that in these difficult moments you can receive all services in one space. Advance booking is required - contact us at' },
+      { type: 'contact', text: 'Our hall is designed so that in these difficult moments you can receive all services in one hall. Advance booking is required - contact us at' },
     ],
   },
   ru: {
@@ -95,7 +97,7 @@ export const HALL: LocalizedPage = {
     },
     hero: {
       h1: 'Зал для поминок и перевозка гостей',
-      image: '/images/sabanketo-darbazi.webp',
+      image: '/images/saqelexo-darbazi1.jpeg',
       imageAlt: 'Зал для поминок',
     },
     blocks: [
@@ -107,13 +109,14 @@ export const HALL: LocalizedPage = {
           { pageId: 'microbus', title: 'Маршрутка', text: 'организованная перевозка гостей в нужном направлении.' },
         ],
       },
-      { type: 'p', text: 'Мы позаботимся и о помещении, и о передвижении гостей, чтобы облегчить семье организационные хлопоты.' },
+      { type: 'p', text: 'Мы позаботимся и о зале, и о передвижении гостей, чтобы облегчить семье организационные хлопоты.' },
       { type: 'highlight', text: 'Зал для поминок и перевозка гостей в одной услуге - всё для вашего удобства.' },
+      { type: 'image', src: '/images/sabanketo-darbazi.webp', alt: 'Зал для поминок с накрытыми столами' },
       { type: 'h2', text: 'Зал для поминок (банкетный зал)' },
       { type: 'p', text: 'Мы предлагаем полностью оборудованный зал для поминок, где вы можете встретить и принять гостей после похорон в спокойной, упорядоченной и достойной обстановке.' },
       {
         type: 'list', items: [
-          'Комфортное пространство',
+          'Комфортный зал',
           'Обеспечено всей необходимой инфраструктурой',
           'Удобное расположение',
           '24/7 доступ и обслуживание',
@@ -124,7 +127,7 @@ export const HALL: LocalizedPage = {
           { pageId: 'microbus', text: 'Комфортная современная маршрутка для гостей в день похорон - по Тбилиси и регионам.' },
         ],
       },
-      { type: 'contact', text: 'Наш зал создан для того, чтобы в эти тяжелые моменты вы могли получить все услуги в одном пространстве. Предварительное бронирование обязательно - свяжитесь с нами по номеру' },
+      { type: 'contact', text: 'Наш зал создан для того, чтобы в эти тяжелые моменты вы могли получить все услуги в одном зале. Предварительное бронирование обязательно - свяжитесь с нами по номеру' },
     ],
   },
 };

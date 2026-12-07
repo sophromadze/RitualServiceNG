@@ -14,15 +14,7 @@
       </div>
     </div>
     <div class="rs-hero__media">
-      <picture>
-        @if (img.srcset(hub.hero.image, 'avif'); as avif) {
-          <source type="image/avif" [attr.srcset]="avif" [attr.sizes]="img.sizes.heroColumn">
-          <source type="image/webp" [attr.srcset]="img.srcset(hub.hero.image, 'webp')" [attr.sizes]="img.sizes.heroColumn">
-        }
-        <img [src]="hub.hero.image" [alt]="f(hub.hero.h1)"
-             [attr.width]="img.width(hub.hero.image) || 1200" [attr.height]="img.height(hub.hero.image) || 800"
-             fetchpriority="high" loading="eager" decoding="async">
-      </picture>
+      <app-media-figure [src]="hub.hero.image" [alt]="f(hub.hero.h1)" [lang]="lang" [priority]="true" [sizes]="img.sizes.heroColumn"></app-media-figure>
     </div>
   </div>
 </section>

@@ -3,6 +3,7 @@
 /services/primary-ritual-service
 /services/embalming-dressing
 /products/shrouds
+/products/hand-cross
 /products/refrigeration
 /services/transportation
 /services/hearse
@@ -18,9 +19,8 @@
 /services/grave-preparation
 /services/grave-stones
 /services/metal-letters
-/services/sculptures
-/services/qr-codes
 /products/cemetery-accessories
+/products/cemetery-cross
 /about
 /locations
 /en
@@ -28,6 +28,7 @@
 /en/services/primary-ritual-service
 /en/services/embalming-dressing
 /en/products/shrouds
+/en/products/hand-cross
 /en/products/refrigeration
 /en/services/transportation
 /en/services/hearse
@@ -43,9 +44,8 @@
 /en/services/grave-preparation
 /en/services/grave-stones
 /en/services/metal-letters
-/en/services/sculptures
-/en/services/qr-codes
 /en/products/cemetery-accessories
+/en/products/cemetery-cross
 /en/about
 /en/locations
 /ru
@@ -53,6 +53,7 @@
 /ru/services/primary-ritual-service
 /ru/services/embalming-dressing
 /ru/products/shrouds
+/ru/products/hand-cross
 /ru/products/refrigeration
 /ru/services/transportation
 /ru/services/hearse
@@ -68,9 +69,8 @@
 /ru/services/grave-preparation
 /ru/services/grave-stones
 /ru/services/metal-letters
-/ru/services/sculptures
-/ru/services/qr-codes
 /ru/products/cemetery-accessories
+/ru/products/cemetery-cross
 /ru/about
 /ru/locations
 /404
