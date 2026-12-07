@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef, Inject, NgZone, PLATFORM_ID } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -6,7 +6,7 @@ import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
-import { LOCATIONS, MAP_CENTER, locationById } from '../../data/locations';
+import { LOCATIONS, MAP_CENTER, Location, directionsUrl, locationById } from '../../data/locations';
 import { IMG, MOBILE_MEDIA } from '../../shared/responsive-image';
 
 declare global {
@@ -31,10 +31,15 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   // Google Maps properties
   private map: any;
   private markers: any[] = [];
-  private activeInfoWindow: any = null;
+  /** One shared info window; its content is rebuilt for the branch it opens on. */
+  private infoWindow: any = null;
   private bounds: any;
-  private locationMarkerMap = new Map();
+  private markerById = new Map<string, any>();
   public isMapInitialized = false;
+  /** Highlighted branch in the list (template binding). */
+  activeId: string | null = null;
+  /** Branch whose info window is open (re-rendered on language change). */
+  private openId: string | null = null;
 
   // Map facade: static AVIF/WebP screenshots of this map (same pins) are shown
   // until the interactive map is requested, so Google Maps JS (~1 MB) never
@@ -58,6 +63,7 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     private router: Router,
     private seoService: SeoService,
     private languageService: LanguageService,
+    private zone: NgZone,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -66,6 +72,7 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       this.languageService.currentLanguage$.subscribe(language => {
         this.currentLanguage = language;
         this.updateSEO();
+        this.refreshInfoWindow();
       })
     );
 
@@ -77,15 +84,11 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       })
     );
 
-    // Handle fragment navigation from footer (#gldani etc.): load the map now.
+    // Fragment navigation from the footer etc. (#gldani): same as a list click.
     this.subscriptions.add(
       this.route.fragment.subscribe(fragment => {
-        if (fragment && isPlatformBrowser(this.platformId)) {
-          if (locationById(fragment)) this.activateMap();
-          // Wait for the map to be initialized and then handle the fragment
-          setTimeout(() => {
-            this.handleFragmentNavigation(fragment);
-          }, 1000);
+        if (fragment && locationById(fragment) && isPlatformBrowser(this.platformId)) {
+          this.selectLocation(fragment);
         }
       })
     );
@@ -132,10 +135,27 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     };
   }
 
-  /** Load Google Maps (once). `locationId`: branch to focus when it is ready. */
-  activateMap(locationId?: string): void {
+  /**
+   * A branch was chosen (list click or #branch link). On a ready map: zoom to
+   * it and open its info window. Before that: highlight it, queue it (a later
+   * choice replaces the queued one) and load the map; initMap opens it.
+   */
+  selectLocation(id: string): void {
+    if (!isPlatformBrowser(this.platformId) || !locationById(id)) return;
+    this.activeId = id;
+    if (this.isMapInitialized && this.markerById.has(id)) {
+      this.openLocation(id, true);
+      this.scrollToMap();
+      return;
+    }
+    this.pendingLocation = id;
+    this.activateMap();
+    this.scrollToMap();
+  }
+
+  /** Load Google Maps (once). */
+  activateMap(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-    if (locationId && !this.isMapInitialized) this.pendingLocation = locationId;
     if (this.mapRequested) return;
     this.mapRequested = true;
     this.disarmTriggers?.();
@@ -147,6 +167,7 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     this.disarmTriggers?.();
     this.subscriptions.unsubscribe();
     // Clean up map resources
+    this.infoWindow?.close();
     if (this.map) {
       this.markers.forEach(marker => {
         if (marker && marker.map) {
@@ -207,11 +228,12 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       await this.addLocationMarkers();
       this.addMyLocationButton();
       
-      this.isMapInitialized = true;
-      if (this.pendingLocation) {
-        this.handleFragmentNavigation(this.pendingLocation);
+      this.zone.run(() => {
+        this.isMapInitialized = true;
+        const pending = this.pendingLocation;
         this.pendingLocation = null;
-      }
+        if (pending && this.markerById.has(pending)) this.openLocation(pending, true);
+      });
     } catch (error) {
       console.error("Error initializing map:", error);
       this.showMapError();
@@ -221,216 +243,125 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   private async addLocationMarkers(): Promise<void> {
     try {
       const { AdvancedMarkerElement, PinElement } = await window.google.maps.importLibrary("marker");
-      const { Geocoder } = await window.google.maps.importLibrary("geocoding");
-      
-      // Clear existing markers
+
       this.markers.forEach(marker => marker.map = null);
       this.markers = [];
-      this.locationMarkerMap.clear();
-      
-      // Simple approach: wait a bit for DOM to be ready, then get location items
-      await new Promise(resolve => setTimeout(resolve, 500));
-      let locationItems = document.querySelectorAll('.location-list .location-item');
-      
+      this.markerById.clear();
+
       // One colour for every branch, shared with the branch list: the CSS
       // tokens --rs-branch / --rs-branch-glyph (src/styles/_tokens.scss).
       const rootStyle = getComputedStyle(document.body);
       const pinColor = rootStyle.getPropertyValue('--rs-branch').trim();
       const glyphColor = rootStyle.getPropertyValue('--rs-branch-glyph').trim();
-      
-      for (let i = 0; i < locationItems.length; i++) {
-        const item = locationItems[i] as HTMLElement;
-        let position;
-        
-        // Coordinates come from data/locations.ts (not from HTML attributes).
-        const loc = locationById(item.dataset['key'] ?? '');
-        if (loc) {
-          position = { ['lat']: loc.lat, ['lng']: loc.lng };
-        } else {
-          console.warn("No location data for item:", item);
-          continue;
-        }
-        
+
+      this.infoWindow = new window.google.maps.InfoWindow({ maxWidth: 300 });
+      this.infoWindow.addListener('closeclick', () => this.zone.run(() => { this.openId = null; }));
+
+      for (const loc of this.locations) {
+        const position = { lat: loc.lat, lng: loc.lng };
         const pin = new PinElement({
           background: pinColor,
           borderColor: glyphColor,
           glyphColor: glyphColor,
           scale: 1.3,
         });
-        
-        const lat = position['lat'];
-        const lng = position['lng'];
-        
-        const infoWindowContent = `
-          <div style="padding: 8px; max-width: 200px; font-size: 12px;">
-            <h3 style="margin: 0 0 4px 0; color: #444; font-size: 14px; font-weight: 600;">${item.textContent}</h3>
-            <p style="margin: 0 0 6px 0; font-size: 11px; color: #666;">Ritual Service</p>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px;">
-              <a href="${PHONE_TEL}" style="color: #5184ed; display: flex; align-items: center; text-decoration: none; font-size: 11px; cursor: pointer;">
-                <i class="fa-solid fa-phone" style="margin-right: 4px;"></i>${PHONE_DISPLAY}
-              </a>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}" 
-                 target="_blank" 
-                 style="color: #5184ed; display: flex; align-items: center; text-decoration: none; font-size: 16px; margin-left: 8px;">
-                <i class="fa-solid fa-directions"></i>
-              </a>
-            </div>
-          </div>
-        `;
-        
-        const infoWindow = new window.google.maps.InfoWindow({
-          content: infoWindowContent,
-          ariaLabel: item.textContent,
-        });
-        
         const marker = new AdvancedMarkerElement({
           map: this.map,
-          position: position,
-          title: item.textContent,
+          position,
+          title: loc.name[this.lang],
           content: pin.element,
         });
-        
-        marker.addListener("gmp-click", () => {
-          if (this.activeInfoWindow) {
-            this.activeInfoWindow.close();
-          }
-          
-          infoWindow.open(this.map, marker);
-          this.activeInfoWindow = infoWindow;
-          
-          this.map.panTo(position);
-          this.highlightLocationItem(item);
-        });
-        
+        marker.addListener("gmp-click", () => this.zone.run(() => {
+          this.activeId = loc.id;
+          this.openLocation(loc.id, false);
+        }));
+
         this.markers.push(marker);
-        this.locationMarkerMap.set(item, marker);
-        
-        // Set up click handler for this specific item
-        this.setupLocationItemHandler(item);
-        
-        this.bounds.extend({['lat']: lat, ['lng']: lng});
+        this.markerById.set(loc.id, marker);
+        this.bounds.extend(position);
       }
-      
+
       if (this.markers.length > 0) {
         this.map.fitBounds(this.bounds);
-        
-        if (this.markers.length === 1) {
-          this.map.setZoom(15);
-        }
+        if (this.markers.length === 1) this.map.setZoom(15);
       }
     } catch (error) {
       console.error("Error adding markers:", error);
     }
   }
 
-  private setupLocationItemHandler(item: HTMLElement): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    item.addEventListener('click', () => {
-      const marker = this.locationMarkerMap.get(item);
-      
-      if (marker) {
-        const position = marker.position;
-        
-        this.map.panTo(position);
-        this.map.setZoom(16);
-        
-        if (this.activeInfoWindow) {
-          this.activeInfoWindow.close();
-        }
-        
-        window.google.maps.event.trigger(marker, 'click');
-        this.highlightLocationItem(item);
-        
-        // Scroll to map on mobile devices
-        this.scrollToMap();
-      }
-    });
+  /** Open a branch's info window on the (ready) map; `zoom`: also zoom in (list / link). */
+  private openLocation(id: string, zoom: boolean): void {
+    const loc = locationById(id);
+    const marker = this.markerById.get(id);
+    if (!loc || !marker || !this.infoWindow) return;
+    this.activeId = id;
+    this.openId = id;
+    this.infoWindow.close();
+    this.renderInfoWindow(loc);
+    this.infoWindow.open({ map: this.map, anchor: marker, shouldFocus: false });
+    this.map.panTo(marker.position);
+    if (zoom) this.map.setZoom(16);
   }
 
+  private refreshInfoWindow(): void {
+    const loc = this.openId ? locationById(this.openId) : undefined;
+    if (loc && this.infoWindow) this.renderInfoWindow(loc);
+  }
+
+  private renderInfoWindow(loc: Location): void {
+    const header = document.createElement('div');
+    header.className = 'rs-iw__head';
+    const name = document.createElement('strong');
+    name.className = 'rs-iw__name';
+    name.textContent = loc.name[this.lang];
+    const sub = document.createElement('span');
+    sub.className = 'rs-iw__sub';
+    sub.textContent = this.translate('halls.card_subtitle');
+    header.append(name, sub);
+
+    const body = document.createElement('div');
+    body.className = 'rs-iw';
+    const address = document.createElement('p');
+    address.className = 'rs-iw__address';
+    address.textContent = loc.address[this.lang];
+    const actions = document.createElement('div');
+    actions.className = 'rs-iw__actions';
+    actions.append(
+      this.iwButton(PHONE_TEL, 'fa-phone', this.translate('common.call'), 'rs-iw__btn--call'),
+      this.iwButton(directionsUrl(loc), 'fa-directions', this.translate('halls.directions'), 'rs-iw__btn--route', true),
+    );
+    body.append(address, actions);
+
+    this.infoWindow.setOptions({ headerContent: header, content: body, ariaLabel: loc.name[this.lang] });
+  }
+
+  private iwButton(href: string, icon: string, label: string, mod: string, newTab = false): HTMLAnchorElement {
+    const a = document.createElement('a');
+    a.className = `rs-iw__btn ${mod}`;
+    a.href = href;
+    if (newTab) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+    const i = document.createElement('i');
+    i.className = `fa-solid ${icon}`;
+    i.setAttribute('aria-hidden', 'true');
+    const span = document.createElement('span');
+    span.textContent = label;
+    a.append(i, span);
+    return a;
+  }
+
+  /** Phones: bring the map into view (below the fixed header). */
   private scrollToMap(): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    // Check if we're on mobile (screen width <= 768px)
-    if (window.innerWidth <= 768) {
-      const mapElement = document.getElementById('map');
-      if (mapElement) {
-        // Get header height to account for fixed positioning
-        const header = document.querySelector('header') || document.querySelector('.header') || document.querySelector('#header');
-        const headerHeight = header ? header.offsetHeight : 80; // Default fallback height
-        
-        // Calculate the target scroll position with header offset
-        const mapRect = mapElement.getBoundingClientRect();
-        const targetScrollTop = window.pageYOffset + mapRect.top - headerHeight - 20; // 20px extra padding
-        
-        window.scrollTo({
-          top: targetScrollTop,
-          behavior: 'smooth'
-        });
-      }
-    }
-  }
-
-  private highlightLocationItem(activeItem: HTMLElement): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    document.querySelectorAll('.location-item').forEach(item => {
-      item.classList.remove('active');
-    });
-    
-    activeItem.classList.add('active');
-  }
-
-  private handleFragmentNavigation(fragment: string): void {
-    // Only run if we're in the browser
-    if (!isPlatformBrowser(this.platformId)) return;
-    
-    // Find the location item with matching data-key
-    const locationItem = document.querySelector(`.location-item[data-key="${fragment}"]`) as HTMLElement;
-    
-    if (locationItem) {
-      // Highlight the location item immediately
-      this.highlightLocationItem(locationItem);
-      
-      // If map is not ready yet, wait for it
-      if (!this.map || !this.isMapInitialized) {
-        // Wait for map to be ready and try again
-        setTimeout(() => {
-          this.handleFragmentNavigation(fragment);
-        }, 500);
-        return;
-      }
-      
-      // Get the marker for this location
-      const marker = this.locationMarkerMap.get(locationItem);
-      
-      if (marker) {
-        const position = marker.position;
-        
-        // Pan to the location and zoom in
-        this.map.panTo(position);
-        this.map.setZoom(16);
-        
-        // Close any existing info window
-        if (this.activeInfoWindow) {
-          this.activeInfoWindow.close();
-        }
-        
-        // Trigger the marker click to show info window
-        window.google.maps.event.trigger(marker, 'click');
-        
-        // Scroll to map on mobile devices
-        this.scrollToMap();
-      } else {
-        // If marker is not found, try again after a short delay
-        setTimeout(() => {
-          this.handleFragmentNavigation(fragment);
-        }, 200);
-      }
-    }
+    if (!isPlatformBrowser(this.platformId) || window.innerWidth > 768) return;
+    const mapElement = document.getElementById('map');
+    if (!mapElement) return;
+    const header = document.querySelector('header') || document.querySelector('.header') || document.querySelector('#header');
+    const headerHeight = header ? (header as HTMLElement).offsetHeight : 80;
+    const top = window.pageYOffset + mapElement.getBoundingClientRect().top - headerHeight - 20;
+    window.scrollTo({ top, behavior: 'smooth' });
   }
 
   private addMyLocationButton(): void {

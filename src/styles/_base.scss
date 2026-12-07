@@ -75,6 +75,13 @@ strong { font-weight: 600; }
   outline-offset: 2px;
 }
 
+// Google Maps draws its widgets (info window, controls) on white and colours
+// their icons with light-dark(): our dark design's `color-scheme: dark` would
+// turn the info window's close X white on white. Keep maps in the light scheme.
+.gm-style {
+  color-scheme: light;
+}
+
 ::selection {
   background: var(--rs-accent);
   color: var(--rs-on-accent);

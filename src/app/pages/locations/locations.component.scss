@@ -412,89 +412,91 @@
   }
 }
 
-// Google Maps InfoWindow custom styles
+// Google Maps info window (content built in LocationsComponent.renderInfoWindow).
+// Google's own close button is left alone (see .gm-style in styles/_base.scss).
 :host ::ng-deep {
-  .gm-style-iw {
-    max-width: 280px !important;
-    border-radius: 15px !important;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2) !important;
-
-    @media (max-width: 768px) {
-      max-width: 200px !important;
-      border-radius: 10px !important;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
-    }
-  }
-  
-  .gm-style-iw-d {
-    overflow: hidden !important;
-    border-radius: 15px !important;
-
-    @media (max-width: 768px) {
-      border-radius: 10px !important;
-    }
-  }
-  
-  .gm-ui-hover-effect {
-    top: 8px !important;
-    right: 8px !important;
-    border-radius: 50% !important;
-    background: rgba(255, 255, 255, 0.9) !important;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
-
-    @media (max-width: 768px) {
-      top: 4px !important;
-      right: 4px !important;
-      width: 32px !important;
-      height: 32px !important;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1) !important;
-    }
-  }
-
-  .gm-ui-hover-effect span {
-    @media (max-width: 768px) {
-      width: 16px !important;
-      height: 16px !important;
-      margin: 8px !important;
-    }
-  }
-
   .gm-style-iw-c {
-    border-radius: 15px !important;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2) !important;
-
-    @media (max-width: 768px) {
-      border-radius: 10px !important;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
-    }
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   }
 
-  // Additional responsive styles for info window content
-  .gm-style-iw-c div {
-    @media (max-width: 768px) {
-      font-size: 11px !important;
-      line-height: 1.3 !important;
-    }
+  .rs-iw__head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 12px;
+    min-width: 0;
   }
 
-  .gm-style-iw-c h3 {
-    @media (max-width: 768px) {
-      font-size: 13px !important;
-      margin: 0 0 3px 0 !important;
-    }
+  .rs-iw__name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1f1f1f;
   }
 
-  .gm-style-iw-c p {
-    @media (max-width: 768px) {
-      font-size: 10px !important;
-      margin: 0 0 4px 0 !important;
-    }
+  .rs-iw__sub {
+    font-size: 12px;
+    line-height: 1.3;
+    color: #7a6338;
   }
 
-  .gm-style-iw-c a {
-    @media (max-width: 768px) {
-      font-size: 10px !important;
-    }
+  .rs-iw {
+    width: min(260px, calc(100vw - 96px));
+    padding: 2px 0 4px;
+    font-family: var(--rs-font-body);
+  }
+
+  .rs-iw__address {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #444;
+  }
+
+  .rs-iw__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .rs-iw__btn {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &:focus-visible { outline: 2px solid #7a6338; outline-offset: 2px; }
+  }
+
+  .rs-iw__btn--call {
+    background: var(--rs-branch);
+    border-color: var(--rs-branch);
+    color: var(--rs-branch-glyph);
+
+    &:hover { background: var(--rs-branch-dark); border-color: var(--rs-branch-dark); color: var(--rs-branch-glyph); }
+  }
+
+  .rs-iw__btn--route {
+    background: #fff;
+    border-color: #c4a46c;
+    color: #3d3020;
+
+    i { color: #9a7b45; }
+
+    &:hover { background: #faf4e8; color: #3d3020; }
   }
 }
 

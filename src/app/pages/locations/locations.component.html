@@ -13,7 +13,7 @@
     </div>
     
     @for (l of locations; track l.id) {
-      <div class="location-item" [attr.data-key]="l.id" [id]="l.id" (click)="activateMap(l.id)">
+      <div class="location-item" [attr.data-key]="l.id" [id]="l.id" [class.active]="activeId === l.id" (click)="selectLocation(l.id)">
         <div class="location-content">
           <div class="location-icon">
             <i class="fa-solid fa-building"></i>
