@@ -1,7 +1,7 @@
 import { Component, HostListener, Inject, Input, PLATFORM_ID } from '@angular/core';
 import { NgTemplateOutlet, isPlatformBrowser } from '@angular/common';
 import { LanguageService } from '../../../services/language.service';
-import { IMG } from '../../responsive-image';
+import { IMG, MOBILE_MEDIA } from '../../responsive-image';
 
 /**
  * One content photo (page header and in-text images), shared by every page.
@@ -22,6 +22,7 @@ import { IMG } from '../../responsive-image';
   host: {
     '[class.is-cutout]': 'cutout',
     '[class.is-cover]': 'cover',
+    '[class.has-mobile-src]': '!!mobileSrc',
     '[style.--rs-figure-ar]': 'ratio',
     '[style.--rs-figure-pos]': 'position',
   },
@@ -42,6 +43,15 @@ export class MediaFigureComponent {
   @Input() frameRatio = 4 / 3;
   /** object-position for fit 'cover', e.g. 'center 30%'. */
   @Input() position: string | null = null;
+  /**
+   * Optional photo for narrow viewports (MOBILE_MEDIA), added as <source media>
+   * before the default sources: the browser downloads only one of the two.
+   * Shown cropped (cover); the lightbox keeps `src`.
+   */
+  @Input() mobileSrc: string | null = null;
+  @Input() mobileSizes: string = IMG.sizes.fullWidth;
+
+  readonly mobileMedia = MOBILE_MEDIA;
 
   readonly img = IMG;
   isOpen = false;

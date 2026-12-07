@@ -10,7 +10,8 @@ export const CEMETERY_ACCESSORIES: LocalizedPage = {
     seo: {
       title: 'სასაფლაოს აქსესუარები - სასანთლეები, საყვავილეები, ჯვრები | რიტუალ სერვისი',
       description: 'გრანიტისა და მარმარილოს სასაფლაოს აქსესუარები: სასანთლე სახლი, ვაზა ყვავილებისთვის, ჯვრები, ფოტო და წარწერა ქვაზე.',
-      keywords: 'სასაფლაოს აქსესუარები, სასანთლეები, საყვავილეები, ჯვრები, ხელოვნური ყვავილები, საყვავილე კონსტრუქციები, მარმარილოს აქსესუარები, sasaflaos aqsesuarebi, sasapleos akseesuarebi, jvrebi',
+      // TEMP-HIDDEN: artificial-flowers - restore: keywords: 'სასაფლაოს აქსესუარები, სასანთლეები, საყვავილეები, ჯვრები, ხელოვნური ყვავილები, საყვავილე კონსტრუქციები, მარმარილოს აქსესუარები, sasaflaos aqsesuarebi, sasapleos akseesuarebi, jvrebi',
+      keywords: 'სასაფლაოს აქსესუარები, სასანთლეები, საყვავილეები, ჯვრები, საყვავილე კონსტრუქციები, მარმარილოს აქსესუარები, sasaflaos aqsesuarebi, sasapleos akseesuarebi, jvrebi',
     },
     hero: {
       h1: 'სასაფლაოს აქსესუარები',
@@ -50,7 +51,8 @@ export const CEMETERY_ACCESSORIES: LocalizedPage = {
     seo: {
       title: 'Cemetery Accessories - Candle Holders, Flower Vases, Crosses | Ritual Service',
       description: 'Granite and marble cemetery accessories: candle houses, flower vases, crosses, a photo and an inscription on the stone.',
-      keywords: 'cemetery accessories, grave accessories, candle holders, flower vases, crosses, artificial flowers, marble accessories, Tbilisi',
+      // TEMP-HIDDEN: artificial-flowers - restore: keywords: 'cemetery accessories, grave accessories, candle holders, flower vases, crosses, artificial flowers, marble accessories, Tbilisi',
+      keywords: 'cemetery accessories, grave accessories, candle holders, flower vases, crosses, marble accessories, Tbilisi',
     },
     hero: {
       h1: 'Cemetery Accessories',
@@ -90,7 +92,8 @@ export const CEMETERY_ACCESSORIES: LocalizedPage = {
     seo: {
       title: 'Кладбищенские аксессуары - подсвечники, вазы, кресты | Ритуал Сервис',
       description: 'Кладбищенские аксессуары из гранита и мрамора: лампадка-домик, ваза для цветов, кресты, фото и надпись на камне.',
-      keywords: 'кладбищенские аксессуары, аксессуары для могилы, подсвечники, вазы для цветов, кресты, искусственные цветы, мраморные аксессуары, Тбилиси',
+      // TEMP-HIDDEN: artificial-flowers - restore: keywords: 'кладбищенские аксессуары, аксессуары для могилы, подсвечники, вазы для цветов, кресты, искусственные цветы, мраморные аксессуары, Тбилиси',
+      keywords: 'кладбищенские аксессуары, аксессуары для могилы, подсвечники, вазы для цветов, кресты, мраморные аксессуары, Тбилиси',
     },
     hero: {
       h1: 'Кладбищенские аксессуары',

@@ -26,7 +26,8 @@
       <div class="rs-hero__media">
         @if (content.hero.image; as src) {
           <app-media-figure [src]="src" [alt]="f(content.hero.imageAlt)" [lang]="lang" [priority]="true" [sizes]="img.sizes.heroColumn"
-                          [fit]="content.hero.fit === 'contain' ? 'natural' : 'cover'" [position]="content.hero.imagePosition ?? null"></app-media-figure>
+                          [fit]="content.hero.fit === 'contain' ? 'natural' : 'cover'" [position]="content.hero.imagePosition ?? null"
+                          [mobileSrc]="content.hero.mobileImage ?? null"></app-media-figure>
         } @else {
           <app-media-placeholder [lang]="lang"></app-media-placeholder>
         }

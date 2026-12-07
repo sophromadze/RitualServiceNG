@@ -18,6 +18,10 @@ export function imgHeight(src: string): number | null {
   return IMAGE_MANIFEST[src]?.h ?? null;
 }
 
+/** Phone breakpoint of the page header (matches `max-width: 768px` in _rs-hero.scss). */
+export const MOBILE_MEDIA = '(max-width: 768px)';
+export const DESKTOP_MEDIA = '(min-width: 769px)';
+
 /** Common `sizes` values. */
 export const SIZES = {
   fullWidth: '100vw',

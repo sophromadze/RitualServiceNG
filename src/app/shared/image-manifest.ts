@@ -287,13 +287,13 @@ export const IMAGE_MANIFEST: Record<string, ImageEntry> = {
   },
   "/images/cross1-cutout.png": {
     "name": "cross1-cutout",
-    "w": 1200,
-    "h": 1200,
+    "w": 1072,
+    "h": 664,
     "widths": [
       400,
       640,
       960,
-      1200
+      1072
     ]
   },
   "/images/cross1.jpeg": {

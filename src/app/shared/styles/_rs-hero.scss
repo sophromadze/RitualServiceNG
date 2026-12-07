@@ -158,6 +158,8 @@
 
       // cutouts: whole object (contain, set by the figure itself), centred, faded
       > app-media-figure.is-cutout { --rs-figure-opacity: 0.35; }
+      // phone-only photo (hero.mobileImage): a full photo again, not faded
+      > app-media-figure.has-mobile-src { --rs-figure-opacity: 1; }
 
       &::after {
         content: '';

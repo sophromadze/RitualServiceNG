@@ -11,6 +11,8 @@ export const GRAVE_STONES: LocalizedPage = {
     hero: {
       h1: 'საფლავის ქვები და მონტაჟი',
       image: '/images/saflavis-qva1-cutout.png',
+      // phones: the black cutout is nearly invisible on the dark header -> stone on white
+      mobileImage: '/images/saflavis-qva1.jpeg',
       imageAlt: 'საფლავის ქვები',
     },
     blocks: [
@@ -51,6 +53,7 @@ export const GRAVE_STONES: LocalizedPage = {
     hero: {
       h1: 'Gravestones and Installation',
       image: '/images/saflavis-qva1-cutout.png',
+      mobileImage: '/images/saflavis-qva1.jpeg',
       imageAlt: 'Gravestones',
     },
     blocks: [
@@ -91,6 +94,7 @@ export const GRAVE_STONES: LocalizedPage = {
     hero: {
       h1: 'Надгробные камни и установка',
       image: '/images/saflavis-qva1-cutout.png',
+      mobileImage: '/images/saflavis-qva1.jpeg',
       imageAlt: 'Надгробные камни',
     },
     blocks: [

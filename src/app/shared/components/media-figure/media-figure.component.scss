@@ -69,3 +69,14 @@ button.rs-figure__frame {
     filter: var(--rs-cutout-shadow);
   }
 }
+
+// Phone-only photo (mobileSrc, MOBILE_MEDIA in responsive-image.ts): a normal
+// photo, so it fills the frame like any cover photo even when `src` is a cutout.
+@media (max-width: 768px) {
+  :host(.has-mobile-src) .rs-figure__frame {
+    background: var(--rs-surface-2);
+    overflow: hidden;
+
+    img { object-fit: cover; filter: var(--rs-media-filter); }
+  }
+}

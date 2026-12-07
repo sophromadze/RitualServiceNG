@@ -9,7 +9,7 @@ import {
 } from '../shared/site';
 import { SITE, socialLinks } from '../data/site-config';
 import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, fullLabel, navItems, pageById } from '../data/site-structure';
-import { imgSrcset } from '../shared/responsive-image';
+import { DESKTOP_MEDIA, MOBILE_MEDIA, SIZES, imgSrcset } from '../shared/responsive-image';
 
 export interface SEOData {
   title?: string;
@@ -248,13 +248,26 @@ export class SeoService {
   /**
    * Preload the page's LCP (hero) image from the prerendered <head>, using the
    * same responsive AVIF candidates as the <picture> element so the browser
-   * fetches exactly one file. Pass null to remove.
+   * fetches exactly one file. Pass null to remove. With `mobileSrc` (a
+   * phone-only header photo) two links are written, scoped by `media` like
+   * the <picture> sources, so each viewport preloads only its own image.
    */
-  setLcpPreload(src: string | null, sizes: string): void {
+  setLcpPreload(src: string | null, sizes: string, mobileSrc: string | null = null): void {
     const head = this.document.head;
     head.querySelectorAll('link[data-lcp-preload]').forEach((el) => el.remove());
     if (!src) return;
+    if (mobileSrc) {
+      this.appendPreload(mobileSrc, SIZES.fullWidth, MOBILE_MEDIA);
+      this.appendPreload(src, sizes, DESKTOP_MEDIA);
+    } else {
+      this.appendPreload(src, sizes, null);
+    }
+  }
+
+  private appendPreload(src: string, sizes: string, media: string | null): void {
+    const head = this.document.head;
     const link = this.document.createElement('link');
+    if (media) link.setAttribute('media', media);
     link.setAttribute('rel', 'preload');
     link.setAttribute('as', 'image');
     link.setAttribute('fetchpriority', 'high');

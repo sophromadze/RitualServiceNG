@@ -149,7 +149,7 @@ export class ContentPageComponent implements OnInit, OnDestroy {
     const crumbs = ancestry(this.page.id).map((p) => ({ name: p.id === 'home' ? this.t('nav.home') : p.navLabel[this.lang], path: p.path }));
     this.seo.setJsonLd(pageJsonLd(this.seo, this.lang, this.page, this.content, crumbs, (s) => this.f(s)));
     // no header photo on the coffin pages -> nothing to preload there
-    this.seo.setLcpPreload(this.productFirst ? null : hero.image ?? null, this.primaryService ? IMG.sizes.fullWidth : IMG.sizes.heroColumn);
+    this.seo.setLcpPreload(this.productFirst ? null : hero.image ?? null, this.primaryService ? IMG.sizes.fullWidth : IMG.sizes.heroColumn, hero.mobileImage ?? null);
   }
 
   /** The single photo of an image block or of a one-photo gallery block. */

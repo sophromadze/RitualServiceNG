@@ -74,6 +74,13 @@ export interface PageContent {
     fit?: HeroFit;
     /** object-position of a cropped header photo, e.g. 'center 30%'. */
     imagePosition?: string;
+    /**
+     * Optional phone-only header background (<= 768px), e.g. a photo on a light
+     * background when `image` is a dark cutout that disappears on the dark
+     * mobile header. Served via <picture> media sources (one download per
+     * viewport); og:image and JSON-LD keep `image`.
+     */
+    mobileImage?: string;
   };
   blocks: Block[];
 }

@@ -78,6 +78,8 @@
 .rs-gallery__thumb--cutout {
   background: var(--rs-gallery-cutout-bg, var(--rs-cutout-glow));
 
-  picture { inset: var(--rs-gallery-cutout-inset, 0); }
-  img { object-fit: contain; filter: var(--rs-cutout-shadow); }
+  // width/height auto: the inset alone sizes the box (with the base
+  // width: 100% the picture was shifted right by the inset and clipped).
+  picture { inset: var(--rs-gallery-cutout-inset, 0); width: auto; height: auto; }
+  img { object-fit: contain; object-position: center; filter: var(--rs-cutout-shadow); }
 }
