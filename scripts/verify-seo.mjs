@@ -11,9 +11,11 @@
  *  - hreflang set = ka, en, ru, x-default(-> ka), correct URLs, no duplicates
  *  - no "/karvices"-style or "/ka/" paths
  *  - no raw translation keys, no "555 755", no "works!"
- *  - every JSON-LD block parses; no aggregateRating / review / Product
- *    (Product only as priced coffin models); geo only = branch coordinates
- *    of src/app/data/locations.ts; Offers: numeric price / minPrice + GEL
+ *  - every JSON-LD block parses; no aggregateRating / review; every Product
+ *    (anywhere, nested too) has name + description + offers + an absolute
+ *    https image that exists in the build and is not a hashed file name;
+ *    geo only = branch coordinates of src/app/data/locations.ts;
+ *    Offer / AggregateOffer / priceSpecification: numeric prices + GEL
  *  - <title> and meta description identical to scripts/seo-baseline.json
  *    (the pre-change site) - titles/descriptions must not change
  *  - (Phase 2) exactly one <h1>; no hidden-text blocks (hidden-SEO classes,
@@ -83,6 +85,14 @@ const KEY_PREFIXES = ['services', 'locations', 'products', 'home', 'about', 'hea
   'cta', 'seo', 'why_choose', 'why_choose_ritual', 'what_makes_us', 'ritual_service', 'funeral_planning', 'loader',
   'contact', 'breadcrumb', 'funeral_bureau'];
 const RAW_KEY_RE = new RegExp(`\\b(?:${KEY_PREFIXES.join('|')})\\.[a-z0-9_]+(?:\\.[a-z0-9_]+)*\\b`, 'g');
+
+/** Every object node of a JSON-LD value (incl. @graph and nested items). */
+function* ldNodes(v) {
+  if (Array.isArray(v)) { for (const x of v) yield* ldNodes(x); return; }
+  if (!v || typeof v !== 'object') return;
+  yield v;
+  for (const x of Object.values(v)) yield* ldNodes(x);
+}
 
 let failures = 0;
 const wordReport = [];
@@ -185,12 +195,32 @@ for (const route of routes) {
     try { data = JSON.parse(raw); } catch (e) { fail(route, `invalid JSON-LD: ${e.message}`); continue; }
     const s = JSON.stringify(data);
     if (/"aggregateRating"|"review"|"Review"/.test(s)) fail(route, 'JSON-LD contains rating/review');
-    // Product only as priced catalog items on the coffin type pages (ItemList of Product + Offer)
-    if (/"@type":"Product"/.test(s)) {
-      if (!/^\/products\/coffins\/(georgian|ukrainian)$/.test(path) || data['@type'] !== 'ItemList') fail(route, 'JSON-LD Product outside a coffin type page ItemList');
-      for (const el of data.itemListElement || []) {
-        const o = el.item?.offers;
-        if (o && (typeof o.price !== 'number' || o.priceCurrency !== 'GEL')) fail(route, `Product ${el.item.sku}: invalid Offer`);
+    // Every node, however deeply nested: Product = merchant listing requirements,
+    // Offer / AggregateOffer = numeric prices in GEL.
+    for (const node of ldNodes(data)) {
+      const types = [].concat(node['@type'] || []);
+      if (types.includes('Product')) {
+        const label = `Product "${node.name ?? node.sku ?? '?'}"`;
+        if (typeof node.name !== 'string' || !node.name.trim()) fail(route, `${label}: missing name`);
+        if (typeof node.description !== 'string' || !node.description.trim()) fail(route, `${label}: missing description`);
+        if (!node.offers) fail(route, `${label}: missing offers`);
+        const imgs = [].concat(node.image || []).map((i) => (typeof i === 'string' ? i : i?.url || i?.contentUrl));
+        if (!imgs.length) fail(route, `${label}: missing image`);
+        for (const u of imgs) {
+          if (typeof u !== 'string' || !u.startsWith('https://ritualservice.ge/')) { fail(route, `${label}: image not an absolute https URL: ${u}`); continue; }
+          const rel = decodeURIComponent(u.slice('https://ritualservice.ge/'.length).split(/[?#]/)[0]);
+          if (!existsSync(join(browserDir, rel))) fail(route, `${label}: image not in the build: ${u}`);
+          // build-hashed names (e.g. -A1B2C3D4.webp, .3f9a1c2e.jpg) change on every rebuild
+          if (/[-.]([A-Z0-9]{8,}|(?=[a-f]*\d)[a-f0-9]{8,})\.[a-z0-9]+$/.test(rel)) fail(route, `${label}: hashed image URL: ${u}`);
+        }
+      }
+      if (types.includes('Offer') && 'price' in node && (typeof node.price !== 'number' || node.priceCurrency !== 'GEL')) {
+        fail(route, `Offer "${node.name ?? node.sku ?? '?'}": price must be a number in GEL`);
+      }
+      if (types.includes('AggregateOffer') && (typeof node.lowPrice !== 'number' || node.priceCurrency !== 'GEL'
+        || (node.highPrice !== undefined && typeof node.highPrice !== 'number')
+        || (node.offerCount !== undefined && !Number.isInteger(node.offerCount)))) {
+        fail(route, `invalid AggregateOffer ${JSON.stringify(node)}`);
       }
     }
     // geo: only the branch coordinates from data/locations.ts

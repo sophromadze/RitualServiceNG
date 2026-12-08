@@ -11,10 +11,13 @@ import { absoluteUrl } from '../../shared/site';
 /**
  * JSON-LD of a content page:
  *  - Service (every /services/* page) + BreadcrumbList (every page)
- *  - ItemList of Product + Offer for the coffin catalog on the page (the
- *    group of its `catalog` block: /products/coffins/georgian, /ukrainian
- *    once it has models; real prices only, no ratings/reviews; models without
- *    a price get no Offer)
+ *  - OfferCatalog of one Offer per priced coffin model (the group of the
+ *    page's `catalog` block: /products/coffins/georgian, /ukrainian once it
+ *    has models) plus an AggregateOffer price range; real prices only, no
+ *    ratings/reviews. Deliberately NOT Product: no model has a confirmed photo
+ *    of its own (group photos must not be mapped to models, see coffins.ts),
+ *    and Google's merchant listings require an image for every Product. Emit
+ *    Product again only with the model's own image and a description.
  *  - OfferCatalog with "from" prices (PriceSpecification minPrice) on a priced
  *    page without its own catalog (the coffins overview), from data/prices.ts
  *  - VideoObject for hall videos (only when a video with uploadDate exists)
@@ -34,37 +37,46 @@ export function pageJsonLd(
 
   const catalog = content.blocks.find((b) => b.type === 'catalog');
   if (catalog?.type === 'catalog') {
-    const items = coffinsOf(catalog.group);
+    // Only priced models: an Offer without a price says nothing.
+    const items = coffinsOf(catalog.group).filter((c) => c.price !== null);
     if (items.length) {
-      blocks.push({
+      const url = absoluteUrl(lang, page.path);
+      const range = pagePrice(page.id);
+      const catalogLd: Record<string, unknown> = {
         '@context': 'https://schema.org',
-        '@type': 'ItemList',
+        '@type': 'OfferCatalog',
         name: f(content.hero.h1),
-        url: absoluteUrl(lang, page.path),
+        description,
+        url,
         numberOfItems: items.length,
-        itemListElement: items.map((c, i) => {
-          const name = `${c.name[lang]} - ${modelLabel(lang, modelNumber(c))}`;
-          const product: Record<string, unknown> = {
-            '@type': 'Product',
-            name,
+        itemListElement: items.map((c, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'Offer',
+            name: `${c.name[lang]} - ${modelLabel(lang, modelNumber(c))}`,
             sku: c.id,
-            material: MATERIAL_LABEL[c.material][lang],
-            brand: { '@type': 'Brand', name: SITE.brand[lang] },
-            url: absoluteUrl(lang, page.path),
-          };
-          if (c.images.length) product['image'] = c.images.map((src) => `${SITE.domain}${src}`);
-          if (c.price !== null) {
-            product['offers'] = {
-              '@type': 'Offer',
-              price: c.price,
-              priceCurrency: 'GEL',
-              availability: 'https://schema.org/InStock',
-              seller: { '@id': FUNERAL_HOME_ID },
-            };
-          }
-          return { '@type': 'ListItem', position: i + 1, item: product };
-        }),
-      });
+            category: MATERIAL_LABEL[c.material][lang],
+            price: c.price,
+            priceCurrency: 'GEL',
+            availability: 'https://schema.org/InStock',
+            url,
+            seller: { '@id': FUNERAL_HOME_ID },
+          },
+        })),
+      };
+      if (range) {
+        catalogLd['offers'] = {
+          '@type': 'AggregateOffer',
+          lowPrice: range.minPrice,
+          highPrice: range.maxPrice,
+          offerCount: range.count,
+          priceCurrency: range.currency,
+          availability: 'https://schema.org/InStock',
+          seller: { '@id': FUNERAL_HOME_ID },
+        };
+      }
+      blocks.push(catalogLd);
     }
   }
 
