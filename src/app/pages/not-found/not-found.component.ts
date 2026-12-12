@@ -63,8 +63,9 @@ export class NotFoundComponent implements OnInit {
 
   ngOnInit(): void {
     // robots=noindex and no canonical/hreflang are set by SeoService for
-    // unknown routes; just make sure no page schema/preload is left behind.
-    this.seoService.setJsonLd([]);
+    // unknown routes; the JSON-LD keeps only the FuneralHome (no page blocks,
+    // no breadcrumbs) and no preload is left behind.
+    this.seoService.setJsonLd(this.lang, null);
     this.seoService.setLcpPreload(null, '');
     const title = PAGE_TITLE[this.lang];
     if (title) this.pageTitle.setTitle(title);

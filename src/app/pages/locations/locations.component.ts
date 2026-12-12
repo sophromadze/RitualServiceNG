@@ -6,7 +6,7 @@ import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
-import { LOCATIONS, MAP_CENTER, Location, directionsUrl, locationById } from '../../data/locations';
+import { LOCATIONS, MAP_CENTER, Location, directionsUrl, locationById, mapsSearchUrl } from '../../data/locations';
 import { IMG, MOBILE_MEDIA } from '../../shared/responsive-image';
 
 declare global {
@@ -54,6 +54,7 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   /** object-fit: cover in a 600px-high box (1.33:1 source): never narrower than 800px on desktop. */
   readonly mapSizes = { mobile: 'calc(100vw - 32px)', desktop: '(max-width: 1190px) 800px, calc(100vw - 390px)' };
   readonly mapCta: Record<Lang, string> = { ka: 'ინტერაქტიული რუკის ჩატვირთვა', en: 'Load the interactive map', ru: 'Загрузить интерактивную карту' };
+  readonly mapsLabel: Record<Lang, string> = { ka: 'Google Maps-ზე ნახვა', en: 'Open in Google Maps', ru: 'Открыть в Google Maps' };
   readonly mapLoading: Record<Lang, string> = { ka: 'რუკა იტვირთება…', en: 'Loading the map…', ru: 'Карта загружается…' };
   mapRequested = false;
   /** Branch to focus once the map is ready (clicked before it was loaded). */
@@ -567,13 +568,18 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     };
 
     this.seoService.updateSEO(seoData, this.currentLanguage);
-    this.seoService.setJsonLd([this.seoService.funeralHomeSchema(this.currentLanguage as Lang)]);
+    this.seoService.setJsonLd(this.lang, '/locations', [], { catalog: true });
     // The static map is the largest element in the first viewport (LCP).
     this.seoService.setLcpPreload(this.mapImage.desktop, this.mapSizes.desktop, this.mapImage.mobile, this.mapSizes.mobile);
   }
 
   translate(key: string): string {
     return this.languageService.translate(key);
+  }
+
+  /** Google Maps search for the branch's address as shown on the page. */
+  mapsUrl(l: Location): string {
+    return mapsSearchUrl(l, this.lang);
   }
 
   get lang(): Lang {

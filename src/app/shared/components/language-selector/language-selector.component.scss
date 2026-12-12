@@ -53,6 +53,7 @@
   font-family: var(--rs-font-ui);
   font-size: 0.875rem;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
 
   &:hover { background: var(--rs-menu-hover); }

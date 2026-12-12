@@ -1,4 +1,4 @@
-import { BreadcrumbItem, FUNERAL_HOME_ID, SeoService } from '../../services/seo.service';
+import { FUNERAL_HOME_ID, SeoService } from '../../services/seo.service';
 import { Lang, SITE } from '../../data/site-config';
 import { DropdownSection, PageNode, SECTION_HUB, navItems } from '../../data/site-structure';
 import { fromPriceSpecification, pagePrice } from '../../data/prices';
@@ -9,8 +9,10 @@ import { LOCATIONS } from '../../data/locations';
 import { absoluteUrl } from '../../shared/site';
 
 /**
- * JSON-LD of a content page:
- *  - Service (every /services/* page) + BreadcrumbList (every page)
+ * Page-specific JSON-LD blocks of a content page (SeoService.setJsonLd puts
+ * them into the page's single @graph, next to the FuneralHome and the
+ * BreadcrumbList):
+ *  - Service (every /services/* page)
  *  - OfferCatalog of one Offer per priced coffin model (the group of the
  *    page's `catalog` block: /products/coffins/georgian, /ukrainian once it
  *    has models) plus an AggregateOffer price range; real prices only, no
@@ -21,11 +23,10 @@ import { absoluteUrl } from '../../shared/site';
  *  - OfferCatalog with "from" prices (PriceSpecification minPrice) on a priced
  *    page without its own catalog (the coffins overview), from data/prices.ts
  *  - VideoObject for hall videos (only when a video with uploadDate exists)
- * The site-wide FuneralHome block is added by the home/locations pages.
  */
 export function pageJsonLd(
   seo: SeoService, lang: Lang, page: PageNode, content: PageContent,
-  crumbs: BreadcrumbItem[], f: (s: string) => string,
+  f: (s: string) => string,
 ): object[] {
   const blocks: object[] = [];
   const description = f(content.seo.description);
@@ -33,7 +34,6 @@ export function pageJsonLd(
   if (page.path.startsWith('/services/')) {
     blocks.push(seo.serviceSchema(lang, page.path, page.navLabel[lang], description));
   }
-  blocks.push(seo.breadcrumbSchema(lang, crumbs));
 
   const catalog = content.blocks.find((b) => b.type === 'catalog');
   if (catalog?.type === 'catalog') {

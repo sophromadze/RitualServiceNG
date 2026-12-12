@@ -8,12 +8,18 @@
   </button>
   
   <div class="dropdown-content" [class.show]="isOpen">
-    <div class="language-option" 
-         *ngFor="let lang of languages" 
-         [class.hidden]="lang.code === currentLanguage"
-         (click)="selectLanguage(lang.code)">
+    <!-- Real links (crawlable, in the prerendered HTML even while hidden):
+         the same page in the other language, #hash kept. -->
+    <a class="language-option"
+       *ngFor="let lang of languages"
+       [class.hidden]="lang.code === currentLanguage"
+       [routerLink]="hrefFor(lang.code)"
+       [fragment]="fragment"
+       [attr.hreflang]="lang.code"
+       [attr.lang]="lang.code"
+       (click)="close()">
       <img [src]="lang.flag" [alt]="lang.name" class="flag-img">
       <span>{{lang.name}}</span>
-    </div>
+    </a>
   </div>
 </div>

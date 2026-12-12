@@ -1,17 +1,19 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { isPlatformBrowser } from '@angular/common';
+import { Component, Input, OnInit, OnDestroy, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, Location, isPlatformBrowser } from '@angular/common';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
+import { Lang, localizedPath, parseUrl } from '../../site';
 
 @Component({
   selector: 'app-language-selector',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './language-selector.component.html',
   styleUrls: ['./language-selector.component.scss']
 })
 export class LanguageSelectorComponent implements OnInit, OnDestroy {
   @Input() currentLanguage: string = 'ka';
-  @Output() languageChange = new EventEmitter<string>();
 
   isOpen = false;
   isMobile = false;
@@ -22,9 +24,21 @@ export class LanguageSelectorComponent implements OnInit, OnDestroy {
     { code: 'ru', name: 'РУС', flag: '/images/ru.svg' }
   ];
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  /** Language-neutral path of the current page ('' = home, also for unknown URLs). */
+  private path = '';
+  /** #hash of the current URL, kept when switching language. */
+  fragment: string | undefined;
+  private sub = new Subscription();
+
+  constructor(
+    private router: Router,
+    private location: Location,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   ngOnInit() {
+    this.readUrl();
+    this.sub.add(this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => this.readUrl()));
     if (isPlatformBrowser(this.platformId)) {
       this.isMobile = window.innerWidth <= 850;
       
@@ -39,6 +53,7 @@ export class LanguageSelectorComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.sub.unsubscribe();
     if (isPlatformBrowser(this.platformId)) {
       document.removeEventListener('click', this.handleClickOutside.bind(this));
     }
@@ -68,9 +83,26 @@ export class LanguageSelectorComponent implements OnInit, OnDestroy {
     }
   }
 
-  selectLanguage(langCode: string): void {
-    this.languageChange.emit(langCode);
+  /** Same page in `code` (home if the current URL is not a page). */
+  hrefFor(code: string): string {
+    return localizedPath(code as Lang, this.path);
+  }
+
+  close(): void {
     this.isOpen = false;
+  }
+
+  /** router.url is '/' until the first navigation ends: use the browser URL until then. */
+  private readUrl(): void {
+    const url = this.router.navigated ? this.router.url : this.location.path(true) || '/';
+    const { path, known } = parseUrl(url);
+    this.path = known ? path : '';
+    const hash = url.indexOf('#');
+    let fragment: string | undefined;
+    if (hash >= 0 && hash < url.length - 1) {
+      try { fragment = decodeURIComponent(url.slice(hash + 1)); } catch { fragment = url.slice(hash + 1); }
+    }
+    this.fragment = fragment;
   }
 
   getFlagSrc(): string {

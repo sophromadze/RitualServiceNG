@@ -11,7 +11,8 @@
  *  - hreflang set = ka, en, ru, x-default(-> ka), correct URLs, no duplicates
  *  - no "/karvices"-style or "/ka/" paths
  *  - no raw translation keys, no "555 755", no "works!"
- *  - every JSON-LD block parses; no aggregateRating / review; every Product
+ *  - exactly one JSON-LD <script id="ld-json"> (an @graph with the
+ *    FuneralHome; BreadcrumbList on every page but home and 404); it parses; no aggregateRating / review; every Product
  *    (anywhere, nested too) has name + description + offers + an absolute
  *    https image that exists in the build and is not a hashed file name;
  *    geo only = branch coordinates of src/app/data/locations.ts;
@@ -239,17 +240,17 @@ for (const route of routes) {
       if (!u.includes('#') && !/\.(png|jpe?g|webp|avif|svg|mp4)$/i.test(u) && !indexablePaths.has(p2)) fail(route, `JSON-LD URL is not a live page: ${u}`);
     }
   }
-  if (!errorPage && /^\/services\/.+/.test(path)) {
-    const types = blocks.map((b) => { try { return JSON.parse(b)['@type']; } catch { return null; } });
-    if (!types.includes('Service') || !types.includes('BreadcrumbList')) fail(route, `service page JSON-LD types: ${types.join(',')}`);
-  }
-  if (!errorPage && /^\/products\/.+/.test(path)) {
-    const types = blocks.map((b) => { try { return JSON.parse(b)['@type']; } catch { return null; } });
-    if (!types.includes('BreadcrumbList')) fail(route, `product page JSON-LD types: ${types.join(',')}`);
-  }
-  if (!errorPage && (path === '' || path === '/locations')) {
-    if (!blocks.some((b) => /"@type":"FuneralHome"/.test(b))) fail(route, 'FuneralHome JSON-LD missing');
-  }
+  // Exactly one JSON-LD script per page, <script id="ld-json">, holding an @graph.
+  const ldTags = html.match(/<script[^>]+type="application\/ld\+json"[^>]*>/gi) || [];
+  if (ldTags.length !== 1 || !/\bid="ld-json"/.test(ldTags[0] || '')) fail(route, `expected one <script id="ld-json">, found ${ldTags.length}`);
+  // Top-level types: the @graph's nodes (or the block itself).
+  const types = blocks.flatMap((b) => {
+    try { const d = JSON.parse(b); return (d['@graph'] || [d]).map((n) => n['@type']); } catch { return []; }
+  });
+  if (!types.includes('FuneralHome')) fail(route, 'FuneralHome JSON-LD missing');
+  if (!errorPage && path !== '' && !types.includes('BreadcrumbList')) fail(route, `JSON-LD types without BreadcrumbList: ${types.join(',')}`);
+  if ((errorPage || path === '') && types.includes('BreadcrumbList')) fail(route, 'BreadcrumbList on a page without breadcrumbs');
+  if (!errorPage && /^\/services\/.+/.test(path) && !types.includes('Service')) fail(route, `service page JSON-LD types: ${types.join(',')}`);
 
   // ---- Phase 1b checks -------------------------------------------------------
   // (1) no em dash inside Georgian UI text (text nodes and alt/title attributes)

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnDestroy, Inject, NgZone, PLATFORM_ID } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy, Inject, NgZone, PLATFORM_ID } from '@angular/core';
 import { CommonModule, Location, isPlatformBrowser } from '@angular/common';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
@@ -20,7 +20,6 @@ import { HEADER_NAV, HeaderDropdownSection, HeaderNavEntry } from '../data/heade
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   @Input() currentLanguage: string = 'ka';
-  @Output() languageChange = new EventEmitter<string>();
 
   readonly phone = { display: PHONE_DISPLAY, tel: PHONE_TEL };
   readonly logo = { avif: imgVariant('/images/logo2.webp', 0, 'avif'), webp: imgVariant('/images/logo2.webp', 0, 'webp') };
@@ -117,10 +116,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   homeHref(): string {
     return pageHref(this.lang, 'home');
-  }
-
-  onLanguageChange(language: string): void {
-    this.languageChange.emit(language);
   }
 
   toggleMobileMenu(): void {

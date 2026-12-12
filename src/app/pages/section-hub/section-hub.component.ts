@@ -9,7 +9,7 @@ import { IMG, imgOg } from '../../shared/responsive-image';
 import { SITE } from '../../data/site-config';
 import { MediaFigureComponent } from '../../shared/components/media-figure/media-figure.component';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
-import { PageNode, ancestry, pageById } from '../../data/site-structure';
+import { PageNode, pageById } from '../../data/site-structure';
 import { HUB_CONTENT, PAGE_CONTENT } from '../../content/registry';
 import { Block, HubContent, HubEntry } from '../../content/types';
 import { fill, plainText } from '../../content/placeholders';
@@ -106,8 +106,8 @@ export class SectionHubComponent implements OnInit, OnDestroy {
       keywords: this.hub.seo.keywords,
       ogImage: imgOg(this.hub.hero.image) ? `${SITE.domain}${imgOg(this.hub.hero.image)}` : undefined,
     }, lang);
-    const crumbs = ancestry(pageId).map((p) => ({ name: p.id === 'home' ? this.t('nav.home') : p.navLabel[lang], path: p.path }));
-    this.seo.setJsonLd([this.seo.breadcrumbSchema(lang, crumbs)]);
+    // FuneralHome + BreadcrumbList (built by SeoService like the visible trail).
+    this.seo.setJsonLd(lang, this.page.path);
     this.seo.setLcpPreload(this.hub.hero.image, IMG.sizes.heroColumn);
   }
 

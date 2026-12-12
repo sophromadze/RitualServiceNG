@@ -12,7 +12,7 @@ import { IMG, imgOg } from '../../shared/responsive-image';
 import { Lang, PHONE_DISPLAY, PHONE_TEL, pageHref } from '../../shared/site';
 import { SITE } from '../../data/site-config';
 import { LOCATIONS } from '../../data/locations';
-import { PageNode, ancestry, navItems, pageById } from '../../data/site-structure';
+import { PageNode, navItems, pageById } from '../../data/site-structure';
 import { PAGE_CONTENT } from '../../content/registry';
 import { Block, ListItem, PageContent } from '../../content/types';
 import { TextSegment, fill, plainText, textSegments } from '../../content/placeholders';
@@ -160,8 +160,7 @@ export class ContentPageComponent implements OnInit, OnDestroy {
       // JPEG/PNG for social crawlers: the generated 1200x630 JPEG of the header photo.
       ogImage: hero.image && imgOg(hero.image) ? `${SITE.domain}${imgOg(hero.image)}` : undefined,
     }, this.lang);
-    const crumbs = ancestry(this.page.id).map((p) => ({ name: p.id === 'home' ? this.t('nav.home') : p.navLabel[this.lang], path: p.path }));
-    this.seo.setJsonLd(pageJsonLd(this.seo, this.lang, this.page, this.content, crumbs, (s) => this.f(s)));
+    this.seo.setJsonLd(this.lang, this.page.path, pageJsonLd(this.seo, this.lang, this.page, this.content, (s) => this.f(s)));
     // no header photo on the coffin pages -> nothing to preload there
     this.seo.setLcpPreload(this.productFirst ? null : hero.image ?? null, this.primaryService ? IMG.sizes.primaryHero : IMG.sizes.heroColumn, hero.mobileImage ?? null);
   }

@@ -10,7 +10,7 @@ import { HeaderComponent } from './header/header.component';
 import { FooterComponent } from './footer/footer.component';
 import { FloatingActionButtonsComponent } from './shared/components/floating-action-buttons/floating-action-buttons.component';
 import { ScrollToTopComponent } from './shared/components/scroll-to-top/scroll-to-top.component';
-import { Lang, localizedPath, parseUrl } from './shared/site';
+import { parseUrl } from './shared/site';
 
 @Component({
   selector: 'app-root',
@@ -72,11 +72,5 @@ export class AppComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
-  }
-
-  /** Switch to the same page in another language (home if the page is unknown). */
-  onLanguageChange(language: string): void {
-    const { path, known } = parseUrl(this.router.url);
-    this.router.navigateByUrl(localizedPath(language as Lang, known ? path : ''));
   }
 }

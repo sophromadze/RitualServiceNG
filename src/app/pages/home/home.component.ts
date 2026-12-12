@@ -139,7 +139,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     };
 
     this.seoService.updateSEO(seoData, this.currentLanguage);
-    this.seoService.setJsonLd([this.seoService.funeralHomeSchema(this.currentLanguage as Lang)]);
+    this.seoService.setJsonLd(this.currentLanguage as Lang, '', [], { catalog: true });
     this.seoService.setLcpPreload(this.heroImage, IMG.sizes.fullWidth);
   }
 

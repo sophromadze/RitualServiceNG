@@ -288,7 +288,7 @@ Measured: **≈ 370–510 hidden words per page** vs. **≈ 100–480 unique vis
 | `ზომია` → ზომის (in grave-stones meta description & H1 paragraph) | `language.service.ts:654` |
 | `საშძუალ…` → საშუალება | `language.service.ts:248` |
 | `სრაფი` → სწრაფი | `language.service.ts:250` |
-| `დანდობილი პარტნერი` (should be სანდო) | `home.component.html:196`, `services.component.html:124` |
+| `სანდო პარტნიორი` (should be სანდო) | `home.component.html:196`, `services.component.html:124` |
 | `აქსუსეუარებს` | `language.service.ts:424` |
 | `ჩასასვენებლი` vs `ჩასასვენებელი` | `service-detail.component.ts:258,516`, `app.routes.ts:145-147` vs translations |
 | `გლდნის ფილიალი` | `app.component.html:69`, `home.component.ts` (JSON-LD) |

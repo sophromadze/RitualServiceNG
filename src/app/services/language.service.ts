@@ -22,7 +22,6 @@ export class LanguageService {
   private translations: { [lang: string]: Translation } = {
     ka: {
       // ---- Restructure 2026-11 (UI strings) ----
-      'common.and': 'და',
 
       // ---- Restructure 2026-11 (UI strings) ----
       'home.coffins_title': 'სასახლეები[[ - {FROM_PRICE} ლარიდან]]',
@@ -87,10 +86,8 @@ export class LanguageService {
 
       // Home Page Keywords and Content
       'home.subtitle': 'გთავაზობთ სარიტუალო მომსახურებას 24 საათის განმავლობაში',
-      'home.funeral_home': 'დამკრძალავი ბიურო',
-      'home.ritual_house': 'სარიტუალო სახლი',
       'home.funeral_bureau_tbilisi': 'დამკრძალავი ბიურო თბილისში',
-      'home.funeral_bureau_services': 'დამკრძალავი ბიურო მომსახურება',
+      'home.funeral_bureau_services': 'დამკრძალავი ბიუროს მომსახურება',
       'home.funeral_bureau': 'დამკრძალავი ბიურო',
 
       // Services with SEO Keywords - 14 Service Cards
@@ -101,21 +98,16 @@ export class LanguageService {
       
       'header.phone': `${PHONE_DISPLAY}`,
       // Common SEO Terms
-      'seo.funeral_services': 'დაკრძალვის სერვისები',
-      'seo.burial_services': 'დასაფლავების მომსახურება',
-      'seo.memorial_ceremonies': 'სამგლოვიარო ცერემონიები',
 
       // Services Description
       'services.description': 'ჩვენ გთავაზობთ სრულ სარიტუალო მომსახურებას - ერთი სივრციდან ყველაფერს, რაც საჭიროა ღირსეული და მოწესრიგებული ცერემონიისთვის. ჩვენი მიზანია, რთულ სიტუაციაში თქვენი გვერდში დგომა და საჭიროებების გათვალისწინება.',
 
       // Contact & Location
       'contact.24_7_service': '24/7 მომსახურება',
-      'locations.tbilisi_branches': 'თბილისის ფილიალები',
       'ritual_offer': '"რიტუალ სერვისი" გთავაზობთ უფასო პირველ კონსულტაციას, რის შემდეგაც, სურვილის შემთხვევაში, ჩვენი სარიტუალო აგენტი ადგილზე მობრძანდება თქვენთან.',
-      'locations.title': 'დამკრძალავი ბიურო',
+      'locations.title': 'დამკრძალავი ბიურო - ფილიალები თბილისში',
 
       // About & Experience
-      'about.20_years_experience': `${Y}-წლიანი გამოცდილება`,
 
       // Call to Actions
       'common.learn_more': 'გაიგე მეტი',
@@ -129,7 +121,7 @@ export class LanguageService {
       'footer.quick_links': 'სწრაფი ლინკები',
       'footer.branches_tbilisi': 'ფილიალები თბილისში',
       'footer.24_7_service': '24/7 მომსახურება',
-      'footer.copyright_text': 'სარიტუალო სახლი - რიტუალ სერვისი - დამკრძალავი ბიურო',
+      'footer.description': `რიტუალ სერვისი - დამკრძალავი ბიურო თბილისში: ${Y}-წლიანი გამოცდილება, სამი ფილიალი და მომსახურება 24/7.`,
       
       'funeral_planning.cta_description': 'მაშინ როდესაც ადამიანი დგას ცხოვრების ყველაზე რთული მომენტში, მნიშვნელოვანია მის გვერდით იყოს სანდო, პასუხისმგებლიანი და გულისხმიერი გუნდი. სწორედ ასეთები ვართ ჩვენ.',
 
@@ -210,7 +202,7 @@ export class LanguageService {
       
       // Services Page
 
-      'services.seo_conclusion': 'რიტუალ სერვისი უზრუნველყოფს ღირსეულ სამგლოვიარო ცერემონიებს (samgloviaro cerimoniis) და კომპლექსურ დასაფლავების მომსახურებას (dasaflaveba momsaxureba). ჩვენი კომპანია - თქვენი დანდობილი პარტნერი რთულ დროს.',
+      'services.seo_conclusion': 'რიტუალ სერვისი უზრუნველყოფს ღირსეულ სამგლოვიარო ცერემონიებს (samgloviaro cerimoniis) და კომპლექსურ დასაფლავების მომსახურებას (dasaflaveba momsaxureba). ჩვენი კომპანია - თქვენი სანდო პარტნიორი რთულ დროს.',
       
       // Service Features
       
@@ -270,7 +262,6 @@ export class LanguageService {
 
     en: {
       // ---- Restructure 2026-11 (UI strings) ----
-      'common.and': 'and',
 
       // ---- Restructure 2026-11 (UI strings) ----
       'home.coffins_title': 'Coffins[[ - from {FROM_PRICE} GEL]]',
@@ -335,10 +326,8 @@ export class LanguageService {
 
       // Home Page
       'home.subtitle': 'We offer ritual services 24 hours a day',
-      'home.funeral_home': 'Funeral Home',
-      'home.ritual_house': 'Funeral Services House',
       'home.funeral_bureau_tbilisi': 'Funeral Bureau in Tbilisi',
-      'home.funeral_bureau_services': 'Funeral Bureau Services',
+      'home.funeral_bureau_services': 'Funeral Home Services',
       'home.funeral_bureau': 'Funeral Bureau',
 
       // Services - 14 Service Cards
@@ -346,21 +335,16 @@ export class LanguageService {
       // Products
       'header.phone': `${PHONE_DISPLAY}`,
       // Common SEO Terms
-      'seo.funeral_services': 'Funeral Services',
-      'seo.burial_services': 'Burial Services',
-      'seo.memorial_ceremonies': 'Memorial Ceremonies',
 
       // Services Description
       'services.description': 'We offer complete ritual services - everything needed for a dignified and organized ceremony from one place. Our goal is to stand by your side in difficult situations and consider your needs.',
 
       // Contact & Location
       'contact.24_7_service': '24/7 Service',
-      'locations.tbilisi_branches': 'Tbilisi Branches',
       'ritual_offer': '"Ritual Service" offers free initial consultation, after which, if desired, our ritual agent will visit you on site.',
-      'locations.title': 'Funeral Home',
+      'locations.title': 'Funeral Home - Branches in Tbilisi',
 
       // About & Experience
-      'about.20_years_experience': `${Y} Years of Experience`,
 
       // Call to Actions
       'common.learn_more': 'Learn More',
@@ -374,7 +358,7 @@ export class LanguageService {
       'footer.quick_links': 'Quick Links',
       'footer.branches_tbilisi': 'Tbilisi Branches',
       'footer.24_7_service': '24/7 Service',
-      'footer.copyright_text': 'Funeral Home - Ritual Service - Funeral Bureau',
+      'footer.description': `Ritual Service is a funeral home in Tbilisi with ${Y} years of experience, three branches and 24/7 service.`,
 
       'funeral_planning.cta_description': 'When a person is going through life\'s most difficult moment, it is important to have a reliable, responsible, and caring team by their side. That is exactly what we are.',
 
@@ -456,7 +440,7 @@ export class LanguageService {
       
       // Services Page
 
-      'services.seo_conclusion': 'Ritual Service provides dignified mourning ceremonies (samgloviaro cerimoniis) and comprehensive burial services (dasaflaveba momsaxureba). Our company - your trusted partner in difficult times.',
+      'services.seo_conclusion': 'Ritual Service provides dignified mourning ceremonies and comprehensive burial services. Our company - your trusted partner in difficult times.',
       
       // Service Features
       
@@ -516,7 +500,6 @@ export class LanguageService {
 
     ru: {
       // ---- Restructure 2026-11 (UI strings) ----
-      'common.and': 'и',
 
       // ---- Restructure 2026-11 (UI strings) ----
       'home.coffins_title': 'Гробы[[ - от {FROM_PRICE} лари]]',
@@ -581,8 +564,6 @@ export class LanguageService {
 
       // Home Page
       'home.subtitle': 'Предлагаем ритуальные услуги 24 часа в сутки',
-      'home.funeral_home': 'Похоронный дом',
-      'home.ritual_house': 'Ритуальный дом',
       'home.funeral_bureau_tbilisi': 'Похоронное бюро в Тбилиси',
       'home.funeral_bureau_services': 'Услуги похоронного бюро',
       'home.funeral_bureau': 'Похоронное бюро',
@@ -592,21 +573,16 @@ export class LanguageService {
       // Products
       'header.phone': `${PHONE_DISPLAY}`,
       // Common SEO Terms
-      'seo.funeral_services': 'Ритуальные услуги',
-      'seo.burial_services': 'Похоронные услуги',
-      'seo.memorial_ceremonies': 'Поминальные церемонии',
 
       // Services Description
       'services.description': 'Мы предлагаем полный комплекс ритуальных услуг - все необходимое для достойной и организованной церемонии из одного места. Наша цель - быть рядом с вами в трудных ситуациях и учитывать ваши потребности.',
 
       // Contact & Location
       'contact.24_7_service': '24/7 обслуживание',
-      'locations.tbilisi_branches': 'Филиалы в Тбилиси',
       'ritual_offer': '"Ритуал Сервис" предлагает бесплатную первичную консультацию, после которой, при желании, наш ритуальный агент приедет к вам на место.',
-      'locations.title': 'Похоронный дом',
+      'locations.title': 'Похоронное бюро - филиалы в Тбилиси',
 
       // About & Experience
-      'about.20_years_experience': `${RU_Y} опыта`,
 
       // Call to Actions
       'common.learn_more': 'Узнать больше',
@@ -620,7 +596,7 @@ export class LanguageService {
       'footer.quick_links': 'Быстрые ссылки',
       'footer.branches_tbilisi': 'Филиалы в Тбилиси',
       'footer.24_7_service': '24/7 обслуживание',
-      'footer.copyright_text': 'Похоронный дом - Ритуальный сервис - Похоронное бюро',
+      'footer.description': `Ритуал Сервис - похоронное бюро в Тбилиси: ${RU_Y} опыта, три филиала и работа 24/7.`,
 
       // Why Choose Us Section
       'why_choose.subtitle': 'Профессиональная команда',
@@ -701,7 +677,7 @@ export class LanguageService {
       
       // Services Page
 
-      'services.seo_conclusion': 'Ритуал Сервис обеспечивает достойные траурные церемонии (samgloviaro cerimoniis) и комплексные услуги по захоронению (dasaflaveba momsaxureba). Наша компания - ваш надежный партнер в трудные времена.',
+      'services.seo_conclusion': 'Ритуал Сервис обеспечивает достойные траурные церемонии и комплексные услуги по захоронению. Наша компания - ваш надежный партнер в трудные времена.',
       
       // Service Features
       

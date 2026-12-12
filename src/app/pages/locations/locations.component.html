@@ -3,7 +3,7 @@
     <div class="mapDesc">
       <div class="desc-header">
         <i class="fa-solid fa-handshake"></i>
-        <h1>{{ translate('locations.title') || 'დამკრძალავი ბიურო' }}</h1>
+        <h1>{{ translate('locations.title') }}</h1>
       </div>
       <p>{{ translate('ritual_offer') }}</p>
       <a class="phoneFM" [attr.href]="phone.tel">
@@ -19,8 +19,13 @@
             <i class="fa-solid fa-building"></i>
           </div>
           <div class="location-details">
-            <h4>{{ l.name[lang] }}</h4>
+            <h2>{{ l.branchName[lang] }}</h2>
             <p>{{ l.address[lang] }}</p>
+            <p class="location-meta">
+              <a [attr.href]="phone.tel" (click)="$event.stopPropagation()">{{ phone.display }}</a>
+              <span>24/7</span>
+              <a [attr.href]="mapsUrl(l)" target="_blank" rel="noopener" (click)="$event.stopPropagation()">{{ mapsLabel[lang] }}</a>
+            </p>
           </div>
         </div>
       </div>

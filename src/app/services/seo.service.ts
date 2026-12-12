@@ -4,11 +4,15 @@ import { Title, Meta } from '@angular/platform-browser';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import {
-  BRANCHES, LANGS, LOCALITY, Lang, PHONE_E164, SITE_ORIGIN,
+  BRANCHES, LANGS, Lang, PHONE_E164, SITE_ORIGIN,
   absoluteUrl, parseUrl,
 } from '../shared/site';
 import { SITE, socialLinks } from '../data/site-config';
-import { DropdownSection, PageNode, SECTION_HUB, TOP_NAV, fullLabel, navItems, pageById } from '../data/site-structure';
+import { CITY } from '../data/locations';
+import {
+  DropdownSection, PageNode, SECTION_HUB, TOP_NAV, ancestry, fullLabel, navItems, pageById, pageByPath,
+} from '../data/site-structure';
+import { LanguageService } from './language.service';
 import { fromPriceSpecification, pagePrice } from '../data/prices';
 import { DESKTOP_MEDIA, MOBILE_MEDIA, SIZES, imgSrcset } from '../shared/responsive-image';
 
@@ -31,6 +35,10 @@ const HTML_LANG: Record<Lang, string> = { ka: 'ka', en: 'en', ru: 'ru' };
 const OG_LOCALE: Record<Lang, string> = { ka: 'ka_GE', en: 'en_US', ru: 'ru_RU' };
 const ORG_NAME: Record<Lang, string> = SITE.brand;
 export const FUNERAL_HOME_ID = `${SITE_ORIGIN}/#funeralhome`;
+/** id of the single JSON-LD <script> of every page (replaced, never appended). */
+const JSON_LD_ID = 'ld-json';
+/** City of the business in schema (addressLocality / areaServed), the same in every language. */
+const SCHEMA_CITY = CITY.en;
 
 /**
  * Head management that works identically during prerender (SSG) and in the
@@ -38,7 +46,9 @@ export const FUNERAL_HOME_ID = `${SITE_ORIGIN}/#funeralhome`;
  *  - <title>, description, keywords, Open Graph / Twitter (per page component)
  *  - <html lang>, canonical, hreflang alternates, robots (per route, on every
  *    NavigationEnd - including the server render)
- *  - JSON-LD blocks (per page component, replaced - never duplicated)
+ *  - one JSON-LD @graph per page (<script id="ld-json">, set by the page
+ *    component, replaced in place - never duplicated): the FuneralHome with
+ *    its branches, the page's own blocks and the BreadcrumbList
  */
 @Injectable({
   providedIn: 'root'
@@ -70,6 +80,7 @@ export class SeoService {
     private title: Title,
     private meta: Meta,
     private router: Router,
+    private languageService: LanguageService,
     @Inject(DOCUMENT) private document: Document
   ) {
     // Runs on the server during prerender AND in the browser.
@@ -140,36 +151,64 @@ export class SeoService {
   // ---------------------------------------------------------------------------
   // JSON-LD
   // ---------------------------------------------------------------------------
-  /** Replace all JSON-LD blocks managed by this service with `blocks`. */
-  setJsonLd(blocks: object[]): void {
+  /**
+   * Write the page's JSON-LD: ONE <script type="application/ld+json" id="ld-json">
+   * holding an @graph of
+   *  - the site-wide FuneralHome with its three branches (every page),
+   *  - the page's own `blocks` (Service, OfferCatalog, VideoObject ...),
+   *  - a BreadcrumbList built from the same data as the visible breadcrumb
+   *    (BreadcrumbComponent), none on the home page.
+   * `path` is the language-neutral page path ('' = home), null for 404 pages.
+   * The prerendered script is found by its id and its content replaced, so
+   * hydration and client navigation never add a second one.
+   */
+  setJsonLd(lang: Lang, path: string | null, blocks: object[] = [], opts: { catalog?: boolean } = {}): void {
+    const graph: object[] = [this.funeralHomeSchema(lang, !!opts.catalog), ...blocks.map(withoutContext)];
+    const crumbs = path === null ? null : this.pageBreadcrumbs(lang, path);
+    if (crumbs) graph.push(this.breadcrumbSchema(lang, crumbs));
+
     const head = this.document.head;
-    head.querySelectorAll('script[data-seo-jsonld]').forEach((el) => el.remove());
-    for (const block of blocks) {
-      const script = this.document.createElement('script');
+    let script = this.document.getElementById(JSON_LD_ID);
+    // Any other JSON-LD script (older builds, stray blocks) goes away.
+    head.querySelectorAll('script[type="application/ld+json"]').forEach((el) => {
+      if (el !== script) el.remove();
+    });
+    if (!script) {
+      script = this.document.createElement('script');
       script.setAttribute('type', 'application/ld+json');
-      script.setAttribute('data-seo-jsonld', '');
-      // Escape "<" so the JSON can never close the <script> element.
-      script.textContent = JSON.stringify(block).replace(/</g, '\\u003c');
+      script.setAttribute('id', JSON_LD_ID);
       head.appendChild(script);
     }
+    script.textContent = safeJson({ '@context': 'https://schema.org', '@graph': graph });
   }
 
-  /** FuneralHome with the three Tbilisi branches (data/locations.ts, site-config.ts). */
-  funeralHomeSchema(lang: Lang): object {
+  /**
+   * Breadcrumb items exactly as BreadcrumbComponent shows them: the home link
+   * ('nav.home') followed by the page's ancestry. null on the home page and
+   * for unknown paths (no visible trail there).
+   */
+  pageBreadcrumbs(lang: Lang, path: string): BreadcrumbItem[] | null {
+    const page = pageByPath(path);
+    if (!page || page.id === 'home') return null;
+    return ancestry(page.id).map((p) => ({
+      name: p.id === 'home' ? this.languageService.translateIn(lang, 'nav.home') : p.navLabel[lang],
+      path: p.path,
+    }));
+  }
+
+  /**
+   * FuneralHome with the three Tbilisi branches as departments
+   * (data/locations.ts, site-config.ts). The OfferCatalog is only added where
+   * asked for (home, locations) so the other pages stay light.
+   */
+  funeralHomeSchema(lang: Lang, withCatalog = false): object {
     const hours = {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
       opens: '00:00',
       closes: '23:59',
     };
-    const address = (street: string) => ({
-      '@type': 'PostalAddress',
-      streetAddress: street,
-      addressLocality: LOCALITY[lang],
-      addressCountry: 'GE',
-    });
-    return {
-      '@context': 'https://schema.org',
+    const schema: Record<string, unknown> = {
       '@type': 'FuneralHome',
       '@id': FUNERAL_HOME_ID,
       name: ORG_NAME[lang],
@@ -179,20 +218,26 @@ export class SeoService {
       image: `${SITE_ORIGIN}${SITE.ogImage}`,
       telephone: PHONE_E164,
       openingHoursSpecification: hours,
-      address: BRANCHES.map((b) => address(b.street[lang])),
-      location: BRANCHES.map((b) => ({
+      areaServed: { '@type': 'City', name: SCHEMA_CITY },
+      foundingDate: String(SITE.foundingYear),
+      sameAs: socialLinks(),
+      department: BRANCHES.map((b) => ({
         '@type': 'FuneralHome',
+        '@id': `${SITE_ORIGIN}/#branch-${b.id}`,
         name: `${ORG_NAME[lang]} - ${b.name[lang]}`,
         telephone: PHONE_E164,
-        address: address(b.street[lang]),
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: b.street[lang],
+          addressLocality: SCHEMA_CITY,
+          addressCountry: 'GE',
+        },
         geo: { '@type': 'GeoCoordinates', latitude: b.lat, longitude: b.lng },
         openingHoursSpecification: hours,
       })),
-      areaServed: { '@type': 'City', name: LOCALITY[lang] },
-      foundingDate: String(SITE.foundingYear),
-      sameAs: socialLinks(),
-      hasOfferCatalog: this.offerCatalog(lang),
     };
+    if (withCatalog) schema['hasOfferCatalog'] = this.offerCatalog(lang);
+    return schema;
   }
 
   /**
@@ -236,7 +281,6 @@ export class SeoService {
 
   breadcrumbSchema(lang: Lang, items: BreadcrumbItem[]): object {
     return {
-      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: items.map((item, i) => ({
         '@type': 'ListItem',
@@ -249,13 +293,12 @@ export class SeoService {
 
   serviceSchema(lang: Lang, path: string, name: string, description: string): object {
     return {
-      '@context': 'https://schema.org',
       '@type': 'Service',
       name,
       description,
       url: absoluteUrl(lang, path),
       provider: { '@id': FUNERAL_HOME_ID },
-      areaServed: { '@type': 'City', name: LOCALITY[lang] },
+      areaServed: { '@type': 'City', name: SCHEMA_CITY },
     };
   }
 
@@ -316,4 +359,23 @@ export class SeoService {
     for (const [k, v] of Object.entries(attrs)) link.setAttribute(k, v);
     this.document.head.appendChild(link);
   }
+}
+
+/** A block without its own @context (it inherits the @graph's). */
+function withoutContext(block: object): object {
+  const { ['@context']: _ctx, ...rest } = block as Record<string, unknown>;
+  return rest;
+}
+
+/**
+ * JSON for inside <script>: "<", ">" and "&" become \u escapes (no text can
+ * close the element or open a comment), as do U+2028/U+2029. Still valid JSON.
+ */
+function safeJson(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
 }

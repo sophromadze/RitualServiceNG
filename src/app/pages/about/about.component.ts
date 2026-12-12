@@ -41,12 +41,7 @@ export class AboutComponent implements OnInit {
     const description = ABOUT_DESCRIPTION[lang];
     if (title && description) this.seoService.updateSEO({ title, description }, lang);
     else if (title) this.title.setTitle(title);
-    this.seoService.setJsonLd([
-      this.seoService.breadcrumbSchema(lang, [
-        { name: this.translate('nav.home'), path: '' },
-        { name: this.translate('nav.about'), path: '/about' },
-      ]),
-    ]);
+    this.seoService.setJsonLd(lang, '/about');
     this.seoService.setLcpPreload(null, '');
   }
 
