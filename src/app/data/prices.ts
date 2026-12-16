@@ -74,7 +74,7 @@ export const PRICES: PriceItem[] = [
 
   // ---- refrigeration: per whole service -------------------------------------------
   { id: 'refrigerator-black', pageId: 'refrigeration', unit: 'service', price: 300,
-    name: { ka: 'შავი მაცივარი', en: 'Black refrigerator', ru: 'Черный холодильник' } },
+    name: { ka: 'სტანდარტული (შავი) მაცივარი', en: 'Standard (black) refrigerator', ru: 'Стандартный (чёрный) холодильник' } },
   { id: 'refrigerator-american', pageId: 'refrigeration', unit: 'service', price: 450,
     name: { ka: 'ამერიკული მაცივარი', en: 'American refrigerator', ru: 'Американский холодильник' } },
   { id: 'refrigerator-american-glass', pageId: 'refrigeration', unit: 'service', price: 600,
