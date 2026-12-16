@@ -13,7 +13,7 @@ import {
   DropdownSection, PageNode, SECTION_HUB, TOP_NAV, ancestry, fullLabel, navItems, pageById, pageByPath,
 } from '../data/site-structure';
 import { LanguageService } from './language.service';
-import { fromPriceSpecification, pagePrice } from '../data/prices';
+import { fromPriceSpecification, pagePrice } from '../data/page-prices';
 import { DESKTOP_MEDIA, MOBILE_MEDIA, SIZES, imgSrcset } from '../shared/responsive-image';
 
 export interface SEOData {

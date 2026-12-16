@@ -11,7 +11,7 @@ export const MOURNING_HALL: LocalizedPage = {
   ka: {
     seo: {
       title: 'საპანაშვიდე დარბაზები თბილისში - გლდანი, დიღომი, ჯიქია | რიტუალ სერვისი',
-      description: 'სრულად აღჭურვილი საპანაშვიდე დარბაზები სამ ლოკაციაზე: გლდანი, დიღომი, ჯიქია.',
+      description: 'სრულად აღჭურვილი საპანაშვიდე დარბაზები სამ ლოკაციაზე: გლდანი, დიღომი, ჯიქია. საპანაშვიდე დარბაზი {MIN_PRICE:mourning-hall} ₾-დან დღეში.',
       keywords: 'საპანაშვიდე დარბაზი, საპანაშვიდე დარბაზები, პანაშვიდი, საპანაშვიდე დარბაზი გლდანში, საპანაშვიდე დარბაზი დიღომში, საპანაშვიდე დარბაზი ჯიქიაზე, sapanashvide darbazi, sapanashvide',
     },
     hero: {
@@ -42,6 +42,7 @@ export const MOURNING_HALL: LocalizedPage = {
           'წყნარი ატმოსფერო და სრულად უზრუნველყოფილი ინფრასტრუქტურა (სკამები, განათება, ჰაერის ვენტილაცია)',
         ],
       },
+      { type: 'prices' },
       { type: 'contact', text: 'დარბაზები მზად არის 24/7. ჩვენ ვიზრუნებთ დარბაზზე, სადაც ღირსეულად გამოემშვიდობებით საყვარელ ადამიანს. წინასწარ დაჯავშნა რეკომენდებულია - დაგვიკავშირდით ნომერზე' },
       { type: 'h2', text: 'ჩვენი ლოკაციები' },
       { type: 'locations' },
@@ -51,7 +52,7 @@ export const MOURNING_HALL: LocalizedPage = {
   en: {
     seo: {
       title: 'Mourning Halls in Tbilisi - Gldani, Digomi, Jikia | Ritual Service',
-      description: 'Fully equipped mourning halls at three locations: Gldani, Digomi and Jikia.',
+      description: 'Fully equipped mourning halls at three locations: Gldani, Digomi and Jikia. Mourning hall from {MIN_PRICE:mourning-hall} GEL per day.',
       keywords: 'mourning hall, mourning halls, funeral wake, memorial service hall, mourning hall Gldani, mourning hall Digomi, mourning hall Jikia, Tbilisi',
     },
     hero: {
@@ -82,6 +83,7 @@ export const MOURNING_HALL: LocalizedPage = {
           'Quiet atmosphere and fully provided infrastructure (benches, lighting, air ventilation)',
         ],
       },
+      { type: 'prices' },
       { type: 'contact', text: 'The halls are ready 24/7. We take care of the hall where you can say goodbye to your loved one with dignity. Advance booking is recommended - contact us at' },
       { type: 'h2', text: 'Our locations' },
       { type: 'locations' },
@@ -91,7 +93,7 @@ export const MOURNING_HALL: LocalizedPage = {
   ru: {
     seo: {
       title: 'Траурные залы в Тбилиси - Глдани, Дигоми, Джикия | Ритуал Сервис',
-      description: 'Полностью оборудованные траурные залы в трех местах: Глдани, Дигоми и Джикия.',
+      description: 'Полностью оборудованные траурные залы в трех местах: Глдани, Дигоми и Джикия. Траурный зал от {MIN_PRICE:mourning-hall} лари в сутки.',
       keywords: 'траурный зал, траурные залы, панихида, зал для панихиды, траурный зал Глдани, траурный зал Дигоми, траурный зал Джикия, Тбилиси',
     },
     hero: {
@@ -122,6 +124,7 @@ export const MOURNING_HALL: LocalizedPage = {
           'Тихая атмосфера и полностью обеспеченная инфраструктура (скамейки, освещение, вентиляция воздуха)',
         ],
       },
+      { type: 'prices' },
       { type: 'contact', text: 'Залы готовы 24/7. Мы заботимся о зале, где можно достойно попрощаться с любимым человеком. Рекомендуется предварительное бронирование - свяжитесь с нами по номеру' },
       { type: 'h2', text: 'Наши филиалы' },
       { type: 'locations' },

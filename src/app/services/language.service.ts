@@ -63,6 +63,10 @@ export class LanguageService {
       'halls.directions': 'გზის მითითება',
       'halls.all_locations': 'ყველა ფილიალი რუკაზე',
       'halls.card_subtitle': 'საპანაშვიდე დარბაზი',
+      'prices.title': 'ფასები',
+      'prices.note': 'ფასები მითითებულია ლარში. ზუსტი ღირებულების დასაზუსტებლად დაგვიკავშირდით:',
+      'prices.all': 'ყველა ფასი',
+      'prices.view': 'ფასების ნახვა',
       'related.services': 'სხვა სერვისები',
       'related.cemetery': 'სასაფლაოს სხვა მომსახურება',
 
@@ -303,6 +307,10 @@ export class LanguageService {
       'halls.directions': 'Get directions',
       'halls.all_locations': 'All locations on the map',
       'halls.card_subtitle': 'Mourning hall',
+      'prices.title': 'Prices',
+      'prices.note': 'Prices are given in Georgian lari. To confirm the exact cost, please contact us:',
+      'prices.all': 'All prices',
+      'prices.view': 'View prices',
       'related.services': 'Other services',
       'related.cemetery': 'Other cemetery services',
 
@@ -541,6 +549,10 @@ export class LanguageService {
       'halls.directions': 'Проложить маршрут',
       'halls.all_locations': 'Все филиалы на карте',
       'halls.card_subtitle': 'Траурный зал',
+      'prices.title': 'Цены',
+      'prices.note': 'Цены указаны в лари. Чтобы уточнить точную стоимость, свяжитесь с нами:',
+      'prices.all': 'Все цены',
+      'prices.view': 'Посмотреть цены',
       'related.services': 'Другие услуги',
       'related.cemetery': 'Другие услуги на кладбище',
 

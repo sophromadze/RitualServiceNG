@@ -68,15 +68,16 @@ function pageSources(p) {
   const special = {
     home: ['src/app/pages/home'],
     about: ['src/app/pages/about'],
-    locations: ['src/app/pages/locations', 'src/app/data/locations.ts'],
+    locations: ['src/app/pages/locations', 'src/app/data/locations.ts', 'src/app/data/prices.ts'],
+    prices: ['src/app/pages/prices', 'src/app/data/prices.ts', 'src/app/data/coffins.ts', 'src/app/data/locations.ts'],
     'mourning-hall': ['src/app/data/halls.ts', 'src/app/data/locations.ts'],
   };
   files.push(...(special[p.id] || []));
-  // Pages that show coffin models or prices: {FROM_PRICE}, a catalog block, the home price line.
+  // Pages that show coffin models or prices: price placeholders, a catalog or prices block, the home price line.
   const showsPrices = p.id === 'home'
-    || files.some((f) => f.endsWith('.ts') && /\{FROM_PRICE\}|type: 'catalog'/.test(readFileSync(join(ROOT, f), 'utf8')));
-  if (showsPrices) files.push('src/app/data/coffins.ts');
-  return files;
+    || files.some((f) => f.endsWith('.ts') && /\{FROM_PRICE\}|\{(MIN_)?PRICE:|type: '(catalog|prices)'/.test(readFileSync(join(ROOT, f), 'utf8')));
+  if (showsPrices) files.push('src/app/data/coffins.ts', 'src/app/data/prices.ts');
+  return [...new Set(files)];
 }
 
 const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();

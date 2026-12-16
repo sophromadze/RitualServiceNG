@@ -17,7 +17,7 @@ import { Lang } from './site-config';
 export type SectionId = 'services' | 'coffins' | 'cemetery' | 'general';
 /** Sections that have a dropdown menu in the header (and a hub page). */
 export type DropdownSection = 'services' | 'coffins' | 'cemetery';
-export type PageKind = 'home' | 'hub' | 'content' | 'about' | 'locations';
+export type PageKind = 'home' | 'hub' | 'content' | 'prices' | 'about' | 'locations';
 
 export interface NavPlacement {
   section: DropdownSection;
@@ -210,6 +210,10 @@ export const PAGES: PageNode[] = [
 
   // ---- General ----------------------------------------------------------------
   {
+    id: 'prices', kind: 'prices', section: 'general', path: '/prices', parentId: 'home', inNav: true,
+    navLabel: { ka: 'ფასები', en: 'Prices', ru: 'Цены' },
+  },
+  {
     id: 'about', kind: 'about', section: 'general', path: '/about', parentId: 'home', inNav: true,
     navLabel: { ka: 'ჩვენს შესახებ', en: 'About Us', ru: 'О нас' },
   },
@@ -227,7 +231,7 @@ export const SECTION_HUB: Record<DropdownSection, string> = {
 };
 
 /** Top-level navigation order. */
-export const TOP_NAV: string[] = ['services', 'coffins', 'cemetery-services', 'about', 'locations'];
+export const TOP_NAV: string[] = ['services', 'coffins', 'cemetery-services', 'prices', 'about', 'locations'];
 
 /**
  * Old URLs whose topic moved into another page: 301 in every language

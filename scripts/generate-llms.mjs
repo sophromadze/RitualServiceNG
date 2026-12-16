@@ -12,7 +12,7 @@
  *                               from its prerendered HTML (= what the page says)
  *   brand, phone, 24/7, founding year, social   src/app/data/site-config.ts
  *   branches + addresses        src/app/data/locations.ts
- *   prices                      src/app/data/coffins.ts via data/prices.ts
+ *   prices                      src/app/data/prices.ts (coffin ranges: data/page-prices.ts)
  *
  *   node scripts/generate-llms.mjs [path/to/browser-dir]
  */
@@ -32,7 +32,8 @@ const entry = `
   export { SITE } from './src/app/data/site-config';
   export { LOCATIONS } from './src/app/data/locations';
   export { modelNumber } from './src/app/data/coffins';
-  export { pagePrice } from './src/app/data/prices';
+  export { pagePrice } from './src/app/data/page-prices';
+  export { PAGE_PRICE_NOTE, PRICE_SECTIONS, formatItemPrice, priceFullName, pricesOfPage } from './src/app/data/prices';
 `;
 const out = await build({
   stdin: { contents: entry, resolveDir: ROOT, loader: 'ts' },
@@ -58,7 +59,7 @@ const item = (p) => `- [${label(p)}](${url('ka', p.path)}): ${description(p)}`;
 
 // ---- sections ------------------------------------------------------------------------
 const HALLS = ['mourning-hall', 'hall'];
-const COMPANY = ['home', 'about', 'locations'];
+const COMPANY = ['home', 'prices', 'about', 'locations'];
 const pages = M.PAGES;
 const hubFirst = (list, hubId) => [...list.filter((p) => p.id === hubId), ...list.filter((p) => p.id !== hubId)];
 const sections = [
@@ -101,11 +102,23 @@ for (const [title, list] of sections) {
 
 // ---- prices -----------------------------------------------------------------------------
 const priced = pages.map((p) => [p, M.pagePrice(p.id)]).filter(([, pr]) => pr);
-if (priced.length) {
-  lines.push('## Prices', '', 'All prices in Georgian lari (GEL, ₾). "From" = starting price; the exact price depends on the model.', '');
-  for (const [p, pr] of priced) {
-    const range = pr.maxPrice > pr.minPrice ? ` (${pr.count} models, ${pr.minPrice}-${pr.maxPrice} GEL)` : '';
-    lines.push(`- [${label(p)}](${url('ka', p.path)}): from ${pr.minPrice} GEL${range}`);
+{
+  lines.push('## Prices', '', `All prices in Georgian lari (GEL, ₾). "From" = starting price; the exact price depends on the model. All prices on one page: ${url('ka', M.pageById('prices').path)}`, '');
+  for (const s of M.PRICE_SECTIONS) {
+    lines.push(`### ${s.title.en} (${s.title.ka})`, '', `Page: ${s.pages.map((id) => url('ka', M.pageById(id).path)).join(' , ')}`, '');
+    if (s.id === 'coffins') {
+      for (const [p, pr] of priced) {
+        if (!pr.models.length) continue;
+        const range = pr.maxPrice > pr.minPrice ? ` (${pr.count} models, ${pr.minPrice}-${pr.maxPrice} GEL)` : '';
+        lines.push(`- [${label(p)}](${url('ka', p.path)}): from ${pr.minPrice} GEL${range}`);
+      }
+    }
+    for (const i of s.pages.flatMap(M.pricesOfPage)) {
+      lines.push(`- ${M.priceFullName(i, 'en')} (${M.priceFullName(i, 'ka')}): ${M.formatItemPrice(i.price, i.unit, 'en', 'GEL')}${i.note ? ` (${i.note.en})` : ''}`);
+    }
+    const note = M.PAGE_PRICE_NOTE[s.pageId];
+    if (note) lines.push('', note.en);
+    lines.push('');
   }
   // Per-model prices of the pages that list models.
   for (const [p, { models }] of priced) {

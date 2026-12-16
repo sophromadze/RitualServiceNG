@@ -1,0 +1,26 @@
+<section class="rs-hero rs-hero--compact rs-hero--no-media">
+  <div class="rs-hero__inner">
+    <div class="rs-hero__text">
+      <p class="rs-hero__eyebrow">{{ t('home.funeral_bureau') }}</p>
+      <h1 class="rs-hero__title">{{ h1 }}</h1>
+      <span class="rs-orn rs-hero__orn" aria-hidden="true"></span>
+      <p class="rs-hero__lead">@for (seg of intro; track $index) {@if (seg.tel) {<a class="phone-link" [attr.href]="phone.tel">{{ phone.display }}</a>} @else {{{ seg.text }}}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="rs-section rs-price-page">
+  <div class="rs-container rs-price-page__inner">
+    @for (s of sections; track s.section.id) {
+      <section class="rs-price-page__section" [id]="s.section.id" [attr.aria-labelledby]="'prices-' + s.section.id">
+        <h2 class="rs-price-page__title" [id]="'prices-' + s.section.id">
+          <a [routerLink]="href(s.section.pageId)">{{ s.section.title[lang] }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </h2>
+        <app-price-list [groups]="s.groups" [lang]="lang" [remark]="s.remark"></app-price-list>
+      </section>
+    }
+    <app-price-note [lang]="lang"></app-price-note>
+  </div>
+</section>
+
+<app-cta></app-cta>

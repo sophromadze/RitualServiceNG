@@ -136,7 +136,24 @@
 
 .rs-home-more {
   margin-top: var(--rs-block-gap);
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 28px;
+
+  &__prices {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    font-family: var(--rs-font-ui);
+    font-weight: 600;
+    color: var(--rs-link);
+
+    i { font-size: 0.8em; }
+    &:hover { color: var(--rs-link-hover); }
+  }
 }
 
 // ---- services ---------------------------------------------------------------------------

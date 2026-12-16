@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { LanguageService } from '../../../services/language.service';
 import { LOCATIONS, Location, directionsUrl } from '../../../data/locations';
+import { PriceItem, formatItemPrice, hallPrices } from '../../../data/prices';
 import { HALL_MEDIA } from '../../../data/halls';
 import { Lang, SITE } from '../../../data/site-config';
 import { pageHref } from '../../site';
@@ -28,6 +29,11 @@ import { MediaGalleryComponent } from '../media-gallery/media-gallery.component'
           @if (media[l.id].length) {
             <app-media-gallery class="rs-hall__gallery" [items]="media[l.id]" [alt]="l.hallTitle[lang]" [lang]="lang" [firstOnly]="true"></app-media-gallery>
           }
+          <ul class="rs-hall__prices">
+            @for (p of prices(l); track p.id) {
+              <li><span>{{ p.name[lang] }}@if (p.note) { ({{ p.note[lang] }})}</span><strong>{{ price(p) }}</strong></li>
+            }
+          </ul>
           <div class="rs-hall__actions">
             <a class="rs-btn rs-btn--primary rs-hall__btn" [attr.href]="directions(l)" target="_blank" rel="noopener noreferrer"
                [attr.aria-label]="t('halls.directions') + ': ' + l.hallTitle[lang]">
@@ -73,6 +79,12 @@ import { MediaGalleryComponent } from '../media-gallery/media-gallery.component'
       margin: 0 0 var(--rs-space-3); color: var(--rs-text); font-size: 0.95rem; line-height: 1.5;
     }
     .rs-hall__address i { color: var(--rs-accent); flex: none; }
+    .rs-hall__prices { list-style: none; margin: 0 0 var(--rs-space-3); padding: 0; font-size: 0.95rem; }
+    .rs-hall__prices li {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 7px 0; border-bottom: 1px dotted var(--rs-border-strong); color: var(--rs-text);
+    }
+    .rs-hall__prices strong { flex: none; white-space: nowrap; font-weight: 600; color: var(--rs-price); }
     .rs-hall__gallery { margin: 0 0 var(--rs-space-3); }
     /* pinned to the bottom: aligned across cards whatever the address length */
     .rs-hall__actions { margin-top: auto; display: grid; grid-template-columns: 1fr; }
@@ -102,6 +114,14 @@ export class HallLocationsComponent {
 
   get locationsHref(): string {
     return pageHref(this.lang, 'locations');
+  }
+
+  prices(l: Location): PriceItem[] {
+    return hallPrices(l.id);
+  }
+
+  price(p: PriceItem): string {
+    return formatItemPrice(p.price, p.unit, this.lang);
   }
 
   directions(l: Location): string {

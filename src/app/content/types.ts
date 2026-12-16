@@ -5,6 +5,7 @@ import { CoffinGroupId } from '../data/coffins';
  * Page content model. Texts may contain placeholders that are replaced by
  * `fill()` (content/placeholders.ts) - during prerender and in the browser:
  * {PHONE} {YEARS} {YEARS_RU} {FOUNDING_YEAR} {BRAND} {FROM_PRICE}
+ * {PRICE:<price id>} {MIN_PRICE:<page id>}
  */
 
 export interface ListItem {
@@ -37,6 +38,8 @@ export type Block =
   | { type: 'highlight'; text: string }
   /** Coffin catalog of one group (CoffinCatalogComponent). */
   | { type: 'catalog'; group: CoffinGroupId; title: string }
+  /** Price list of the page (data/prices.ts, PriceListComponent). Default title: "Prices". */
+  | { type: 'prices'; title?: string }
   /** Mourning-hall branches with galleries (HallLocationsComponent). */
   | { type: 'locations' }
   /** Paragraph ending with the phone link. */

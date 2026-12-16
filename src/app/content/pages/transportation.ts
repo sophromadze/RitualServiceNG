@@ -9,7 +9,7 @@ export const TRANSPORTATION: LocalizedPage = {
   ka: {
     seo: {
       title: 'გადასვენება - თბილისი, რეგიონები და საზღვარგარეთ | რიტუალ სერვისი',
-      description: 'გარდაცვლილის გადასვენება თბილისში, საქართველოს ნებისმიერ რეგიონსა და საზღვარგარეთ - სპეციალიზებული ავტომობილით. 24/7.',
+      description: 'გარდაცვლილის გადასვენება თბილისში {MIN_PRICE:transportation/transfer} ₾-დან, საქართველოს ნებისმიერ რეგიონსა და საზღვარგარეთ - სპეციალიზებული ავტომობილით. 24/7.',
       keywords: 'გადასვენება, მიცვალებულის გადასვენება, გარდაცვლილის გადასვენება, გადასვენება კადილაკით, რაიონში გადასვენება, საზღვარგარეთ გადასვენება, gadasveneba, transportation service',
     },
     hero: {
@@ -42,6 +42,7 @@ export const TRANSPORTATION: LocalizedPage = {
         ],
       },
       { type: 'p', text: 'თქვენი ოჯახის ტკივილი გვესმის - გადასვენების პროცესს სრული პასუხისმგებლობით ვუდგებით.' },
+      { type: 'prices' },
       {
         type: 'pages', items: [
           { pageId: 'hearse', text: 'მიცვალებულის ღირსეული და უსაფრთხო გადაყვანა დაკრძალვამდე - კატაფალკით ან კადილაკით.' },
@@ -53,7 +54,7 @@ export const TRANSPORTATION: LocalizedPage = {
   en: {
     seo: {
       title: 'Transportation of the Deceased - Tbilisi, Regions and Abroad | Ritual Service',
-      description: 'Transportation of the deceased in Tbilisi, to any region of Georgia and abroad in a specialised vehicle. 24/7.',
+      description: 'Transportation of the deceased in Tbilisi from {MIN_PRICE:transportation/transfer} GEL, to any region of Georgia and abroad in a specialised vehicle. 24/7.',
       keywords: 'transportation of the deceased, funeral transport, transportation by Cadillac, regional transportation, international repatriation of the deceased, Tbilisi',
     },
     hero: {
@@ -86,6 +87,7 @@ export const TRANSPORTATION: LocalizedPage = {
         ],
       },
       { type: 'p', text: 'We understand your family\'s pain - we approach the transportation process with full responsibility.' },
+      { type: 'prices' },
       {
         type: 'pages', items: [
           { pageId: 'hearse', text: 'Dignified and safe transportation of the deceased before the funeral - by hearse or Cadillac.' },
@@ -97,7 +99,7 @@ export const TRANSPORTATION: LocalizedPage = {
   ru: {
     seo: {
       title: 'Перевозка усопшего - Тбилиси, регионы и за границу | Ритуал Сервис',
-      description: 'Перевозка усопшего по Тбилиси, в любой регион Грузии и за границу специализированным транспортом. 24/7.',
+      description: 'Перевозка усопшего по Тбилиси от {MIN_PRICE:transportation/transfer} лари, в любой регион Грузии и за границу специализированным транспортом. 24/7.',
       keywords: 'перевозка покойного, перевозка усопшего, перевозка на кадиллаке, перевозка по региону, международная перевозка, перевозка за границу, Тбилиси',
     },
     hero: {
@@ -130,6 +132,7 @@ export const TRANSPORTATION: LocalizedPage = {
         ],
       },
       { type: 'p', text: 'Мы понимаем боль вашей семьи - мы подходим к процессу перевозки с полной ответственностью.' },
+      { type: 'prices' },
       {
         type: 'pages', items: [
           { pageId: 'hearse', text: 'Достойная и безопасная перевозка усопшего перед похоронами - на катафалке или кадиллаке.' },

@@ -17,6 +17,7 @@ const COMPONENT: Record<PageKind, Loader> = {
   home: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
   hub: () => import('./pages/section-hub/section-hub.component').then((m) => m.SectionHubComponent),
   content: () => import('./pages/content-page/content-page.component').then((m) => m.ContentPageComponent),
+  prices: () => import('./pages/prices/prices.component').then((m) => m.PricesComponent),
   about: () => import('./pages/about/about.component').then((m) => m.AboutComponent),
   locations: () => import('./pages/locations/locations.component').then((m) => m.LocationsComponent),
 };

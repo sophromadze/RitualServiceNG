@@ -47,6 +47,7 @@ export const HEADER_NAV: HeaderNavEntry[] = [
       { ...item(page.id, { ka: 'საფლავის ქვაზე ხატვა', en: 'Gravestone Painting', ru: 'Роспись на надгробии' }), fragment: 'stone-painting' },
     ] : [{ page, child: isNavChild(page, 'cemetery') }]),
   },
+  { page: pageById('prices'), items: [] },
   { page: pageById('about'), items: [] },
   { page: pageById('locations'), items: [] },
 ];

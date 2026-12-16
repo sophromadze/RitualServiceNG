@@ -22,6 +22,7 @@
 /services/metal-letters
 /products/cemetery-accessories
 /products/cemetery-cross
+/prices
 /about
 /locations
 /en
@@ -47,6 +48,7 @@
 /en/services/metal-letters
 /en/products/cemetery-accessories
 /en/products/cemetery-cross
+/en/prices
 /en/about
 /en/locations
 /ru
@@ -72,5 +74,6 @@
 /ru/services/metal-letters
 /ru/products/cemetery-accessories
 /ru/products/cemetery-cross
+/ru/prices
 /ru/about
 /ru/locations

@@ -85,6 +85,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   // Other sections built from data/site-structure.ts and data/locations.ts.
   readonly servicesHub = pageById('services');
+  readonly pricesPage = pageById('prices');
 
   constructor(
     private route: ActivatedRoute,

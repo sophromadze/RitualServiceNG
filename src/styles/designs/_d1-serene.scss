@@ -38,6 +38,11 @@
 
   .nav-link { padding: 0 18px; letter-spacing: 0.02em; }
   .nav-link::after { left: 18px; right: 18px; }
+  // six items: tighter on small tablets so the row never overflows
+  @media (max-width: 920px) {
+    .nav-link { padding: 0 11px; }
+    .nav-link::after { left: 11px; right: 11px; }
+  }
 
   .brand-text { color: #f1ebe0; }
 

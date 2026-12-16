@@ -25,6 +25,7 @@ import { SHROUDS } from './pages/shrouds';
 import { REFRIGERATION } from './pages/refrigeration';
 import { HEARSE } from './pages/hearse';
 import { MICROBUS } from './pages/microbus';
+import { PRICES_PAGE } from './pages/prices';
 
 /**
  * Content of every page, keyed by the page id from data/site-structure.ts.
@@ -53,6 +54,7 @@ export const PAGE_CONTENT: Record<string, LocalizedPage> = {
   // 'qr-codes': QR_CODES, // TEMP-HIDDEN: qr-codes
   'cemetery-accessories': CEMETERY_ACCESSORIES,
   'cemetery-cross': CEMETERY_CROSS,
+  prices: PRICES_PAGE,
 };
 
 export const HUB_CONTENT: Record<string, LocalizedHub> = {

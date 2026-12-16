@@ -22,6 +22,9 @@ import { MediaGalleryComponent } from '../../shared/components/media-gallery/med
 import { CATALOG_GALLERIES, SERVICE_MEDIA } from '../../data/service-media';
 import { MediaItem } from '../../data/halls';
 import { MediaFigureComponent } from '../../shared/components/media-figure/media-figure.component';
+import { PAGE_PRICE_NOTE, pricesOfPage } from '../../data/prices';
+import { PriceListComponent, PriceRowGroup, priceRowGroups } from '../../shared/components/price-list/price-list.component';
+import { PriceNoteComponent } from '../../shared/components/price-list/price-note.component';
 import { MediaSplitComponent } from '../../shared/components/media-split/media-split.component';
 
 /** Blocks that can form the text column of a text + photo section. */
@@ -41,7 +44,7 @@ export type BodySection =
 @Component({
   selector: 'app-content-page',
   standalone: true,
-  imports: [RouterModule, NgTemplateOutlet, CtaComponent, MediaPlaceholderComponent, CoffinCatalogComponent, HallLocationsComponent, PrimaryServiceHeroComponent, MediaGalleryComponent, MediaFigureComponent, MediaSplitComponent],
+  imports: [RouterModule, NgTemplateOutlet, CtaComponent, MediaPlaceholderComponent, CoffinCatalogComponent, HallLocationsComponent, PrimaryServiceHeroComponent, MediaGalleryComponent, MediaFigureComponent, MediaSplitComponent, PriceListComponent, PriceNoteComponent],
   templateUrl: './content-page.component.html',
   styleUrl: './content-page.component.scss',
 })
@@ -77,6 +80,9 @@ export class ContentPageComponent implements OnInit, OnDestroy {
   /** `body` grouped for rendering (text + photo sections side by side). */
   sections: BodySection[] = [];
   related: PageNode[] = [];
+  /** Rows of the `prices` block (data/prices.ts). */
+  prices: PriceRowGroup[] = [];
+  priceRemark: string | null = null;
   relatedTitleKey = 'related.services';
   /**
    * Coffin pages (overview + type pages): the products come first - the
@@ -112,6 +118,8 @@ export class ContentPageComponent implements OnInit, OnDestroy {
     // (header photo, photos placed next to a text section).
     const shown = new Set([this.content.hero.image, ...this.content.blocks.map((b) => this.blockPhoto(b)?.src)]);
     this.gallery = (SERVICE_MEDIA[pageId] ?? []).filter((item) => !shown.has(item.src));
+    this.prices = priceRowGroups(pricesOfPage(pageId), lang, pageId);
+    this.priceRemark = PAGE_PRICE_NOTE[pageId]?.[lang] ?? null;
     this.galleryInBody = this.content.blocks.some((b) => b.type === 'pageGallery');
     this.galleryCatalog = CATALOG_GALLERIES.has(pageId);
     this.productFirst = this.page.section === 'coffins';

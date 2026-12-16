@@ -9,7 +9,7 @@ export const HAND_CROSS: LocalizedPage = {
   ka: {
     seo: {
       title: 'ხელის ხის ჯვარი - ჯვარი დაკრძალვისთვის | რიტუალ სერვისი',
-      description: 'მცირე ზომის ხელის ხის ჯვარი, რომელსაც დაკრძალვის წესის დროს გარდაცვლილს ხელებთან ან სასახლეში ათავსებენ. ფოტო და დახმარება შერჩევაში.',
+      description: 'მცირე ზომის ხელის ხის ჯვარი - {PRICE:hand-cross} ₾. დაკრძალვის წესის დროს მას გარდაცვლილს ხელებთან ან სასახლეში ათავსებენ. ფოტო და დახმარება შერჩევაში.',
       keywords: 'ხელის ჯვარი, ხელის ხის ჯვარი, ხის ჯვარი, ჯვარი სასახლეში, ჯვარი დაკრძალვისთვის, xelis jvari, xis jvari',
     },
     hero: {
@@ -25,6 +25,7 @@ export const HAND_CROSS: LocalizedPage = {
       { type: 'image', src: '/images/wood-hand-cross1.jpeg', alt: 'ხელის ხის ჯვარი' },
       { type: 'h2', text: 'როგორ შევარჩიოთ ხელის ჯვარი?' },
       { type: 'p', text: 'ხელის ჯვარი სასახლის ზომასა და ოჯახის სურვილს უნდა შეესაბამებოდეს. ზომა, ფასი და ხელმისაწვდომობა შეკვეთამდე ჩვენთან დააზუსტეთ. ჯვრის განთავსება და კურთხევა სასურველია მოძღვართან შეათანხმოთ.' },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'პირველადი სარიტუალო მომსახურება' },
       { type: 'link', pageId: 'cemetery-cross', text: 'ასევე იხილეთ: სასაფლაოს ხის ჯვარი' },
       { type: 'contact', text: 'ხელის ჯვრის შერჩევისა და მიწოდების შესახებ დაგვიკავშირდით ნომერზე' },
@@ -33,7 +34,7 @@ export const HAND_CROSS: LocalizedPage = {
   en: {
     seo: {
       title: 'Wooden Hand Cross - Cross for the Funeral | Ritual Service',
-      description: 'A small wooden hand cross placed by the hands of the deceased or inside the coffin during the funeral. Photo and help choosing.',
+      description: 'A small wooden hand cross - {PRICE:hand-cross} GEL, placed by the hands of the deceased or inside the coffin during the funeral. Photo and help choosing.',
       keywords: 'hand cross, wooden hand cross, wooden cross, cross in the coffin, funeral cross, Tbilisi',
     },
     hero: {
@@ -49,6 +50,7 @@ export const HAND_CROSS: LocalizedPage = {
       { type: 'image', src: '/images/wood-hand-cross1.jpeg', alt: 'Wooden hand cross' },
       { type: 'h2', text: 'Choosing a hand cross' },
       { type: 'p', text: 'The hand cross should suit the coffin and the family\'s wishes. Please confirm size, price and availability with us before ordering. Discuss placement and blessing of the cross with your priest.' },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'Primary funeral service' },
       { type: 'link', pageId: 'cemetery-cross', text: 'See also: wooden grave cross' },
       { type: 'contact', text: 'Contact us for help choosing a hand cross and arranging delivery' },
@@ -57,7 +59,7 @@ export const HAND_CROSS: LocalizedPage = {
   ru: {
     seo: {
       title: 'Ручной деревянный крест - крест для похорон | Ритуал Сервис',
-      description: 'Небольшой ручной деревянный крест, который во время похорон располагают у рук усопшего или в гробу. Фото и помощь в выборе.',
+      description: 'Небольшой ручной деревянный крест - {PRICE:hand-cross} лари. Во время похорон его располагают у рук усопшего или в гробу. Фото и помощь в выборе.',
       keywords: 'ручной крест, ручной деревянный крест, деревянный крест, крест в гроб, крест для похорон, Тбилиси',
     },
     hero: {
@@ -73,6 +75,7 @@ export const HAND_CROSS: LocalizedPage = {
       { type: 'image', src: '/images/wood-hand-cross1.jpeg', alt: 'Ручной деревянный крест' },
       { type: 'h2', text: 'Как выбрать ручной крест' },
       { type: 'p', text: 'Ручной крест должен соответствовать гробу и пожеланиям семьи. До заказа уточните у нас размер, стоимость и наличие. Расположение креста и освящение согласуйте со священником.' },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'Первичные ритуальные услуги' },
       { type: 'link', pageId: 'cemetery-cross', text: 'См. также: деревянный крест на могилу' },
       { type: 'contact', text: 'Для выбора ручного креста и согласования доставки свяжитесь с нами' },

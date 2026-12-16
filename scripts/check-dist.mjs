@@ -17,6 +17,8 @@
  *     and land on a page; every text block of every content page is in its HTML
  *  4. prerender-routes.txt, routes.txt and sitemap.xml list the same pages;
  *     no redirected URL in any of them
+ *  4c. prices: every item of data/prices.ts on its page(s), on /prices, in the
+ *     JSON-LD and in llms.txt; price block note + link; no unwanted price wording
  *  5. no em/en dash in Georgian content texts (content files, ka)
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -37,6 +39,7 @@ const entry = `
   export { fill, plainText, textSegments } from './src/app/content/placeholders';
   export { COFFINS, coffinsOf, getFromPrice } from './src/app/data/coffins';
   export { pageHref } from './src/app/shared/site';
+  export { PRICES, PRICE_SECTIONS, formatItemPrice, formatFromPrice, hallPrices, priceFullName, pricesOfPage } from './src/app/data/prices';
 `;
 const out = await build({
   stdin: { contents: entry, resolveDir: ROOT, loader: 'ts' },
@@ -228,6 +231,60 @@ else {
   }
 }
 
+// ---- 4c. prices = data/prices.ts everywhere -------------------------------------------------
+const PRICED_PAGES = [...new Set(M.PRICES.flatMap((i) => [i.pageId, ...(i.alsoOn ?? [])]))];
+const sectionItems = M.PRICE_SECTIONS.flatMap((s) => s.pages.flatMap(M.pricesOfPage));
+for (const i of M.PRICES) if (!sectionItems.includes(i)) fail('PRICE_SECTIONS', `item ${i.id} is in no section`);
+/** "name | price" of every price-list row in the HTML. */
+const rowsOf = (html) => [...html.matchAll(/<dt[^>]*class="rs-prices__name"[^>]*>([\s\S]*?)<\/dt>\s*<dd[^>]*class="rs-prices__price"[^>]*>([\s\S]*?)<\/dd>/g)]
+  .map((m) => `${strip(m[1].replace(/<span[^>]*class="rs-prices__note"[\s\S]*?<\/span>/, ''))} | ${strip(m[2])}`);
+const offersOf = (html) => {
+  const found = [];
+  const walk = (v) => {
+    if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') { if (v['@type'] === 'Offer') found.push(v); Object.values(v).forEach(walk); }
+  };
+  walk(JSON.parse((html.match(/<script[^>]*id="ld-json"[^>]*>([\s\S]*?)<\/script>/) || [])[1] || '{}'));
+  return found;
+};
+let priceRows = 0;
+for (const id of [...PRICED_PAGES, 'prices']) {
+  const items = id === 'prices' ? sectionItems : M.pricesOfPage(id);
+  for (const lang of LANGS) {
+    const url = rel(lang, M.pageById(id).path);
+    const html = pages.get(url) || '';
+    const want = items.map((i) => `${i.name[lang]} | ${M.formatItemPrice(i.price, i.unit, lang)}`);
+    const from = M.getFromPrice('georgian');
+    if (id === 'prices' && from !== null) want.unshift(`${M.pageById('coffins-georgian').navLabel[lang]} | ${M.formatFromPrice(from, lang)}`);
+    const got = rowsOf(html);
+    priceRows += got.length;
+    if (got.join('\n') !== want.join('\n')) fail(url, `price rows:\n  got ${got.join('; ')}\n  want ${want.join('; ')}`);
+    if (id !== 'prices' && !new RegExp(`rs-price-note__all"[^>]*href="${rel(lang, '/prices')}"`).test(html)) fail(url, 'link to the Prices page missing');
+    if (!/class="rs-price-note"[^>]*>[^<]*<a[^>]*href="tel:/.test(html)) fail(url, 'price note with phone missing');
+    const offers = offersOf(html);
+    for (const i of items) {
+      const o = offers.find((x) => x.name === M.priceFullName(i, lang));
+      if (i.price === 'agreement') { if (o) fail(url, `JSON-LD offer for ${i.id} (by agreement)`); continue; }
+      const ps = o?.priceSpecification;
+      const ok = o && o.priceCurrency === 'GEL' && o.url === abs(lang, M.pageById(i.pageId).path)
+        && (typeof i.price === 'number' ? o.price === i.price : ps?.minPrice === i.price.min && ps?.maxPrice === i.price.max)
+        && (i.unit !== 'day' || ps?.unitCode === 'DAY');
+      if (!ok) fail(url, `JSON-LD offer of ${i.id}: ${JSON.stringify(o)}`);
+    }
+  }
+}
+const llmsText = existsSync(llmsFile) ? readFileSync(llmsFile, 'utf8') : '';
+for (const i of M.PRICES) {
+  const line = `${M.priceFullName(i, 'en')} (${M.priceFullName(i, 'ka')}): ${M.formatItemPrice(i.price, i.unit, 'en', 'GEL')}`;
+  if (!llmsText.includes(line)) fail('llms.txt', `price line missing: ${line}`);
+}
+const UNWANTED = /ძვირიან|იაფ|\bexpensive|\bcheap|дорогой|дорогие|дешев|дешёв/i;
+for (const [url, html] of crawl) {
+  const m = html.match(UNWANTED);
+  if (m) fail(url, `unwanted price wording "${m[0]}"`);
+}
+if (UNWANTED.test(llmsText)) fail('llms.txt', 'unwanted price wording');
+
 // ---- 5. no em/en dash in Georgian content ------------------------------------------------------
 const kaTexts = JSON.stringify([
   ...Object.values(M.PAGE_CONTENT).map((c) => c.ka),
@@ -240,7 +297,7 @@ if (dash) fail('content (ka)', `em/en dash: ${dash[0]}`);
 if (process.argv.includes('--table')) {
   for (const [u, h, t] of table) console.log(`${u}\n   H1: ${h}\n   title: ${t}`);
 }
-console.log(`\nChecked ${table.length} pages (${M.PAGES.length} x ${LANGS.length}) + 3 404 pages: ${linkCount} internal links, redirect routes, ${textCount} content texts, coffins, route lists.`);
+console.log(`\nChecked ${table.length} pages (${M.PAGES.length} x ${LANGS.length}) + 3 404 pages: ${linkCount} internal links, redirect routes, ${textCount} content texts, ${priceRows} price rows, coffins, route lists.`);
 if (failures) {
   console.error(`${failures} problem(s).`);
   process.exit(1);

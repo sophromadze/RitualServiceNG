@@ -182,6 +182,13 @@
       @case ('pageGallery') {
         @if (gallery.length) { <ng-container *ngTemplateOutlet="pageGalleryTpl"></ng-container> }
       }
+      @case ('prices') {
+        <section class="rs-content__prices" aria-labelledby="prices-title">
+          <h2 class="rs-content__h2" id="prices-title">{{ b.title ? f(b.title) : t('prices.title') }}</h2>
+          <app-price-list [groups]="prices" [lang]="lang" [remark]="priceRemark"></app-price-list>
+          <app-price-note [lang]="lang" [allLink]="true"></app-price-note>
+        </section>
+      }
       @case ('locations') {
         <app-hall-locations [lang]="lang"></app-hall-locations>
       }

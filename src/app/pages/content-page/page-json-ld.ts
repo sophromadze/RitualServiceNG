@@ -1,7 +1,10 @@
 import { FUNERAL_HOME_ID, SeoService } from '../../services/seo.service';
 import { Lang, SITE } from '../../data/site-config';
-import { DropdownSection, PageNode, SECTION_HUB, navItems } from '../../data/site-structure';
-import { fromPriceSpecification, pagePrice } from '../../data/prices';
+import { DropdownSection, PageNode, SECTION_HUB, navItems, pageById } from '../../data/site-structure';
+import { fromPriceSpecification, pagePrice } from '../../data/page-prices';
+import {
+  PRICE_SECTIONS, PriceItem, priceAmount, priceFullName, pricesOfPage,
+} from '../../data/prices';
 import { PageContent } from '../../content/types';
 import { MATERIAL_LABEL, coffinsOf, modelNumber } from '../../data/coffins';
 import { HALL_MEDIA } from '../../data/halls';
@@ -12,7 +15,9 @@ import { absoluteUrl } from '../../shared/site';
  * Page-specific JSON-LD blocks of a content page (SeoService.setJsonLd puts
  * them into the page's single @graph, next to the FuneralHome and the
  * BreadcrumbList):
- *  - Service (every /services/* page)
+ *  - Service (every /services/* page), with the Offers of the page's price list
+ *  - OfferCatalog of those Offers on /products/* pages (no Service there, and
+ *    deliberately no Product: the items have no photos of their own)
  *  - OfferCatalog of one Offer per priced coffin model (the group of the
  *    page's `catalog` block: /products/coffins/georgian, /ukrainian once it
  *    has models) plus an AggregateOffer price range; real prices only, no
@@ -32,7 +37,11 @@ export function pageJsonLd(
   const description = f(content.seo.description);
 
   if (page.path.startsWith('/services/')) {
-    blocks.push(seo.serviceSchema(lang, page.path, page.navLabel[lang], description));
+    const offers = priceOffers(lang, pricesOfPage(page.id));
+    blocks.push({
+      ...seo.serviceSchema(lang, page.path, page.navLabel[lang], description),
+      ...(offers.length ? { offers } : {}),
+    });
   }
 
   const catalog = content.blocks.find((b) => b.type === 'catalog');
@@ -91,17 +100,18 @@ export function pageJsonLd(
         '@type': 'OfferCatalog',
         name: f(content.hero.h1),
         url: absoluteUrl(lang, page.path),
-        itemListElement: children.map((child) => {
-          const offer: Record<string, unknown> = { '@type': 'Offer', name: child.navLabel[lang], url: absoluteUrl(lang, child.path) };
-          const p = pagePrice(child.id);
-          if (p) {
-            offer['priceCurrency'] = p.currency;
-            offer['priceSpecification'] = fromPriceSpecification(p);
-            offer['availability'] = 'https://schema.org/InStock';
-            offer['seller'] = { '@id': FUNERAL_HOME_ID };
-          }
-          return offer;
-        }),
+        itemListElement: [...children.map((child) => coffinTypeOffer(lang, child)), ...priceOffers(lang, pricesOfPage(page.id))],
+      });
+    }
+  } else if (page.path.startsWith('/products/')) {
+    const offers = priceOffers(lang, pricesOfPage(page.id));
+    if (offers.length) {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'OfferCatalog',
+        name: f(content.hero.h1),
+        url: absoluteUrl(lang, page.path),
+        itemListElement: offers,
       });
     }
   }
@@ -123,6 +133,66 @@ export function pageJsonLd(
     }
   }
   return blocks;
+}
+
+/** Offer of a coffin type page: its price range when it has priced models. */
+function coffinTypeOffer(lang: Lang, page: PageNode): object {
+  const p = pagePrice(page.id);
+  return {
+    '@type': 'Offer',
+    name: page.navLabel[lang],
+    url: absoluteUrl(lang, page.path),
+    ...(p ? {
+      priceCurrency: p.currency,
+      priceSpecification: fromPriceSpecification(p),
+      availability: 'https://schema.org/InStock',
+      seller: { '@id': FUNERAL_HOME_ID },
+    } : {}),
+  };
+}
+
+const DAY: Record<Lang, string> = { ka: 'დღე', en: 'day', ru: 'сутки' };
+
+/** Offers of price-list items; "by agreement" items have no price and are left out. */
+function priceOffers(lang: Lang, items: PriceItem[]): object[] {
+  return items.flatMap((item) => {
+    if (priceAmount(item.price) === '') return [];
+    const offer: Record<string, unknown> = { '@type': 'Offer', name: priceFullName(item, lang), priceCurrency: 'GEL' };
+    if (typeof item.price === 'number') {
+      offer['price'] = item.price;
+      if (item.unit === 'day') {
+        offer['priceSpecification'] = {
+          '@type': 'UnitPriceSpecification', price: item.price, priceCurrency: 'GEL', unitCode: 'DAY', unitText: DAY[lang],
+        };
+      }
+    } else if (item.price !== 'agreement') {
+      offer['priceSpecification'] = {
+        '@type': 'PriceSpecification', minPrice: item.price.min, maxPrice: item.price.max, priceCurrency: 'GEL',
+      };
+    }
+    offer['url'] = absoluteUrl(lang, pageById(item.pageId).path);
+    offer['seller'] = { '@id': FUNERAL_HOME_ID };
+    return [offer];
+  });
+}
+
+/** /prices: one OfferCatalog with a nested catalog per section. */
+export function pricesPageJsonLd(lang: Lang, name: string, description: string): object[] {
+  return [{
+    '@type': 'OfferCatalog',
+    name,
+    description,
+    url: absoluteUrl(lang, pageById('prices').path),
+    itemListElement: PRICE_SECTIONS.map((s) => ({
+      '@type': 'OfferCatalog',
+      name: s.title[lang],
+      url: absoluteUrl(lang, pageById(s.pageId).path),
+      itemListElement: [
+        ...(s.id === 'coffins' ? navItems('coffins').filter((p) => pagePrice(p.id)).map((p) => coffinTypeOffer(lang, p)) : []),
+        ...priceOffers(lang, s.pages.flatMap(pricesOfPage)),
+      ],
+    })),
+  }];
 }
 
 export function modelLabel(lang: Lang, n: number): string {

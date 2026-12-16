@@ -1,5 +1,6 @@
 import { Lang, SITE, ruYears } from '../data/site-config';
 import { getFromPrice } from '../data/coffins';
+import { priceAmount, priceById, priceRange, pricesOfPage } from '../data/prices';
 
 /**
  * Replaces {PHONE} {YEARS} {YEARS_RU} {FOUNDING_YEAR} {BRAND} {FROM_PRICE}
@@ -7,6 +8,9 @@ import { getFromPrice } from '../data/coffins';
  * browser, so the prerendered HTML already contains the final values.
  *
  * Price phrases are wrapped in [[ ]]: "სასახლეები[[ {FROM_PRICE} ლარიდან]]".
+ * {PRICE:<price id>} is the amount of one item of data/prices.ts ("40",
+ * "30-100"), {MIN_PRICE:<page id>} or {MIN_PRICE:<page id>/<group>} the lowest
+ * price of a page's items.
  * If no Georgian model has a price, the whole [[...]] segment disappears
  * (the "from X GEL" phrase is not shown at all); otherwise only the brackets go.
  */
@@ -21,7 +25,15 @@ export function fill(text: string, lang: Lang): string {
     .replace(/\{YEARS\}/g, String(years))
     .replace(/\{FOUNDING_YEAR\}/g, String(SITE.foundingYear))
     .replace(/\{BRAND\}/g, SITE.brand[lang])
-    .replace(/\{FROM_PRICE\}/g, fromPrice === null ? '' : String(fromPrice));
+    .replace(/\{FROM_PRICE\}/g, fromPrice === null ? '' : String(fromPrice))
+    .replace(/\{PRICE:([\w-]+)\}/g, (_, id: string) => priceAmount(priceById(id).price))
+    .replace(/\{MIN_PRICE:([\w-]+)(?:\/([\w-]+))?\}/g, (_, pageId: string, group?: string) => minPrice(pageId, group));
+}
+
+function minPrice(pageId: string, group?: string): string {
+  const range = priceRange(pricesOfPage(pageId).filter((i) => !group || i.group === group));
+  if (!range) throw new Error(`No prices for {MIN_PRICE:${pageId}${group ? '/' + group : ''}}`);
+  return String(range.min);
 }
 
 /** Price label: ka/ru "600 ₾", en "600 GEL". */

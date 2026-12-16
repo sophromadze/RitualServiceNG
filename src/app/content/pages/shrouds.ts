@@ -10,7 +10,7 @@ export const SHROUDS: LocalizedPage = {
   ka: {
     seo: {
       title: 'სუდარა და ზეწარი - რიტუალ სერვისი',
-      description: 'ბუნებრივი მასალების სუდარა და ზეწარი',
+      description: 'ბუნებრივი მასალების სუდარა - {PRICE:shroud} ₾, ზეწარი - {PRICE:sheet} ₾. დახმარება შერჩევაში და ადგილზე მიტანა თბილისსა და რეგიონებში.',
       keywords: 'სუდარა და ზეწარი, sudarebi, ბამბის სუდარა და ზეწარი, shrouds',
     },
     hero: {
@@ -30,6 +30,7 @@ export const SHROUDS: LocalizedPage = {
           { title: 'სპეციალური', text: 'სპეციალური დიზაინის სუდარა და ზეწარი ინდივიდუალური მოთხოვნებისთვის.' },
         ],
       },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'სუდარა და ზეწარი პირველადი სარიტუალო მომსახურების ნაწილია' },
       { type: 'p', text: 'თუ არ იცით, როგორ შეარჩიოთ - ჩვენი კონსულტანტი დაგეხმარებათ არჩევანში.' },
       { type: 'contact', text: 'ადგილზე მიტანა შესაძლებელია თბილისში და რეგიონებში. დეტალური ინფორმაციისთვის დაგვიკავშირდით ნომერზე' },
@@ -38,7 +39,7 @@ export const SHROUDS: LocalizedPage = {
   en: {
     seo: {
       title: 'Shrouds - Ritual Service',
-      description: 'Natural material shrouds',
+      description: 'Shrouds of natural materials - {PRICE:shroud} GEL, sheet - {PRICE:sheet} GEL. Help choosing and on-site delivery in Tbilisi and the regions.',
       keywords: 'სუდარა და ზეწარი, sudarebi, ბამბის სუდარა და ზეწარი, shrouds',
     },
     hero: {
@@ -58,6 +59,7 @@ export const SHROUDS: LocalizedPage = {
           { title: 'Special', text: 'Special design shrouds for individual requirements.' },
         ],
       },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'The shroud and sheet are part of the primary funeral service' },
       { type: 'p', text: 'If you don\'t know how to choose - our consultant will help you with the selection.' },
       { type: 'contact', text: 'On-site delivery is available in Tbilisi and regions. Contact us for detailed information at' },
@@ -66,7 +68,7 @@ export const SHROUDS: LocalizedPage = {
   ru: {
     seo: {
       title: 'Саваны - Ритуал Сервис',
-      description: 'Саваны из натуральных материалов',
+      description: 'Саваны из натуральных материалов - {PRICE:shroud} лари, простыня - {PRICE:sheet} лари. Помощь в выборе и доставка по Тбилиси и регионам.',
       keywords: 'სუდარა და ზეწარი, sudarebi, ბამბის სუდარა და ზეწარი, shrouds',
     },
     hero: {
@@ -86,6 +88,7 @@ export const SHROUDS: LocalizedPage = {
           { title: 'Специальные', text: 'Саваны специального дизайна для индивидуальных требований.' },
         ],
       },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'Саван и простыня входят в первичные ритуальные услуги' },
       { type: 'p', text: 'Если вы не знаете, как выбрать, - наш консультант поможет вам с выбором.' },
       { type: 'contact', text: 'Доставка на место доступна в Тбилиси и регионах. Свяжитесь с нами для подробной информации по номеру' },

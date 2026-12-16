@@ -21,6 +21,7 @@
           <div class="location-details">
             <h2>{{ l.branchName[lang] }}</h2>
             <p>{{ l.address[lang] }}</p>
+            @if (hallPrice(l); as price) { <p>{{ translate('halls.card_subtitle') }}: <span class="location-price">{{ price }}</span></p> }
             <p class="location-meta">
               <a [attr.href]="phone.tel" (click)="$event.stopPropagation()">{{ phone.display }}</a>
               <span>24/7</span>

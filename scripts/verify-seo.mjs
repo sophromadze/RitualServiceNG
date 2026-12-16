@@ -229,10 +229,14 @@ for (const route of routes) {
       if (!BRANCH_COORDS.has(`${m[1]},${m[2]}`)) fail(route, `JSON-LD geo ${m[1]},${m[2]} is not a branch from locations.ts`);
     }
     if (/"geo"/.test(s) && !/"latitude"/.test(s)) fail(route, 'JSON-LD geo without coordinates');
-    // Offers with prices: numeric, GEL; starting prices as PriceSpecification.minPrice
+    // Offers with prices: numeric, GEL; ranges / starting prices as PriceSpecification.minPrice,
+    // prices per day as UnitPriceSpecification with unitCode DAY
     for (const m of s.matchAll(/"priceSpecification":(\{[^}]*\})/g)) {
       const ps = JSON.parse(m[1]);
-      if (ps['@type'] !== 'PriceSpecification' || typeof ps.minPrice !== 'number' || ps.priceCurrency !== 'GEL') fail(route, `invalid priceSpecification ${m[1]}`);
+      const valid = ps['@type'] === 'UnitPriceSpecification'
+        ? typeof ps.price === 'number' && ps.unitCode === 'DAY'
+        : ps['@type'] === 'PriceSpecification' && typeof ps.minPrice === 'number';
+      if (!valid || ps.priceCurrency !== 'GEL') fail(route, `invalid priceSpecification ${m[1]}`);
     }
     // nothing that points at a hidden (TEMP-HIDDEN) or redirected page
     for (const u of s.match(/https:\/\/ritualservice\.ge\/[^"]*/g) || []) {

@@ -9,7 +9,7 @@ export const CEMETERY_CROSS: LocalizedPage = {
   ka: {
     seo: {
       title: 'სასაფლაოს ხის ჯვარი - ჯვარი საფლავზე | რიტუალ სერვისი',
-      description: 'საფლავზე დასადგამი ხის ჯვარი გრძელი ღეროთი და წაწვეტებული ქვედა ნაწილით. ფოტო, დანიშნულება და დახმარება შერჩევაში.',
+      description: 'საფლავზე დასადგამი ხის ჯვარი {MIN_PRICE:cemetery-cross} ₾-დან - გრძელი ღეროთი და წაწვეტებული ქვედა ნაწილით. ფოტო, დანიშნულება და დახმარება შერჩევაში.',
       keywords: 'სასაფლაოს ჯვარი, სასაფლაოს ხის ჯვარი, ხის ჯვარი, ჯვარი საფლავზე, საფლავის ჯვარი, xis jvari, saflavis jvari',
     },
     hero: {
@@ -25,6 +25,7 @@ export const CEMETERY_CROSS: LocalizedPage = {
       { type: 'image', src: '/images/wood-cross1.jpeg', alt: 'სასაფლაოს ხის ჯვარი' },
       { type: 'h2', text: 'როგორ შევარჩიოთ სასაფლაოს ჯვარი?' },
       { type: 'p', text: 'შერჩევისას გაითვალისწინეთ ჯვრის სიმაღლე, ნიადაგი და სასაფლაოს პირობები, ასევე ის, როდის გეგმავთ საფლავის ქვის დადგმას. ზომა, ფასი, ხელმისაწვდომობა და მიწოდების პირობები შეკვეთამდე ჩვენთან დააზუსტეთ. ჯვრის კურთხევა სასურველია მოძღვართან შეათანხმოთ.' },
+      { type: 'prices' },
       { type: 'link', pageId: 'cemetery-services', text: 'სასაფლაოს მომსახურება' },
       { type: 'link', pageId: 'hand-cross', text: 'ასევე იხილეთ: ხელის ხის ჯვარი' },
       { type: 'contact', text: 'სასაფლაოს ჯვრის შერჩევისა და მიწოდების შესახებ დაგვიკავშირდით ნომერზე' },
@@ -33,7 +34,7 @@ export const CEMETERY_CROSS: LocalizedPage = {
   en: {
     seo: {
       title: 'Wooden Grave Cross - Cross for the Grave | Ritual Service',
-      description: 'A wooden grave cross with a long shaft and a pointed lower end, placed at the burial site. Photo, purpose and help choosing.',
+      description: 'A wooden grave cross from {MIN_PRICE:cemetery-cross} GEL, with a long shaft and a pointed lower end, placed at the burial site. Photo, purpose and help choosing.',
       keywords: 'grave cross, wooden grave cross, wooden cross, cemetery cross, cross for the grave, Tbilisi',
     },
     hero: {
@@ -49,6 +50,7 @@ export const CEMETERY_CROSS: LocalizedPage = {
       { type: 'image', src: '/images/wood-cross1.jpeg', alt: 'Wooden grave cross' },
       { type: 'h2', text: 'Choosing a grave cross' },
       { type: 'p', text: 'Consider the height of the cross, the ground and the cemetery conditions, and when you plan to install a gravestone. Please confirm dimensions, price, availability and delivery with us before ordering. Discuss the blessing of the cross with your priest.' },
+      { type: 'prices' },
       { type: 'link', pageId: 'cemetery-services', text: 'Cemetery services' },
       { type: 'link', pageId: 'hand-cross', text: 'See also: wooden hand cross' },
       { type: 'contact', text: 'Contact us for help choosing a grave cross and arranging delivery' },
@@ -57,7 +59,7 @@ export const CEMETERY_CROSS: LocalizedPage = {
   ru: {
     seo: {
       title: 'Деревянный крест на могилу | Ритуал Сервис',
-      description: 'Деревянный крест на могилу с длинным стержнем и заостренной нижней частью. Фото, назначение и помощь в выборе.',
+      description: 'Деревянный крест на могилу от {MIN_PRICE:cemetery-cross} лари - с длинным стержнем и заостренной нижней частью. Фото, назначение и помощь в выборе.',
       keywords: 'крест на могилу, деревянный крест на могилу, деревянный крест, надмогильный крест, Тбилиси',
     },
     hero: {
@@ -73,6 +75,7 @@ export const CEMETERY_CROSS: LocalizedPage = {
       { type: 'image', src: '/images/wood-cross1.jpeg', alt: 'Деревянный крест на могилу' },
       { type: 'h2', text: 'Как выбрать крест на могилу' },
       { type: 'p', text: 'Учитывайте высоту креста, грунт и условия кладбища, а также сроки установки памятника. До заказа уточните у нас размеры, стоимость, наличие и условия доставки. Освящение креста согласуйте со священником.' },
+      { type: 'prices' },
       { type: 'link', pageId: 'cemetery-services', text: 'Услуги на кладбище' },
       { type: 'link', pageId: 'hand-cross', text: 'См. также: ручной деревянный крест' },
       { type: 'contact', text: 'Для выбора креста на могилу и согласования доставки свяжитесь с нами' },

@@ -11,7 +11,7 @@ export const REFRIGERATION: LocalizedPage = {
   ka: {
     seo: {
       title: 'სასახლე კუბო მაცივრები - რიტუალ სერვისი',
-      description: 'სასახლე-მაცივრები და სტაციონარული მაცივრები',
+      description: 'სასახლე-მაცივრები და სტაციონარული მაცივრები - მთლიანი მომსახურება {MIN_PRICE:refrigeration} ₾-დან. ადგილზე მიტანა თბილისსა და რეგიონებში.',
       keywords: 'სასახლე კუბო მაცივრები, sasaxle macivrebi, სასახლე-მაცივრები, refrigeration',
     },
     hero: {
@@ -25,6 +25,7 @@ export const REFRIGERATION: LocalizedPage = {
       { type: 'h2', text: 'გთავაზობთ ორი სახეობის სასახლე მაცივარს' },
       { type: 'cards', items: [{ title: 'ამერიკული მაცივარი' }, { title: 'სტანდარტული მაცივარი' }] },
       { type: 'p', text: 'განსხვავება აღნიშნულ სახეობებში არის ფასი და სასახლის სტილი.' },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'სარიტუალო მაცივარი პირველადი სარიტუალო მომსახურების ნაწილია' },
       { type: 'contact', text: 'სასახლე მაცივრის მიწოდება შეგვიძლია ნებისმიერ ლოკაციაზე თბილისსა თუ რეგიონებში. დეტალური ინფორმაციის მისაღებად დაგვიკავშირდით ნომერზე' },
     ],
@@ -32,7 +33,7 @@ export const REFRIGERATION: LocalizedPage = {
   en: {
     seo: {
       title: 'Refrigeration - Ritual Service',
-      description: 'Coffin-refrigerators and stationary refrigerators',
+      description: 'Coffin-refrigerators and stationary refrigerators - from {MIN_PRICE:refrigeration} GEL for the whole service. Delivery in Tbilisi and the regions.',
       keywords: 'სასახლე კუბო მაცივრები, sasaxle macivrebi, სასახლე-მაცივრები, refrigeration',
     },
     hero: {
@@ -46,6 +47,7 @@ export const REFRIGERATION: LocalizedPage = {
       { type: 'h2', text: 'We offer two types of coffin refrigeration' },
       { type: 'cards', items: [{ title: 'American Refrigerator' }, { title: 'Standard Refrigerator' }] },
       { type: 'p', text: 'The difference between these types is price and coffin style.' },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'The funeral refrigerator is part of the primary funeral service' },
       { type: 'contact', text: 'We can deliver coffin refrigeration to any location in Tbilisi or regions. For detailed information contact us at' },
     ],
@@ -53,7 +55,7 @@ export const REFRIGERATION: LocalizedPage = {
   ru: {
     seo: {
       title: 'Холодильники - Ритуал Сервис',
-      description: 'Гробы-холодильники и стационарные холодильники',
+      description: 'Гробы-холодильники и стационарные холодильники - от {MIN_PRICE:refrigeration} лари за всю услугу. Доставка по Тбилиси и регионам.',
       keywords: 'სასახლე კუბო მაცივრები, sasaxle macivrebi, სასახლე-მაცივრები, refrigeration',
     },
     hero: {
@@ -67,6 +69,7 @@ export const REFRIGERATION: LocalizedPage = {
       { type: 'h2', text: 'Предлагаем два вида гробов-холодильников' },
       { type: 'cards', items: [{ title: 'Американский холодильник' }, { title: 'Стандартный холодильник' }] },
       { type: 'p', text: 'Разница между этими видами заключается в цене и стиле гроба.' },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'Ритуальный холодильник входит в первичные ритуальные услуги' },
       { type: 'contact', text: 'Мы можем доставить гроб-холодильник в любое место в Тбилиси или регионах. Для получения подробной информации свяжитесь с нами по номеру' },
     ],

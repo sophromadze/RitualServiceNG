@@ -13,27 +13,27 @@
   },
   "/services/embalming-dressing": {
     "title": "ბალზამირება, გრიმი, ჩაცმა - რიტუალ სერვისი",
-    "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ პროფესიონალურ მოსამზადებელ მომსახურებას დაკრძალვამდე."
+    "description": "რიტუალ სერვისი გთავაზობთ პროფესიონალურ მოსამზადებელ მომსახურებას დაკრძალვამდე: ბალზამირება - 150 ₾, ჩაცმა - 150 ₾. 24/7."
   },
   "/products/shrouds": {
     "title": "სუდარა და ზეწარი - რიტუალ სერვისი",
-    "description": "ბუნებრივი მასალების სუდარა და ზეწარი"
+    "description": "ბუნებრივი მასალების სუდარა - 30-100 ₾, ზეწარი - 40 ₾. დახმარება შერჩევაში და ადგილზე მიტანა თბილისსა და რეგიონებში."
   },
   "/products/hand-cross": {
     "title": "ხელის ხის ჯვარი - ჯვარი დაკრძალვისთვის | რიტუალ სერვისი",
-    "description": "მცირე ზომის ხელის ხის ჯვარი, რომელსაც დაკრძალვის წესის დროს გარდაცვლილს ხელებთან ან სასახლეში ათავსებენ. ფოტო და დახმარება შერჩევაში."
+    "description": "მცირე ზომის ხელის ხის ჯვარი - 15 ₾. დაკრძალვის წესის დროს მას გარდაცვლილს ხელებთან ან სასახლეში ათავსებენ. ფოტო და დახმარება შერჩევაში."
   },
   "/products/refrigeration": {
     "title": "სასახლე კუბო მაცივრები - რიტუალ სერვისი",
-    "description": "სასახლე-მაცივრები და სტაციონარული მაცივრები"
+    "description": "სასახლე-მაცივრები და სტაციონარული მაცივრები - მთლიანი მომსახურება 300 ₾-დან. ადგილზე მიტანა თბილისსა და რეგიონებში."
   },
   "/services/transportation": {
     "title": "გადასვენება - თბილისი, რეგიონები და საზღვარგარეთ | რიტუალ სერვისი",
-    "description": "გარდაცვლილის გადასვენება თბილისში, საქართველოს ნებისმიერ რეგიონსა და საზღვარგარეთ - სპეციალიზებული ავტომობილით. 24/7."
+    "description": "გარდაცვლილის გადასვენება თბილისში 100 ₾-დან, საქართველოს ნებისმიერ რეგიონსა და საზღვარგარეთ - სპეციალიზებული ავტომობილით. 24/7."
   },
   "/services/hearse": {
     "title": "კატაფალკის მომსახურება - რიტუალ სერვისი",
-    "description": "დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ კატაფალკის მომსახურებას, რომელიც უზრუნველყოფს მიცვალებულის ღირსეულ და უსაფრთხო გადაყვანას დაკრძალვამდე."
+    "description": "კატაფალკით გადასვენება თბილისის მასშტაბით - 130 ₾. მიცვალებულის ღირსეული და უსაფრთხო გადაყვანა დაკრძალვამდე. რიტუალ სერვისი, 24/7."
   },
   "/services/hall": {
     "title": "საქელეხო დარბაზი - დარბაზი ქელეხისთვის | რიტუალ სერვისი",
@@ -45,7 +45,7 @@
   },
   "/services/mourning-hall": {
     "title": "საპანაშვიდე დარბაზები თბილისში - გლდანი, დიღომი, ჯიქია | რიტუალ სერვისი",
-    "description": "სრულად აღჭურვილი საპანაშვიდე დარბაზები სამ ლოკაციაზე: გლდანი, დიღომი, ჯიქია."
+    "description": "სრულად აღჭურვილი საპანაშვიდე დარბაზები სამ ლოკაციაზე: გლდანი, დიღომი, ჯიქია. საპანაშვიდე დარბაზი 200 ₾-დან დღეში."
   },
   "/services/lifting-machine": {
     "title": "ჩასასვენებელი ლიფტი - რიტუალ სერვისი",
@@ -89,7 +89,11 @@
   },
   "/products/cemetery-cross": {
     "title": "სასაფლაოს ხის ჯვარი - ჯვარი საფლავზე | რიტუალ სერვისი",
-    "description": "საფლავზე დასადგამი ხის ჯვარი გრძელი ღეროთი და წაწვეტებული ქვედა ნაწილით. ფოტო, დანიშნულება და დახმარება შერჩევაში."
+    "description": "საფლავზე დასადგამი ხის ჯვარი 30 ₾-დან - გრძელი ღეროთი და წაწვეტებული ქვედა ნაწილით. ფოტო, დანიშნულება და დახმარება შერჩევაში."
+  },
+  "/prices": {
+    "title": "ფასები - სარიტუალო მომსახურება თბილისში | რიტუალ სერვისი",
+    "description": "სარიტუალო მომსახურების ფასები თბილისში: სასახლეები 600 ₾-დან, საპანაშვიდე დარბაზი 200 ₾-დან დღეში, გადასვენება, ბალზამირება, მაცივრები. 24/7."
   },
   "/about": {
     "title": "დამკრძალავი ბიურო თბილისში - Ritual Service | damkrdzalavi biuro tbilisshi | hermesi ritualebi",
@@ -113,27 +117,27 @@
   },
   "/en/services/embalming-dressing": {
     "title": "Embalming, Makeup, Dressing - Ritual Service",
-    "description": "Funeral Bureau Ritual Service offers professional preparatory services before burial."
+    "description": "Ritual Service offers professional preparatory services before burial: embalming - 150 GEL, dressing - 150 GEL. 24/7."
   },
   "/en/products/shrouds": {
     "title": "Shrouds - Ritual Service",
-    "description": "Natural material shrouds"
+    "description": "Shrouds of natural materials - 30-100 GEL, sheet - 40 GEL. Help choosing and on-site delivery in Tbilisi and the regions."
   },
   "/en/products/hand-cross": {
     "title": "Wooden Hand Cross - Cross for the Funeral | Ritual Service",
-    "description": "A small wooden hand cross placed by the hands of the deceased or inside the coffin during the funeral. Photo and help choosing."
+    "description": "A small wooden hand cross - 15 GEL, placed by the hands of the deceased or inside the coffin during the funeral. Photo and help choosing."
   },
   "/en/products/refrigeration": {
     "title": "Refrigeration - Ritual Service",
-    "description": "Coffin-refrigerators and stationary refrigerators"
+    "description": "Coffin-refrigerators and stationary refrigerators - from 300 GEL for the whole service. Delivery in Tbilisi and the regions."
   },
   "/en/services/transportation": {
     "title": "Transportation of the Deceased - Tbilisi, Regions and Abroad | Ritual Service",
-    "description": "Transportation of the deceased in Tbilisi, to any region of Georgia and abroad in a specialised vehicle. 24/7."
+    "description": "Transportation of the deceased in Tbilisi from 100 GEL, to any region of Georgia and abroad in a specialised vehicle. 24/7."
   },
   "/en/services/hearse": {
     "title": "Hearse Service - Ritual Service",
-    "description": "Funeral Bureau Ritual Service offers hearse service that ensures dignified and safe transportation of the deceased before burial."
+    "description": "Transportation by hearse within Tbilisi - 130 GEL. Dignified and safe transportation of the deceased before burial. Ritual Service, 24/7."
   },
   "/en/services/hall": {
     "title": "Memorial Reception Hall - Hall for the Funeral Meal | Ritual Service",
@@ -145,7 +149,7 @@
   },
   "/en/services/mourning-hall": {
     "title": "Mourning Halls in Tbilisi - Gldani, Digomi, Jikia | Ritual Service",
-    "description": "Fully equipped mourning halls at three locations: Gldani, Digomi and Jikia."
+    "description": "Fully equipped mourning halls at three locations: Gldani, Digomi and Jikia. Mourning hall from 200 GEL per day."
   },
   "/en/services/lifting-machine": {
     "title": "Lifting Machine - Ritual Service",
@@ -189,7 +193,11 @@
   },
   "/en/products/cemetery-cross": {
     "title": "Wooden Grave Cross - Cross for the Grave | Ritual Service",
-    "description": "A wooden grave cross with a long shaft and a pointed lower end, placed at the burial site. Photo, purpose and help choosing."
+    "description": "A wooden grave cross from 30 GEL, with a long shaft and a pointed lower end, placed at the burial site. Photo, purpose and help choosing."
+  },
+  "/en/prices": {
+    "title": "Funeral Service Prices in Tbilisi | Ritual Service",
+    "description": "Funeral service prices in Tbilisi: coffins from 600 GEL, mourning halls from 200 GEL per day, transportation, embalming, refrigeration. Open 24/7."
   },
   "/en/about": {
     "title": "About Us - Ritual Service, Funeral Home in Tbilisi",
@@ -213,27 +221,27 @@
   },
   "/ru/services/embalming-dressing": {
     "title": "Бальзамирование, макияж, одевание - Ритуал Сервис",
-    "description": "Похоронное бюро Ритуал Сервис предлагает профессиональные подготовительные услуги перед захоронением."
+    "description": "Ритуал Сервис: профессиональные подготовительные услуги перед захоронением. Бальзамирование - 150 лари, одевание - 150 лари. 24/7."
   },
   "/ru/products/shrouds": {
     "title": "Саваны - Ритуал Сервис",
-    "description": "Саваны из натуральных материалов"
+    "description": "Саваны из натуральных материалов - 30-100 лари, простыня - 40 лари. Помощь в выборе и доставка по Тбилиси и регионам."
   },
   "/ru/products/hand-cross": {
     "title": "Ручной деревянный крест - крест для похорон | Ритуал Сервис",
-    "description": "Небольшой ручной деревянный крест, который во время похорон располагают у рук усопшего или в гробу. Фото и помощь в выборе."
+    "description": "Небольшой ручной деревянный крест - 15 лари. Во время похорон его располагают у рук усопшего или в гробу. Фото и помощь в выборе."
   },
   "/ru/products/refrigeration": {
     "title": "Холодильники - Ритуал Сервис",
-    "description": "Гробы-холодильники и стационарные холодильники"
+    "description": "Гробы-холодильники и стационарные холодильники - от 300 лари за всю услугу. Доставка по Тбилиси и регионам."
   },
   "/ru/services/transportation": {
     "title": "Перевозка усопшего - Тбилиси, регионы и за границу | Ритуал Сервис",
-    "description": "Перевозка усопшего по Тбилиси, в любой регион Грузии и за границу специализированным транспортом. 24/7."
+    "description": "Перевозка усопшего по Тбилиси от 100 лари, в любой регион Грузии и за границу специализированным транспортом. 24/7."
   },
   "/ru/services/hearse": {
     "title": "Услуги катафалка - Ритуал Сервис",
-    "description": "Похоронное бюро Ритуал Сервис предлагает услуги катафалка, которые обеспечивают достойную и безопасную перевозку усопшего перед захоронением."
+    "description": "Перевозка на катафалке по Тбилиси - 130 лари. Достойная и безопасная перевозка усопшего перед захоронением. Ритуал Сервис, 24/7."
   },
   "/ru/services/hall": {
     "title": "Зал для поминок - банкетный зал | Ритуал Сервис",
@@ -245,7 +253,7 @@
   },
   "/ru/services/mourning-hall": {
     "title": "Траурные залы в Тбилиси - Глдани, Дигоми, Джикия | Ритуал Сервис",
-    "description": "Полностью оборудованные траурные залы в трех местах: Глдани, Дигоми и Джикия."
+    "description": "Полностью оборудованные траурные залы в трех местах: Глдани, Дигоми и Джикия. Траурный зал от 200 лари в сутки."
   },
   "/ru/services/lifting-machine": {
     "title": "Подъемная машина - Ритуал Сервис",
@@ -289,7 +297,11 @@
   },
   "/ru/products/cemetery-cross": {
     "title": "Деревянный крест на могилу | Ритуал Сервис",
-    "description": "Деревянный крест на могилу с длинным стержнем и заостренной нижней частью. Фото, назначение и помощь в выборе."
+    "description": "Деревянный крест на могилу от 30 лари - с длинным стержнем и заостренной нижней частью. Фото, назначение и помощь в выборе."
+  },
+  "/ru/prices": {
+    "title": "Цены на ритуальные услуги в Тбилиси | Ритуал Сервис",
+    "description": "Цены на ритуальные услуги в Тбилиси: гробы от 600 лари, траурные залы от 200 лари в сутки, перевозка усопшего, бальзамирование, холодильники. 24/7."
   },
   "/ru/about": {
     "title": "О нас - Ритуал Сервис, похоронное бюро в Тбилиси",

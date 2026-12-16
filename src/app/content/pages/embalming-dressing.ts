@@ -11,7 +11,7 @@ export const EMBALMING_DRESSING: LocalizedPage = {
   ka: {
     seo: {
       title: 'ბალზამირება, გრიმი, ჩაცმა - რიტუალ სერვისი',
-      description: 'დამკრძალავი ბიურო რიტუალ სერვისი გთავაზობთ პროფესიონალურ მოსამზადებელ მომსახურებას დაკრძალვამდე.',
+      description: 'რიტუალ სერვისი გთავაზობთ პროფესიონალურ მოსამზადებელ მომსახურებას დაკრძალვამდე: ბალზამირება - {PRICE:embalming} ₾, ჩაცმა - {PRICE:dressing} ₾. 24/7.',
       keywords: 'ბალზამირება, გრიმი, ჩაცმა, balzamireba, grimi, chacma, embalming makeup dressing',
     },
     hero: {
@@ -29,6 +29,7 @@ export const EMBALMING_DRESSING: LocalizedPage = {
           { title: 'გარდაცვლილის ჩაცმა და მოწესრიგება', text: 'სათანადო მომზადება და მოწესრიგების სრული მომსახურება.' },
         ],
       },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'ბალზამირება, გრიმი და ჩაცმა პირველადი სარიტუალო მომსახურების ნაწილია' },
       { type: 'contact', text: 'მძიმე წუთებში ჩვენ ვიზრუნებთ ყველა დეტალზე - სრული სანდოობით. მომსახურება 24/7, მთელი საქართველოს მასშტაბით. დეტალური ინფორმაციის მისაღებად დაგვიკავშირდით ნომერზე' },
     ],
@@ -36,7 +37,7 @@ export const EMBALMING_DRESSING: LocalizedPage = {
   en: {
     seo: {
       title: 'Embalming, Makeup, Dressing - Ritual Service',
-      description: 'Funeral Bureau Ritual Service offers professional preparatory services before burial.',
+      description: 'Ritual Service offers professional preparatory services before burial: embalming - {PRICE:embalming} GEL, dressing - {PRICE:dressing} GEL. 24/7.',
       keywords: 'ბალზამირება, გრიმი, ჩაცმა, balzamireba, grimi, chacma, embalming makeup dressing',
     },
     hero: {
@@ -54,6 +55,7 @@ export const EMBALMING_DRESSING: LocalizedPage = {
           { title: 'Dressing and preparation of the deceased', text: 'Proper preparation and complete care of the deceased.' },
         ],
       },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'Embalming, makeup and dressing are part of the primary funeral service' },
       { type: 'contact', text: 'In difficult moments, we take care of every detail - with complete reliability. Service 24/7 throughout Georgia. Contact us for detailed information' },
     ],
@@ -61,7 +63,7 @@ export const EMBALMING_DRESSING: LocalizedPage = {
   ru: {
     seo: {
       title: 'Бальзамирование, макияж, одевание - Ритуал Сервис',
-      description: 'Похоронное бюро Ритуал Сервис предлагает профессиональные подготовительные услуги перед захоронением.',
+      description: 'Ритуал Сервис: профессиональные подготовительные услуги перед захоронением. Бальзамирование - {PRICE:embalming} лари, одевание - {PRICE:dressing} лари. 24/7.',
       keywords: 'ბალზამირება, გრიმი, ჩაცმა, balzamireba, grimi, chacma, embalming makeup dressing',
     },
     hero: {
@@ -79,6 +81,7 @@ export const EMBALMING_DRESSING: LocalizedPage = {
           { title: 'Одевание и приведение в порядок усопшего', text: 'Надлежащая подготовка и полный уход за усопшим.' },
         ],
       },
+      { type: 'prices' },
       { type: 'link', pageId: 'primary-ritual-service', text: 'Бальзамирование, грим и одевание входят в первичные ритуальные услуги' },
       { type: 'contact', text: 'В тяжелые моменты мы заботимся о каждой детали - с полной надежностью. Обслуживание 24/7 по всей Грузии. Свяжитесь с нами для получения подробной информации' },
     ],

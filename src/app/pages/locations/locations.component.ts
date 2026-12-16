@@ -7,6 +7,7 @@ import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
 import { LOCATIONS, MAP_CENTER, Location, directionsUrl, locationById, mapsSearchUrl } from '../../data/locations';
+import { formatItemPrice, hallPrices, priceRange } from '../../data/prices';
 import { IMG, MOBILE_MEDIA } from '../../shared/responsive-image';
 
 declare global {
@@ -71,6 +72,12 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     private zone: NgZone,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
+
+  /** Mourning-hall price (range) of a branch: "200-300 ₾ / დღე". */
+  hallPrice(l: Location): string | null {
+    const range = priceRange(hallPrices(l.id));
+    return range && formatItemPrice(range, 'day', this.currentLanguage as Lang);
+  }
 
   ngOnInit(): void {
     this.subscriptions.add(

@@ -1,5 +1,7 @@
+import { COFFIN_MODEL_PRICES } from './prices';
+
 /**
- * Coffin catalog. Prices in GEL (whole numbers).
+ * Coffin catalog. Model prices: prices.ts (COFFIN_MODEL_PRICES).
  *
  * Group photos are independent of the price list: their model/price mapping
  * is unconfirmed. Never assign a gallery photo to a model by file number.
@@ -22,7 +24,7 @@ export interface Coffin {
   name: { ka: string; en: string; ru: string };
   shape: CoffinShape;
   material: CoffinMaterial;
-  /** GEL, integer. null = price not known yet ("price to be confirmed"). */
+  /** From prices.ts. GEL, integer. null = price not known yet ("price to be confirmed"). */
   price: number | null;
   /** Only confirmed model-specific images for structured data; not group photos. */
   images: string[];
@@ -32,8 +34,8 @@ export interface Coffin {
 
 const g = (
   id: string, ka: string, en: string, ru: string,
-  shape: CoffinShape, material: CoffinMaterial, price: number | null,
-): Coffin => ({ id, group: 'georgian', name: { ka, en, ru }, shape, material, price, images: [], active: true });
+  shape: CoffinShape, material: CoffinMaterial,
+): Coffin => ({ id, group: 'georgian', name: { ka, en, ru }, shape, material, price: COFFIN_MODEL_PRICES[id] ?? null, images: [], active: true });
 
 /**
  * Georgian group - exactly the client's order. 17 separate models: models with
@@ -41,23 +43,23 @@ const g = (
  * keeps "Model No. N"; these numbers do not identify gallery photos.
  */
 const GEORGIAN: Coffin[] = [
-  g('g01', 'ქართული წიფელი', 'Georgian beech', 'Грузинский бук', 'georgian', 'beech', 600),
-  g('g02', 'იტალიური წიფელი', 'Italian beech', 'Итальянский бук', 'italian', 'beech', 700),
-  g('g03', 'იტალიური წაბლი', 'Italian chestnut', 'Итальянский каштан', 'italian', 'chestnut', 1100),
-  g('g04', 'მრგვალი წაბლი', 'Round chestnut', 'Круглый каштан', 'round', 'chestnut', 1200),
-  g('g05', 'მრგვალი წიფელი', 'Round beech', 'Круглый бук', 'round', 'beech', 1100),
-  g('g06', 'იტალიური MDF', 'Italian MDF', 'Итальянский МДФ', 'italian', 'mdf', 900),
-  g('g07', 'ბალკიანი კაკალი', 'Walnut with beam', 'Орех с балкой', 'balk', 'walnut', 3500),
-  g('g08', 'მრგვალი კაკალი', 'Round walnut', 'Круглый орех', 'round', 'walnut', 3000),
-  g('g09', 'ბალკიანი წაბლი', 'Chestnut with beam', 'Каштан с балкой', 'balk', 'chestnut', 2000),
-  g('g10', 'იტალიური წაბლი', 'Italian chestnut', 'Итальянский каштан', 'italian', 'chestnut', 1000),
-  g('g11', 'იტალიური წიფელი', 'Italian beech', 'Итальянский бук', 'italian', 'beech', 900),
-  g('g12', 'მრგვალი წიფელი', 'Round beech', 'Круглый бук', 'round', 'beech', 1300),
-  g('g13', 'მრგვალი წაბლი', 'Round chestnut', 'Круглый каштан', 'round', 'chestnut', 1500),
-  g('g14', 'მრგვალი წიფელი', 'Round beech', 'Круглый бук', 'round', 'beech', 1300),
-  g('g15', 'მრგვალი კაკალი', 'Round walnut', 'Круглый орех', 'round', 'walnut', 3000),
-  g('g16', 'ბალკიანი წაბლი', 'Chestnut with beam', 'Каштан с балкой', 'balk', 'chestnut', 2500),
-  g('g17', 'ბალკიანი კაკალი', 'Walnut with beam', 'Орех с балкой', 'balk', 'walnut', 2500),
+  g('g01', 'ქართული წიფელი', 'Georgian beech', 'Грузинский бук', 'georgian', 'beech'),
+  g('g02', 'იტალიური წიფელი', 'Italian beech', 'Итальянский бук', 'italian', 'beech'),
+  g('g03', 'იტალიური წაბლი', 'Italian chestnut', 'Итальянский каштан', 'italian', 'chestnut'),
+  g('g04', 'მრგვალი წაბლი', 'Round chestnut', 'Круглый каштан', 'round', 'chestnut'),
+  g('g05', 'მრგვალი წიფელი', 'Round beech', 'Круглый бук', 'round', 'beech'),
+  g('g06', 'იტალიური MDF', 'Italian MDF', 'Итальянский МДФ', 'italian', 'mdf'),
+  g('g07', 'ბალკიანი კაკალი', 'Walnut with beam', 'Орех с балкой', 'balk', 'walnut'),
+  g('g08', 'მრგვალი კაკალი', 'Round walnut', 'Круглый орех', 'round', 'walnut'),
+  g('g09', 'ბალკიანი წაბლი', 'Chestnut with beam', 'Каштан с балкой', 'balk', 'chestnut'),
+  g('g10', 'იტალიური წაბლი', 'Italian chestnut', 'Итальянский каштан', 'italian', 'chestnut'),
+  g('g11', 'იტალიური წიფელი', 'Italian beech', 'Итальянский бук', 'italian', 'beech'),
+  g('g12', 'მრგვალი წიფელი', 'Round beech', 'Круглый бук', 'round', 'beech'),
+  g('g13', 'მრგვალი წაბლი', 'Round chestnut', 'Круглый каштан', 'round', 'chestnut'),
+  g('g14', 'მრგვალი წიფელი', 'Round beech', 'Круглый бук', 'round', 'beech'),
+  g('g15', 'მრგვალი კაკალი', 'Round walnut', 'Круглый орех', 'round', 'walnut'),
+  g('g16', 'ბალკიანი წაბლი', 'Chestnut with beam', 'Каштан с балкой', 'balk', 'chestnut'),
+  g('g17', 'ბალკიანი კაკალი', 'Walnut with beam', 'Орех с балкой', 'balk', 'walnut'),
 ];
 
 // TODO: უკრაინული მოდელები და ფასები - კლიენტისგან
