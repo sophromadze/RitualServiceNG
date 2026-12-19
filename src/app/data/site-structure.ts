@@ -244,6 +244,8 @@ export const REDIRECTS: { from: string; to: string; note?: string }[] = [
   { from: '/products', to: '/products/coffins' },
   // The combined wooden crosses page was split (hand cross / cemetery cross).
   { from: '/products/wooden-crosses', to: '/products/cemetery-cross' },
+  // Old site's transportation slug (Search Console 404, 2026-12).
+  { from: '/services/gadasveneba', to: '/services/transportation' },
   // TEMP-HIDDEN: sculptures - page hidden; remove this redirect when restoring it.
   { from: '/services/sculptures', to: '/cemetery-services', note: 'TEMP-HIDDEN: sculptures' },
 ];

@@ -60,6 +60,7 @@ RewriteRule ^(?:ka/)?((?:en|ru)/)?services/agent-service(?:/.*)?$ /$1services/ [
 # /funeral-planning; trailing slash = canonical form. Query string is kept.
 RewriteRule ^(?:ka/)?((?:en|ru)/)?products(?:/(?:(?:en|ru)/)?funeral-planning)?/?$ /$1products/coffins/ [L,R=301]
 RewriteRule ^(?:ka/)?((?:en|ru)/)?products/wooden-crosses(?:/(?:(?:en|ru)/)?funeral-planning)?/?$ /$1products/cemetery-cross/ [L,R=301]
+RewriteRule ^(?:ka/)?((?:en|ru)/)?services/gadasveneba(?:/(?:(?:en|ru)/)?funeral-planning)?/?$ /$1services/transportation/ [L,R=301]
 # TEMP-HIDDEN: sculptures
 RewriteRule ^(?:ka/)?((?:en|ru)/)?services/sculptures(?:/(?:(?:en|ru)/)?funeral-planning)?/?$ /$1cemetery-services/ [L,R=301]
 # END generated redirects

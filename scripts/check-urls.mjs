@@ -11,6 +11,7 @@
  *       pages that get clicks: Performance -> Pages -> Export -> CSV)
  *   (d) fixed /ka/ samples that must redirect to existing pages
  *   (e) every older sitemap in scripts/old-sitemaps/ (+ --sitemap=<file>)
+ *   (f) fixed old-site URLs (OLD_SITE_URLS) with their expected 301 target
  * and resolves each one the way Apache will: the RewriteRules of the BUILT
  * .htaccess are evaluated hop by hop (plus mod_dir DirectorySlash and the
  * deny rules). Every URL must end on a prerendered page (HTTP 200) directly
@@ -148,6 +149,19 @@ const KA_SAMPLES = [
 ];
 KA_SAMPLES.forEach(([p]) => add(`${ORIGIN}${p}`, 'ka-sample'));
 
+// (f) Old-site URLs reported as 404 in Search Console but missing from the
+// CSV export (which is local and only lists pages with clicks), so they stay
+// covered: [url, expected final path]. Must reach the page in ONE 301.
+const OLD_SITE_URLS = [
+  ['/services/gadasveneba', '/services/transportation/'],
+  ['/services/gadasveneba/', '/services/transportation/'],
+  ['/en/services/gadasveneba', '/en/services/transportation/'],
+  ['/en/services/gadasveneba/', '/en/services/transportation/'],
+  ['/ru/services/gadasveneba', '/ru/services/transportation/'],
+  ['/ru/services/gadasveneba/', '/ru/services/transportation/'],
+];
+OLD_SITE_URLS.forEach(([p]) => add(`${ORIGIN}${p}`, 'old-site'));
+
 const knownPaths = indexablePages().map((p) => new URL(p.url).pathname);
 function propose(urlString) {
   const path = new URL(urlString).pathname.replace(/\/+$/, '');
@@ -193,6 +207,13 @@ for (const [p, expected] of KA_SAMPLES) {
     rows.push(`FAIL ka-sample ${p}: ended at ${r.final} (${r.status}), expected ${expected}`);
   }
 }
+for (const [p, expected] of OLD_SITE_URLS) {
+  const r = resolve(`${ORIGIN}${p}`);
+  if (r.status !== 200 || r.final !== expected || r.chain.length !== 1) {
+    failures++;
+    rows.push(`FAIL old-site ${p}: ended at ${r.final} (${r.status}, ${r.chain.length} redirect(s)), expected ${expected} in one 301`);
+  }
+}
 
 const expectedUrls = new Set(indexablePages().map((p) => p.url));
 const inSitemap = new Set(sitemapLocs);
@@ -202,7 +223,7 @@ for (const u of inSitemap) if (!expectedUrls.has(u)) { failures++; rows.push(`FA
 if (process.argv.includes('--verbose')) rows.forEach((r) => console.log(r));
 else rows.filter((r) => r.startsWith('FAIL')).forEach((r) => console.log(r));
 const redirected = rows.filter((r) => r.startsWith('ok')).length;
-console.log(`\nChecked ${sources.size} unique URLs (prerender ${prerenderRoutes().length}, sitemap ${sitemapLocs.length}, gsc ${gscCount}, ka samples ${KA_SAMPLES.length}, old sitemaps ${extraCount}); ${redirected} resolve via 301 (--verbose to list); ${expected404} hidden never-live URL(s) end on 404 as intended.`);
+console.log(`\nChecked ${sources.size} unique URLs (prerender ${prerenderRoutes().length}, sitemap ${sitemapLocs.length}, gsc ${gscCount}, ka samples ${KA_SAMPLES.length}, old-site ${OLD_SITE_URLS.length}, old sitemaps ${extraCount}); ${redirected} resolve via 301 (--verbose to list); ${expected404} hidden never-live URL(s) end on 404 as intended.`);
 if (failures) {
   console.error(`${failures} problem(s). Do not deploy until every Search Console URL resolves (add a 301 for any proposed target).`);
   process.exit(1);
