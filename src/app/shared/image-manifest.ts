@@ -379,30 +379,6 @@ export const IMAGE_MANIFEST: Record<string, ImageEntry> = {
       1600
     ]
   },
-  "/images/map/branches-map-desktop.jpg": {
-    "name": "branches-map-desktop",
-    "hash": "1e4eb51e",
-    "w": 1596,
-    "h": 1198,
-    "widths": [
-      400,
-      640,
-      800,
-      1200,
-      1596
-    ]
-  },
-  "/images/map/branches-map-mobile.jpg": {
-    "name": "branches-map-mobile",
-    "hash": "76319c37",
-    "w": 792,
-    "h": 680,
-    "widths": [
-      400,
-      640,
-      792
-    ]
-  },
   "/images/marshutka.webp": {
     "name": "marshutka",
     "hash": "387e5e02",

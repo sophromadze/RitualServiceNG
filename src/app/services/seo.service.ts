@@ -233,6 +233,7 @@ export class SeoService {
           addressCountry: 'GE',
         },
         geo: { '@type': 'GeoCoordinates', latitude: b.lat, longitude: b.lng },
+        hasMap: b.mapsUrl,
         openingHoursSpecification: hours,
       })),
     };

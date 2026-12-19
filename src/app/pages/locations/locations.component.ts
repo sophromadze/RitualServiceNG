@@ -6,9 +6,11 @@ import { SeoService } from '../../services/seo.service';
 import { LanguageService } from '../../services/language.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Lang, PHONE_DISPLAY, PHONE_TEL } from '../../shared/site';
-import { LOCATIONS, MAP_CENTER, Location, directionsUrl, locationById, mapsSearchUrl } from '../../data/locations';
+import { LOCATIONS, MAP_CENTER, Location, directionsUrl, locationById } from '../../data/locations';
+import { SITE } from '../../data/site-config';
+import { STATIC_MAP, STATIC_MAP_SIZE } from '../../data/static-map.generated';
 import { formatItemPrice, hallPrices, priceRange } from '../../data/prices';
-import { IMG, MOBILE_MEDIA } from '../../shared/responsive-image';
+import { MOBILE_MEDIA } from '../../shared/responsive-image';
 
 declare global {
   interface Window {
@@ -46,20 +48,21 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   /** Removes the resize/orientation listeners while no info window is open. */
   private stopViewportWatch: (() => void) | null = null;
 
-  // Map facade: static AVIF/WebP screenshots of this map (same pins) are shown
-  // until the interactive map is requested, so Google Maps JS (~1 MB) never
-  // competes with the page load.
-  readonly img = IMG;
+  // Map facade: a Google Maps Static API image of the three branches (signed
+  // at build time, scripts/generate-static-map.mjs; always loaded from Google,
+  // never stored) is shown until the interactive map is requested, so Google
+  // Maps JS (~1 MB) never competes with the page load.
   readonly mobileMedia = MOBILE_MEDIA;
-  readonly mapImage = { mobile: '/images/map/branches-map-mobile.jpg', desktop: '/images/map/branches-map-desktop.jpg' };
-  /** object-fit: cover in a 600px-high box (1.33:1 source): never narrower than 800px on desktop. */
-  readonly mapSizes = { mobile: 'calc(100vw - 32px)', desktop: '(max-width: 1190px) 800px, calc(100vw - 390px)' };
+  readonly staticMapSize = STATIC_MAP_SIZE;
   readonly mapCta: Record<Lang, string> = { ka: 'ინტერაქტიული რუკის ჩატვირთვა', en: 'Load the interactive map', ru: 'Загрузить интерактивную карту' };
-  readonly mapsLabel: Record<Lang, string> = { ka: 'Google Maps-ზე ნახვა', en: 'Open in Google Maps', ru: 'Открыть в Google Maps' };
+  /** Link to the branch's Google Business Profile (list + info window). */
+  readonly mapsLabel: Record<Lang, string> = { ka: 'Google-ზე ნახვა', en: 'View on Google', ru: 'Открыть в Google' };
   readonly mapLoading: Record<Lang, string> = { ka: 'რუკა იტვირთება…', en: 'Loading the map…', ru: 'Карта загружается…' };
   mapRequested = false;
   /** Branch to focus once the map is ready (clicked before it was loaded). */
   private pendingLocation: string | null = null;
+  /** Latest branch choice; an older one still waiting for its scroll is dropped. */
+  private selectToken = 0;
   private disarmTriggers: (() => void) | null = null;
 
   @ViewChild('map', { static: false }) mapElement!: ElementRef;
@@ -156,13 +159,16 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     if (!isPlatformBrowser(this.platformId) || !locationById(id)) return;
     this.activeId = id;
     if (this.isMapInitialized && this.markerById.has(id)) {
-      this.openLocation(id, true);
-      this.scrollToMap();
+      // Phones (stacked layout): bring the map into view first, then open.
+      const token = ++this.selectToken;
+      this.scrollToMap().then(() => {
+        if (token === this.selectToken) this.zone.run(() => this.openLocation(id, true));
+      });
       return;
     }
     this.pendingLocation = id;
     this.activateMap();
-    this.scrollToMap();
+    void this.scrollToMap();
   }
 
   /** Load Google Maps (once). */
@@ -202,7 +208,7 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
 
     // Load Google Maps script
     const script = document.createElement('script');
-    script.src = `https://maps.googleapis.com/maps/api/js?key=AIzaSyA0y9wta4SAyQk034aGXuawsad6Z_Rgv6g&libraries=places&v=beta`;
+    script.src = `https://maps.googleapis.com/maps/api/js?key=${SITE.maps.apiKey}&libraries=places&v=beta`;
     script.async = true;
     script.defer = true;
     script.onload = () => {
@@ -418,7 +424,13 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
       this.iwButton(PHONE_TEL, 'fa-phone', this.translate('common.call'), 'rs-iw__btn--call'),
       this.iwButton(directionsUrl(loc), 'fa-directions', this.translate('halls.directions'), 'rs-iw__btn--route', true),
     );
-    body.append(address, actions);
+    const profile = document.createElement('a');
+    profile.className = 'rs-iw__profile';
+    profile.href = loc.mapsUrl;
+    profile.target = '_blank';
+    profile.rel = 'noopener';
+    profile.textContent = this.mapsLabel[this.lang];
+    body.append(address, actions, profile);
 
     this.iwBody = body;
     // Google caps the window at ~map width - 130px on its own; the CSS uses this instead.
@@ -443,15 +455,29 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     return a;
   }
 
-  /** Phones: bring the map into view (below the fixed header). */
-  private scrollToMap(): void {
-    if (!isPlatformBrowser(this.platformId) || window.innerWidth > 768) return;
-    const mapElement = document.getElementById('map');
-    if (!mapElement) return;
-    const header = document.querySelector('header') || document.querySelector('.header') || document.querySelector('#header');
-    const headerHeight = header ? (header as HTMLElement).offsetHeight : 80;
-    const top = window.pageYOffset + mapElement.getBoundingClientRect().top - headerHeight - 20;
-    window.scrollTo({ top, behavior: 'smooth' });
+  /**
+   * Phones (stacked layout, <= 768px): smoothly scroll the map into view
+   * below the fixed header (--rs-header-h). Resolves when the scroll is done
+   * (at once if nothing to scroll; on desktop the map is sticky, always in view).
+   */
+  private scrollToMap(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId) || !window.matchMedia(MOBILE_MEDIA).matches) return Promise.resolve();
+    const mapElement = this.mapElement?.nativeElement as HTMLElement | undefined;
+    if (!mapElement) return Promise.resolve();
+    const headerHeight = parseFloat(getComputedStyle(document.body).getPropertyValue('--rs-header-h')) || 60;
+    const top = Math.max(0, Math.round(window.scrollY + mapElement.getBoundingClientRect().top - headerHeight - 12));
+    if (Math.abs(top - window.scrollY) < 2) return Promise.resolve();
+    return new Promise((resolve) => {
+      let timer = 0;
+      const done = () => {
+        window.removeEventListener('scrollend', done);
+        clearTimeout(timer);
+        resolve();
+      };
+      window.addEventListener('scrollend', done, { once: true });
+      timer = window.setTimeout(done, 900); // no scrollend (older Safari) or scroll interrupted
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
   }
 
   private addMyLocationButton(): void {
@@ -577,16 +603,21 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     this.seoService.updateSEO(seoData, this.currentLanguage);
     this.seoService.setJsonLd(this.lang, '/locations', [], { catalog: true });
     // The static map is the largest element in the first viewport (LCP).
-    this.seoService.setLcpPreload(this.mapImage.desktop, this.mapSizes.desktop, this.mapImage.mobile, this.mapSizes.mobile);
+    const map = this.staticMap;
+    this.seoService.setLcpPreload(map.desktop, '', map.mobile);
   }
 
   translate(key: string): string {
     return this.languageService.translate(key);
   }
 
-  /** Google Maps search for the branch's address as shown on the page. */
-  mapsUrl(l: Location): string {
-    return mapsSearchUrl(l, this.lang);
+  /** Signed Static Maps URLs for the current language. */
+  get staticMap(): { mobile: string; desktop: string } {
+    return STATIC_MAP[this.lang] ?? STATIC_MAP.ka;
+  }
+
+  directions(l: Location): string {
+    return directionsUrl(l);
   }
 
   get lang(): Lang {

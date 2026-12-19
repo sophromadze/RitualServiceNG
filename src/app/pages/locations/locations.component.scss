@@ -355,6 +355,18 @@
   background: var(--rs-surface-2);
   min-height: 400px;
 
+  // Two-column layout: the map stays in view while the (taller) branch list
+  // scrolls, below the fixed header; being a flex item of #mapSection it
+  // stops at the end of the section and never covers the footer. Short
+  // windows: the map shrinks to fit (never below 400px). !important: Google
+  // Maps sets an inline `position: relative` on its container when it loads.
+  @media (min-width: 769px) {
+    position: sticky !important;
+    top: calc(var(--rs-header-h) + 16px);
+    align-self: flex-start;
+    height: min(600px, calc(100vh - var(--rs-header-h) - 32px));
+  }
+
   @media (max-width: 768px) {
     // Tall enough for an open info window (stacked buttons) + its pin.
     height: 420px;
@@ -439,6 +451,15 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
   }
 
+  // Google pads the window only on the left (padding-inline-start: 12px,
+  // padding-inline-end: 0 - the close button spaces the header row), so the
+  // content ran to the right edge. Our windows: the same inset on both sides,
+  // set explicitly (--rs-iw-pad) so the two always match.
+  .gm-style-iw-c:has(.rs-iw) {
+    --rs-iw-pad: 14px;
+    padding-inline-start: var(--rs-iw-pad) !important;
+  }
+
   .rs-iw__head {
     display: flex;
     flex-direction: column;
@@ -481,7 +502,7 @@
 
   .rs-iw {
     width: 100%;
-    padding: 2px 0 4px;
+    padding: 2px var(--rs-iw-pad, 14px) var(--rs-iw-pad, 14px) 0;
     font-family: var(--rs-font-body);
   }
 
@@ -492,6 +513,9 @@
     color: #444;
   }
 
+  // Side by side when both labels fit on one line, otherwise each button on
+  // its own row at full width: flex-basis = the one-line label width and no
+  // shrinking, so a button that does not fit wraps instead of squeezing.
   .rs-iw__actions {
     display: flex;
     flex-wrap: wrap;
@@ -499,7 +523,7 @@
   }
 
   .rs-iw__btn {
-    flex: 1 1 auto;
+    flex: 1 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -537,6 +561,20 @@
     color: var(--rs-branch-glyph);
 
     &:hover { background: var(--rs-branch-dark); border-color: var(--rs-branch-dark); color: var(--rs-branch-glyph); }
+  }
+
+  // Secondary link to the branch's Google Business Profile.
+  .rs-iw__profile {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b5a3a;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover { color: #3d3020; }
+    &:focus-visible { outline: 2px solid #7a6338; outline-offset: 2px; }
   }
 
   .rs-iw__btn--route {

@@ -36,6 +36,15 @@ export const SITE = {
   },
   /** Existing footer/breadcrumb link, unchanged. */
   partners: { memento: 'https://www.memento.ge/' },
+  /**
+   * Google Maps browser key (restricted to our domains, Maps JavaScript API +
+   * Maps Static API). Public by design: it is in every page. Also in
+   * src/index.html (Maps bootstrap loader), which cannot import this file;
+   * scripts/generate-static-map.mjs fails the build if the two differ. Static
+   * Maps URLs are signed at build time with MAPS_URL_SIGNING_SECRET (.env),
+   * which never goes into the source or the build output.
+   */
+  maps: { apiKey: 'AIzaSyA0y9wta4SAyQk034aGXuawsad6Z_Rgv6g' },
   /** Default social preview image (absolute URL is built from `domain`). */
   ogImage: '/images/logo300.png',
 };

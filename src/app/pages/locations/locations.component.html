@@ -25,7 +25,9 @@
             <p class="location-meta">
               <a [attr.href]="phone.tel" (click)="$event.stopPropagation()">{{ phone.display }}</a>
               <span>24/7</span>
-              <a [attr.href]="mapsUrl(l)" target="_blank" rel="noopener" (click)="$event.stopPropagation()">{{ mapsLabel[lang] }}</a>
+              <a [attr.href]="directions(l)" target="_blank" rel="noopener" (click)="$event.stopPropagation()"
+                 [attr.aria-label]="translate('halls.directions') + ': ' + l.branchName[lang]">{{ translate('halls.directions') }}</a>
+              <a [attr.href]="l.mapsUrl" target="_blank" rel="noopener" (click)="$event.stopPropagation()">{{ mapsLabel[lang] }}</a>
             </p>
           </div>
         </div>
@@ -34,17 +36,15 @@
   </div>
   
   <div id="map" #map>
-    <!-- Static map (same pins) until the interactive map is requested: click,
-         a branch click, a #branch link, or the map scrolling into view after
-         the visitor's first interaction. Google Maps JS is not loaded before. -->
+    <!-- Static map (Google Maps Static API, same pins; URLs signed at build
+         time) until the interactive map is requested: click, a branch click,
+         a #branch link, or the map scrolling into view after the visitor's
+         first interaction. Google Maps JS is not loaded before. -->
     @if (!isMapInitialized) {
       <button type="button" class="map-placeholder" [class.is-loading]="mapRequested" (click)="activateMap()" [attr.aria-label]="mapCta[lang]">
         <picture>
-          <source type="image/avif" [attr.media]="mobileMedia" [attr.srcset]="img.srcset(mapImage.mobile, 'avif')" [attr.sizes]="mapSizes.mobile">
-          <source type="image/webp" [attr.media]="mobileMedia" [attr.srcset]="img.srcset(mapImage.mobile, 'webp')" [attr.sizes]="mapSizes.mobile">
-          <source type="image/avif" [attr.srcset]="img.srcset(mapImage.desktop, 'avif')" [attr.sizes]="mapSizes.desktop">
-          <source type="image/webp" [attr.srcset]="img.srcset(mapImage.desktop, 'webp')" [attr.sizes]="mapSizes.desktop">
-          <img [src]="img.fallback(mapImage.desktop)" alt="" [attr.width]="img.width(mapImage.desktop)" [attr.height]="img.height(mapImage.desktop)" fetchpriority="high" decoding="async">
+          <source [attr.media]="mobileMedia" [attr.srcset]="staticMap.mobile" [attr.width]="staticMapSize.mobile.w" [attr.height]="staticMapSize.mobile.h">
+          <img [attr.src]="staticMap.desktop" alt="" [attr.width]="staticMapSize.desktop.w" [attr.height]="staticMapSize.desktop.h" fetchpriority="high" decoding="async">
         </picture>
         <span class="map-placeholder__cta">
           <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>

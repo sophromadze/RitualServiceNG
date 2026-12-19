@@ -3,8 +3,10 @@ import { Lang } from './site-config';
 /**
  * The three Tbilisi branches (each one also has a mourning hall).
  * Order = display order everywhere (client request: Gldani first).
- * Data taken from the previous code: addresses from site.ts / translations,
- * coordinates from the locations page markers.
+ * Addresses from site.ts / translations. cid / lat / lng come from each
+ * branch's Google Business Profile (Maps place URL: `!1s0x..:0x<cid hex>`,
+ * pin `!3d<lat>!4d<lng>`), resolved 2026-12-19. Keep the `lat: x, lng: y`
+ * layout: scripts/verify-seo.mjs and scripts/generate-static-map.mjs read it.
  *
  * Hall photos/videos live in `halls.ts`.
  */
@@ -23,8 +25,12 @@ export interface Location {
   street: Record<Lang, string>;
   /** Street address with city, as shown on the locations page */
   address: Record<Lang, string>;
+  /** Google Maps CID (ludocid) of the branch's Business Profile. */
+  cid: string;
   lat: number;
   lng: number;
+  /** Business Profile on Google Maps: https://www.google.com/maps?cid=<cid> */
+  mapsUrl: string;
 }
 
 export const CITY: Record<Lang, string> = { ka: 'თბილისი', en: 'Tbilisi', ru: 'Тбилиси' };
@@ -38,8 +44,9 @@ export const LOCATIONS: Location[] = [
     hallTitle: { ka: 'საპანაშვიდე დარბაზი გლდანში', en: 'Mourning hall in Gldani', ru: 'Траурный зал в Глдани' },
     street: { ka: '4 გრ. ოშკელის ქუჩა', en: '4 Gr. Oshkeli Street', ru: 'ул. Гр. Ошкели, 4' },
     address: { ka: '4 გრ. ოშკელის ქუჩა, თბილისი', en: '4 Gr. Oshkeli Street, Tbilisi', ru: 'ул. Гр. Ошкели, 4, Тбилиси' },
-    lat: 41.81655515468242,
-    lng: 44.82321041488827,
+    cid: '11367157269194236983',
+    lat: 41.8165376, lng: 44.8232042,
+    mapsUrl: 'https://www.google.com/maps?cid=11367157269194236983',
   },
   {
     id: 'dighomi',
@@ -49,8 +56,9 @@ export const LOCATIONS: Location[] = [
     hallTitle: { ka: 'საპანაშვიდე დარბაზი დიღომში', en: 'Mourning hall in Digomi', ru: 'Траурный зал в Дигоми' },
     street: { ka: '14 ნოდარ ბოხუას ქუჩა', en: '14 Nodar Bokhua Street', ru: 'ул. Нодара Бохуа, 14' },
     address: { ka: '14 ნოდარ ბოხუას ქუჩა, თბილისი', en: '14 Nodar Bokhua Street, Tbilisi', ru: 'ул. Нодара Бохуа, 14, Тбилиси' },
-    lat: 41.78013878162857,
-    lng: 44.7705123053155,
+    cid: '13227178441960516753',
+    lat: 41.780161, lng: 44.7704695,
+    mapsUrl: 'https://www.google.com/maps?cid=13227178441960516753',
   },
   {
     id: 'jikia',
@@ -60,8 +68,9 @@ export const LOCATIONS: Location[] = [
     hallTitle: { ka: 'საპანაშვიდე დარბაზი ჯიქიაზე', en: 'Mourning hall in Jikia', ru: 'Траурный зал на Джикия' },
     street: { ka: '96 ალექსანდრე იოსელიანის ქუჩა', en: '96 Alexandre Ioseliani Street', ru: 'ул. Александра Иоселиани, 96' },
     address: { ka: '96 ალექსანდრე იოსელიანის ქუჩა, თბილისი', en: '96 Alexandre Ioseliani Street, Tbilisi', ru: 'ул. Александра Иоселиани, 96, Тбилиси' },
-    lat: 41.72027280349609,
-    lng: 44.7002050838214,
+    cid: '6896927626344928349',
+    lat: 41.7199005, lng: 44.7019525,
+    mapsUrl: 'https://www.google.com/maps?cid=6896927626344928349',
   },
 ];
 
@@ -72,12 +81,11 @@ export function locationById(id: string): Location | undefined {
   return LOCATIONS.find((l) => l.id === id);
 }
 
-/** Google Maps search link for a branch's visible address (locations page). */
-export function mapsSearchUrl(l: Location, lang: Lang): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.address[lang])}`;
-}
-
-/** Google Maps directions link for a branch. */
+/**
+ * Google Maps directions to a branch's Business Profile pin. No
+ * destination_place_id: a real place_id needs the Places API (the Maps
+ * feature id in the place URL is not one), and a guessed one would be wrong.
+ */
 export function directionsUrl(l: Location): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
 }

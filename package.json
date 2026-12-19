@@ -4,7 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "prebuild": "node scripts/generate-routes.mjs && node scripts/generate-images.mjs && node scripts/build-icons.mjs",
+    "prestart": "node scripts/generate-static-map.mjs",
+    "prebuild": "node scripts/generate-routes.mjs && node scripts/generate-images.mjs && node scripts/build-icons.mjs && node scripts/generate-static-map.mjs",
     "build": "ng build",
     "postbuild": "node scripts/generate-llms.mjs",
     "build:deploy": "bash build-deploy.sh",
@@ -14,6 +15,7 @@
     "dev:ssr": "ng serve --ssr",
     "prerender": "npm run prebuild && ng build --prerender && node scripts/generate-llms.mjs",
     "watch": "ng build --watch --configuration development",
+    "pretest": "node scripts/generate-static-map.mjs",
     "test": "ng test",
     "verify:seo": "node scripts/verify-seo.mjs",
     "check:urls": "node scripts/check-urls.mjs",
@@ -21,7 +23,8 @@
     "check:routes": "node scripts/generate-routes.mjs --check",
     "llms:generate": "node scripts/generate-llms.mjs",
     "images:generate": "node scripts/generate-images.mjs",
-    "icons:build": "node scripts/build-icons.mjs"
+    "icons:build": "node scripts/build-icons.mjs",
+    "maps:static": "node scripts/generate-static-map.mjs"
   },
   "private": true,
   "dependencies": {

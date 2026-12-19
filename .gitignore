@@ -46,3 +46,9 @@ gsc-pages.csv
 /.playwright-mcp/
 /output/
 site.zip
+
+# Secrets
+.env
+
+# Signed Static Maps URLs, generated at build time (scripts/generate-static-map.mjs)
+/src/app/data/static-map.generated.ts
