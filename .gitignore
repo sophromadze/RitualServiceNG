@@ -46,6 +46,7 @@ gsc-pages.csv
 /.playwright-mcp/
 /output/
 site.zip
+site.zip.tmp
 
 # Secrets
 .env

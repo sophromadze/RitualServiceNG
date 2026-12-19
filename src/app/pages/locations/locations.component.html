@@ -27,7 +27,7 @@
               <span>24/7</span>
               <a [attr.href]="directions(l)" target="_blank" rel="noopener" (click)="$event.stopPropagation()"
                  [attr.aria-label]="translate('halls.directions') + ': ' + l.branchName[lang]">{{ translate('halls.directions') }}</a>
-              <a [attr.href]="l.mapsUrl" target="_blank" rel="noopener" (click)="$event.stopPropagation()">{{ mapsLabel[lang] }}</a>
+              <a [attr.href]="l.mapsUrl" target="_blank" rel="noopener" (click)="$event.stopPropagation()">{{ profileLabel }}</a>
             </p>
           </div>
         </div>

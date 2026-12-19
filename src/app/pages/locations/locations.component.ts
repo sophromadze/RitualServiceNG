@@ -55,8 +55,10 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
   readonly mobileMedia = MOBILE_MEDIA;
   readonly staticMapSize = STATIC_MAP_SIZE;
   readonly mapCta: Record<Lang, string> = { ka: 'ინტერაქტიული რუკის ჩატვირთვა', en: 'Load the interactive map', ru: 'Загрузить интерактивную карту' };
-  /** Link to the branch's Google Business Profile (list + info window). */
-  readonly mapsLabel: Record<Lang, string> = { ka: 'Google-ზე ნახვა', en: 'View on Google', ru: 'Открыть в Google' };
+  /** Label of the link to the branch's Google Business Profile (list + info window); i18n key `halls.google_profile`. */
+  get profileLabel(): string {
+    return this.languageService.translateIn(this.lang, 'halls.google_profile');
+  }
   readonly mapLoading: Record<Lang, string> = { ka: 'რუკა იტვირთება…', en: 'Loading the map…', ru: 'Карта загружается…' };
   mapRequested = false;
   /** Branch to focus once the map is ready (clicked before it was loaded). */
@@ -429,7 +431,7 @@ export class LocationsComponent implements OnInit, OnDestroy, AfterViewInit {
     profile.href = loc.mapsUrl;
     profile.target = '_blank';
     profile.rel = 'noopener';
-    profile.textContent = this.mapsLabel[this.lang];
+    profile.textContent = this.profileLabel;
     body.append(address, actions, profile);
 
     this.iwBody = body;

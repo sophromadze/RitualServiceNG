@@ -8,6 +8,7 @@
     "prebuild": "node scripts/generate-routes.mjs && node scripts/generate-images.mjs && node scripts/build-icons.mjs && node scripts/generate-static-map.mjs",
     "build": "ng build",
     "postbuild": "node scripts/generate-llms.mjs",
+    "deploy:zip": "npm run build && python scripts/make-site-zip.py && python -m zipfile -t site.zip",
     "build:deploy": "bash build-deploy.sh",
     "build:deploy:win": "build-deploy.bat",
     "build:ssr": "npm run prebuild && ng build --configuration production",
