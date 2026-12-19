@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Local working files (not for the repo)
+gsc-pages.csv
+/.playwright-mcp/
+/output/
+site.zip
