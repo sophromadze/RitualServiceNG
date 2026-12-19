@@ -5,7 +5,8 @@ import { Lang } from './site-config';
  * Order = display order everywhere (client request: Gldani first).
  * Addresses from site.ts / translations. cid / lat / lng come from each
  * branch's Google Business Profile (Maps place URL: `!1s0x..:0x<cid hex>`,
- * pin `!3d<lat>!4d<lng>`), resolved 2026-12-19. Keep the `lat: x, lng: y`
+ * pin `!3d<lat>!4d<lng>`), resolved 2026-12-19 - except Jikia's lat/lng,
+ * whose profile pin is ~150 m off (the site's earlier coordinates). Keep the `lat: x, lng: y`
  * layout: scripts/verify-seo.mjs and scripts/generate-static-map.mjs read it.
  *
  * Hall photos/videos live in `halls.ts`.
@@ -69,7 +70,8 @@ export const LOCATIONS: Location[] = [
     street: { ka: '96 ალექსანდრე იოსელიანის ქუჩა', en: '96 Alexandre Ioseliani Street', ru: 'ул. Александра Иоселиани, 96' },
     address: { ka: '96 ალექსანდრე იოსელიანის ქუჩა, თბილისი', en: '96 Alexandre Ioseliani Street, Tbilisi', ru: 'ул. Александра Иоселиани, 96, Тбилиси' },
     cid: '6896927626344928349',
-    lat: 41.7199005, lng: 44.7019525,
+    // Not the profile pin (~150 m off): the site's own, correct coordinates.
+    lat: 41.7202728, lng: 44.70020508,
     mapsUrl: 'https://www.google.com/maps?cid=6896927626344928349',
   },
 ];
